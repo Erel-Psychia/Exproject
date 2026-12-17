@@ -1,9 +1,0 @@
-random_well::uint next()
-random_well::float nextf()
-random_well::int range(int min, int max)
-random_well::void seed(uint s)
-random_well::string get_state() const
-random_well::bool set_state(const string&in state)
-random_well::bool next_bool(int percent = 50)
-random_well::string next_character(const string&in min, const string&in max)
-random_well::random_interface@ opImplCast()

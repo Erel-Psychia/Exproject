@@ -1,6 +1,0 @@
-float = qw 0;
-physics_transform::vector@ get_position() const property
-physics_transform::void set_position(const vector&in) property
-physics_transform::quaternion@ get_rotation() const property
-physics_transform::void set_rotation(const quaternion&in) property
-physics_transform::bool opEquals(const physics_transform&in) const

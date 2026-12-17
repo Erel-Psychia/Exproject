@@ -1,9 +1,0 @@
-random_gamerand::uint next()
-random_gamerand::float nextf()
-random_gamerand::int range(int min, int max)
-random_gamerand::void seed(uint s)
-random_gamerand::string get_state() const
-random_gamerand::bool set_state(const string&in state)
-random_gamerand::bool next_bool(int percent = 50)
-random_gamerand::string next_character(const string&in min, const string&in max)
-random_gamerand::random_interface@ opImplCast()

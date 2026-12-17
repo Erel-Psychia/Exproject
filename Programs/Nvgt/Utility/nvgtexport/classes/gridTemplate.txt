@@ -1,5 +1,0 @@
-grid<T>::T& opIndex(uint x, uint y)
-grid<T>::const T& opIndex(uint x, uint y) const
-grid<T>::void resize(uint width, uint height)
-grid<T>::uint width() const
-grid<T>::uint height() const

@@ -1,2 +1,0 @@
-mail_recipient_type = type 0;
-string = real_name 0;

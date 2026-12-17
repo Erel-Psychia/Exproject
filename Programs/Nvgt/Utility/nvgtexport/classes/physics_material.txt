@@ -1,4 +1,0 @@
-bool = acoustically_transparent 0;
-float = acoustic_transmission_high 0;
-physics_material::string get_name() const property
-physics_material::void set_name(const string&in) property

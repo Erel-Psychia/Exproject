@@ -1,7 +1,0 @@
-void main()
-{
-float first=parse_float(input_box("Multiplier", "Enter the first number"));
-float second=parse_float(input_box("Multiplier", "Enter the second number"));
-alert("Result", first*second);
-}
-

@@ -1,6 +1,0 @@
-atomic_flag::void clear(memory_order order = MEMORY_ORDER_SEQ_CST)
-atomic_flag::bool test(memory_order order = MEMORY_ORDER_SEQ_CST) const
-atomic_flag::bool test_and_set(memory_order order = MEMORY_ORDER_SEQ_CST)
-atomic_flag::void wait(bool old, memory_order order = MEMORY_ORDER_SEQ_CST) const
-atomic_flag::void notify_one()
-atomic_flag::void notify_all()

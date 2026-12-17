@@ -1,5 +1,0 @@
-fast_mutex::void lock(uint milliseconds)
-fast_mutex::bool try_lock(uint milliseconds)
-fast_mutex::void lock()
-fast_mutex::bool try_lock()
-fast_mutex::void unlock()

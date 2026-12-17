@@ -1,3 +1,0 @@
-library_function::var@ opCall(?&in...)
-library_function::bool get_valid() const property
-library_function::string get_error() const property

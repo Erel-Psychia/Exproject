@@ -1,9 +1,0 @@
-const_weakref<T>::const T@ opImplCast() const
-const_weakref<T>::const T@ get() const
-const_weakref<T>::const_weakref<T>& opHndlAssign(const const_weakref<T>&in other)
-const_weakref<T>::const_weakref<T>& opAssign(const const_weakref<T>&in other)
-const_weakref<T>::bool opEquals(const const_weakref<T>&in other) const
-const_weakref<T>::const_weakref<T>& opHndlAssign(const T@ object)
-const_weakref<T>::bool opEquals(const T@ object) const
-const_weakref<T>::const_weakref<T>& opHndlAssign(const weakref<T>&in other)
-const_weakref<T>::bool opEquals(const weakref<T>&in other) const

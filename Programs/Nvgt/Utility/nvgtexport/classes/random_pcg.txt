@@ -1,9 +1,0 @@
-random_pcg::uint next()
-random_pcg::float nextf()
-random_pcg::int range(int min, int max)
-random_pcg::void seed(uint s)
-random_pcg::string get_state() const
-random_pcg::bool set_state(const string&in state)
-random_pcg::bool next_bool(int percent = 50)
-random_pcg::string next_character(const string&in min, const string&in max)
-random_pcg::random_interface@ opImplCast()

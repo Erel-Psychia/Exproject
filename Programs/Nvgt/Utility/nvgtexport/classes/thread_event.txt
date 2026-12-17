@@ -1,5 +1,0 @@
-thread_event::void set()
-thread_event::void wait()
-thread_event::void wait(uint ms)
-thread_event::bool try_wait(uint ms)
-thread_event::void reset()

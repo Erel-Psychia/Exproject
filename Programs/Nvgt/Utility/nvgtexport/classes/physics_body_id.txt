@@ -1,6 +1,0 @@
-physics_body_id::bool get_is_invalid() const property
-physics_body_id::uint get_index() const property
-physics_body_id::uint8 get_sequence_number() const property
-physics_body_id::uint get_raw() const property
-physics_body_id::bool opEquals(const physics_body_id&in) const
-physics_body_id::string opImplConv() const

@@ -1,5 +1,0 @@
-int = percentage 0;
-joystick_power_info::string get_state_name() const property
-joystick_power_info::string to_string() const
-joystick_power_info::string opConv() const
-joystick_power_info::string opImplConv() const

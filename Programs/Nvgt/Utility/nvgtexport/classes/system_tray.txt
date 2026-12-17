@@ -1,4 +1,0 @@
-system_tray::bool get_valid() const property
-system_tray::void set_icon(graphic@ icon)
-system_tray::void set_tooltip(const string&in tooltip)
-system_tray::system_tray_menu@ get_menu() property

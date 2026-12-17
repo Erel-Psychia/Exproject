@@ -1,5 +1,0 @@
-ref::void opCast(?&out value)
-ref::ref& opHndlAssign(const ref&in other)
-ref::ref& opHndlAssign(const ?&in value)
-ref::bool opEquals(const ref&in other) const
-ref::bool opEquals(const ?&in value) const

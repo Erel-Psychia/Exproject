@@ -1,4 +1,0 @@
-dns_host_entry::dns_host_entry& opAssign(const dns_host_entry&in e)
-dns_host_entry::const string& get_name() const property
-dns_host_entry::array<string>@ get_aliases() const
-dns_host_entry::array<spec::ip_address>@ get_addresses() const

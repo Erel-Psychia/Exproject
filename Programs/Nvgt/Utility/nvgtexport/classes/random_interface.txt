@@ -1,9 +1,0 @@
-random_interface::uint next()
-random_interface::float nextf()
-random_interface::int range(int min, int max)
-random_interface::void seed(uint s)
-random_interface::void seed64(uint64 s)
-random_interface::string get_state() const
-random_interface::bool set_state(const string&in state)
-random_interface::bool next_bool(int percent = 50)
-random_interface::string next_character(const string&in min, const string&in max)
