@@ -1,0 +1,12 @@
+Spherical party change log.
+
+V0.1, december 10, 2024.
+Made the program.
+Made the main menu.
+Added menu, foot steps, and ball sounds.
+Added a character that can walk around.
+Added a ball that plays a sound.
+Made a basic gravity system that pulls the ball down.
+Added a throw function for the character. When near the ball, the character is able to throw it upwards.
+Fixed some errors with the ball's momentum and gravity not working propperly.
+

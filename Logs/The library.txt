@@ -1,0 +1,154 @@
+The Library: Change log.
+Note! This library has been written a few years ago. The change log is here to keep track of updates that will happen starting from now.
+January 30, 2025.
+The developer's error function has been updated. It will now display an encoded error data, useful for discovering the source of the error in greater detail.
+The keys library now has longer names for some functions and variables.
+The sound library's fading functions now uses a more natural fading found in the system instead of a custom fading method.
+
+February 1, 2025.
+The screen library has been updated. Keys can now be held down. The diagonal swiping gesture detection is removed because it interfears with other swipe gestures.
+
+February 6, 2025.
+The screen library is now capable of tap and hold.
+
+February 7, 2025.
+Made some fixes to the hold and press feature of the screen library.
+Made some fixes to the learn screen gestures menu.
+
+February 18, 2025.
+Updated the developer's error function. It is now a yes or no dialog, and choosing yes will copy the encoded error data to the clipboard.
+Updated the sound positioning function and made it so much better.
+
+April 2, 2025.
+Menues can now use normal, side scrolling, or mixed scrolling mode.
+
+April 8, 2025.
+Android games are now capable of switching between different screens with their own set of gestures!
+
+June 2, 2025.
+Screen orientation for android can now be changed!
+
+June 28, 2025.
+Made a new code for creating virtual user interfaces! It can make text, check box, buttons, and list of items. Each control can be directly interacted with!
+
+June 30, 2025.
+The new interface can now play sounds!
+
+July 3, 2025.
+Updated the list control. You can now specify if list index should be spoken always, once, or never.
+Example of list index being spoken always: Apple, 1 of 10. Banana, 2 of 10. Juicey orange, 10 of 10.
+Example of list index being spoken once: Apple, 1 of 10. Banana. Juicey orange.
+Added an edit box for the new interface! It can write, delete, and store text. It even has a setting for keyboard echo, to set how much of you type will be spoken. Letters, words, all, or none.
+
+July 4, 2025.
+Added the ability for the edit box to play sounds when typing or deleting.
+
+July 9, 2025.
+Added the ability for edit boxes to select text.
+
+July 10, 2025.
+Fixed some errors found in the text selection functions of the edit box.
+
+July 11, 2025.
+Rewrote the entire interface library and made it better.
+
+July 12, 2025.
+Improved the text selection functions, but there are still some errors.
+
+July 14, 2025.
+Fixed all the errors of the selection function.
+Combined all navigation and selection functions of the edit field in one function.
+Made word navigation functional and stable. Using control plus left or right arrow, users can now go to the previous or next word.
+
+July 15, 2025.
+Playing mechanical keyboard sounds while typing on the edit box is confirmed possible and very enjoyable!
+
+July 21, 2025.
+Added tabs that can hold their own set of controls. At the time of writing, scrolling to the previous or next tab is still not possible, but the tabs are confirmed to be functional and ready for more improvements.
+Added menues where the user can choose an item or press escape to exit.
+Added multi-letter navigation support for lists and menues!
+
+July 25, 2025.
+Improved multi-letter navigation, now able to handle repeating searches correctly. Inspired by the multi-letter navigation used in file explorer.
+Example of different searches being done in a list with items from 1 to 1000.
+The cursor begins at 1. The user pressed 2, bringing the cursor to 12. The user pressed 3, bringing the cursor to 123. The user will have to wait for a small window before the next navigation.
+The user jumps to the top of the list and presses 3. The user pressed 3, bringing the cursor to 30. The user pressed 3 until the cursor is at 39. The user pressed 3 for the final time, bringing the cursor to 300. It is possible to press 3 and bring the cursor to 399, before jumping back to 3.
+The user jumps to the top of the list and presses 5. The user pressed 5, bringing the cursor to 50. Finally, the user pressed 0, bringing the cursor to 550. While repeating searches is possible, every character is recorded in case a normal search is requested.
+
+July 30, 2025.
+Improved some libraries, making function and variable names longer.
+
+August 22, 2025.
+Fixed an error in the learn touch screen gestures menu and the game settings menu.
+
+August 28, 2025.
+Fixed an error in the map system that causes coordinates to be in between points. For example, 1.5, 1.5, 1.5.
+
+September 13, 2025.
+The libraries have been improved so much that new versions have to be made. The old ones are saved as back up for comparison and reference. New versions of the libraries have better names for functions and variables, as well as more flexible system structures.
+
+December 18, 2025.
+Updated to nvgt v0.90.0.
+The sound system is improved.
+
+January 18, 2026.
+The sound and touch screen systems are improved.
+
+January 21, 2026.
+Improved the sound system. This fixes an error that causes a game to crash when there are many sounds playing.
+
+January 24, 2026.
+The settings menu now has catigories and additional options!
+
+January 26, 2026.
+One code was built a few months ago. It is a keyboard manager, which can customize keyboard event handling, making it possible for a key to be held down and the repetitions to accelerate. This keyboard library is now properly integrated into the system.
+Making sliders in menues has been improved and made a lot easier.
+The menues now support word navigation.
+When word navigation is previously used, space acts as an additional character for the word. Otherwise, space repeats the currently selected item.
+
+January 30, 2026.
+An auto updater for games has been made. It is working properly.
+
+February 2, 2026.
+Games can now manually check for updates.
+
+February 4, 2026.
+Attempted to remove an error accidentally introduced in the android screen system. Thankfully, the error was not released publically in any version before it was found.
+The game settings page can now toggle checking for updates on startup and support for word navigation.
+
+February 7, 2026.
+Fixed some bugs in the settings menu.
+
+February 9, 2026.
+Finally removed all the screen problems. It turns out that the games are resetting the screen and it cannot recognize any gestures!
+Added the ability to spell menu items by pressing f2. For android, f2 can be pressed by double tapping at the bottom of the screen.
+
+June 4, 2026.
+F2 for spelling menu items has been replaced with shift plus space.
+Fixed multi-letter navigation and sound system errors.
+Hundreds of refinements for other features.
+The ability for different games to share an event based game manager.
+
+June 28, 2026.
+Game assets are now encrypted with a custom encryption key.
+
+October 6, 2026.
+Added a new and flexible translation system!
+
+October 13, 2026.
+Updated the sound system, ensuring that it will not crash when very low frequency noise is played.
+
+October 18, 2026.
+Improved the sound packaging tool, now called the project manager. It is now able to open project files and update sound packages using them, which eliminates the need for manually entering each directory of sounds.
+The translation system can now combine multiple languages together. For example, a variation of english can now include the original english so that untranslated text can still be presented using the original english.
+
+October 20, 2026.
+The main, settings, and screen gestures menues for all games along with some system messages can now be translated!
+
+October 31, 2026.
+The translation system has been improved by fixing bugs and ensuring stability!
+
+November 13, 2026.
+Extracted a store system for a game and turned it into a store that can be used by all games! It supports custom pricing rules, product specifications, discounts, refunds, and potentlally more!
+
+More will be added soon!

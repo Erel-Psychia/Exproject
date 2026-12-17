@@ -1,0 +1,387 @@
+Wheels of Prio: Change log.
+V0.1, january 1, 2025.
+Made the program.
+Made the menu.
+Made the basic game loop.
+Added menu sounds.
+Added a basic car class with coordinates, momentum, gear level, and a sound player.
+Added a basic car sound.
+Added a pause menu and the ability to return to the main menu.
+Added the ability to configure game options in the pause menu.
+Added gravity strength, acceleration speed, and desceleration speed.
+Added the ability for the car to move forward and backward.
+Added the ability for the car to speed up or slow down during movement.
+Added the ability to obtain car coordinates.
+Added a car gear moving sound.
+Added the ability for cars to automatically switch gears.
+The cars were tested and their car sound and gears were turning crazy! But for the most part, they functioned like a normal car! They speed up, slow down, and of course, go crazy.
+Accidentally, but thankfully, fixed the gears turning crazy!
+After a few adjustments, the car sound is now being calculated and playing propperly.
+Added the ability for cars to move automatically!
+Added 50 automatic cars that will load when a game begins. Racing against them is fun!
+
+V0.2, january 4, 2025.
+Improved the gear shifting for cars.
+Fixed an error in the sound pitch calculation function that made the car engine sounds go crazy.
+Added new car sounds.
+Added the determination energy stat.
+Added sound to play when the determination energy stat increases.
+Added some speed increase sounds.
+Added a movement sound.
+Added the ability for cars to play wheel sounds.
+Added an energy sound.
+Added the ability to increase the car's speed by sacrificing some determination energy.
+
+V0.3, january 8, 2025.
+Added spirit world entrance, exit, and loop sounds.
+Added an entrance and exit to the spirit world.
+Updated the determination energy system.
+Automatic cars will now speed up when you get past them.
+Cars can now fall down!
+Adjusted the spirit world entering and exitting functions and made them better.
+Updated the spirit world entering and exitting sound and made them better.
+You can now only go to the spirit world when your car's gear is 3 and above. When your car's gear drops below 3, you will get out of the spirit world automatically.
+Added the ability to automatically end the game when the car exits the spirit world.
+You can now only enter the spirit world after gathering enough determination energy, which is the total number of cars in the race track divided by 2.
+
+V0.4, january 17, 2025.
+Made the code better by removing repetitions.
+Added car health, the ability to turn, and the ability to crash.
+Added car crashing sounds.
+
+V0.5, january 18, 2025.
+Improved the turning and crashing functions.
+Added a measuring sound for determination energy.
+Improved the determination energy charging function.
+Added a car healing sound.
+Added the ability to heal the car.
+Added some game music.
+Cars can now collide against each other.
+
+V0.6a, january 20, 2025.
+Made the cars larger, increasing the chance of collision.
+Made the default determination energy amount lower for all cars.
+
+V0.6b, january 20, 2025.
+Added an experimental turns in the race track. It is still incomplete.
+
+V0.7, january 21, 2025.
+The turns are now complete!
+Added turn alert sound. When this sound starts playing, it means that a wall is near, and that the player must move away.
+Increased the size of the map.
+Ensured that when a car reaches the end of the map, the entire map will change and all cars will be relocated.
+Added a sound for map changing.
+Updated spirit world sounds and functions.
+Automatic cars will now heal themselves after being completely destroyed.
+
+V0.8, january 22, 2025.
+Removed the constant energy loop when charging determination energy, making the charge more quieter.
+Automatic cars will now recover from crashes, not just by healing themselves, but also by moving away from walls and restarting.
+Fixed an error that caused automatic cars to move nearer the walls instead of turning away from them!
+Added sloaps on the race track. They have no effects on the cars yet.
+Added a sloap sound.
+Fixed an error that caused sloaps to overload the sound system!
+Fixed an error that caused the turns to not be detected by all cars.
+Updated car engine and some crash sounds.
+Added some glass shard sounds that will play when healing cars, making it more exciting to heal a car! These sounds will also play when a car crashes, but their pitch will be lower.
+Added car starting sounds.
+
+V0.9, january 23, 2025.
+In this version, the map no longer changes when a car reaches the end of the map. Instead, the car is transported to the beginning of the map.
+Made sure that extra sounds will stop playing when a car crashes.
+Adjusted the car crashing functions.
+Updated spirit world sounds.
+Updated main menu and spirit world music.
+Added some extra sounds that will be used later on.
+
+V0.10, january 24, 2025.
+Added the ability for cars to create a shield using determination energy. The shield protects the car, but can be damaged by critical crashes.
+Some of the extra sounds has be made to play when shields are activated, hit, or destroyed.
+Fixed an error causing the cars to not play every sound in the car variations.
+Walls will now play a sound when a car crashes into them. An extra sound has been set to play for the wall.
+An extra sound is set to play when a car lands from the air. This is done as preparation for a future jumping mechanic.
+Brought back the map changing mechanic. The world will now change occasionally as cars reaches the end of the map. All cars are also relocated on each world change.
+Sloaps are now functional!
+Sloaps and turning will now affect car speed.
+
+V0.11, january 25, 2025.
+Fixed an error that causes cars to not crash when turning left and moving forward, or turning right while moving backward!
+Walls will now play on the left or right side of the stereo field when a car crashes on the left or right side wall.
+Fixed some errors related to crashing. Sometimes, the engine will not change sound. Sometimes, the crash will overload the audio system!
+Updated speed boost sounds.
+Added the ability for cars to jump by sacrificing some determination energy.
+Added learn game sounds and difficulty setting menu.
+
+V0.12, january 30, 2025.
+Removed the spirit world and the ability to jump.
+Added a finish line on the race track.
+Added a scores menu after the race is finished.
+Updated speed boost sounds.
+
+V0.13, january 31, 2025.
+Fixed an error that causes the game to freeze, The cars are healing forever!
+Added a number of laps setting.
+Adjusted car behaviors. The winning car will now slow down.
+
+V0.14, february 1, 2025.
+Updated android support. Keys can now be held by keeping a finger on the screen.
+Updated keyboard layout. Changes are listed below.
+S will start a car after crashing, otherwise it will speak the number of completed laps or sections.
+D will speak determination energy. When energy is being focused, this will create the shield instead.
+F will still focus the energy.
+G will speak the current gear. When energy is being focused, this will speed up the car instead.
+H will still speak the car's health. When energy is being focused, this will heal the car instead.
+The arrow keys will still accelerate, decelerate, and turn the car.
+The escape key will still pause the game.
+Added an option to read the game documentation into the main menu.
+Some of the keyboard commands above no longer work on the latest version.
+
+V0.15, february 3, 2025.
+Updated walls. They will no longer play repeatedly when a car crashes on them.
+Updated car behavior. They will now run propperly.
+
+V0.16, february 4, 2025.
+Fixed some problems with the gear shifting uncontrollably.
+
+V0.17, february 6, 2025.
+Improved the turning of cars.
+Made it so that shields can absorb damage and convert it into energy.
+Adjusted difficulty settings.
+
+V0.18, february 7, 2025.
+Removed the ability to absorb damage. It can make racing too easy, and remove the challenge.
+Adjusted difficulty settings.
+Updated car sounds and made them better.
+Added a car skidding sound.
+Updated gear mechanics.
+Added bumps on the track section tiles that will cause the car to occasionally hit the tiles. This will not give damage to the cars.
+Made car behaviors better.
+When the race is over, the player can listen as much as possible to what happens with the other car. This is not the case with previous versions.
+
+V0.19, february 8, 2025.
+Added acceleration balance to make acceleration and deceleration better.
+
+V0.20, february 10, 2025.
+Updated track length, difficulty settings, and car behaviors.
+
+V0.21, february 17, 2025.
+Fixed some bugs with car laps and score.
+
+V0.22, february 21, 2025.
+Improved performance. The game no longer lag so much, even while racing against 50 cars.
+Added sounds for when a car went ahead of a player, or the player goes ahead of a car.
+Added a sound for when a player or a car completes a lap.
+
+V0.23, february 22, 2025.
+Updated the game documentation and track sections.
+
+V0.24, february 24, 2025.
+Difficulty will now increase when a race is won, but it will not go above 10.
+It is now possible to continue the race after losing.
+
+V0.25, february 26, 2025.
+Added explosion chance for cars. The longer they run, the hotter the engine becomes. Combining the heat of the engine, the damage of the car, and the speed of the car can create a chance for exploding. Crashing also has a chance to explode the car. When the car explodes, both health and energy is drained.
+
+V0.26, february 27, 2025.
+Updated game score menu, adding some new stats.
+
+V0.27, marc 1, 2025.
+Adjusted explosion chance, breaking system, and other car behaviors.
+
+V0.28, march 4, 2025.
+Fixed an error with the last sound in the learn game sounds menu.
+Added the ability for cars to spin out of control when moving fast.
+Added the ability for the engine sound to shake when moving fast.
+Improved the playback of crashing sounds.
+Improved the touch screen system.
+
+V0.29, april 1, 2025.
+Added more details in the game documentation.
+Removed the secret speed boost with the energy shield.
+Updated the racing system and made it better.
+The race will now be over if the player wins, the player completely crashes with no energy left, or all cars are ahead.
+
+V3.0, april 8, 2025.
+Menues can now side scroll, and the screen can now switch modes.
+
+V3.1, april 14, 2025.
+Added a skill point system.
+
+V3.2, june 2, 2025.
+Added the ability to change screen orientation for android.
+
+V3.3, august 22, 2025.
+Fixed an error in the learn touch screen gestures menu.
+Fixed an error in sound volume settings.
+
+V3.4, september 24, 2025.
+Updated car hits, turning, and energy-related sounds.
+Car engine sounds are a bit more realistic.
+
+V3.5, november 23, 2025.
+Made it possible for menu scroll sounds to pan.
+
+V3.6, november 25, 2025.
+Updated shield sounds and made them better.
+
+V3.7, november 26, 2025.
+Updated difficulty settings to make it more fair.
+
+V3.8, december 1, 2025.
+Updated sounds and difficulty setting calculations.
+
+V3.9, december 24, 2025.
+Updated sound system.
+Added and updated car sounds.
+
+V4.0, december 30, 2025.
+Added a new car and updated the speed boost sounds.
+
+V4.1, january 5, 2026.
+Updated energy charging sound.
+Ensured that the health of your car is rounded in menues and in game when being spoken.
+
+V4.2, january 9, 2026.
+Fixed an error in the menu. If pan scroll sounds are enabled and there is only one item, the game will crash.
+Added the ability to reset game settings.
+Fixed screen orientation not saving.
+Fixed music volume acting strange when modified in game settings.
+Updated the main menu.
+Added keyboard commands that uses the number row. They are used for knowing how much time have passed, how much cars are ahead or behind, and more.
+
+V4.3, january 10, 2026.
+Added the ability to choose a race track!
+Added a new race track called testing ground for testing the cars and track system for any errors.
+
+V4.4, january 21, 2026.
+Added another race track called sliding lanes.
+Fixed the remaining screen gesture problems.
+Added a small reverb on the car engines!
+The player's car engine has a lower volume while the other cars are in full volume.
+Improved the sound system. This fixes an error that causes a game to crash when there are many sounds playing.
+
+V4.5, january 24, 2026.
+Updated the car crash and explosion sounds, making them better.
+The settings menu now has catigories and additional options!
+
+V4.6, january 26, 2026.
+Added the ability to use the system keyboard repeat configuration, or a custom keyboard repeat configuration.
+The menues now support word navigation.
+When word navigation is previously used, space acts as an additional character for the word. Otherwise, space repeats the currently selected item.
+Updated the screens to use the number row.
+Updated the help menu with the new information.
+The watch after victory option now allows the player to continue driving.
+Adjusted difficulty settings.
+
+V4.7, february 9, 2026.
+Added an auto updater.
+Fixed a bug with the skill points system.
+Games can now manually check for updates.
+Attempted to remove an error accidentally introduced in the android screen system. Thankfully, the error was not released publically in any version before it was found.
+The game settings page can now toggle checking for updates on startup and support for word navigation.
+Finally removed all the screen problems. It turns out that the games are resetting the screen and it cannot recognize any gestures!
+Added the ability to spell menu items by pressing f2. For android, f2 can be pressed by double tapping at the bottom of the screen.
+Fixed some bugs in the settings menu.
+
+V4.8, february 20, 2026.
+Maximum difficulty level is now 20.
+Maximum number of laps is now 100.
+The gameplay stats and scores menu now displays the points gained for each achievement.
+The point counting sounds can now speed up as more points are counted.
+Decreased points are now counted.
+Encountered an error with the point counter where the points will suddenly disappear. This will be fixed.
+
+V4.9, february 23, 2026.
+Car engine sounds are even more realistic!
+
+V5.0, march 2, 2026.
+Updated all cars. There are now 26 types of cars!
+Added car horns for all types of cars!
+Added the ability for automatic cars to use car horns.
+
+V5.1, march 6, 2026.
+Updated the help menu and added some more details.
+Updated car sizes and lengths.
+Updated the car driving system and made it a bit better.
+Added the ability to toggle car sound enhancements on or off from the gameplay settings menu.
+
+V5.2, march 7, 2026.
+Added the ability to save the game!
+Added a menu in the gameplay settings for viewing car stats.
+
+V5.3, march 11, 2026.
+Added an option to randomly choose a race track.
+The number of points can now be viewed in car stats.
+Added music for each race track.
+Different songs will now play, depending if you have won or lost the race.
+Added a progress sound that indicates the percentage of your car health. For example, if your maximum car health is 200 and your current health is 100, a progress bar at 50 percent pitch will play every time your car is hit without a shield.
+Added coin sounds that play while counting points. At first, the volume of the coin sounds are consistent. Since counting points will speed up the counter, the volume of coin sounds will be more randomized to avoid causing noise.
+
+V5.4, march 12, 2026.
+Updated the song that plays when you win the race. It is the same song, but with better instruments.
+Added an option to lock the current difficulty, preventing it from increasing when you win a race.
+The health progress sound can now be toggled in gameplay settings.
+
+V5.5, march 13, 2026.
+Fixed some small errors found in the points assignment menu.
+Added the ability to distribute points to defense, health and speed. Distributing requires at least 3 points. The remainder is stored for later use.
+
+V5.6, march 15, 2026.
+Added a few extra sounds for the speed boost.
+
+V5.7, march 17, 2026.
+Automatic cars will now slow down when the race is over. Additionally, when watch after victory is turned off, the player's car will become automatic when the race is over.
+Added sounds that play when difficulty level is increased.
+
+V5.8, march 31, 2026.
+Improved the entire game system and made it better!
+A long awaited update has been made! The turn alert sound will now pan from left to center if you are near the left wall, or right to center if you are near the right wall.
+The testing ground is renamed to straight track. A new track has been added, and it is assigned the name testing ground. There are now 4 race tracks in total!
+Improved car healing sounds and made them more exciting!
+Added explosion warnings that will play while the explosion chance increases.
+Improved the explosion system and made it better.
+Prepare turbo charger sounds.
+
+V5.9, april 1, 2026.
+Added more sounds for floors, walls, car hits, and car crashes.
+Car track sections can now have their own floors and walls.
+Updated car explosion sounds and made them better.
+Added a fake turbo that does not do anything aside from play turbo sounds.
+
+V6.0, april 28, 2026.
+Fixed an error that was accidentally introduced during testing. This error caused car sounds to be louder.
+Removed fake turboes.
+Adjusted car gear shifting calculations. No matter what the top speed may be, the car will shift between 5 gears at increments of exactly 20 percent of top speed. At 100 percent of top speed, the gear is set to 5.
+Adjusted engine pitch calculation. The pitch will no longer get very high when the car speed is very high.
+
+V6.1, april 29, 2026.
+Updated some explosion sounds.
+Fixed the stearing wheel being too sensitive.
+
+V6.2, may 25, 2026.
+Updated some interface sounds and game engine version.
+Added new items in the settings menu, such as menu sound volume, screen reader mode, and finger lift time.
+Fixed errors in multi-letter navigation.
+
+V6.3, may 29, 2026.
+Fixed tire tires being too sensitive.
+Updated car mechanisms and skidding sound playback.
+Made the running sound of cars less distracting.
+
+V6.4, june 1, 2026.
+Made the wall alert sound playback less distracting.
+There are now 31 cars.
+Updated some car sounds and systems.
+Added a countdown at the start of every race.
+
+V6.5, june 5, 2026.
+Updated the game to use all latest features of the shared system for all games.
+Added credits menu to display the names of beta testers and supporters.
+
+V6.6, july 9, 2026.
+Reduced game size.
+
+V6.7, july 15, 2026.
+Adjusted gravity settings, as well as playbacks for car engine and explosion sounds.
+
+More will be added soon!

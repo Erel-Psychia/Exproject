@@ -1,0 +1,16 @@
+Tools area.
+Change log.
+
+V0.1, july 21, 2025.
+Started working on the program.
+Added a character to ascii converter tool in the menu for converting characters into their ascii equivalent.
+Added a settings item in the menu.
+Added a year day menu for checking the day of the year, or how much days have passed since january 1.
+Added an ascii to character converter.
+
+V0.2, july 22, 2025.
+Added an edit box where you can type text and enjoy the mechanical keyboard that comes with the program. Next to the edit box is a list of special actions you can perform on the written text. These actions includes nothing, character count, convert from / to hexadecimal, decode / encode base64, reverse text, and word count.
+Added a sound player with the ability to scramble the sound for fun.
+Added a simple calculator that can take 2 numbers separated by an operator symbol like plus, minus, multiplication, and division.
+Updated the year day into a calendar. After choosing a year, all dates of the year can be viewed, along with their year day.
+

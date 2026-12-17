@@ -1,0 +1,173 @@
+Porta-Bop.
+Change log.
+
+V0.1, august 8, 2025.
+The game is initially named B.
+Made the menu and the basic bop it system. For now, the bop it commands are just numbers, and you input numbers to respond to them. 1 is for bop it, 2 is for twist it, and 3 is for pull it.
+Added the ability to detect if the command is incorrect or the timer reaches a limit.
+Added bop it command sounds.
+Added the ability to reset the score after each game.
+
+V0.2, august 9, 2025.
+Added the ability to play a beat that speeds up as the game progresses.
+Added word, noise, and color commands. They can be unlocked as the game progresses.
+Changed the number keyboard shortcuts to down, left, and up arrow keys.
+The game is now called Bop it: Grand!
+
+V0.3, august 11, 2025.
+The beat will now weaken when a command is given and while waiting for a response.
+New features are added, such as the old number commands, the ability to change the winning score, extra moves, and automated mode. They get unlocked as the game progresses.
+Replaced the keyboard commands with b for bop it, s for twist it, l for pull it. For extra move, f for flick it, n for spin it, and h for shake it.
+
+V0.4, august 12, 2025.
+Added some new beats.
+
+V0.5, august 13, 2025.
+Beats will now restart or change every 16 bars.
+Added a sound that determines how close the player is to the winning score.
+Added trick commands that must not be followed.
+
+V0.6, august 14, 2025.
+Made sequence mode functional.
+Improved the trick commands and made them better.
+Depending on the winning score, the speed changes of the game will adjust. If the winning score is 25, the speed changes is more noticeable. If it is 2500, the speed changes is very gradual. This way, the maximum speed of the game is the same for all winning scores.
+
+V0.7, august 15, 2025.
+Improved sequence mode.
+Added game menu music.
+Fixed an error in the learn touch screen gestures menu.
+
+V0.8, august 16, 2025.
+Fixed some randomness errors. The first 3 moves, or 6 moves if the extra moves is on, are always the same.
+Made extra lives functional. When obtained, making mistakes will consume one extra life instead of the game ending.
+
+V0.9, august 22, 2025.
+Made it possible to randomize the rhythm speed changes on higher difficulty.
+
+V1.0, august 22, 2025.
+Made it possible to optionally increase the starting speed of the game for more challenge.
+Made number commands more challenging. There is a chance that the number will be multiplied by 10. Instead of hearing 3 for pressing bop it, the player will hear 30.
+Modified the game's automated mode to have a 1 percent chance of making an error.
+
+The game is now called Porta-Bop.
+
+V1.1, august 22, 2025.
+Fixed an error in sound volume settings.
+
+V1.2, october 2, 2025.
+Added the ability to save game progress!
+Added 2 new rhythms.
+Added a pause mode feature that will be unlocked after winning level 6. Automated mode will be unlocked after winning level 7.
+
+V1.3, november 23, 2025.
+Made it possible for menu scroll sounds to pan.
+
+V1.4, december 18, 2025.
+Fixed an error that caused the game to act crazy.
+
+V1.5, december 24, 2025.
+Fixed and improved the sound system.
+The game can now save settings on android!
+
+V1.6, january 6, 2026.
+Added a new rhythm and updated some sounds.
+When the rhythm is too fast, the beat will now weaken in volume by a small amount.
+
+V1.7, january 9, 2026.
+Fixed an error in the menu. If pan scroll sounds are enabled and there is only one item, the game will crash.
+Added 2 new rhythms.
+Added the ability to reset game settings.
+Fixed screen orientation not saving.
+Fixed music volume acting strange when modified in game settings.
+Updated the main menu.
+
+V1.8, january 21, 2026.
+Fixed the remaining screen gesture problems.
+Added a new rhythm.
+Improved the sound system. This fixes an error that causes a game to crash when there are many sounds playing.
+
+V1.9, january 26, 2026.
+The settings menu now has catigories and additional options!
+Added the ability to use the system keyboard repeat configuration, or a custom keyboard repeat configuration.
+The menues now support word navigation.
+When word navigation is previously used, space acts as an additional character for the word. Otherwise, space repeats the currently selected item.
+
+V2.0, february 9, 2026.
+Added 2 new rhythms.
+Added an auto updater.
+Made sure that all rhythms are working properly.
+Games can now manually check for updates.
+Attempted to remove an error accidentally introduced in the android screen system. Thankfully, the error was not released publically in any version before it was found.
+The game settings page can now toggle checking for updates on startup and support for word navigation.
+Finally removed all the screen problems. It turns out that the games are resetting the screen and it cannot recognize any gestures!
+Added the ability to spell menu items by pressing f2. For android, f2 can be pressed by double tapping at the bottom of the screen.
+Fixed some bugs in the settings menu.
+
+V2.1, march 15, 2026.
+Fixed some minor errors in the game menues and progress saving function.
+The tricky rhythm is made even more trickier.
+
+V2.2, march 24, 2026.
+Updated the entire game system and made it better.
+Added 5 new rhythms!
+Added the ability to choose the player's favorite rhythm, and it will be used more often.
+Added a passable mode in the game configuration menu. When turned on, the game will occasionally give a pass it command. This blocks all command for one bar, allowing the game to be played by someone else when the next series of commands are given.
+Passable mode is ensured to not happen at the start of every game or transition. The chance of it activating increases as the current series of commands is being executed.
+
+V2.3, april 4, 2026.
+Updated sounds for sequence mode. Sounds will now play when a sequence command starts or ends.
+Fixed a bug that causes all command types to be spoken even on lower levels of the game.
+Using the built in computer voice for speaking commands is now faster! As a result, the commands needed to be loaded at every start of the game.
+Fixed the sound system error that causes the music to keep playing at a very low volume.
+Added variations on spoken commands.
+Fixed pause mode not working.
+Updated the sounds for trick commands and pause.
+Fixed an error in the list of features menu that causes word commands to appear twice.
+
+V2.4, april 5, 2026.
+Added extra button sounds that play when a command is executed and while the spoken commands are loading.
+
+V2.5, may 1, 2026.
+Improved the entire game system.
+Added the ability to toggle commands and features on or off. When there is only one command remaining, turning it off will not be allowed.
+Added tone, partial, and mirror commands.
+Added a few new features that still needs refinement.
+
+V2.6, may 2, 2026.
+Improved tone commands and sounds.
+Added the word flip feature.
+Made the gameplay options menu better.
+
+V2.7, may 3, 2026.
+Fixed an error where leveling up would cause commands and features to turn on outside of player's control.
+Ensured that the optional features do not turn on when leveling up.
+Attempted to fix some commands that are not working.
+Added warnings when turning off always enabled features.
+Improved the memory mode feature, allowing the user to take control of it.
+Updated the stats and scores menu to display the state of new features.
+Updated the commands and features menu to report the number of commands and features used.
+
+V2.8, may 16, 2026.
+Updated some interface sounds and game engine version.
+
+V2.9, may 25, 2026.
+Added new items in the settings menu, such as menu sound volume, screen reader mode, and finger lift time.
+Fixed errors in multi-letter navigation.
+
+V3.0, june 5, 2026.
+Updated the game to use the latest feature set accross all games.
+Added credits menu to display the names of beta testers and supporters.
+
+V3.1, july 9, 2026.
+Reduced game size and ensured that the pause menu is removed, since it is not needed.
+
+V3.2, october 6, 2026.
+Updated to the latest version of nvgt.
+Ensured that the learn game sounds option in the main menu is removed, since it is not needed.
+Moved used a screen reader while speaking to the speech settings menu.
+Added a new item in the speech settings menu called voice spelling rate. When using the computer voice, pressing shift plus space will use the spelling rate instead of the normal voice rate.
+
+V3.3, october 20, 2026.
+Integrated the new translation system that was added in the shared game library, allowing the game to be translated into different languages!
+
+More will be added soon!

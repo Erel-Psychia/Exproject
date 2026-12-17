@@ -1,0 +1,2158 @@
+Wonderscape game change log.
+Legacy Version, the first.
+V0.0.0.1, december 15, 2022.
+Made the program.
+Made the main menu.
+Added a sound for testing the speakers.
+
+V0.0.0.2, december 16, 2022.
+Added an area class that will let characters explore a map.
+Added a character class that can walk and jump.
+Added air, walking, wall and jumping sounds.
+
+V0.0.0.3, december 16, 2022.
+Added a basic gun class that will fire no bullets but play firing sounds.
+Made a basic enemy to hold the gun and fire it.
+
+V0.0.0.4, december 17, 2022.
+Added some sounds for gun reloading and clicking.
+Added a bullet counter that will stop the gun from firing when it reaches 0.
+Added the ability for guns to reload.
+
+V0.0.0.5, december 19, 2022.
+Added a bullet class to let the gun fire bullets.
+Added the ability for characters to turn around.
+Added some sounds for turning around.
+Added a gun targeting system to make the bullet follow the player, as long as the player is in firing range.
+The basic enemy will now turn around when the player goes behind or in front of the enemy.
+
+V0.0.0.6, december 21, 2022.
+Made some sounds better.
+Improved the gun targeting system to make it more accurate. The previous version will occasionally miss the player.
+Improved the existence tracking function. It now has 2 modes. Long-ranged tracking will be used to track the existence when the enemy is holding a gun, while short-ranged tracking is used when in hand to hand combat.
+Added some fighting sounds.
+Added a character induced projectile (cip) class to act as arms and legs for combat. This class is not functional when it was later tested.
+
+V0.0.0.7, december 22, 2022.
+Added and updated some fighting sounds.
+Physical attacks can now be weak, medium or strong.
+Added a slow motion system that will slow down time, affecting sounds and motion.
+
+V0.0.0.8, december 22, 2022.
+Converted the bullet class to projectile class. Arms, legs and bullets now uses the projectile class. Erased the cip class.
+Added some more fighting sounds.
+The basic enemy can now attack using fists.
+
+V0.0.0.9, december 23, 2022.
+Updated the slow motion system. The sounds will slow down better.
+Added and updated some functions to fit the slow motion system.
+
+V0.0.1.0, december 23, 2022.
+Added the ability for characters to sit down and stand up.
+Added sounds for sitting down and standing up.
+Added physical strength and health stats to the character class.
+Punches and bullets can now weaken and damage a character.
+Added a bullet moving sound.
+Updated some functions and sounds.
+
+V0.0.1.1, december 24, 2022.
+The program is now divided into multiple parts and connected by an include network.
+Reviewed the entire game code and made it better.
+The existence class now has attack and defence power identifiers.
+Updated the character class and gave it a level stat. Level 1 is equal to the strength, health and stamina of a child. Level 10 is equal to the strength, health and stamina of a man. Future changes will be made for the stat system.
+Updated character stat identifiers to increase according to the character's level.
+
+V0.0.1.2, december 26, 2022.
+Added a voice class to allow characters to speak or make sounds in a random yet orderly manner.
+Updated the stat system for the character class. Level 1 characters are now similar to an average human in terms of strength, stamina and speed.
+
+V0.0.1.3, december 27, 2022.
+Added a balance stat to let characters fall when hit with a strong enough attack.
+Improve the attack and stat systems for the character class.
+Removed and updated some game sounds.
+
+Legacy version 2, the second remaster.
+V0.0.2.0, december 28, 2022.
+The game is back to zero and will be remade.
+
+V0.0.2.1, december 29, 2022.
+The progress is successful. A brand new item, area, existence and character class are added.
+Once again, player can now walk inside a 2-dimensional area.
+A basic enemy is added.
+Added a new basic punching system. It is working properly.
+
+V0.0.2.2, december 30, 2022.
+A basic attack blocking system is made.
+
+V0.0.2.3, december 31, 2022.
+Encountered an error in the basic attack blocking system. It was removed.
+
+V0.0.2.4, january 2, 2023.
+Created a new basic attack blocking system. It is working properly.
+
+V0.0.2.5, january 3, 2023.
+Added a new existence command function.
+Added a basic existence tracking function which is not fully functional yet.
+
+V0.0.2.6, january 4, 2023.
+Updated the existence tracking function and made it better.
+Updated the sampler class and made it better.
+Added a name identifier for the existence and character classes.
+Updated some game sounds.
+
+V0.0.2.7, january 5, 2023.
+Updated some game sounds.
+Added a level and stamina stats to the character class. Those stats cannot affect anything yet.
+
+v0.0.2.8, january 6, 2023.
+Removed an encountered error in the new basic attacking system and made it better.
+
+V0.0.2.9, january 7, 2023.
+Improved the new stat system for the character class.
+Updated the new basic attacking system and made it better.
+Walking, running, punching and turning will now decrease stamina by 1, 2, 1 and anything ranging from 0 to 3.
+Added arrangement, health, natural attack, natural balance and natural defense stats to the character class. Arrangement will determine if the character is standing, sitting down, etc. Natural attack and defense will determine the character's attack and defense strength without the aid of equipments. Health will determine how alive a character is, and natural balance will determine the character's ability to stand without falling.
+
+V0.0.3.0, january 12, 2023.
+The sounds for standing up, sitting down etc will now play.
+Created an arrangement function, used for sitting down, standing up etc.
+Updated some game sounds.
+Attacks will no longer hit a character with a different arrangement.
+After getting knocked down, automatic characters will now stand up after regaining their balance or stamina.
+
+V0.0.3.1, january 17, 2023.
+Updated the arrangement moving function and made it better.
+
+V0.0.3.2, january 19, 2023.
+Updated some game sounds.
+Fixed the stamina, balance and blocking functions, making them much better.
+
+V0.0.3.3, january 20, 2023.
+Fixed another error found in the attacking function.
+Made the attacking system better.
+Updated some game sounds.
+Added a new timer for the character class.
+Added projectile, weapon and gun classes.
+Guns will not fire bullets yet, only play sounds.
+Characters can now use weapons.
+
+V0.0.3.4, january 20, 2023.
+Guns can now fire bullets.
+Fixed an error found in the projectile loop function.
+
+V0.0.3.5, january 21, 2023.
+Made the attacking, movement and stats system better.
+Added a sharpness stat for items. When a character is hit by a sharp item such as a bullet, they will suffer a wound.
+Added a wounds taken stat for the character class. When this stat is greater than 0, a character's health will gradually decrease over time untill the wound is healed.
+Added sounds for health and stamina. The sounds will play occasionally, and get faster, higher and louder as the player's health and stamina gets lower.
+Added a bullet counter variable for the gun class.
+Added the ability to check if a weapon is feweled, and the reloading of feweled weapon such as a gun.
+Guns will now play mechanical sounds like firing, clicking and reloading.
+Added the ability for items to have different sound settings. A gun is loud, so the sound it makes will not get weak as much as bullets do after stepping far away.
+Note: The game is becoming much more better every update! I believe that when v0.0.4 and later comes out, the game will become extra amazing!
+
+V0.0.3.6, january 23, 2023.
+Updated the attacking and stats systems.
+The original speed of all characters is increased for faster punches.
+Updated some game sounds.
+Bullets and other projectiles can now bend in order to hit a target more accurately.
+
+V0.0.3.7, january 25, 2023.
+Updated the stats system.
+Characters can now jump 3 squares or 3 feet high, later changed to 2 squares or 2 feet high.
+Added a z axys for the item class, affecting existence, weapon, projectile and character classes.
+Added a jump force stat and jump timer for the character class. Jump force will determine how high a character can jump, default is 2 squares or 2 feet.
+Characters will automatically fall back down after jumping.
+Updated the item checker functions. Different items with different heights will no longer hit each other.
+Updated some movement sounds and made them much better.
+
+V0.0.3.8, january 26, 2023.
+Added and changed some game sounds.
+Made some changes to the stats and arrangement system.
+Added the ability for existences to disappear when they are destroyed. A character is considered as destroyed when their health reaches 0. If the player disappears, the game ends.
+Bullets will now play their own hit sound.
+
+V0.0.3.9, january 27, 2023.
+Updated some functions and game sounds.
+Added a character information menu to display a character's information, such as condition, arrangement and rotation.
+The player can now track a target in order to increase accuracy.
+
+V0.0.4.0, january 30, 2023.
+Updated some jumping and turning sounds.
+Updated some functions for the character class to insure that characters will automatically lose their balance when their stamina hits 10.
+Fixed an error found in the character information menu.
+Added a menu for displaying character abilities. Since there is still no ability system in the game, the menu will always be empty.
+Note: V0.0.4 has arrived and the game is stable so far!
+
+V0.0.4.1, january 31, 2023.
+Updated the arrangement changing function and made it better.
+Insured that characters will fall after their balance or stamina hits 0.
+Reduced arrangements to simplify the game.
+Fixed an error found in the movement function for the existence class.
+Updated the movement function for the item and existence classes.
+Encountered an error. A bullet will hit a character when they have the same height. A bullet will not hit a character if their height is different, this can be achieved by making the character jump. The character is somehow turned into a bullet but still able to move. A character turned bullet will no longer be hit by other bullets. This error is to be fixed.
+
+V0.0.4.2, february 2, 2023.
+Fixed the character turned bullet error. It turns out that the character is being treeted like a bullet because the character is occupying the bullet travel path.
+Updated the existence class to be able to leave the 2-dimensional item plane while moving, which fixed the character turned bullet error. Characters will occupy the 2-dimensional item plane while projectiles and other objects with momentum will not.
+
+V0.0.4.3, february 3, 2023.
+Adjusted some keyboard shortcuts for character controls.
+Added gun equipping and unequipping sounds.
+Added a picked up and put down function for the item class, which will do something when an item is picked up or put down, like playing a sound.
+After pressing f6, players can now press q or right bracket within a certain time limit to equip or unequip a left or right hand weapon.
+
+V0.0.4.4, february 6, 2023.
+Added a sword class.
+Added a function to identify if a weapon is projectile type. Gun is a projectile type weapon while sword is not.
+Added sounds for the new sword class.
+Improved the blocking function to allow characters to block using their chosen weapon.
+Improved the automatic blocking function. The hand with the strongest defense power is automatically chosen to block stronger attacks.
+Encountered an error in the character hit function. Bullets and swords can no longer wound a character. This error has been fixed.
+The jump function will now increase the character's jump strength as the character increases in level.
+Added a new jump sound. For level 1 characters, it is higher in pitch and lower in volume. For level 100 characters, it is high in volume and lower in pitch.
+Note: The sound of clashing swords is fun to hear. It makes me want to update the game even more!
+
+V0.0.4.5, february 7, 2023.
+Fixed an error found in the attack blocking function and made it better.
+Dead characters will now be revived automatically after a random period of time.
+Added sounds for reviving dead characters.
+Added a basic skill system which is expected to be functional soon.
+The weapon adjustment key, f6, has been changed to f2.
+Combined all weapons into 1 class. There are originally different classes for different weapons, and merging them into 1 makes them easier to manage.
+Added a protection class to increase character's defense.
+Added a new protection, force field, with a defense power of 10.
+Improved the basic skill system and made it somewhat functional.
+Added the first skill. 'Energy summoner. The user is able to control energy.'
+After pressing f3, players can now type a skill number within a certain time limit. If all conditions for that skill are met, it will be activated.
+
+V0.0.4.6, february 8, 2023.
+Protections will now play a hitting sound if one is specified.
+Protections will now weaken if a stronger attack hits it. If a protection's defense hits 0, it will be destroyed.
+Fixed an error encountered in the weapon using function for automatic characters.
+Added a character file reading function for the character class. A character file contains information for a character, such as name, level, weapons used, and abilities. It allows the character class to adjust it's settings based on the file given.
+Improved the skill system, changing the skill key from f3 to f4. It is now possible for switchable skills to be turned on or off.
+Added a new skill. 'Silent type. The user is often silent.'
+Added and improved some game sounds.
+
+V0.0.4.7, february 9, 2023.
+Added power amount and maximum power amount stats for the character class. Power amount determines the mental strength of the character, which is used for executing skills and controling the Wonderscape realm.
+Added the ability to charge a character's power.
+Added a new sound for measuring a character's power.
+Added a new skill. 'Skilled defender. The user is skilled at blocking attacks.' This skill will make the player block attacks automatically, using the hand with the strongest defense power to do so. Enemies may also possess this skill, and those who don't will only block occasionally.
+Character files will now contain 2 lines. The first one contains the name, level, weapons and gifts of the character, while the second one contains the skills possessed by the character.
+Added a new skill. Energy ball creation. Creates an energy ball that can be thrown by the user. This skill recquires the player to choose a hand to hold and throw the energy ball.
+Improved the skill system. In order to use a skill which recquires a hand, players can press q or right bracket within a small time window to choose the character's left or right hand.
+Turned location and momentum values to decimal.
+Note: Decimal values are back! They will be hard to manage for now, but it will become easier with time.
+
+V0.0.4.8, february 10, 2023.
+Fixed an error found in the existence movement function. This error existed do to the decimal conversion of the location and movement values.
+Improved the energy ball creation skill. The strength of the attack will depend on the character's mental power. A charged attack is stronger than an instant attack.
+Added and updated some game sounds.
+Improved the skill system.
+Improved the force field creation skill. The strength of the force field will depend on the character's mental power.
+Made some changes to the attacking, mental power charging and stats adjustment functions.
+
+V0.0.4.9, february 11, 2023.
+Added a mobile existence class to turn items into moving items with momentum and weight. Heavier items recquire more force to be successfully turned into mobile existences.
+
+V0.0.5.0, february 14, 2023.
+Removed the skills train defender and trained focus to make future fights more fair.
+Updated the mobile existence class and made it better.
+Automatic characters will now destroy items when hunting for the player. This update was later removed for some reason, and it is to return in the future.
+Updated strength calculation for energy skills.
+Updated the character eraser function to automatically turn off all character sounds.
+Added a new gift. Instant traveler. The user can move from one place to another, without occupying the space in between.
+Added a new skill. Location change. The user teleports towards a chosen direction. The more mental power is used, the more distance is reached. Walls in the way can reduce the distance.
+Added and updated some game sounds.
+Note: V0.0.5.0 is here, and the game is even more amazing than before! I am certain that when v0.0.6.0 arrives, the game will be even more amazing!
+
+V0.0.5.1, february 15, 2023.
+Automatic characters can now use skills to attack the player.
+Added 3 new skills. Enhanced mode will increase the user's strength, speed and healing factor 10 fold. Attack shield will automatically protect user from damage. And finally, location tracking will teleport the user close to their target.
+
+V0.0.5.2, february 16, 2023.
+Fixed an error found in teleportation skills.
+Updated the attack function for automatic characters. They now have better decision making skills when attacking.
+Updated the attack shield skill and made it better.
+
+V0.0.5.3, february 20, 2023.
+Characters can now increase their level temporarily using enhanced mode. They can only use enhanced mode if they have the gift of physical enhancements.
+Made the skill system better.
+
+V0.0.5.4, february 21, 2023.
+Added a new healing energy stat to allow characters to receive healing energy.
+Added a new gift, nature lover, and a new skill, healing aura.
+Made some changes to the power calculation functions for energy skills.
+Added and updated some game sounds.
+Made a new character file named star. This character has no attack shield and physical enhancement.
+Automatic characters will now use healing aura after being attacked, if they possess the skill to do so.
+Characters will now fly back and slightly upwards after receiving a strong attack.
+
+V0.0.5.5, february 22, 2023.
+Added and updated some game sounds.
+Automatic characters will now use force field after being attacked, if they possess the skill to do so.
+Updated stat management functions.
+Made some changes to weapon and projectile stats.
+Automatic characters will now teleport to follow the player, if they possess the skill to do so. This function has a side effect of following the player, even if the player is just one step away. This could be fixed in the future by adding a range. If the player is out of this range, automatic characters will use location tracking, otherwise they will track the player normally.
+Updated decision making functions for automatic characters.
+
+V0.0.5.6, february 23, 2023.
+Made a new slow motion system. It is not being used yet.
+Made some functions to support the new slow motion system.
+Updated the mobile existence class and made it better.
+Fixed a slight error found in the mobile existence loop function.
+Players are given the ability to react to attacks. When the slow motion system gets integrated in the game, time will slow down to allow them to utilize their character's speed.
+
+V0.0.5.7, february 24, 2023.
+The slow motion system is successfully integrated in the game.
+Made new sounds for the slow motion system.
+Added 2 new character files. Field, a character with nothing but energy skills, and Stone, a character with nothing but physical skills.
+Made a new gift. Growing potential. The user will become stronger with every attack taken.
+Added a new character file. Flower, who possesses the gift of growing potential.
+Added a new sound for the gift of growing potential.
+Updated the gift and skill IDs. Skills are now called techniques, and skills are instead gained by characters with a certain combination of gifts. For example, archery can be gained by good eye and good hands, gifts that are not yet available in the game.
+Adjusted gift and techniques IDs of character files.
+The main program, not the entire code, has been accidentally deleted. A new and better version is made.
+Added a new character information menu which can be opened by pressing c. Pressing l will speak the character's level, and pressing left or right arrow will change the character being examined. Pressing t will make a list of their techniques, and pressing g will make a list of their gifts. Escape, enter, or numpad enter will exit the menu.
+
+V0.0.5.8, february 25, 2023.
+Updated the slow motion system and made it better.
+Fixed an error found in the sound management function for the slow motion system.
+Made the game program better.
+Made some changes to the skill system.
+Updated character voice clips.
+Fixed an error found in the character voice clip playing function.
+Adjusted the character voice clip playing functions and made them better.
+Made the item class better, affecting all sub-classes.
+Updated the attack damage calculating function. Very sharp attacks can now destroy force fields.
+Made a new menu for choosing a character to fight as and to fight with.
+
+V0.0.5.9, march 2, 2023.
+Updated decision making for automatic characters.
+Added a new weapon, flower sword, that will grow stronger every time it hits a target.
+
+V0.0.6.0, march 3, 2023.
+Updated the slow motion system and made it better.
+Updated character files.
+Updated some techniques.
+The mobile existence and projectile classes now has a better momentum calculation when in slow motion.
+Updated the way momentum sound is played. It will now change in pitch and volume. Additionally, it will slightly fade in at the beginning to avoid unwanted and sudden noise.
+Made a new character file, fatal, that uses 2 guns and has no special abilities.
+It is now possible for characters to react when projectiles are about to hit them. This feature is not yet implemented.
+Note: V0.0.6.0 is here! I cannot wait to see what updates for v0.0.7.0 will bring!
+
+V0.0.6.1, march 5, 2023.
+Fixed an error found in the momentum function of the mobile existence class.
+
+V0.0.6.2, march 6, 2023.
+Fixed an error found in the eraser function of the mobile existence class.
+
+V0.0.6.3, march 7, 2023.
+Characters with the gift energy summoner can now use 2 energy balls.
+Made some changes to power strength calculation functions.
+Added and updated some game sounds.
+Encountered an error in the character eraser function. The force field of the player will not disappear after death. This error has been fixed.
+Updated the character eraser function and made it better.
+Added a new gift, wind summoner. The user is able to control air.
+Added a new technique, air slashes. The user mentally creates and launches multiple wind blades. The number and power of wind blades will increase with the user's mental power.
+The character file fatal is no longer using guns. Instead, the gifts instant traveler and wind summoner is given, along with the technique air slashes.
+Updated decision making function for automatic characters. They will now use stronger attacks when their target gets weaker, and also use their magical attacks occasionally.
+
+V0.0.6.4, march 8, 2023.
+Added and updated some game sounds.
+Added a new technique for the gift wind summoner, known as lethal air. The user creates a single wind blade that can form a connection with anyone who blocks it, otherwise the target will be attacked.
+Added a new gift. Power replication. The user can copy the abilities of their opponents.
+The mental power stat will now weaken very slightly whenever a technique is used.
+Updated power calculation functions.
+Removed the gift growing potential and replaced it with another. Inner strength. The user can become stronger when they are pressured in battle.
+Updated decision making function for automatic characters. Their usage of physical and magical attacks are now balanced. They will also occasionally use their weapons.
+Encountered an error in the attacking function for the character class. Fists are somehow turned into swords with a large amount of slicing power. This error has been fixed.
+
+V0.0.6.5, march 9, 2023.
+Added some character voice clips.
+Added the ability to angle a character, making them bend sideways. It is useful for dodging attacks. In the future, changing ones angle may allow their own attacks to curve.
+Added some sounds for character bending.
+After opening the character information menu, you can now hear their arrangement and angle by pressing e, and what they are holding on each hand by pressing w.
+Removed the weapon flower sword.
+Fixed some errors found in some character techniques.
+Character techniques are now easier to manage.
+Encountered an error in the momentum inducing function after the character is hit by a strong enough attack. Somehow, the player will not gain momentum, but the enemy does. A fix is currently being tested.
+Made a new character file, hero, blessed with the strongest power level, in order to test the new fix for the mentioned error.
+
+V0.0.6.6, march 10, 2023.
+Updated an identifier for the item and character classes which specifies if they can be hit. When the optional parameter is set to true, the identifier will say that they cannot be hit if they are not standing. If the optional parameter is set to false, the identifier will say that they can be hit even if they are not standing.
+Added some game sounds.
+Updated the fix for the momentum error in the character class several times. The error is now fixed.
+Added a new technique for the gift energy summoner. Energy enhancement. The user will temporarily increase their strength, speed, durability, balance, stamina and healing factor using their energy.
+Updated character reaction functions. Automatic characters will now dodge incoming projectiles.
+Encountered an error in the energy enhancement skill. When this skill is deactivated do to the character getting knocked down, their level will not return to normal. This error has been fixed.
+Added a new gift, self regeneration. The user is able to regain their full health instantly without the aid of magical energy.
+Added 2 new skills, reviving teleportation and reviving tracking. These techniques are similar to location change and location tracking, with the addition of the character regaining their full health and a short delay where in the character is rendered defenseless against attacks.
+Note: The character file hero have fulfilled it's purpose, but it will not be deleted. It still has a purpose beyond checking the functionality of the momentum inducement function.
+
+V0.0.6.7, march 11, 2023.
+Added a new power class for using complex powers such as reviving teleportation.
+Deleted some character files. The character files Agent, Fatal, Shim and Trial are kept. The character file Tester is modified and made weaker.
+Updated the reviving teleportation function and made it better, but it is still not completely functional.
+Updated the air slashes technique several times.
+After several updates, the reviving teleportation technique is finally functional and working properly.
+Added and updated some game sounds.
+
+V0.0.6.8, march 13, 2023.
+The technique reviving tracking is now functional.
+Updated the techniques reviving teleportation and reviving tracking. They can now be canceled if the user is attacked. The user will stay weak until they are defeated or they use the techniques again.
+Updated the sounds for energy enhancement.
+The techniques location change and reviving teleportation is combined into one. If the character does not possess the gift of self regeneration, this technique will act as a normal teleportation skill. The same is done with location tracking and reviving tracking, making all teleportation techniques easier to manage.
+Enemies will no longer play mental power charging sounds.
+A character's mental power is reset to 0 after changing their angle.
+Updated maximum natural attack strength calculation function.
+Added a new weapon, machine gun, that is capable of firing bullets non-stop until the weapon runs out of bullets. The continuing firing function is not yet written.
+
+V0.0.6.9, march 14, 2023.
+The machine gun is now working properly.
+Updated machine gun speed and made it faster.
+Updated decision making function for automatic characters. They now have better decision making when using their weapons. They can now also use continuous weapons properly.
+Characters will no longer react to projectiles if they are using force fields or other defenses.
+The natural defense stat has been decreased, even if the character is at maximum level.
+Automatic characters will now dodge physical attacks that are more powerful than them.
+Reaction functions are now easier to manage.
+Fixed some errors found in the automatic dodging function.
+
+V0.0.7.0, march 16, 2023.
+Updated the automatic dodging function and made it better.
+Added and updated some game sounds.
+Updated character jump function. They will now gain momentum when falling from great heights.
+Note: V0.0.7.0 is here! The ability for automatic characters to dodge and the machine gun weapon is one of the greatest updates I have ever made. I cannot wait to find out what v0.0.8.0 will bring!
+
+V0.0.7.1, march 17, 2023.
+Encountered an error in the momentum jump function. Characters will not jump and their item handlers is erased. This error has been fixed.
+Encountered another error in the momentum jump function. Somehow, momentum sound is repeated and the old instance will continue playing endlessly. This error has been fixed.
+Adjusted gravity strength and the speed of various projectiles.
+Characters and items will now fall if brought to great heights.
+Added some game music.
+Added a new soundtrack player class in the audio include.
+Added and updated some game sounds.
+Made the soundtrack class better.
+The game will now play a different music when entering slow motion mode, and revert to the previous music when slow motion is reset.
+Updated slow motion speed calculations.
+
+V0.0.7.2, march 18, 2023.
+Force fields are now weaker, allowing strong characters to break force fields with several punches.
+After losing some health, automatic characters will now use energy enhancement to strengthen themselves, if the skill is available.
+Added some game music.
+Updated some power calculations.
+
+V0.0.7.3, march 20, 2023.
+Updated some calculations for maximum mental power and stamina recovery amounts.
+Added and updated some energy sounds.
+Added a new technique. Energy sword. The user creates a sword of energy that can be used as a weapon.
+Added a new tecnique. Wind sword. The user creates a single and long wind blade that can be used as a weapon. It can also form a connection with anyone who blocks it. This technique is not yet functional.
+
+V0.0.7.4, march 21, 2023.
+Special weapons like energy sword can now be unloaded.
+The technique energy blasts has been turned into a special weapon that throws continuous attack.
+Automatic characters will now unload special weapons on rare occasions.
+
+V0.0.7.5, march 22, 2023.
+Characters can now use skills with both hands at once. When done correctly, they can throw 3 energy balls or lethal airs.
+The technique wind sword is now functional.
+Updated some energy and wind sounds.
+Updated the power class. Powers can now target items.
+Updated the item class. Items can now have special abilities.
+The special gift power replication is now functional. In addition, the replicated powers will disappear when a certain time has past.
+Updated the character reading function to optionally delete extra weapons, protection, abilities and techniques gained by the character. This is used when the power replication gift timer reached it's limit.
+The power class will no longer target items because doing so is not yet necessary. It may change in future updates.
+Characters can now teleport upwards.
+Characters will now play scream noises while falling.
+Updated some power calculation functions.
+
+V0.0.7.6, march 23, 2023.
+Added some character voice clips.
+Made the character reading file system better. Character files are now included in the game itself.
+Added some game music.
+Made some changes to the music player functions.
+
+V0.0.7.7, march 24, 2023.
+Updated music volume and music playing functions.
+Characters will now play effort noises occasionally while blocking with weapons.
+Encountered an error in automatic decision making function for automatic characters. They will not stop using their weapons if they are non-projectile type. This error has been fixed.
+Added a new gift, light summoner, and a new technique, eye lasers.
+Made a new character file named Crystal, who is given the new gift and technique. The character file Trial is also granted with the new gift and technique.
+Added a new gift, time handler, and a new technique, time freeze. The character files Crystal and Trial has been granted with the new gift and technique.
+Updated the power class to include the time freeze effect.
+The power handle variable is moved from the character class to the item class, allowing the time freeze effect to also work on items.
+Updated power creation function to play different sounds.
+Updated power creation sounds.
+Updated the time freeze technique and made it work better.
+Encountered an error in the character loop. Automatic characters with the time freeze technique will constantly freeze and unfreeze time. This error has been fixed.
+Wind sounds will not freeze in frozen time. This may change in future updates.
+Updated the skill system to allow the use of more than 10 techniques. Players can now use up to 99 techniques!
+Updated power calculation functions.
+Characters that are frozen in time will no longer be able to make any noise and do any actions.
+
+V0.0.7.8, march 25, 2023.
+Characters can no longer throw 3 energy balls or lethal airs, only 2.
+Updated power sound playing function for the technique time freeze.
+If an item is under the effects of time freeze, it will not move even after gaining momentum. If the time freeze effect is removed, all the momentum it gained will cause the item to suddenly move. This function has been fixed several times and is now working properly.
+Updated some power calculation functions.
+Added and improved some character voice clips.
+
+V0.0.7.9, march 27, 2023.
+Added some character voice clips.
+Encountered an error in the energy enhancement technique. Characters will regain their full health instantly. This error has been fixed.
+Fixed some errors found in the time freeze technique that causes some characters to not freeze or unfreeze.
+
+V0.0.8.0, march 28, 2023.
+Updated momentum sound playing function.
+Note: V0.0.8.0 has arrived! Small but important updates wil surely make v0.0.9.0 amazing. And finally, more updates will make the first version fantastic!
+
+V0.0.8.1, march 29, 2023.
+Improved character voice clip playback decisions.
+Improved technique selection for automatic characters.
+Improve blocking functions. Characters will now temporarily be stunned after blocking.
+Added the ability to create tiles. Grass, carpet, metal and wood are an example of tiles. They can have different heights, allowing characters to climb stares made of similar or different tiles. Tiles with very tall heights can act as walls, but their heights will not reach below 0. The new tile system is not yet functional.
+When starting the game, characters will not start a battle immediately. Instead, the player will start in adventure mode.
+
+V0.0.8.2, march 30, 2023.
+Updated the new tile system.
+Added a new reset function for the soundtrack class.
+The reset game function will now reset soundtracks and area tiles.
+The ability to create walls has been tested and proven to be functional. More updates will be made to the new tile system.
+Updated some stat calculations.
+Added a new game music for the new adventure mode.
+
+V0.0.8.3, march 31, 2023.
+Updated status checking timer functions.
+Updated area creation functions.
+Added pre-made areas with unique IDs to make area creation easier. The function is originally written in an include, but later merged with the game's supporting code.
+Added a new pre-made area named guest area. It is very long and wide, and has a room where the player is brought.
+Added a door class that will restrict or grant access to different parts of an area. This class is not yet functional.
+Added a new function for the item class that will specify if the item is takeable. By default, items cannot be taken, except weapons which are always takeable.
+Added a door in the guest area. Testing resulted in characters being successfully blocked by it. Surprisingly, characters can punch it as well, do to a past and forgotten update in the punching system!
+Item creation is made easier thanks to a list of common item heights. Walls has an average height of 10 tiles, while a person has an average height of 5 tiles.
+
+V0.0.8.4, april 1, 2023.
+Added a new height stat to the item class.
+Automatic characters with trained focus will now track their target, despite their injuries.
+A new item interaction system is now in development. It will allow players to interact with items they can reach.
+Added an item in focus handle array in the character class.
+Added a chosen item in focus variable in the character class.
+A function is written to identify a character's range of item detection, but it was soon removed.
+Added a function to detect near by items. It will be triggered every time a character walks.
+After some updates, the item detection function is now working properly. It is changed to trigger in short intervals instead. When an item is near the player, it's name will be spoken.
+Added a new use function for the item class. Several items can be used in many ways. Doors can be opened or closed, locked or unlocked, and slightly opened or slightly closed. Projectile type weapons can be fired and reloaded.
+Added some sounds for door opening and closing. Doors will not open and close yet.
+The item interaction system is now functional.
+Encountered an error found in the item detection function. Far away items will not be removed from the item in focus handle array, even when the distance is far enough. This error has been fixed.
+Updated the door class several times. They can now open or close, and some doors can now swing in different directions acide from forward and right.
+Introduced a new character file named glory.
+Added some bow sounds.
+Added a new gift. Glorious archery. The user is able to summon a bow made of yellow bamboo and different types of arrows.
+Made a new weapon, glorious bow, and projectile kind, arrow.
+Added a new technique. Bow creation. The user summons a bow made of yellow bamboo.
+The character file glory is given the new gift, glorious archery, and the new technique, bow summoning.
+Tested the bow creation technique. It is working properly.
+
+V0.0.8.5, april 3, 2023.
+Added a new function to identify if weapons are dismissable. If the identifier is true, weapons will disappear automatically after attacks or running out of projectiles. Energy balls, energy blasts, air slashes and lethal airs are dismissable weapons.
+Added new sounds for creating magical and non-dismissable weapons.
+After pressing f2, space can now be used to unload weapons from both hands, if both hands are not empty.
+Added the ability to reload special weapons if they are not dismissable.
+Doors will now be blocked by items and stay closed or opened as a result after being blocked.
+The item detection function will now play a sound when an item becomes near or far from the player.
+Fixed an error found in the momentum playing function for the projectile class.
+The character file trial is given the gift, glorious archery, and the technique, bow creation.
+Introduced a new function for playing tile sounds. Each kind of tile has it's own sounds.
+Added new cement and concrete tile kinds.
+Updated the foot step playing function to play tile sounds instead. If a character walks on a different tile, the sound of their foot steps will change accordingly.
+Tile sounds will now change in volume if the character is running, walking, or walking slowly. The volume will be at maximum when a tile is hit by something, like a fallen item or projectile.
+Updated gun sounds.
+Added door lock and unlock sounds.
+Doors can now be locked or unlocked.
+Updated character speed calculation function.
+The area wall checking function is now easier to manage.
+
+V0.0.8.6, april 4, 2023.
+Updated tile sound playing function.
+Updated item location checking loop. This update allowed the equipments carried by a character to change rotation accordingly when the character turns.
+Encountered an error in the character jump function. They will have a strange and improper rotation. This error has been fixed.
+Added a new pre-made area, creation room. The character file silent is loaded there.
+
+V0.0.8.7, april 5, 2023.
+Added battle start and end sounds. They are not being used yet.
+Updated the game reset system. The player can optionally stay to wait for a new area to form. If the game session is just starting, 
+the player's character will be loaded.
+The game can now be played in adventure and battle modes!
+Updated the game menu and made it better. The changes in music when the menu changes is lost as a result. It was brought back later on.
+Added a new pre-made area, battle arena. It is empty, and used when the game is played in battle mode.
+Automatic characters will now reload magical projectile type weapons.
+Encountered an error in the item detection system. It will not add the player to the items in focus, but it will detect the player, which is not meant to happen. This error has been fixed.
+Encountered another error in the item detection function. Items that are outside the area's limit is checked, causing errors to be displayed. This error has been fixed.
+Encountered an error in the momentum inducement function. Items will suddenly change rotation according to the momentum's starting point. This may be useful in future updates, but it will only cause unwanted behaviors for now. This error has been fixed.
+Updated the character file glory and made it a bit stronger. The techniques, location change and location tracking, is also granted, along with the gift, instant traveler.
+Updated power time outs. Time freeze and power replication will have slightly faster time outs.
+Added a short delay in the time freeze technique before the time is back to normal.
+Made it possible for an area to be invisibly linked to another pre-made area. It is done by adding a secret area link ID variable in the area class. If a player enters the link, the area will be replaced by the one specified in the secret link ID.
+Added a new gift. Imaginary knowledge. The user is able to obtain information from the world's flow.
+Added a new technique. Secret access. The user can go to hidden areas, use special items, or summon secret characters.
+Updated the area changing function to allow characters to enter secret areas. Other characters will be brought in with them.
+After some updates, the technique secret access is now working properly, allowing characters who can use it to enter hidden areas. Summoning secret characters or items is not yet possible.
+The power of projectiles from the weapon glorious bow is now dependant on the wielder's mental power.
+
+V0.0.8.8, april 6, 2023.
+Fixed some errors found in the area changing function and made it better.
+Added a new gift. Glorious shield. The user will not lose balance or health from non-slicing attacks.
+Added some sounds for glorious shield.
+Updated time freezing and unfreezing sounds.
+Updated the power time freeze and made it better.
+Added a new gift. Magical blessing. The user is able to enchant objects with supernatural powers. Clothing and accessories do not count as objects.
+Fixed an error in the character reaction function that made it stop working.
+
+V0.0.8.9, april 7, 2023.
+Updated character hit and item detection functions.
+Encountered an error in the momentum inducement function. Items are changing rotation. In future updates, it may be useful, but not yet. This error has been fixed.
+Ensured that items carried by characters will now change in rotation when the character moves. An error stopped this function from working, but the error has been fixed.
+Updated full natural attack and defense calculations.
+Characters will now lose a bit of balance after bumping into a wall. The loss of balance will become greater if the character is running, and it will be reduced if the character is slow walking.
+Characters can now detect if the tile they are about to step on is a wall or a stair, by detecting if the tile in their destination has a different height than them. This new tile detection system is not yet complete.
+Updated the tile detection system to detect walls that a character bumped on.
+
+V0.0.9.0, april 8, 2023.
+Updated the character walking functions. They can now climb walls.
+Encountered an error in the wall climbing ability. The character will continue to climb after leaving the wall. This error has been fixed.
+Note: V0.0.9.0 is here at last! I cannot believe that characters can now climb walls! I am certain that v0.1.0.0 will surely be even more amazing!
+
+V0.0.9.1, april 10, 2023.
+Characters and items can now suffer fall damage.
+When the momentum gained is strong enough, character and items can bounce after falling down. A future item, ball, is to be blessed with high bouncing strength.
+
+V0.0.9.2, april 11, 2023.
+Updated the fall damage function.
+Updated the momentum sound playback function.
+
+V0.0.9.3, april 15, 2023.
+Updated the momentum sound player function.
+Updated the momentum inducement function.
+Updated the character files silent and steller.
+
+V0.0.9.4, april 17, 2023.
+Updated momentum and life energy sounds.
+Updated health scanning function. While healing, life energy sound will play to indicate the amount of health the character has.
+
+V0.0.9.5, april 18, 2023.
+Updated the level calculation system. A character can now reach a power level of 300.
+The level modifying function is updated to prevent errors from occuring.
+The character files Silent and Steller is updated.
+Added a new sound to play when a force field or energy enhancement is destroyed.
+Fixed an error that made the technique power replication stop working.
+
+V0.0.9.6, april 21, 2023.
+Added some character voices.
+Updated playback function for body hitting and punching sounds.
+
+V0.0.9.7, april 22, 2023.
+Updated punching sounds.
+Added new sounds for swinging arms.
+Updated the attacking function. Swinging arms or weapons will play a different sound.
+Added new sounds for swinging weapons.
+Fixed an error found in the new attack swing sound playback function.
+Updated dodging sound playback function.
+
+V0.0.9.8, april 24, 2023.
+Updated full natural defense and the speed of item in focus checker.
+When a hand is attacking, characters can no longer attack with another hand.
+Made the usage of techniques easier for automatic characters by making a new smart technique usage function.
+Added a new character file named Past, used for testing the new smart technique usage function.
+Updated the adventure mode menu to fix an error. If no character is selected, the error will cause the player to die immediately!
+Updated the smart technique usage function and made it better.
+Added a temperature stat for the item class.
+Added a new technique. Flame aura. The user will surround their weapon with fire.
+Updated sounds for the technique secret access.
+Added new sounds for the gift flame aura.
+Updated weapon checker loop to allow weapon looping sounds to fade in.
+Added the ability to remove a chosen gift or technique from a character or item.
+Added an identifier in the weapon class which will specify if the weapon is blessable or not. Most projectile type weapons are blessable.
+After a few updates, the technique flame aura is now working properly, but anything hit by a flaming projectile will not burn yet.
+Updated projectile creation functions. Aside from them becoming easier to use, flaming projectiles can now burn!
+Updated burn and energy loop sounds.
+Fixed an error that caused frozen characters to unfreeze after being hit.
+The character file past has been renamed. It is now called shine.
+
+V0.0.9.9, april 25, 2023.
+Added some energy hit and blade swing sounds.
+Updated the character file shine. The gift of physical enhancement and energy summoner is granted. The technique force field, energy ball and energy blast is also granted.
+Projectiles can now be reflected by strong defenses. This feature is not yet tested.
+Updated automatic block stopping function and made it better.
+After testing the attack reflection feature, it is proven problematic for characters with too much defense power. The attack will bounce back and forth infinitely! A fix is to be made.
+Automatic characters will now react if an attack is reflected at them. Players with the gift physical enhancements will have the opportunity to do the same.
+Fixed an error that causes characters with momentum to fall below the floor!
+Updated slow motion and item hit functions, making them significantly better.
+Added a new gift. Attack reflection. Projectiles will magically be turned away from the user. This new gift will not fix the infinite attack bounce error. The error can still happen if both character has the gift of attack reflection.
+Updated character files. Attack reflection is granted to shine and trial.
+Characters can now jump while standing on a wall.
+
+V0.1.0.0, april 26, 2023.
+Made projectile hit functions better.
+Added a limit to attack reflection. If the user's defense power multiplied by 250 is weaker than the attack, it will not be reflected.
+Added a limit to glorious shield. Attacks that are stronger than the user's mental power will no longer be blocked.
+Updated projectile sounds and functions.
+Updated fall damage calculation functions.
+Angles can now be both horizontal or vertical.
+Added the ability for characters to lean forward or backward. It will not do much, aside from avoiding attacks. This may change in future updates.
+Updated momentum inducement functions.
+Characters can now jump forward or backward.
+Updated momentum sound calculation function.
+Characters will now gradually lose more stamina while standing. They will gradually lose even more stamina while bending.
+Updated stamina usage calculation functions.
+Added a new experimental gift named 'float!' for testing flight powers.
+Added some new sounds.
+Added a new technique for energy summoner. Energy platforming. The user walks on air using a floating force field. This technique is not tested yet, but it is expected to work.
+Removed the gift float. It may return as an enchantment gift. Flame aura is now classified as an enchantment gift.
+Note: After a long journey, v0.1.0.0 is finally here! The attack reflection, energy platforming, new swinging sounds and more updates made the game significantly more amazing than before! V0.1.1.0 will certainly cause the game to become more amazing than ever!
+
+V0.1.0.1, april 27, 2023.
+The technique energy platforming is updated and tested. It is working properly.
+Fixed an error that caused a character's momentum to infinitely stack.
+Added a new gift. Air traveler. The user is able to float.
+Items with the gift air traveler will no longer fall.
+The technique energy platforming will now give the user the gift of air traveler. Deactivating the technique will also remove the gift.
+
+V0.1.0.2, april 28, 2023.
+Updated fall damage calculation functions.
+Updated weapon swing sounds. They will change in tone when they are blocking.
+Updated block stop and sword block sounds.
+Characters can now fall even if they have the gift of air traveler.
+
+V0.1.0.3, april 29, 2023.
+Adjusted full natural defense calculation.
+Fixed an error that caused attack delay to stop working.
+Updated the character focus identifier and made it better.
+Updated skill usage and reaction functions.
+Automatic characters can now react to magical attacks.
+Fixed an error that caused force fields to stop playing hit sounds.
+Added new sword swing sounds.
+
+V0.1.0.4, may 2, 2023.
+Updated character landing and arrangement adjustment functions. Characters will occasionally make noise when landing.
+
+V0.1.0.5, may 3, 2023.
+Updated rotation fixing functions.
+Fixed an error that caused characters to fly in a wrong direction when gaining momentum.
+Updated level increase and decrease shortcuts and functions.
+Updated the skill usage shortcuts.
+
+V0.1.0.6, may 29, 2023.
+Updated blocking and force field sounds.
+
+V0.1.0.7, may 30, 2023.
+Added floating sounds.
+Added a new gift. Self floating. The user is able to defy gravity.
+
+V0.1.0.8, june 4, 2023.
+Updated floating sounds and functions.
+Updated jump and momentum functions.
+The floating ability is now functional, but it still needs some updates to make it better.
+
+V0.1.0.9, june 8, 2023.
+Updated the floating ability several times. It is now complete!
+Replaced the gift glorious shield with the gift scattering projectiles.
+Replace glorious shield sounds with scattering projectile sounds.
+Discovered an error. Characters with inverted rotations will fly in a wrong direction when gaining momentum. This error needs time to be fixed completely.
+The scattering projectile ability is now working properly!
+Added a new technique. Energy wave. The user makes a wave of energy using their hand.
+Added new sounds for energy wave.
+The technique is not functional yet. A new wave class must be introduced.
+Updated maximum defense calculation.
+Automatic characters will now use scattering projectiles if the technique is available.
+Adjusted scattering projectile technique to automatically reset mental power.
+
+V0.1.1.0, june 10, 2023.
+Updated automatic attack function.
+Adjusted maximum natural attack and defense calculation.
+Added flame summoner gift and technique, fire ball.
+Added new sounds for the gift flame summoner.
+Updated gift power calculation.
+The technique fire ball is now working!
+Updated sounds several times.
+Fixed an error that caused the automatic attacking function to not work properly.
+Modified some character files.
+Encountered another error. Automatic characters that are rotated in another direction may attack themselves. This error needs time to be fixed.
+Updated automatic attacking function. Special weapons will not be used until their cool down time is reached.
+
+V0.1.1.1, june 11, 2023.
+Updated weapon usage function. Characters will no longer make noise if their used weapon is not full of fewel.
+
+V0.1.1.2, june 12, 2023.
+Updated the automatic dodging function. It was not working before do to an error. Aside from being fixed, the function is also made better.
+Updated the skill window.
+Added a new gift, super strength.
+Updated some sounds.
+Updated the gift super strength.
+Updated the item height identifier function and removed the item's height variable.
+Added an object class with a height variable. The door class is transformed from an item to an object.
+Added waste height, shoulders height and remainder height stats for the character class. They not affect anything in the game yet.
+Updated character files to include the new height stats.
+
+V0.1.1.3, june 22, 2023.
+Added a new gift, matter phasing.
+Added a new technique, phase mode.
+Added some new sounds.
+Updated item hit status checking function to support the protection of phase mode.
+After some fixes, the technique phase mode is now working properly.
+Added a time limit to phase mode, it will change in length based on the mental power used.
+
+V0.1.1.4, june 24, 2023.
+Automatic characters can now use phase mode, if the skill is available.
+Updated the game's starting music.
+Updated teleportation sounds.
+Updated the technique eye lasers and made it better.
+Fixed an error in the item in focus updater function.
+Fixed the wall climbing function and made it better.
+The character file Cheer can now use the technique Energy platforming.
+The character file Trial can now use the technique Energy wave.
+Added and updated sounds for the technique energy wave.
+
+V0.1.1.5, june 25, 2023.
+Updated the sounds for energy wave.
+Updated the sound arrangements for falling.
+
+V0.1.1.6, july 15, 2023.
+Updated energy blast, energy charge and magical charge sounds.
+Updated healing sound playback function.
+
+V0.1.1.7, july 18, 2023.
+Updated energy wave and fire ball technique functions.
+
+V0.1.1.8, july 22, 2023.
+Updated sounds for sharp attacks.
+
+V0.1.1.9, august 2, 2023.
+Updated some character voice clips.
+Updated some calculation functions.
+The fighting system has been changed to make it more fair, even if it is a fight between 2 level 1 characters, allowing the player to get an upper hand using strong physical attacks.
+Updated the technique self regeneration.
+Characters who are using phase mode will no longer dodge attacks.
+Updated the character file fairy.
+Teleportation techniques will now play a different sound when the character who is using it possess the gift of light summoner.
+
+V0.1.2.0, august 3, 2023.
+When falling, automatic characters can now save themselves, by teleporting or floating when the respective techniques are available. This update needs to be tested.
+Updated calculation functions for momentum class.
+Items with momentum will no longer play floating sound, just the momentum sound.
+Updated floating sounds and made them better.
+Updated the jumping and floating functions several times. After encountering some errors along the way, they are now much better.
+
+V0.1.2.1, august 5, 2023.
+Added and Updated some character voice clips.
+Updated the power class and the technique time freeze. They are now much better.
+
+V0.1.2.2, august 24, 2023.
+Updated the mental stamina stat for the character class. It will now decrease over time while using special weapons.
+Automatic characters will now regain their balance after gaining momentum caused by strong attacks.
+Updated the arrangement change function.
+Updated new teleportation sounds.
+Added a new weapon, racket.
+Added sounds for racket.
+Characters will now have their magical weapons disappear when their mental stamina hits 0.
+The technique energy blasts now has reduced accuracy, allowing unpredictability.
+Fixed a long term error in the projectile firing function that causes the entire program to crash!
+
+V0.1.2.3, september 9, 2023.
+Added some new hitting, punching and movement sounds.
+Updated the automatic block stopping and character loop functions.
+
+V0.1.2.4, september 26, 2023.
+Fixed a long term error that caused enemies to not return after being killed in frozen time.
+When an enemy's left or right hand is holding a long-ranged attack, it will be used first before the other hand.
+Added a new settings option in the main menu.
+Added the ability to change game sounds from the settings menu.
+Updated the skill system.
+Fixed an error in the new skill system that prevents floating from working.
+Updated weapon stats.
+Updated mental power calculation functions. Characters will now have their magical attacks disappear when they run out of mental power!
+Fixed the mental power stat sound playback functions. It will now play.
+
+V0.1.2.5, september 27, 2023.
+Added game menu sounds!
+Added speech voice, speech rate, speech pitch and speech volume in the settings menu.
+Added the ability to save settings in an encripted data file.
+The main menu will now play the main theme, while the settings menu will now play the old menu theme.
+Fixed an error that causes the game setting to be deleted when the game is started for the second time.
+Adjusted mental power calculation stats.
+Adjusted natural balance calculation functions.
+Fixed an error that caused changing of arrangement to stop working.
+Remove the wall climbing ability. It will be back soon.
+Fixed an error that caused the skill energy platforming to stop working.
+Updated the land function and made it better.
+Updated momentum functions and made them better.
+Fixed a long term error that caused the player to not jump when an enemy they are fighting has been killed!
+Updated projectile stats.
+Updated the skill floating and made it better.
+
+V0.1.2.6, september 28, 2023.
+Added a new gift, ice summoner.
+Added a new skill, ice wave.
+Added a new character, article, which uses the skill ice wave.
+Updated projectile and weapon stats.
+Updated skill power calculation functions.
+Updated some game sounds.
+
+V0.1.2.7, september 29, 2023.
+Updated arrangement calculation smart skill usage, and weapon range calculation functions.
+Automatic characters will now float better.
+Fixed an error that caused characters to stop falling after losing balance.
+Added a new temperature monitoring system.
+Characters will now move slower when cold, while their mental power will gradually decrease when hot.
+
+V0.1.2.8, september 30, 2023.
+Updated some game sounds.
+Added a new character named field.
+Added a new gift. Lightning summoner. The user is able to control lightning.
+Added a new skill, lightning ball, and granted it to field.
+
+V0.1.2.9, october 2, 2023.
+Added some game music.
+The music will now change for characters who have their inner strength awakened.
+Added a new gift, enlightened, that will replace the gift of inner strength when it is awakened.
+
+V0.1.3.0, october 3, 2023.
+Menues can now wrap.
+Arrow keys in menues will now scroll fast when held down.
+Added some new sounds.
+Updated some power functions.
+The long term game cheat, shift plus space, is no longer possible.
+Characters with the trate enlightened will use magical attacks more often.
+Added a new gift, telekinesis, and 2 new skills, mental throw and still circle. The second new skill is still not functional.
+Added a new character, crucible, granting it the gift of telekinesis, and the skills of mental thrown and still circle.
+
+V0.1.3.1, october 4, 2023.
+Fixed an error in the skill, still circle, that caused it to fail!
+Updated item functions.
+Protections will now disappear if a character's mental power is drained.
+Updated some game sounds.
+
+V0.1.3.2, october 5, 2023.
+Updated the automatic attacking function.
+Added some new sounds.
+Added the ability for characters to kick!
+
+V0.1.3.3, october 7, 2023.
+Fixed an error that caused characters to not block a kick! The program is not telling them when a kick is sent their way!
+Menues can navigate by letters. If the letter a is pressed, the cursor will jump to the next item which starts with the letter a. If the menu's end is reached while navigating, the cursor will search from the beginning until an item is found. If no item is found, the cursor will not move.
+
+V0.1.3.4, october 9, 2023.
+Automatic characters are now smarter when it comes to dodging attacks!
+Updated attack reflection and fireball hit sounds.
+When the game is paused, every timer will now pause, which is not the case before.
+When a target is attacked with a hot or cold attack, the target will no longer be able to get hotter or colder than the attack's temperature.
+Characters will now struggle when restrained by physical or magical attacks. This system is not yet completed.
+
+V0.1.3.5, october 10, 2023.
+Characters will now lose less mental power while using magical weapons or abilities.
+Characters will now gradually lose health when their temperature is changed.
+
+V0.1.3.6, october 11, 2023.
+Added and updated some game sounds.
+
+V0.1.3.7, october 12, 2023.
+Added a new technique, wind blast, and granted it to the character space.
+Updated the sound system.
+Updated attack power calculation functions.
+
+V0.1.3.8, october 21, 2023.
+After winning a battle, playing again is now optional.
+
+V0.1.3.9, october 23, 2023.
+Fixed an error that caused the play again prompt to not propperly show.
+
+V0.1.4.0, october 24, 2023.
+Remove the character information window. A better tracking system is to be made.
+Adjusted attack strength calculation.
+Adjusted blocking and dodging reaction speeds.
+
+V0.1.4.1, october 24, 2023.
+Added the option to stop playing logo sound after the game starts.
+Added the option to use the screen reader instead of the default sapi voice.
+
+V0.1.4.2, october 27, 2023.
+Added and updated some game sounds.
+Updated the attack recovery calculation function.
+
+V0.1.4.3, october 31, 2023.
+Updated some game sounds and functions.
+Updated some character files.
+
+V0.1.4.4, november 4, 2023.
+Updated some game sounds and character files.
+Added a new gift, water summoner, and a new technique, water ball.
+Added a new character, stone, granting it the gift swater summoner, scattering projectiles and teleportation. The techniques water ball, location change and location tracking is also granted.
+
+V0.1.4.5, november 17, 2023.
+Added a new weapon, dagger.
+Updated the character file crucible and gave it the weapon dagger.
+Updated some game sounds, including the logo sound.
+Updated some character stat and weapon stat calculation functions.
+
+V0.1.4.6, november 18, 2023.
+Fixed an error in the skill time freeze that makes it possible to be used multiple times.
+Updated the attack function.
+Automatic characters will now kick occasionally, and their likelyhood of attacking is increased when blocking.
+
+V0.1.4.7, november 21, 2023.
+Added the ability to change the output sound device. This function is not yet complete.
+The ability to change the game's output sound device is now complete.
+
+V0.1.4.8, november 24, 2023.
+Fixed an error that causes characters to not have their magical weapons disappear after dying.
+Added a new dynamic sound scanning function. It will unload the sounds that are far away from the listener, and reload them when their position becomes closer to the listener.
+Updated some game sounds.
+Updated some attack function and information.
+
+V0.1.4.9, november 25, 2023.
+A character's attack range may increase in their left or right hand if they are using a weapon. It is now possible for them to attack using the hand with more range when their opponent cannot be reached with their other hand.
+Characters can now dodge attacks faster.
+
+V0.1.5.0, december 27, 2023.
+Added some new sounds.
+Added a new gift, earth summoner, and a new gift, sharp stone.
+Added a new gift, time blessed, that will let characters resist time freeze.
+
+V0.1.5.1, december 28, 2023.
+Updated the automatic decision function of characters and made it better.
+Updated some character files. Shine and Flower now has the gift of time blessed.
+
+V0.1.5.2, december 30, 2023.
+Projectiles are now above ground, allowing characters with different heights to dodge or be hit more.
+
+V0.1.5.3, december 31, 2023.
+Character hands and feet is now above ground, allowing characters with different heights to have different challenges when fighting.
+If an automatic character has the skill time freeze, they will use it after detecting a magical attack.
+
+V0.1.5.4, january 2, 2024.
+Updated some attack functions.
+Characters can now adjust the height of their projectile type weapons.
+
+V0.1.5.5, january 3, 2024.
+Adjusted auto-positioning for automatic characters.
+Special attacks will now disappear when a character suffers great damage.
+Updated some character position checking functions
+
+V0.1.5.6, january 6, 2024.
+Updated force field and sword sounds.
+
+V0.1.5.7, january 9, 2024.
+Updated character stat and arrangement functions.
+
+V0.1.5.8, january 12, 2024.
+Updated some game sounds and functions.
+Made a basic story system.
+
+V0.1.5.9, january 17, 2024.
+Added a new tile kind, leaves.
+Characters will now slow down when their stamina is low.
+Updated the map system and made it better.
+
+V0.1.6.0, january 20, 2024.
+Added and updated some game sounds.
+Added a new gift, evil reflection.
+Added a new character, bell, and granted it the gift evil reflection.
+Removed some character healing variables. They are replaced with a new healing power. The power system was updated as a result, and now contains an audio handle.
+Added a basic save file system for saving progress.
+
+V0.1.6.1, january 22, 2024.
+The save file system is improved, tested, and functional.
+It is now possible to use the save file's character in a battle.
+Updated some game functions, character files, and techniques.
+Added a new gift, cloning, and a new technique, multiplying.
+Added a new character replica and granted it the new gift and technique.
+Added and updated some game sounds.
+Updated target tracking functions and made them better.
+Clones will now automatically disappear when their target is destroyed. Additionally, automatic characters will now let go of their weapons when their target is destroyed.
+
+V0.1.6.2, january 23, 2024.
+Improve the cloning function.
+
+V0.1.6.3, january 24, 2024.
+Clones and enemies can now see multiple targets, but will always focus on the last one.
+
+V0.1.6.4, january 25, 2024.
+Improved projectile and reaction functions.
+
+V0.1.6.5, january 26, 2024.
+Fixed an error that causes clones to be hit by their own attacks!
+Improved automatic character, projectile and clone functions.
+
+V0.1.6.6, january 27, 2024.
+Fixed a slight error in the skill usage function. Telekinesis and cloning will not stop the charging of mental power or reduce the mental stamina.
+Made the sounds of mental power charging weaker.
+Improved automatic decision functions. Both clones and enemies will now attack smarter!
+
+V0.1.6.7, january 29, 2024.
+Improved skill system, projectiles, weapons and characters.
+Fixed an error that causes automatic characters to never unload their special weapons when their health is 0, or when there is no more enemies to attack.
+
+V0.1.6.8, january 30, 2024.
+Improved the story.
+
+V0.1.6.9, january 31, 2024.
+Fixed an error that causes a stack overflow when a character is attacked!
+Updated some weapons and projectiles.
+
+V0.1.7.0, february 1, 2024.
+Updated leaf tile sounds.
+
+V0.1.7.1, february 23, 2024.
+The sound for testing the speakers can now be interrupted.
+The setting for music volume has been replaced with the ability to adjust music volume in menues by using the page up or down keys.
+Fixed an error that causes enemies to not acknowledge the player in the first round!
+
+V0.1.7.2, february 24, 2024.
+Updated some sounds and converted them to wav.
+Updated some character skills and behaviors.
+
+V0.1.7.3, march 16, 2024.
+Fixed an error that causes you to walk on air!
+Updated momentum calculation functions.
+
+V0.1.7.4, march 21, 2024.
+Updated some menu sounds, and removed some hit sounds.
+The letter navigation function is now a complete word navigation function.
+
+V0.1.7.5, march 22, 2024.
+Added some explosion sounds.
+Added a new gift, energy blessed. It will turn any projectile into a bomb!
+
+V0.1.7.6, march 23, 2024.
+Updated character hit functions.
+
+V0.1.7.7, march 25, 2024.
+Fixed an error causing the enemies to never use physical attacks!
+Users of teleportation will now move to their target even though it is not too far.
+Added a new beta tester command that can let you summon a character.
+
+V0.1.7.8, march 26, 2024.
+Fixed an unwanted behavior where characters will not be affected by attack delay.
+Made the stats more balanced, causing fighting to be more exciting and fair.
+
+V0.1.7.9, march 27, 2024.
+Updated force field and falling sounds.
+Updated character recovery and enlightened functions.
+
+V0.1.8.0, march 30, 2024.
+Updated logo, gun firing and body hit sounds.
+Updated some character stat calculation functions.
+Character identities are no longer defined by a file. It is now defined by a number and the programmed identity assigned to that number.
+
+V0.1.8.1, april 1, 2024.
+Fixed an error from the last update that caused power replication to stop working.
+Fixed an error that causes magical weapons to not disappear when scattering projectiles is used.
+
+V0.1.8.2, april 3, 2024.
+Updated body hit, force field and eye laser sounds.
+Updated the skill multiplying.
+Updated decision making functions and made them better.
+
+V0.1.8.3, april 12, 2024.
+Updated time freeze and unfreezing sounds.
+Made the global wait function shorter.
+Divided gravity strength and arrangement fluidity movement in half.
+
+V0.1.8.4, april 13, 2024.
+The last 2 updates is undone.
+Updated stat parameters for characters, projectiles and weapons.
+Projectiles now has height and better sound functions.
+Fixed an error found in the skill mental throw that causes the target to be thrown sideways!
+Added a new technique, water wave.
+Fixed some errors that caused the skill water wave to not work correctly.
+
+V0.1.8.5, may 4, 2024.
+Updated some area and character functions, as well as menues and the first story chapter.
+
+Revised Version, the third remaster.
+V0.2.0.0, may 7, 2024.
+A new system is needed for the world areas, and as a result, the game is backed up. All the old systems are preserved in the back up, and the new systems will be made from scratch. Only the main menu and settings menu were kept in this new system.
+
+V0.2.0.1, may 7, 2024.
+A new system for creating maps and putting items is planned. It is better than the old system and will hopefully improve as time goes on.
+
+V0.2.0.2, may 8, 2024.
+Updated the menu class and made it more faster and better.
+Updated the plans for the new map system.
+
+V0.2.0.3, may 9, 2024.
+The new map system is now complete and will be tested.
+
+V0.2.0.4, may 10, 2024.
+Updated the new map system and made it better.
+
+V0.2.0.5, may 11, 2024.
+Updated the new map system. Existences can now check for near by existences and walls.
+Added a wall hit sound and editted the test speaker sound.
+
+V0.2.0.6, may 13, 2024.
+Improved the map system and made it functional on a basic level!
+Added a city with a house containing 5 walls!
+
+V0.2.0.7, may 14, 2024.
+Added a small room inside the building.
+Updated the map system and made it better.
+
+V0.2.0.8, may 15, 2024.
+Updated the map system and made it better.
+Encountered an error while adding walls of a section to a subsection. This error is to be fixed.
+
+V0.2.0.9, may 16, 2024.
+Fixed the wall error and updated the map system.
+
+V0.2.1.0, may 21, 2024.
+Added a living room.
+Encountered an error in the map system that causes added areas to disappear when an existence is moved. This error has been fixed.
+Added smooth concrete and ceramic tile floors.
+Added some door sounds.
+
+V0.2.1.1, may 24, 2024.
+Sections can now include existences in range.
+Added a door class. They still cannot open.
+
+V0.2.1.2, may 25, 2024.
+Added a toggle for the word navigation system in menues. Some menues may or may not have word navigation, based on the code using them.
+
+V0.2.1.3, may 31, 2024.
+Added an object scanning function for the character class that would scan for near by objects. This function still has no keyboard shortcuts assigned to it.
+
+V0.2.1.4, june 1, 2024.
+The object scanning function is now complete!
+Assigned enter and numpad enter as item interaction keys.
+Doors can now be opened, but they would still not bump against obstacles. An object can also be used even on far distances. This system needs improvements.
+
+V0.2.1.5, june 21, 2024.
+Changed the game creation engine from BGT to NVGT.
+Made the systems and functions compatible with NVGT. As a result, systems and functions are slightly much better.
+Removed some unnecessary sounds.
+
+V0.2.1.6, june 24, 2024.
+Updated doors. They are now linked to 2 different sections, for example, a room and the living room outside. This allows them to scan for objects in both sections, preventing them from phasing through objects!
+The item interaction keys can now be held down, useful for longer interaction with items. This is the reason why the update below worked.
+Doors can now swing and open or close halfway! To fully open or close a door, a character must interact with it for an extended period of time.
+Encountered an error in the object scanning function for the character class. It cannot account for objects disappearing in the current section. This error has been fixed.
+
+V0.3.0.0, around august to september of 2024.
+Updated the entire game system and made it so much better.
+Made all sounds for menues, items and places, from scratch. The music is kept as they were.
+All sounds are now wav instead of ogg. This also goes for future sounds.
+
+V0.3.0.1, september 20, 2024.
+Added walk, wall and run sounds for dirt and concrete.
+Added door sounds.
+
+V0.3.0.2, september 21, 2024.
+Added land sounds for dirt and concrete.
+
+V0.3.0.3, september 22, 2024.
+Playing foot steps and wall sounds can now be done using only 1 function.
+Updated sound pitch calculation function.
+Added sounds for object in range and object out of range.
+Updated the navigation system.
+
+V0.3.0.4, october 2, 2024.
+After several updates, the navigation system is now functioning propperly. The door will disappear when it is out of range, and return when it is in range.
+
+V0.3.0.5, october 4, 2024.
+Added a new cement tile.
+Added an ambience.
+
+V0.3.0.7, october 5, 2024.
+Added comments in some code sections to make them more clear.
+Renamed the small room to guest room.
+Added a bathroom in the guest room.
+Added a tile floor.
+Encountered a problem with the door in the bathroom. It is blocked by a wall and cannot swing. This error will be fixed.
+
+V0.3.0.8, october 7, 2024.
+Added the ability for objects to rotate.
+The doors now swing propperly and click when they are opened or closed.
+
+V0.3.0.9, october 8, 2024.
+Updated door swinging function. Doors now has better awareness of their surroundings.
+Added a bed tile.
+Added a bed in the guest room area.
+Added a ceramic tile wall.
+Players will now start at the bed.
+Encountered an error. Because they do not have any falling functions, characters can walk on air! This error is to be fixed.
+
+V0.3.1.0, october 9, 2024.
+Added a gravity system.
+Added a mobile existence class. All existences that has been given momentum will transform into mobile existences, much like in the old versions of wonderscape.
+After a few errors, such as bumping against far away walls and falling below the floor, the gravity system is now working!
+Added a jump function.
+Encountered an error in the jump function. Characters can walk on walls! This error has been fixed.
+On rare occasions, the momentum of a character will turn into an item! This error has been fixed.
+Encountered an error. When going to the streat, the game is crashing. This error has been fixed.
+
+V0.3.1.2, october 10, 2024.
+Adjusted gravity strength and character jump strength.
+Added some new walls and a kitchen in the living room. These walls will surround the main room, shower room, and kitchen.
+Added a wood tile and made a table in the kitchen.
+Added a container class that will store items in it. The class is stil not complete, but it is used to act as a table for the kitchen.
+Characters can now jump infinitely.
+Fixed an error that has existed for a long time but only discovered now! Large sounds will not play as large, because they are treated as small sounds!
+
+V0.3.1.3, october 12, 2024.
+Adjusted the wall checking function. If the surface level of a section is on an equal height with another wall, the wall will no longer be a boundery.
+Updated game sounds to fix some missing sounds for wood, while adding a sound for spoon, fork, and tracking.
+
+V0.3.1.4, october 16, 2024.
+Fixed an error discovered in the map system. It will be explained below.
+Previously, when searching for a house inside a building, the building thinks that it contains nothing, when in actuality, it has a house.
+A simple modification to the section adding function made sure that the parent section, along with it's parent section, until the first section, are all up to date.
+
+V0.3.1.5, october 17, 2024.
+Made the new section adding and section search functions better.
+Fixed an error in the kitchen table. The surface is larger than the legs!
+
+V0.3.1.6, october 18, 2024.
+Updated game logo and test speaker sounds.
+
+V0.3.1.7, october 19, 2024.
+Added an interface that can show or hide, allowing it to be used during gameplay!
+Added the ability to save the game! At the time of writing, only location and rotation is saved.
+Updated some game sounds.
+
+V0.3.1.8, october 21, 2024.
+The game can now load a save file. This currently affects character location.
+Changed keyboard shortcuts for tracking near by objects, from shift plus tab and tab, to dash and equals. This is inspired by stw's tracking system, which use the same keys.
+It is now possible to save a game while falling, and fall again after loading the game.
+
+V0.3.1.9, october 25, 2024.
+Added jumping sounds.
+
+V0.3.2.0, october 26, 2024.
+Updated the menu system. If a screen reader is used for reading the game's interfaces, the reading of the main menu is delayed. This will allow the screen reader to speak the game title first.
+Added a learn game sounds option in the main menu.
+Updated some menu and interface sounds.
+Added a sound for copying items to the clipboard.
+
+V0.3.2.1, october 28, 2024.
+Created a basic hand system. It is not used yet.
+
+V0.3.2.2, november 15, 2024.
+Updated the game's settings protection system.
+
+V0.3.2.3, november 19, 2024.
+Updated the settings menu, making it cross-platform friendly.
+Updated the speech stopping function.
+
+V0.3.2.4, december 18, 2024.
+Added a new music.
+
+V0.3.2.5, december 19, 2024.
+Added a new wooden bridge floor.
+Updated jumping sound.
+Created a wooden bridge area.
+
+V0.3.2.6, december 26, 2024.
+Updated the system and made it better.
+Allowed everything from items, existences, walls and entire sections to be moveable. A future update may make it so that when a section is moved, everything in it will also be moved.
+
+V0.3.3.1, february 11, 2025.
+After having finished 2 other games, Wonderscape is back with newer punches and systems, ready to be updated again! All the systems in the newer wonderscape, starting from v0.2.0.0 and higher, will be kept. Meanwhile, the systems from the old wonderscape, starting from v0.1.8.5 and lower, will gradually be recreated. I cannot wait to see where this journey takes both me and Wonderscape!
+
+V0.3.3.2, february 12, 2025.
+Started working on a basic weapon class.
+
+V0.3.3.3, february 13, 2025.
+Completed the basic weapon class. It has some problems, but is working.
+Added arms for characters.
+
+V0.3.3.4, february 14, 2025.
+Made it so that walls can play sounds when being hit again. A previous change made them stop working, but a few tweeks fixed the problem.
+The arms can now punch propperly!
+Added an automatic character that would follow and punch the player. Since there is still no health stat, there is no damage taken.
+Discovered a problem in the punching system. It will be fixed.
+
+V0.3.3.5, february 15, 2025.
+Adjusted the height of characters. It fixed the punching problem! It turns out that characters that are 0 inches tall cannot be punch...
+Added body hit sounds for when a character bumps against an obstacle or an attack.
+
+V0.3.3.6, february 17, 2025.
+Characters can now turn around.
+Encountered an error with sounds when a character is turning. They are not playing at the correct position. It will be fixed.
+
+V0.3.3.7, february 18, 2025.
+ixed the sounds being positioned incorrectly when the character is turning. I wrote one symbol incorrectly!
+There are still problems with the enemy turning away from the target and not being able to punch the target. They will be fixed soon.
+
+V0.3.3.8, february 19, 2025.
+The enemy will no longer turn away from the character. It turns out that previously, I made them walk in the wrong direction!
+Fixed the remaining problems with the punching system. It turns out that I have accidentally programmed the enemy to punch sideways!
+Notes.
+On february 15, I learned that characters that are 0 inches cannot be attacked. I fixed the incorrect symbol on february 18 that is messing with the sounds. Then finally, on february 19, I fixed the enemy turning away from the target, and not being able to punch the target.
+These are good reminders that making a game is never easy. Game bugs, coding errors, and loss of hope is part of the journey. But because I did not give up on my game, I eventually fixed these problems!
+To celebrate, I will turn these errors into magical abilities in the game. These errors will be celebrated for teaching me how to be a better programmer, and players will have the opportunity to fight against them!
+Now, with less problems to worry about, I will be able to focus my attention on adding stats, weapons, magic, and more. I cannot wait to see where this journey takes both me and Wonderscape!
+
+V0.3.3.9, march 6, 2025.
+Added a sword weapon and some swinging sounds for it. It is not functional yet.
+Improved the weapon class.
+
+V0.3.4.0, march 8, 2025.
+Fixed a problem found with the fists and legs, causing them to not attack propperly. This problem was created because of the weapon updates.
+Made the characters smarter when rotating. Now, they will figure out a way to follow the player while making fewer turns.
+
+V0.3.4.1, march 12, 2025.
+Characters will now turn smarter, making sure that their target is discovered no matter where it is.
+
+V0.3.4.2, march 14, 2025.
+Made a basic blocking system that allows the possibility of blocking attacks. It is not finished yet.
+
+V0.3.4.3, march 17, 2025.
+Improved the blocking system.
+
+V0.3.4.4, march 18, 2025.
+Characters can now block attacks. Aside from moving their arms, this has no effects.
+
+V0.3.4.5, march 19, 2025.
+Improved the character speed calculator. The range of speed has increased, from fastest to very slow. Originally, the slowest speed is fast enough for a punch to connect instantly.
+Improved the blocking function. The character's weapon will no longer block attacks with no power.
+Improved character tracking system. The character now considers the range of their weapon when tracking.
+
+V0.3.4.6, march 21, 2025.
+Fixed an error that causes weapons to attack the wielder.
+
+V0.3.4.7, march 24, 2025.
+Made adjustments to stats.
+Added a stat class. This will allow a number to have a custom minimum and maximum value, and to convert those values into a readable text for stat viewing.
+Previously, there was a stat called power that does nothing. Now, changing it will affect the height that a character can reach after jumping.
+Added a health stat that has no effect yet.
+
+V0.3.4.8, march 25, 2025.
+Added the ability for characters to change the height of their attacks. For now, it has no effects yet.
+
+V0.3.4.9, march 27, 2025.
+Low attacks will now reduce balance by a higher amount.
+
+V0.3.5.0, march 28, 2025.
+Characters can now fall down!
+
+V0.3.5.1, april 24, 2025.
+Updated punching and whooshing sounds.
+
+V0.3.6.0, august 28, 2025.
+Fixed major errors in the game, making it ready for more updates.
+
+V0.3.6.1, september 3, 2025.
+Added new dodging sounds.
+
+V0.3.6.2, september 4, 2025.
+Made dodging functional.
+Added the ability to change the character's strength output.
+
+Revised version 2, the fourth remaster.
+V0.4.0.0, november 4, 2025.
+Restarted the game development from scratch again! Finally.
+Used the latest version of the library for menues and settings.
+Added basic interface sounds and music.
+Note: I was just denying this for a while now, but a full restart is what the game needs. I finally took that scary step! Now, I am ready to continue development.
+
+V0.4.0.1, november 5, 2025.
+Made the menu for character selection.
+Early character includes Cheer and Trial.
+Characters can now walk.
+
+V0.4.0.2, november 6, 2025.
+Fixed an error in the walking function that caused sounds to play at the wrong position.
+Added a timer for walking.
+Added a collision checking function to check collisions between characters, projectiles and walls.
+
+V0.4.0.3, november 7, 2025.
+Made the combat system ready. There are no weapons yet.
+
+V0.4.0.4, november 10, 2025.
+Characters can now punch.
+
+V0.4.0.5, november 11, 2025.
+Updated the combat system. It is now ready for multiple people to fight against each other, ranging from one against one, or team against team.
+Automatic characters can now walk and attack. The attacks cannot hit their targets yet.
+
+V0.4.0.6, november 12, 2025.
+Characters can now walk and attack their targets properly!
+Note: Finally, the road ahead is smoother! I hope that this time, development will be better.
+
+V0.4.0.7, november 13, 2025.
+Added health bars for everything in the game.
+
+V0.4.0.8, november 14, 2025.
+Characters can now give and receive damage, which means they can die from losing health.
+
+V0.4.0.9, november 18, 2025.
+Adjusted the weapon system and made it ready for additional equipments.
+
+V0.5.0.0, november 21, 2025.
+Added legs that can be used for kicking.
+Note: Finally! Development is moving smoothly again.
+
+V0.5.0.1, november 23, 2025.
+Made it possible for menu scroll sounds to pan.
+Added a template for ranged weapons
+
+V0.5.0.2, november 24, 2025.
+Made a pistol with nice sounds that still does not fire bullets.
+Added character Silent with the weapon pistol.
+
+V0.5.0.3, february 14, 2026.
+Updated the game engine.
+Updated gun sounds.
+The gun can now fire bullets!
+
+V0.5.0.4, february 21, 2026.
+Added a new sword!
+Assigned character Trial the weapon sword.
+Note: It feels like v0.0.4.4 all over again! What happened back in february 6 2023 is happening again today. The sounds of a sword is so much fun to hear! I feel like I can update the game whenever I listen to it!
+
+V0.5.0.5, february 24, 2026.
+Added new sounds for swords.
+Prepared an automatic blocking system.
+
+V0.5.0.6, february 25, 2026.
+The automatic blocking system is now working properly!
+Note: I could not stop myself from sword fighting instead of updating the game!
+
+V0.5.0.7, february 26; 2026.
+Added a basic dodging system for automatic characters. It still needs improvement.
+
+V0.5.0.8, march 9, 2026.
+Added a bow that does not fire arrows, only play sounds.
+Added character Glory with the weapon bow.
+Adjusted the character selection system, turning integers into an enumeration. This way, no matter what an integer a character may be, they will only be refered to by their enumeration symbol.
+
+V0.5.0.9, march 10, 2026.
+The enemy tracking system from v0.3.4.1 is brought back and improved, allowing enemies to be smarter when searching for their target!
+
+V0.5.1.0, march 14, 2026.
+Added balance stat. When a character loses balance, they will fall. When their balance is back to full, they will stand.
+Added a posture system that allows character to fall and stand.
+Added sounds for staggering, falling, and standing.
+Note: I sat down, stood up, sat down, and stood up. I realized that I just performed sit ups in my game without knowing, all because the sounds are so much fun to hear!
+
+V0.5.1.1, march 15, 2026.
+Improved the sound of footsteps, fists, swords, and other hit sounds.
+
+V0.5.1.2, april 7, 2026.
+Improved the item class that is used by all characters, weapons and projectiles. Crouching characters will no longer cause hit sounds to play when a weapon or projectile hits the character.
+
+V0.5.1.3, april 9, 2026.
+Fixed a hard to find error that causes incorrect results when calculating the strongest weapon of a character.
+
+V0.5.1.4, april 10, 2026.
+Adjusted recovery speeds for balance, defense and health, making fights more fair.
+Note: Fighting is just attacking and defending for now, but the health bar can change. Stand too long and the enemy recovers. This is something to celebrate. Just a little more progress, and things will improve.
+
+V0.5.1.5, april 18, 2026.
+Added a basic force system.
+
+V0.5.1.6, april 20, 2026.
+Updated the force system.
+Swords can now cause wounds!
+Added the ability to change sounds based on attack strength.
+Note: It's starting to feel like the first versions, right before I added the skills for the first time. But I'll focus on the melee combat before I add magic. This one must be a better version.
+
+V0.5.1.7, april 25, 2026.
+Added some clothing sounds to make movement more realistic and fun!
+Updated the entire character system and made it better.
+Prepared the game for its android version by making controls modal.
+Walking, fighting, and in the future, casting spells, are now done using a single control skeem. The current mode can be changed between travel, battle, and special.
+Added a stamina stat that will have an effect in a future update.
+Added sounds that play when stamina and health is low.
+Note: Welcome back, stamina! We have missed you so much! We have prepared an entire new game, just for you! I cannot wait to see you work!
+
+V0.5.1.8, april 26, 2026.
+Attacks will now reduce stamina.
+Adjusted the playback of health and stamina reporting sounds.
+Added a keyboard shortcut to report current stamina.
+Added a menu that displays who won or lost after the end of each fight.
+During travel mode, the player can kick the opponent for basic defense.
+Added arms to allow grappling the opponent. The grappling system is not yet complete.
+Note: Look at you, Wonderscape, growing up so fast now that you can stand on your own two feet! I couldn't be more prouder. Especially now that the grappling system is getting ready! Take that, second remaster! I am making a better version! I have proven them all wrong...
+
+V0.5.1.9, april 29, 2026.
+When a character is being held, their chance of their successful movement is set to 0, unless their level is higher than the force holding them. This will affect walking, turning, changing posture, and attacking.
+Every movement now causes clothes to rustle.
+It is now possible for a character to adjust their posture during a fall to prevent making contact with the ground.
+Improved the weapon system, making it better.
+Note: Do I love the sound of clothes rustling? Yes!
+
+V0.5.2.0, april 30, 2026.
+Improved the stats system for the character class.
+Attacks will now cause a character to rest and do nothing. Stronger attacks will increase the resting time.
+Ensured that other movement-related actions would take resting time into consideration.
+Both the player and automatic characters can now adjust their commitment level. This will control the maximum power of their attacks. A low level of commitment allows a character to perform weak but fast combos. A high commitment level allows a character to perform strong but slow attacks.
+Made it so commitment level will go back to default after a random amount of time have passed.
+The speed of characters is now dependant on their commitment level.
+Pressing f and shift plus f will now increase or decrease commitment level.
+Note:
+Why did I not find a mention of commitment level in the second remaster? I know I added it. Was I not attentive enough to write it down?
+At least the last version of the third remaster has an entry on v0.3.6.5 that says, added the ability to change the character's strength output.
+Aside from that, finally! Now that characters can rest after an attack, there is a rhythm in the fight! A pause where the enemy cannot do anything!
+Back in the second remaster, this is the part where I would say, time for magic. But I cannot let that trap get me again.
+I need to make the fight feel more alive. And there is only one way of doing that. I will find out what it is!
+
+V0.5.2.1, may 15, 2026.
+Made the game fully compatible with android!
+Added french fries sword.
+Added character, cooky with weapon french fries sword.
+Note: I can't believe I played Wonderscape on my phone!
+
+V0.5.2.2, may 16, 2026.
+Added energy summoner and energy ball summoner weapons.
+Added energy ball projectile.
+Note: Magic is knocking!
+
+V0.5.2.3, may 19, 2026.
+Tought the enemies how to move around the player!
+Tought the enemies how to dodge strong attacks.
+Fixed an error on the attack function of all weapons that causes them to take away stamina even though attacks are not successful.
+Fixed an error in the sound system that causes rotation to swing the sounds in the wrong direction!
+Note: The enemy is hard to hit! I have not felt this much struggle in the second remaster! This is a very good sign!
+
+V0.5.2.4, may 20, 2026.
+Bleeding will now cause a character to get stunned.
+Added some character voices and a character voice manager for assigning different voices to different characters.
+Note: This is future ready! If I suddenly decide to add voice switching abilities, the manager should let me do that easily. Yea!
+
+V0.5.2.5, may 21, 2026.
+Added some new sounds in preparation for the magic system.
+Grappling will now drag the opponent alongside the grappler.
+Added a basic score tracking system that counts how many times the player or opponent fell down.
+Tweeked the stats management system and made it better.
+Getting hit will now cause a character to be stunned.
+Getting hit will now cause any attacking weapons to cancel out of their attacks.
+Only one weapon can now attack at a time.
+Note: Take that again, second remaster! You don't have smarter opponents, you don't have a grappling system, you don't have attack interruption, and most importantly, you don't have a score system! Muwa, ha, ha, ha, ha, ha, ha!
+
+V0.5.2.6, may 22, 2026.
+Added mental power, mental stamina, and a basic magic system.
+Assigned the spell energy balls to character cheer.
+Note: Energy balls are now magic attacks!
+
+V0.5.2.7, may 23, 2026.
+Updated energy ball sounds and made them better.
+Added fire ball projectile and fire ball summoner weapon.
+Assigned the spell fire balls to character cooky.
+
+V0.5.2.8, may 24, 2026.
+Added lightning bolt projectile and lightning bolt summoner weapon.
+Assigned the spell lightning bolts to character cooky.
+
+V0.5.2.9, may 27, 2026.
+Added new music and sounds for choosing a game mode and fighting a practice target.
+
+V0.5.3.0, may 28, 2026.
+Added a practice mode where the player can hit a wooden robot that stays idle.
+Adjusted enemy movements and the sharpness of some projectiles.
+
+V0.5.3.1, june 1, 2026.
+Updated some punch sounds.
+
+V0.5.3.2, june 2, 2026.
+Fixed an error that causes the screen to not work on android.
+
+V0.5.3.3, june 3, 2026.
+Fixed errors with sound rotation and projectiles not hitting very close targets.
+Added the ability for weapons to take damage after receiving an attack.
+Note: This feature is still on the experimental phase. Only french fries swords can receive damage, and the only thing they do is play a ringing sound, depending on how strong an attack is. One step closer to more realistic combat!
+
+V0.5.3.4, june 4, 2026.
+Updated the game to use all latest features of the shared system for all games.
+Added a credits menu.
+
+V0.5.3.5, june 5, 2026.
+Added a help menu.
+Fixed a bug where old characters are not properly being erased.
+
+V0.5.3.6, june 6, 2026.
+Added iron staff, wooden staff and iron pole weapons.
+Added new characters. Forge, glyph, and order.
+Adjusted weapons for some characters. Cheer with iron pole, forge with sword, glyph with wooden staff, order with whip, and trial with iron staff.
+Added the ability to load and save game configurations.
+Added the ability to fight with multiple allies and enemies.
+Note: The iron pole sounds cool! The footsteps of so many people sounds cool! This entire remaster now sounds very very cool! No cloning bugs, not too much magic, and too much fun, fun, fun! Take that, second remaster, I have defeated you for the third time!
+
+V0.5.3.7, june 8, 2026.
+Fixed an error that causes weapon health to be used as attack power instead of the supposed attack power, causing damaged weapons to not output any damage!
+
+V0.5.3.8, june 9, 2026.
+Adjusted stats management.
+Fixed an error in the combat system that causes normal punches and grapples to not work!
+Ensured that pushing someone into the ground is now possible!
+
+V0.5.3.9, june 10, 2026.
+Added a new tracking system to track allies and enemies!
+Added fire wave and true fire projectiles.
+Added fire wave summoner and true fire summoner weapons.
+Updated all projectiles and made them better.
+Gave the spells fire wave and true fire to the character cooky.
+Note: This tracking system is much more better than the one found in the second remaster. Aditionally, the newest projectiles can hit multiple targets! Falling down, go!
+
+V0.5.4.0, june 12, 2026.
+Added a learn game sounds menu.
+Added some new android screen gestures for the tracking system.
+Added the ability to examine the enemy's stats.
+Larger projectiles will now play louder sounds.
+Fixed an error that causes automatic dodging to not work properly.
+
+V0.5.4.1, june 13, 2026.
+Updated some sound playback functions.
+Added more options in the choose an action menu when there are more than one players or enemies set to go into the battlefield.
+Automatic characters can now use magic!
+Magical weapons will now reduce mental power with every use.
+Magical weapons will now be unloaded after running out of power.
+Updated the game's help menu.
+The game will now announce the names of defeated allies and enemies.
+Added some new sounds for future magic spells.
+Note: If my enemies did not learn to use magic, I would not have learned something amazing. Something that is not possible on the second remaster. I can block fire balls with my hands alone! Muwa, ha, ha, ha, ha, ha, ha!
+
+V0.5.4.2, june 14, 2026.
+Added the ability to toggle the reporting of defeated characters, health, and weapon names.
+Added some new character voices.
+Added wind blade projectile and wind blade summoner weapon.
+Added a new character, Fatal.
+Gave the spell wind blade to character Fatal.
+
+V0.5.4.3, june 15, 2026.
+Updated projectile sizes.
+Added plant rope, water blast and wind gust projectiles.
+Added plant rope, water blast and wind gust summoner weapons.
+Improved the magic system.
+Gave the spell wind gust to character Glyph.
+Added a new character, Light.
+Gave the spells plant rope and water blast to character Light.
+Note: There is no momentum system yet, but I got attacked by a water blast and it was like I got carried by a wave! The attack did not stop until I got defeated! It was so funny!
+
+V0.5.4.4, june 16, 2026.
+Adjusted character and weapon stats management.
+
+V0.5.4.5, june 17, 2026.
+Updated the playback of hit sounds for characters and projectiles.
+Added pause and resume functions for the projectile class.
+Updated the pause and resume functions for the character class.
+
+V0.5.4.6, june 18, 2026.
+Practice targets will no longer react to attacks.
+Adjusted the speed of strength recovery.
+
+V0.5.4.7, june 19, 2026.
+Added unique mode for weapons. When activated, weapons will perform different attacks.
+Note: Back to combat, back to where it all began. I have not forgotten my promise! And because of that, I have defeated the second remaster again, because it has no unique mode! I will not even count how many times I have won anymore...
+
+V0.5.4.8, june 20, 2026.
+Added true lightning projectile and weapons.
+Gave the spell true lightning to character cooky.
+Added declaration projectile and weapon.
+Gave the spell declaration to character order.
+
+V0.5.4.9, june 26, 2026.
+Updated stat reporting.
+Updated wind gust sounds.
+Added snow ball and ice wave sounds.
+Added snow ball and ice wave projectiles.
+Added a new character, article.
+Gave the spells snow ball and ice wave to character article.
+
+V0.5.5.0, june 27, 2026.
+Updated some weapon, projectile and body playback functions.
+The arena is now 100 feet wide and 1000 feet long.
+Adjusted the default and maximum number of players and enemies in the battlefield. The battlefield can now hold up to 50 characters.
+Characters now has their own music.
+The music player will now change the currently playing song, depending on who has the advantage in the battlefield.
+Note: Finally! Battles are more lively this way!
+
+V0.5.5.1, june 28, 2026.
+Fixed an error that caused automatic characters to not track their targets and for fists and legs to disappear!
+
+V0.5.5.2, june 29, 2026.
+Fixed an error that caused projectiles to stop working properly.
+Fixed another error that allows characters and projectiles to go out of bounds.
+Updated weapon stats, projectile stats, and projectile sizes.
+Added victory and defeat songs.
+Updated some magic sounds.
+Added poison and wound measurement sounds.
+
+V0.5.5.3, july 1, 2026.
+Weapons are now at shoulder level. This means that tall characters, for example, may have a harder time hitting shorter characters. This also fixes an error where projectiles can go underground.
+Adjusted character and projectile stats.
+Blocking will now reduce strength.
+Improved intelligence for automatic characters!
+Automatic characters can now be patient and wait before attacking.
+Automatic characters will now retreat when their health is low.
+Note: One step closer to smarter characters, one step closer to fulfilling my promise of combat first! The second remaster lost again!
+
+V0.5.5.4, july 2, 2026.
+Improved the character height and weapon collision systems.
+Fixed errors found in the new character intelligence.
+Added a poison force that will weaken the character over time.
+Plant rope is now poisonous!
+The unique attack for the french fries sword now temporarily switches from slicing damage to poison damage.
+Added future sounds for eye lasers.
+Note: Intelligence plus poison equals awesome!
+
+V0.5.5.5, july 3, 2026.
+Added magic sounds for different spell catigories like offensive, supportive, and others.
+Improved the weapon and projectile systems, removing repetative code and making the system cleaner to look at.
+Prepared the magic system for casting spells in different catigories.
+Note: Smarter characters followed by smarter magic!
+
+V0.5.5.6, july 4, 2026.
+The spell casting system is now done by choosing a spell page, which may contain a magic branch or a spell. Each magic branch may contain a spell page of any type. Thanks to this, the magic system can now hold more than 4 spells!
+Added eye laser projectile and spell.
+Added new character Crystal.
+Gave the spell eye lasers to character Crystal.
+Spells now come in different types. Weapon holder, projectile holder, character holder, and summoner holder. Explanation below.
+Weapon holder will provide the caster with attacks in a form of ranged weapons that they can throw.
+Projectile holders will fire a projectile towards where the caster is facing.
+Character holders would give effects to the caster, for example, healing.
+Summon holders are designed to summon a specified character, with the caster as their leader. Depending on the caster's side, the summoned character will become an ally or enemy of the player.
+More spell catigories will be added.
+Added a character named shadow.
+Made a spell that can summon shadow. This spell was given to the character cookie.
+Note: Fourth remaster wins again! The second remaster does not have character summoning and infinite spells! Ha, ha, ha!
+
+V0.5.5.7, july 5, 2026.
+Improved the magic system further. Now, magic branches and spells can have limits!
+Ensured that cookie can only summon shadow once.
+Added a new character Servant.
+Added a spell to summon a servant. Gave this spell to character Shadow, with a usage limit of 2.
+Updated voices to add clips for easy and hard casting. Hard casting is played when magic is used and the mental stamina is low.
+Note: This is amazing! The voice manager helped with organizing new clips!
+
+V0.5.5.8, july 6, 2026.
+Updated songs for character Cheer.
+Gave the old songs that used to be for character Cheer to character Crystal.
+Added new voice clips.
+Updated some magic sounds and made them better.
+Added more options to configure the game!
+Made a better game configuration menu, with options grouped in categories!
+Note: Getting better and better. I have a feeling that story mode will be coming soon! Prepare to lose once and for all, second! Once I begin city construction, I will have officially, formally, and undeniably won! Muwa, ha, ha, ha, ha, ha, ha, ha, haaaaaaaaaa!
+
+V0.5.5.9, july 7, 2026.
+Fixed some errors with the new configuration menu.
+Added some new music for character Article.
+Added new character Replica, assigning it the old music for character Article.
+Added heal and clone spells.
+Gave the heal spell to characters Silent and Trial.
+Gave the clone spell to character Replica.
+Adjusted the magic system and made it better.
+Fixed an error that causes summoning spells to not work properly.
+
+V0.5.6.0, july 8, 2026.
+Updated the sound system and made it better.
+Character Cookie now has his own voice.
+Note: I'm going to fight against cookie and hear the voice difference! Hahahahaha!
+
+V0.5.6.1, july 17, 2026.
+Fixed some sound playback errors.
+Added new spells and sounds. Water spray, tidal blade, and thunder clap.
+Updated the magic system. Passive spells can no longer be stacked. Instead, the first spell used will be strengthened.
+
+V0.5.6.2, july 18, 2026.
+Added ice shards, lightning curse and sonic scream spells.
+Gave the spell ice shards to character Article.
+Gave the spell lightning curses to character Cookie.
+Gave the spell sonic scream to character Crystal.
+
+V0.5.6.3, july 19, 2026.
+Updated some magic sounds.
+Added the spell shadow control which will cause a shadow to stretch out and grab the target.
+Gave the spell shadow control to characters Shadow and Servant.
+Added the spell pebble cloud which will cause a rain of pebbles to happen. Since each pebble is a projectile, a spell called pebble shot has also become available.
+Added a new character Stone and gave it the spell pebble cloud.
+Added a new ranged weapon called adventure cannon. It can fire 10 random magic ammunitions and can be reloaded.
+Gave the weapons iron pole to Stone and adventure cannon to Cheer.
+Added a new character Traveler and gave it the following spells. Fire ball, shadow control, pebble shot, pebble cloud, plant rope, water spray, water blast, tidal wave, lightning bolt, thunder clap, and lightning curse.
+The number of allies and enemies are now spoken when choosing one of them to track.
+Note:
+1, the following spells are just sounds and not implemented yet. Attack shield, barrier, black moon, crystal fog, dream swallowing, energy transfering, gravity, last fire, lightning wall, resurrection, shapeshift, spatial gate, spirit transfering, telepathic scream, time freeze, and weather change.
+2, I like the adventure cannon! It is a good weapon for the final boss!
+
+V0.5.6.4, july 20, 2026.
+Added some new music for the newer characters.
+Updated pebbles and shadows.
+Added some sounds for the adventure cannon.
+
+V0.5.6.5, july 27, 2026.
+Updated cloning spell sounds.
+Added character Flower with new voice clips.
+Gave the weapon sword, the spells ice shards, and the spell ice wave to character Flower.
+Added new songs for character Flower.
+Updated all projectile stats.
+Updated character intelligence. Dodge and parry chances are increased. Additionally, ensured that dodging will have a chance of slowly retreating, and for parrying to have a chance of counter-attacking.
+Every character now starts with no mental stamina. This way, they cannot cast magic spells immediately.
+Ensured that a spell in progress cannot be used again if the said spell cannot be stacked.
+Magic that influences the caster or target now falls into 3 categories. Blessings, curses, and effects.
+Ensured that the spell to summon shadow can only be used twice.
+Characters can now bless their weapons! As a result, many spells has been added that would allow characters to bless weapons, and even the projectiles fired from them.
+Do to being the strongest character, Cheer has been given the ability to bless himself with every force in the game.
+Note: The second remaster loses once again! It doesn't have a blessing and curse separator! Ah, ha, ha, ha, ha, ha, ha!
+
+V0.5.6.6, july 28, 2026.
+Updated sonic scream and other projectiles.
+Ensured that all magical effects made by a character will disappear once they are defeated.
+
+V0.5.6.7, july 30, 2026.
+Added new projectiles and spells. Leaf rain, flame string, ice block, palm laser, and water wave.
+Gave the spells leaf rain to characters Light, Stone, and Traveler.
+Gave the spell flame string to character Cookie.
+Gave the spell ice block to characters Article and Flower.
+Gave the spell water wave to characters Light, Stone, and Traveler.
+Note: Other spells and projectiles are ready for future use. I do not plan on staying magical forever. Soon, I will work on the other foundations. Before this remaster becomes 1 year old, I intend to make it greater than it already is. For the sake of battles!
+
+V0.5.6.8, august 1, 2026.
+Prepared the momentum system.
+Added mental hold and mental throw spells.
+Gave the mental hold and mental throw spells to characters Forge and Replica.
+Note: Telekinesis! The long-awaited momentum system! So I did fulfill my promise from yesterday. Time to work on the other foundations!
+
+V0.5.6.9, august 3, 2026.
+Characters that are summoned can now receive status conditions.
+Clones summoned by the cloning spell will now gain the condition Construct, making them disappear after a certain time have passed.
+While tracking, the beacon will now change sounds if the enemy is straight ahead.
+Note: No more spamming clones!
+
+V0.5.7.0, august 4, 2026.
+Prepared the city system. It is still incomplete
+
+V0.5.7.1, august 5, 2026.
+Removed unnecessary class and code in the magic system.
+Added songs for character Space.
+Added the character Space.
+Added the spell cold wind and gave it to character Space.
+Note: City 1 roster is complete! Just needed to work on the city system a bit more!
+
+V0.5.7.2, august 7, 2026.
+Improved the city system. It is still incomplete.
+The victory screen will now display how many allies and enemies are defeated in total. Disappearing clones from the cloning spell will also be counted as defeated allies or enemies. This way, the total number of characters that appeared on the player's or enemy's side can be counted!
+The victory screen will now display battle duration!
+The victory system has been updated. There are now 3 types of victories!
+An easy victory happens when every ally or opponent is alive and has full health.
+A perfect victory happens when every ally or opponent is alive, but some of them does not have full health.
+A standard victory happens when the conditions above are not met by the winning side.
+The player can now view the number of standard, perfect and easy victories they have obtained since starting the game. This can be wiped out by resetting the game.
+Note: Another win for the fourth remaster! The second remaster cannot measure battle duration and victory types! Ha, ha, ha, ha, ha!
+
+V0.5.7.3, august 8, 2026.
+Fixed an error where the battle duration timer would freeze and not record battle durations accurately.
+Removed leftover errors in the player and enemy team customization menues.
+Improved character dodging sounds and made it more realistic.
+There is now a new type of victory, called a hard victory, used when a team survived with less characters compared to their total number of characters.
+The game is now able to record the number of easy, hard, perfect, and standard victories for individual characters that are used by the player! This acts as their character profile.
+The player has a separate character profile, where the total number of easy, hard, perfect, and standard victories are combined.
+Note: The fourth remaster improves an easy victory! Heh, heh, heh!
+
+V0.5.7.4, august 10, 2026.
+Updated magic usage sounds.
+Spell casting duration has been increased. Higher level characters will have a shorter casting time.
+Mental power has been renamed to magical power.
+Magical power is now reported using sounds instead of numbers. A clear melody means fully charged, while a static noise means completely empty.
+Updated the stats system code. It is now more complex and easier to manage.
+Stats are now devided into 4 sections. Explanation below.
+Physical determines the character's maximum strength, speed, stamina, and health.
+Balance controls how well the character can stand and recover from a fall.
+Mental dictates how well a character can make decisions. This stat section is unused.
+Magical controls the character's magical stamina and casting speed.
+Every stat has 4 parameters. Full stamina, power, stamina, and mastery.
+Mastery decreases the consumption rate of a stat, while increasing the recovery rate. This means that a character with physical mastery will not get tired and recovery easily.
+Mastery ranges from 0 to 100. Masteries are normalized so that, when they are added together, the combination is always 100, no matter what their values are. This way, characters will be able to lean towards different masteries, sacrificing other areas of combat when one area is favored.
+Cheer has been given a mastery of 25 accross physical, balancing, mental, and magical areas.
+Note: And with that very powerful feature, the second remaster endures another spectacular loss! It may have a save system, but it does not have mastery customization! Now, level 100 characters will have different play styles because they have different masteries! Ha, ha, ha, ha, ha, ha, ha!
+
+V0.5.7.5, august 11, 2026.
+Improved walking, attacking, and spell casting speed calculations.
+Attacks are now slower when their commitment is increased.
+Attacking will now lower a character's defense.
+Character masteries has been defined.
+Character level and masteries can now be viewed on their profile.
+
+V0.5.7.6, august 18, 2026.
+An error has been fixed that causes magic sound positions to not update upon character movement.
+Improved the stats and momentum calculations.
+
+V0.5.7.7, september 1, 2026.
+Slightly increased the recovery speed for balance power and stamina stats.
+Automatic characters are more likely to move around during battle.
+Added more variations on weapon hit and body hit sounds.
+Note: Wow, new month comes with new direction for development!
+
+V0.5.7.9, september 2, 2026.
+Adjusted the strength of all weapons.
+
+V0.5.8.0, september 3, 2026.
+Prepared sounds for force fields.
+Added some more sounds for future spells.
+
+V0.5.8.1, september 7, 2026.
+Added new songs and reviewed recent changes.
+Added a new character, Sage.
+Gave the spells palm laser and energy wave to character Sage.
+
+V0.5.8.2, september 14, 2026.
+Added a new character, Mediator, complete with voice and songs.
+Note: For some reason, combat has become boring. Same tactics all day long.
+
+V0.5.8.3, september 15, 2026.
+Fixed an error that rarely happens. When it does happen, it would cause character voice playback to crash the entire game!
+Added a new weapon, axe, giving it to character Sage.
+Adjusted the sounds for energy wave and wind blade.
+Updated sounds for ally and enemy defeat notification.
+Note: I faught against a level 1 character with a level 35 character, and I lost! Now this is surprizing! I then faught against a level 15 character with a level 100 character, and for some reason, their constant movements and surprize quick combos almost defeated me! I did not teach them how to do quick combos...
+
+V0.5.8.4, september 16, 2026.
+Fixed an error in the code that has been preventing enemy defeat notifications from being announced!
+Added a new spell, rune of explosion. It is not used yet.
+Added the ability to create an explosion at the specified location.
+Tracking has been improved and can now specify how far the target is accross all 3 axis.
+Note: Wow, this is becoming good again!
+
+V0.5.8.5, september 18, 2026.
+The magic system has been improved. Blessings and effects can now be applied to a chosen target instead of just oneself.
+Rune of explosion is now functional and so much fun to use!
+Added the ability for fire damage to have a tiny explosion chance. More fire damage means more explosion chance.
+Confirmed the addition of new and unused spells, pizza cutter and spatial blade.
+
+V0.5.8.6, october 15, 2026.
+Updated explosion sounds and made them better.
+Updated the sound system, ensuring that it will not crash when very low frequency noise is played.
+Improved the character voice reverb function to make it more exciting.
+Temporarily expanded the arena, increased the number of enemies, and turned the adventure cannon into a grenade launcher.
+Note: I love destroying everything with explosions! Muwwahahahahahahahahah!
+
+V0.5.8.7, october 16, 2026.
+Accidentally, but fortunately, reverted back to an older version of the game, where the arena size is smaller and there are fewer enemies.
+Remove the explosion chance on fire damage.
+Fire balls will now cause explosions when hit, spreading fire damage nearby.
+Added energy sword weapon.
+Added the spell to make an energy sword and gave it to character Trial.
+Fixed errors with the momentum system that caused leftover force to persist forever.
+Adjusted gravity strength.
+Characters can now suffer fall damage!
+
+V0.5.8.8, october 20, 2026.
+Integrated the new translation system that was added in the shared game library, allowing the game to be translated into different languages!
+
+V0.5.8.9, october 27, 2026.
+Added a new character, Shine, complete with songs and some magic spells.
+Updated automatic characters to increase their chance of attacking and using magic.
+
+V0.5.9.0, october 28, 2026.
+Gripping a character with too much holding force no longer causes them to lose balance.
+Updated the sounds for the shadow control spell.
+Added sounds for darkness and ice damage.
+Earth damage will now reduce stamina, spirit damage will now reduce magic power, and dark damage will now cause the character to lose sight of their target!
+
+V0.5.9.1, october 29, 2026.
+Added the ability for projectiles to ascend or descend after being fired.
+Spells true fire and true lightning will now spawn a fire ball or a thunder clap above the point of impact. The fire ball or thunder clap will then descend towards the point of impact, hitting anything close by.
+Fire and ice damage can now have a continuous effect on characters.
+Energy waves, ice waves, and water waves can now send characters flying. Fire waves will also have a chance to scorch targets.
+Lightning bolts now has a chance of stunning characters.
+Just like fire balls, thunder claps will now cause an explosion carrying lightning damage.
+
+V0.5.9.2, november 2, 2026.
+The game is now fully translated into 3 versions of english!
+Note: Wow! The fourth remaster lasted for a year! And when christmas comes, the game will have lasted for 5 years in total! That is most amazing!
+
+V0.5.9.3, november 5, 2026.
+Added one more variation of english for the game.
+Updated the game object management system to make it easier to handle, even if the game grows to hold more objects.
+
+V0.5.9.4, november 7, 2026.
+The game world is completely restructured to make object management easier!
+Platforms can now have different sounds for walking, running, landing from a jump, bumping, falling from a great height, and breaking.
+Took note of bugs introduced by the restructuring of the game world, such as status effects and other magic spells not working properly.
+Note: This is the best way to celebrate the 1-year anniversary of the fourth remaster! Give every character a fresh pair of shoes!
+
+V0.5.9.5, november 9, 2026.
+Made automatic characters dodge less and attack more.
+
+V0.5.9.6, november 18, 2026.
+Being hit repeatedly by projectiles will now lower the volume of the following hit sounds.
+Fixed an error that caused status effect and summoning spells to stop working properly!
+
+V0.5.9.7, november 21, 2026.
+Added a new spell, time stop!
+Gave the new spell to characters Crystal, Flower and Shine.
+Made it so that quickly attacking with melee weapons will have a small chance of failure.
+Updated sounds for casting magic spells.
+Note: More spells!
+
+V0.5.9.8, november 24, 2026.
+Updated projectile stats.
+Prepared teleport spells and updated the sounds for time stop.
+Fixed automatic characters having a chance of getting lost while traveling.
+
+V0.5.9.9, november 25, 2026.
+Accidentally made an in game knowledge library!
+Extended the library to contain character names, weapons, projectiles and magic practices.
+Fixed all errors found in the tracking system and made some improvements. Now, it can avoid tracking game object categories that are empty, as well as the general characters category, where every ally and enemy is stored.
+Note: No need to track characters when allies and enemies should do just fine.
+
+V0.6.0.0, november 27, 2026.
+Added new characters, Rogue and Dragonshade.
+Provided the spells blessing of darkness, shadow control and dark ball to characters Rogue and Dragonshade.
+Made songs for Rogue and voices for Dragonshade.
+Made a new spell that will summon Dragonshade and provided it to Rogue.
+Note: Dragonshade is a prototype dragon. It still does not have the body of a dragon, but it is tall, large, and has a huge voice! Take that, second remaster! Even though the dragon does not have wings yet, it symbolizes an undeniable victory! I'm on the sky, and you're on land! Ah, ha, ha, ha, ha, ha, ha!
+
+V0.6.0.1, november 28, 2026.
+Fixed a division by 0 error in the victory screen!
+The victory screen can now count the number of summons that survived on both sides. For example, if the total number of players is 10 and 2 summons survived after the battle, it will be displayed.
+Made tweeks to the character intelligence to improve walking and attacking. Now, mages are aware of their magical capabilities!
+Provided the spells fire ball, fire wave, flame string, and true fire to character Dragonshade.
+Note: IT'S A DRAGOOOOON!
+
+V0.6.0.2, november 29, 2026.
+Updated sounds for sitting down, standing up, jumping, and dodging.
+Added claw and fang weapons for Dragonshade and future non-humans.
+Tweeked the spell casting speed for all characters, making it a bit faster.
+
+V0.6.0.3, december 1, 2026.
+Improved autocast, making it a bit faster and more randomized.
+Note: I need to hurry! The 5th year anniversary of Wonderscape is in 14 days!
+
+V0.6.0.4, december 2, 2026.
+Improve voice reverb for casting magic spells.
+But then, disabled the entire magic system!
+Note: Sorry! It's getting in the way. I need to fix the automatic characters first and not be destracted from adding important features. I want the game's 5th birthday to be the best birthday ever, and if I must confiscate the fun magic system to make it happen, then I will do it without a second thought!
+
+V0.6.0.5, december 3, 2026.
+Improved the character creation functions. Now, using the clone spell on the practice target will not open a menu asking to choose a valid character every time!
+Moved the blessing and curse sections of the disabled magic system into a different file.
+Added a basic alliance system that can be used by automatic characters in the future.
+Added a new flow stat to represent the ease of battle, acting as a small multiplier for power and speed. This will gradually increase the more you hit an opponent, and decrease when you get hit.
+Low stamina will now decrease speed.
+Note: Even though I am fixing a few spells here and there, I will not allow myself to enable the magic system until december 15 passes!
+
+V0.6.0.6, december 4, 2026.
+Added a dagger weapon.
+Made sure that the flow stat is strengthening attack power and modifying magic-related stats properly.
+Note: Magic system disabled.
+
+V0.6.0.7, december 7, 2026.
+Added the ability for battles to have multiple rounds. The player or opponent must win a certain number of rounds before the battle is over.
+Draws will not count as a victory or defeat.
+Battles now has time limits. Once reached, the battle will continue to the next round. The requires number of rounds won or loss can be surpassed when the time limit is being reached.
+Updated languages to support the new battle messages.
+Fixed an error with the battle rounds system that causes characters to not get erased from the arena!
+Updated the game configuration menu. There is now an option to adjust the total number of rounds required to win, and the time limit for each round.
+Added a magic switch in the game configuration menu.
+Fixed the stat reporting keys. They are now functional.
+Encountered an error in the tracking system. When asked for the number of allies, it speaks the number of enemies instead. When asked for the number of enemies, it speaks the number of allies instead. The error has been fixed.
+
+V0.6.0.8, december 9, 2026.
+Finally added the city system!
+Made a basic city progression system.
+Made it so characters are locked behind cities and cannot be found in the roster immediately.
+
+V0.6.0.9, december 10, 2026.
+Fixed the battle timer and the flow stat. They should now work properly.
+

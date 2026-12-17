@@ -1,0 +1,21 @@
+Hally change log
+V0.1, october 2, 2025.
+Made the game menu and added menu sounds.
+
+V0.2, october 10, 2025.
+Added the option to play in chef or customer mode.
+Added a table in customer mode that summons a waiter after a short time.
+Added an ordering system where the player can add and remove orders. The number of orders can be increased as long as it has not reached a limit.
+Added the ability to view the information for a table, such as how many orders has been submitted and how many foods are there.
+
+V0.2, october 11, 2025.
+Added the ability for orders to arrive after their time of preparation has arrived. Their time of preparation is a number multiplied by a random number between 10000 and 10000000.
+Added the ability to focus on an item on the table. This will be used for interacting with the item.
+Added some new sounds.
+
+V0.3, october 13, 2025.
+Added the ability to consume items.
+Added a consumption difficulty stat to determine how long an item will be consumed before swallowing.
+Added a restaurant croud and some more sounds.
+
+More will be added soon!

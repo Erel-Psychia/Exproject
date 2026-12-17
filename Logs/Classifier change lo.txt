@@ -1,0 +1,91 @@
+Classifier change log.
+V0.0.1, july 8, 2024.
+Made a python program that will print a message.
+Added the ability to pause in a short amount of time.
+Transformed the program into a bot that can log in to a team talk server!
+Added the ability to join the rute channel.
+Added the ability to respond to both channel and private messages with the text "the power of reading".
+Encountered an error where the bot would repeatedly respond after sending it's own channel message.
+
+V0.0.2, july 9, 2024.
+Fixed the message loop error.
+Added the ability to log events.
+Added the ability to rejoin after being kicked from the current channel.
+
+V0.0.3, july 10, 2024.
+Updated the bot's nickname from Ra to Classifier.
+Updated event logging functions.
+
+V0.0.4, july 11, 2024.
+Added the ability to find the channel with the most number of users and automatically join it.
+Added a list of triggers containing the bot's nicknames. When a trigger is found within a message, the bot will respond.
+Added the ability to log out when the command "lo" is received.
+Encountered an error in the log out command.
+
+V0.0.5, july 12, 2024.
+Fixed an error in the log out command.
+Added the ability to constantly scan for the channel with the most number of users. When one is detected, it will be joined automatically.
+Added a random delay before joining a new channel.
+Updated random delay function. It can now randomize between seconds and milliseconds, not just seconds, making it more realistic.
+
+V0.0.6, july 13, 2024.
+Made it compatible with a new database system.
+
+V0.0.7, july 15, 2024.
+A database of triggers and responses has been created and were proven to be functional!
+Encountered a problem. The log out command was not included in the database!
+
+V0.0.8, july 16, 2024.
+Added the log out command in the database!
+
+V0.0.9, july 17, 2024.
+Added the ability to enter a specified server by loading a server file! The server file can have a custom nickname for the bot. For Psyra, the bot's nickname is Ra.
+Just for fun, the bot's nickname for psyra is changed from Ra to Erhancer jerloos.
+Encountered an error which made the bot unresponsive!
+Fixed the error.
+Added the ability to recognize the name of the user who called the bot.
+Added the ability to list channel and user names.
+
+V0.1.0, july 17, 2024.
+Improved logging capabilities, making error identifications easier!
+Noticeably improved the trigger sets.
+The bot can now be asked to stop listening.
+The bot can no longer be called by another user while it is listening to a different user. It must first stop listening.
+
+V0.1.1, august 8, 2024.
+Made the logging and trigger detection functions better.
+Updated some trigger lines.
+Added a safety feature for blank accounts and non-ascii characters to prevent errors while logging.
+The classifier can now return after being kicked, without fail and responsive, forever!
+
+V0.1.2, august 12, 2024.
+Updated event logging function.
+Made the trigger system better. Trigger types are no longer index dependant. They are now parameter dependant, and the parameter is specified in the trigger set.
+The log out commands will no longer work unless an administrator gives it.
+
+V0.1.3, august 13, 2024.
+The classifier must now be called before it responds, even in private messages. This is not the case in earlier versions, where the classifier can be called in private messages.
+
+V0.1.4, unknown date
+Multiple commands can now be given in one message, as long as they are separated by a kama.
+
+V1.5, august 23, 2024.
+Updated the event reading system.
+Fixed an error found in the command reading function. Single commands never work, and multiple commands are acting strange.
+The function for loading trigger files are now shorter and better.
+
+V1.6, august 26, 2024.
+Added the potential for managing accounts by updating the used team talk library.
+
+V1.7, august 27, 2024.
+Fixed an error found in the command counting function.
+
+V1.8, august 28, 2024.
+Updated command detection functions. Counting commands are now propper.
+Execution of multiple commands are improved.
+It is now possible to obtain the remaining part of a message with the command removed.
+
+V1.9, august 29, 2024.
+Improved command detection. If a message is shorter than any existing commands, it will not be scanned.
+Added a GUI using TKinter. It is not accessible for screen readers, but the custom way of implimentation made it simple and easy to use.
+

@@ -1,0 +1,168 @@
+Number cubes.
+
+Prologue.
+This game idea came from myself being inspired by a puzzle game, followed by a dream about my own puzzle game, followed by the thought of jigsaw puzzles and the realization that I can make it come true.
+The game was originally called night manager, where you are a wizard who must turn dreams into cubes for safekeeping, and there are nightmares that actively attack.
+But the basic idea of playing with cubes felt more achieveable, and so, the game was renamed to white cubes. It is expected to evolve in the future.
+
+Change log.
+V0.1, march 15, 2026.
+Made the menu and an empty game loop.
+Added a table for placing cubes on.
+Added some sounds for cubes and game events.
+Added a cube object.
+Added the ability for cubes to play a sound when touched. The sound is the cube material itself, accompanied by a size indicator that communicates how large the cube is.
+Larger cubes will play a higher size indicator sound, representing the cube's higher value.
+Added hands that will explore the table to find cubes.
+Made 100 cubes appear on every start of the game.
+Cube sizes are randomized from 0 to 10.
+Added the ability to speak the size of cubes found by the hands.
+Removed the ability for 100 cubes to appear at the start of the game.
+Cubes will now randomly spawn on the table. At the first seconds of the game, many cubes will appear. As time goes by, fewer cubes will appear.
+Cubes will now play a sound when they appear.
+Made sounds play relative from the listener's position.
+Placed the listener at the middle of the table.
+Added the ability to combine cubes of the same size to create a larger cube.
+Each time cubes are combined, a sound will play, indicating the combined size. Higher sounds means larger size.
+Added achievement sounds.
+Added the ability to record the largest cube size. The initial value is 10. If this number increases, an achievement sound will play.
+Appearing cubes will now have a size between 0 to the largest cube size recorded.
+Every time the largest cube size increases, more cubes will appear on the table, allowing for larger cubes to be made.
+Added the ability to speak the largest cube size.
+Changed the original largest cube size at the start of the game from 10 to 3. Setting it too high will cause cubes of great value to appear, allowing cubes with the size of 200 to be made easily.
+Added a playing time limit.
+Added a playing timer that will exit the game after reaching the playing time limit.
+Added a warning timer. Starting from 30 seconds before the game ends, warning sounds will play.
+The timers are not working properly. They will be fixed in the next update.
+Note: Aside from the timers going crazy, the game was fun!
+
+V0.2, march 16, 2026.
+Fixed an error found with the playing and warning timers. An example is given below.
+
+The playing time is set to 1 minute. 30 seconds before the game is over, the warning sounds will begin playing.
+The timers work with millisecond values. Instead of playing time in minute multiplied by 60 minus 30000 to start the warning sounds at the right time, the formula written in the code was playing time multiplied by 60000 minus 1800000. It has been fixed.
+
+The game now exits after the playing time limit is over.
+Combining cubes now requires them to have sizes of both odd or even numbers.
+Added the ability to display scores.
+The game now records the number of cubes combined, displaying it in the game scores.
+Added the ability to speak the number of cubes combined.
+Made the table smaller, allowing cubes to be found more easily.
+Extended the playing time limit to 3 minutes.
+Removed the ability for cubes to play sounds when they appear.
+Aside from the indicator of size, cubes will now play a material merging sound when combined.
+Added the ability to drop cubes from the hands to place them in a random position on the table. Useful for  moving cubes around to find other cubes.
+Found a gentler sound to play when a cube appears and used it instead.
+Added sounds for moving hands, hitting walls, and dropping cubes on the table.
+Before the game ends, the hands exploring the table is allowed to quicken.
+Added points that can be spent on upgrades.
+Added the ability to save game stats, such as table dimensions, playing time, largest recorded cube size, and number of points.
+Every time the largest cube size within the current game increases, a point is awarded.
+When the largest cube size recorded is surpassed, 10 points are awarded instead.
+Added the ability to spend points on increasing table dimensions and the play time limit.
+Removed the ability for the game to create cubes with 0 size.
+Added menu music and android support.
+Note: Android screens went crazy, but they will be fixed soon.
+
+V0.3, march 17, 2026.
+Fixed the android screen problem.
+Added game music.
+Added the ability to record the number of times the largest cube size has increased during a game session.
+Added the ability to record the number of times the largest cube size recorded has increased in a game session.
+Hands are no longer allowed to quicken before the game ends.
+Fixed an error causing cube appearing sounds to stay on the left side.
+Spending upgrades on table dimensions and playing time limit will now become harder and harder. Explanation below.
+
+Table dimensions is originally 50 x 50 squares. The points required to upgrade it is the table dimensions divided by 5. It starts at 10, then becomes 12, 14, 16, and so on.
+Playing time limit is originally 3 minutes. The points required to upgrade it is the playing time multiplied by 20. It starts at 60, and will increase to 80, 100, 120, and so on.
+
+Updated the command when y is pressed. It now speaks the largest cube size in the current game, followed by the largest cube size recorded.
+Note: I made spending points progressively harder, so no one will have to go through what I did. Explanation below.
+
+This happened at the time before spending points became progressively harder.
+During system testing, after summoning many points, I unknowingly spent so much of them on playing time limit, which resulted in me playing the game for over 35 minutes.
+The cubes have become the sizes of a country, more than 32000 squares large. The table is full, and the hands are slower. At that point, the clock is no longer something to fear, it is something to wish for.
+Thankfully, someone interrupted me, and I did not play all 57 minutes of the supposed game. I have decided that no one deserves to have the same terrifying experience.
+
+V0.4, march 18, 2026.
+Added new music after the game is played.
+Added heartbeats on warning sounds to make it more scary.
+Adjusted the game timers and made them more accurate.
+Added the ability to remove all upgrades to gain back spent points.
+Added the ability to record the highest number of cubes combined.
+Added the ability to record combination streaks. These are gained when a player continuously combine cubes without mistakes.
+Added the ability to record the highest combination streak achieved.
+Added the ability to record the number of times a combination streak was made, as well as the number of times the highest combination streak was broken.
+Fixed game errors and bugs several times.
+Note: The streaks are encouraging me to listen to odd or even numbers so I can get more of them! I can already feel the spirit of this game. It just needs a help menu and the learn game sounds menu, and all will know the power of a simple square!
+
+V0.5, march 19, 2026.
+Updated some sounds and fixed some errors.
+Note: When the cube size reaches 100, it is scary! I need to do something about it. Or maybe not...
+
+V0.6, march 25, 2026.
+Added a learn game sounds menu.
+When the number of cubes on the table have reached table size times 100, the table will be reset. All cubes, even the ones held by the character, will disappear. This is called a round, and it is done to prevent the game from overloading.
+Added stats for tracking the highest number of rounds completed, and the number of times the highest number of rounds increased during a game session.
+Removed the ability to regain spent points after upgrades on table dimensions and playing time is reset. Removing all upgrades will simply reset table dimensions and playing time limit, while keeping the high scores achieved.
+Note: No more overloading cubes and points!
+
+V0.7, march 30, 2026.
+Sounds will now stop playing after a round is completed.
+Note: More nightmare! This time lasting for 12 minutes. Here are my game scores.
+
+You have combined 223 cubes in 12 minutes
+The highest number of combined cubes is 223
+The largest number of combined cubes have been broken 23 times
+Your cubes have reached size 1932526
+The largest cube size has increased 55 times
+The largest cube size recorded is 1932526
+The largest cube size recorded has been broken 44 times
+You managed to achieve 122 combination streaks
+The highest combination streak is 11
+The highest combination streak recorded is 17
+The highest combination streak recorded have been broken 0 times
+The game was completed after 12 rounds
+The highest number of rounds recorded is 12
+The highest number of rounds has increased 6 times
+You have gained 676 points
+
+This will forever be remembered as the best and worse nightmare in white cube's history. I did not even cheat points! This made me wonder. Is the nightmare idea not impossible after all? Maybe, the nightmare is a black square...
+
+V0.8, april 5, 2026.
+After combining 2 cubes, all cubes smaller than the combined size will now be removed from the table.
+Removed the change above, because they increased the chance of a nightmare attack. The game scores provide an example below.
+
+You have combined 33 cubes in 3 minutes
+The highest number of combined cubes is 33
+The largest number of combined cubes have been broken 33 times
+Your cubes have reached size 2526
+The largest cube size has increased 19 times
+The largest cube size recorded is 2526
+The largest cube size recorded has been broken 19 times
+You managed to achieve 18 combination streaks
+The highest combination streak is 6
+The highest combination streak recorded is 6
+The highest combination streak recorded have been broken 6 times
+The game was completed after 0 rounds
+The highest number of rounds recorded is 0
+The highest number of rounds has increased 0 times
+You have gained 361 points
+
+The combined size will now replace the current largest cube size on the table. For example, if the current largest size of cubes is 3, combining 1s will result in cubes having the largest possible size of 2.
+
+V0.9, july 3, 2026.
+Rewrote the game to use the latest systems.
+Removed some recent changes, such as the rounds system, in preparation for a different way of managing the game.
+
+Note. October 30, 2026.
+College has started back in august, and I considered turning this game into a matrix mastery game.
+Combining odd and even numbers has its fair share of fun, but it would be much better if I can stop worrying about being confused with matrices.
+By turning this solution into a game, I will be able to hopefully teach others how to do the same.
+I want every addition, multiplication, transposing, determinant calculation, trace reading, inverse calculation, and more to at least be rewarded with acknowledgement, score, and sounds.
+
+V0.10, november 11, 2026.
+Updated the stats sytem and made it better.
+Renamed the game to number cubes.
+Note: A new idea just came to me, and I realized that now may not be the right time to introduce matrices in this game.
+

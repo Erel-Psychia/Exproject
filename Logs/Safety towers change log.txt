@@ -1,0 +1,165 @@
+Safety towers: Change log.
+V0.1, april 28, 2025.
+Made the game menues and basic interface.
+Note: It is easy to add, thanks to my already existing game manager, responsible for the same functionalities of my other games.
+
+V0.2, april 30, 2025.
+Added the physics system.
+Note: This came from the same game manager above, so it was not difficult to add.
+
+V0.3, may 3, 2025.
+Added some grass sounds.
+Added a character class that can walk on the grass floor.
+Note: Some beta testers said that the grass sound is similar to another game. I will look for another floor in the future.
+
+V0.4, may 4, 2025.
+Added some fire ball sounds.
+Note: They sound bad. I will improve them in later versions.
+
+V0.5, may 6, 2025.
+Worked on the projectile and tower classes.
+Improved the character class.
+Added some lightning bolt sounds.
+Fire ball and lightning bolt projectiles are working, along with towers.
+Note: This is just the seed of the game. It will need more sunlight, water, and air.
+
+V0.6, may 10, 2025.
+Added mana charging sound.
+Added the ability to charge mana.
+Updated the building system and made it better.
+Note: These sound simple and bad right now, but I will hopefully improve them soon.
+
+V0.7, may 13, 2025.
+New items, when being added to a section, will now cause older items in that section to be informed. This prevents a character, for example, from phasing through a newly added base.
+Added the ability to create a base.
+Note: To inform already existing items that a new one has been added, I had to update the game manager to implement that change. It was not easy, but I did it. And as a bonus, future games will have the same features.
+
+V0.8, may 21, 2025.
+Improved game code and functions, removing repetitions and unneeded lines.
+Added a skill set class to allow characters to have skills.
+Note: They seem simple for now, but I know that they will have a huge impact on the game later on.
+
+V0.9, may 22, 2025.
+Added the ability to create towers by choosing a character skill.
+Updated the game system to support spawning and deleting of projectiles and towers.
+Note: When an item is deleted from the game world, all items must be imformed that something left. Again, I had to update the game manager for this to work. But once I did that, my future games will have the same feature, and it is worth the effort.
+
+V0.10, may 24, 2025.
+Updated fire sounds and made them better.
+Added the ability for characters to use a skill.
+Added wind sounds, wind projectile, and wind tower.
+Added the ability for characters to turn.
+Encountered an error in the sound rotation function. When the character is facing west or east, sounds from the nourth or south direction will play in the wrong direction. For example, sounds that are supposed to be in the left will be heard from the right. This error was fixed.
+Encountered an error in the projectile rotation function. No matter where the character is facing, projectiles will always travel forward. This error was fixed.
+Added the ability for characters to jump.
+Note: The skill set class finally turned into a weapon! I love throwing fire, lightning, and wind! It makes me feel like a real mage! But the game still has a long way to go, before everyone can feel the same, in much greater ways.
+
+V0.11, may 26, 2025.
+Improved sound rotation functions.
+Projectiles can now decrease the health of everything they hit, even other projectiles. This made it possible for characters to counter incoming attacks with their own projectiles, and also, for characters to die.
+Improved mana charging functions. Holding down the f key will charge mana, while holding down shift plus f will stop charging.
+Improved mana management functions, making mana reduction and resetting charges easier.
+Added the ability for characters to have status effects. Each status effect has it's own timer that can allow it to fade away.
+Added a fire shield that will temporarily protect against attacks. It can be weakened by attacks.
+Updated the base system. Bases are now assigned to the character instead of being built, making it possible for multiple characters to compete against each other in protecting their own bases.
+Added the ability for a character to float by using mana.
+Note: I love standing in front of a tower, letting it throw a gust of wind, and hitting that gust of wind with my own lightning bolt! The wind will then disappear, because my attack is much more powerful. Again, this made me feel like a more powerful mage! And again, the game still has a long way to go.
+
+V0.12, may 27, 2025.
+Added a new music for the game.
+Note: I did not play the game with that music on, because I do not have time to do so. I will do it later.
+
+V0.13, may 28, 2025.
+Updated the new music with a better sounding version.
+Added a defense stat for all game objects. This allows bases, towers, and more to play a different sound when they are being hit with a force that is less than or greater than their defense amount.
+Note: This system is not yet perfect. An example is given below.
+The hitter is a weak ball of fire, focused on a strong gust of wind as a target.
+If the hitter is stronger than a target, it should play a normal sound, for example, the ball of fire exploding. Otherwise, the hitter will play a magic failing sound.
+If the target is affected by the hitter do to having no defense left, it will play a normal sound, for example, the gust of wind being scattered. Otherwise, it will play a magic failing sound.
+It is possible for both the hitter and the target to play magic failing sounds, do to the hitter not being strong enough and the target having greater defense than the hitter's attack power.
+However, what happens is the hitter will always play it's normal sound, while the target is adjusting it's reaction based on the hitter's attack power. It is possible to change this in future versions, which would require a change in the physics system.
+Aside from that, playing the game with music on is so amazing! I feel like I am in the game itself, sensing the mana in the air, engaging with the elements, and just defending my base!
+
+V0.14, may 30, 2025.
+It is now possible for projectiles to play the correct sound when hitting a weaker or stronger projectile!
+Note: Here is another example to explain this update. Weak lightning bolt against strong gust of wind.
+If the lightning bolt is stronger than the gust of wind, both will play a strong hitting sound. The lightning bolt will cancel out the gust of wind.
+If the lightning bolt is weaker than the gust of wind, the lightning bolt will play the hit sound as normal. It will then be canceled by the gust of wind, which will play a hit failing sound.
+If the attacks cannot cancel out each other, they will both play a hit failing sound.
+I have added a force monitor, which I will remove later on. It is just designed to report the forces of colliding projectiles. I love getting reports like "hitter 50 target wind gust 50 strong", meaning that the projectile has the same strength, and as a result, weak against each other!
+In addition, the game manager received the same updates, making it possible for any future projectiles to have the same features!
+
+V0.15, may 31, 2025.
+Skill usage sounds will weaken after they are used for the first time. When a skill is rapidly use, this will prevent sounds from being too loud, and also helps to emphasize the first time usage of skills.
+Bases, characters, projectiles, and towers are now placed in their own systems. This allows automatic characters to focus their attention on each system. For example, they can use the systems to track the nearest characters, bases, and towers to destroy.
+Towers can now be built with a specified rotation.
+Added detection on and off sounds.
+Added the ability for towers to detect near by characters by accessing the character system. They only fire their projectiles when someone is near. They also play detection on sounds when finding a character, or the detection off sound when no one is around.
+Ensured that projectiles fired from towers will have random starting coordinates depending on tower size, height and length. A tall and large tower will have more range, since they have a chance of hitting wider areas.
+Tower heights now depends on tower health. Size customization may also be added.
+Added a defense management cursor. It is a cursor that players can use to scroll through their built towers and their base. Choosing an item on this cursor will allow them to upgrade that item.
+Towers can now be upgraded to increase their health, size, and length.
+Note: I made a tower that throws balls of fire to the right, then made a tower that throw the same balls of fire to the left. They are facing each other, and listening to them attack each other is fun!
+I also made large towers and allowed them to fire. I also fired attacks of my own. It is still far from the game I imagined, but at least, it is fun!
+
+V0.16, june 2, 2025.
+Added the ability to change screen orientation for android.
+
+V0.17, june 7, 2025.
+Added the earth element, along with the heavy stone projectile and tower.
+Note: Water is the only one left!
+
+V0.18, june 9, 2025.
+The time before you can use a skill again is now randomized. When a skill is used rapidly, it will not be a robotic and continuous firing, but a little more realistic.
+Added water element, along with water wave tower and projectile.
+Updated all projectile hitting sounds.
+Updated projectile hit failing sounds.
+Note: 4 elements! It feels amazing to have all of them in my skillset! They sound awesome, too! Should I add element reactions next, like making steam after water and fire collides? Hahahahaha!
+
+V0.19, june 11, 2025.
+Made automatic characters functional. They can now walk around, search for a target, turn around to face that target, and attack. Attacking is also smart, periodically choosing a random skill and also periodically using it.
+Note: Finally, they are moving! They just need some voices to feel more alive!
+
+V0.20, june 12, 2025.
+Added lightning ray and lightning field skills.
+Updated lightning bolt sounds.
+Added a beta system for all items to carry forces. These forces can be anything, from hot, cold, paralyzing, drowning, and more.
+Note: While testing my improvements, a lot of attacks rained down! It was so much fun!
+
+V0.21, june 13, 2025.
+Added fire line projectile and towers.
+Added the ability for all objects to carry forces. When objects hits each other, these forces will cause the objects to react. For example, a character hit by ice will start to shiver, while a water hit by fire will be vaporized.
+Added the ability for a character to deflect projectiles of a certain element. For example, a character who uses fire can deflect fire attacks away from themselves. There is also a skill that can deflect all attacks, and it falls under the special category.
+The beta force system was tested and is working properly!
+Added ice block projectile and tower.
+Added deflection skills. If you choose a deflection skill for a certain element, you will be able to deflect attacks of that element after activating the skill. There is a special deflection that turns away all attacks.
+Added sand storm projectile and tower.
+Note: More physics, more elements, and more excitement for the future. With characters getting smarter and physics more developed, I can see the end! The final product of the game once it is basically complete! I cannot wait to have that very game played by a lot of people!
+
+V0.22, june 14, 2025.
+Improved the skill choosing function for automatic characters.
+Encountered an error with the new skill choosing function. Characters will search for skills infinitely, making the game freeze! This error has been fixed.
+
+V0.23, june 18, 2025.
+Improved cool down time of skills.
+You can no longer charge mana as long as a skill is cooling down.
+Updated some projectile sounds.
+Added the metal element and long knife skill.
+Updated projectile stats. Some attacks are stronger than others.
+Added some character voices that will play when a character is hit.
+Made tower building better. Tower size and length now rotates where the tower is facing. For example, if you build a large tower facing left, it will appear long from the north and south. If you build a large tower facing north, it will appear long from the west and east.
+Fixed some tower building and skill choosing errors.
+Note: I made towers around myself, but they got destroyed, and listening to my character get hurt is somewhat bad, somewhat good. It is bad, because I have to defeat the opponents hurting me. It is good, because others will hear characters getting hurt and feel like they are in the game itself!
+
+V0.24, june 19, 2025.
+Updated some projectile sounds.
+Added sand wall and wind barrier shields.
+Added fire wave and lightning calling projectile and towers. When used as a skill, lightning calling will hit a target. When used as a tower, lightning calling will choose a random area to hit.
+Note: More skills! They are easy to add, because the system is ready to handle them. It is so fun to hear attacks everywhere! I have to teach the characters how to build their own towers, for more of those attacks!
+
+V0.25, june 24, 2025.
+Adjusted cool down timer for skills.
+Added the ability to adjust game difficulty.
+Added the ability to have more than 1 character defending a base, allowing the main player to have allies.
+
+More will be added soon.
