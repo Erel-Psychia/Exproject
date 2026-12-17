@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>nvgt_phonon</title>
+</head>
+<body>
+<h1>nvgt_phonon</h1>
+<p>The nvgt_phonon plugin brings Steam Audio's world simulation to NVGT. Its main feature is the sound_environment class, which makes sounds in a physics_world sound like they are really there, muffled and quieter behind walls, sometimes heard through them, and with reverb that fits the size and materials of the room. It also provides Steam Audio's HRTF as an alternative to NVGT's built in one, and a phonon_binaural_node for applying it manually.</p>
+<p>NVGT's own HRTF, used by <code>set_sound_global_hrtf()</code>, is derived from the Synthizer library by Austin Hicks (camlorn) and needs no plugin. You only need this plugin if you want sound_environment or Steam Audio's HRTF specifically.</p>
+<p>To activate it, add the following line to your script:</p>
+<p><code>#pragma plugin nvgt_phonon</code></p>
+<p>A compiled game that uses the plugin will ship with the plugin's library (nvgt_phonon) and, where Steam Audio is built as a shared library (rare these days), with phonon too. See the section about shared libraries in the documentation on compiling your project for distribution if in doubt of what might get distributed with a game. If you are an advanced user who does not want to ship nvgt_phonon.dll or libnvgt_phonon.so with your games, you can compile the plugin statically instead.</p>
+<p>The plugin adds these to the script engine:</p>
+<ul>
+<li>the <code>sound_environment</code> and <code>sound_environment_source</code> classes, with the <code>sound_environment_reflection_type</code> and <code>sound_environment_occlusion_type</code> enums,</li>
+<li>the <code>audio_panner_phonon_hrtf</code> and <code>audio_attenuator_phonon</code> values for selecting Steam Audio's panner and attenuator,</li>
+<li>the <code>phonon_binaural_node</code> class.</li>
+</ul>
+<h2>classes</h2>
+<h3>phonon_binaural_node</h3>
+<p>An audio node that positions its input sound in a direction around the listener using Steam Audio's HRTF. Unlike the HRTF panner used automatically for positioned sounds, the direction is not worked out from the positions of a sound and the listener, you set it yourself, which allows an HRTF to be applied to something that isn't positioned in the world, such as a sound being mixed with other nodes, or a one-off cinematic effect or navigation beacon etc.</p>
+<p><code>phonon_binaural_node@ phonon_binaural_node(audio_engine@ engine, int channels, int sample_rate, int frame_size = 0);</code></p>
+<h4>Arguments:</h4>
+<ul>
+<li>audio_engine@ engine: the engine the node belongs to.</li>
+<li>int channels: the number of channels of input, either 1 or 2. Stereo input is downmixed in the same way a mono input is positioned.</li>
+<li>int sample_rate: the sample rate of the audio passing through the node, normally that of the engine.</li>
+<li>int frame_size = 0: the number of frames Steam Audio processes at once, or 0 for the default.</li>
+</ul>
+<h4>Remarks:</h4>
+<p>An exception is thrown if channels is not 1 or 2, or if Steam Audio could not be initialized.</p>
+<p>The node has 1 input bus and 1 output bus, accessible with the <code>node</code> property (or by passing the object where an audio_node is expected), and should be connected between a sound and the engine's endpoint with the attach_output_bus method of audio nodes. Its output is always stereo, with the left and right channels in the engine's first 2 channels.</p>
+<h4>Example:</h4>
+<pre><code>void main() {
+	phonon_binaural_node binaural(sound_default_engine, 2, 44100);
+	sound s;
+	s.load(&quot;music.ogg&quot;);
+	s.set_mixer(null);
+	s.attach_output_bus(0, binaural, 0);
+	binaural.node.attach_output_bus(0, sound_default_engine.endpoint, 0);
+	binaural.set_direction(1, 0, 0, 10); // To the right.
+	s.play_looped();
+	wait(5000);
+}
+</code></pre>
+<h4>Methods</h4>
+<h5>set_direction</h5>
+<p>Set the direction the node positions its sound in.</p>
+<ol>
+<li>void phonon_binaural_node::set_direction(float x, float y, float z, float distance);</li>
+<li>void phonon_binaural_node::set_direction(const vector&amp;in direction, float distance);</li>
+</ol>
+<h6>Arguments:</h6>
+<ul>
+<li>float x: the right component of the direction (1).</li>
+<li>float y: the up component of the direction (1).</li>
+<li>float z: the backward component of the direction (1).</li>
+<li>const vector&amp;in direction: the direction as a vector (2).</li>
+<li>float distance: how far away the sound is, which with <code>set_spatial_blend_max_distance()</code> determines how strongly it is positioned.</li>
+</ul>
+<h6>Remarks:</h6>
+<p>The direction is relative to the listener's head, with x to the right, y up and z behind, as used by Steam Audio. It does not need to be normalized.</p>
+<p>The sound is fully positioned when distance is at least the node's spatial blend max distance, and is increasingly unpositioned as distance approaches 0, so that a sound at the listener's own position isn't snapped to one direction.</p>
+<h5>set_spatial_blend_max_distance</h5>
+<p>Set the distance at which the node's sound becomes fully positioned.</p>
+<p><code>void phonon_binaural_node::set_spatial_blend_max_distance(float max_distance);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>float max_distance: the distance, in the same units passed to <code>set_direction()</code>, at which positioning is complete. The default is 4. If 0 or less, the sound is always fully positioned.</li>
+</ul>
+<h4>Properties</h4>
+<h5>node</h5>
+<p>The audio_node of this binaural node, whose buses can be attached to other nodes.</p>
+<p><code>const audio_node@ node;</code></p>
+<h6>Remarks:</h6>
+<p>A phonon_binaural_node can also be used directly where an audio_node is expected, as it casts to it implicitly.</p>
+<h3>sound_environment</h3>
+<p>A sound_environment simulates how sound travels through a physical world, using Steam Audio, and applies the result to the sounds that are attached to it. For each attached sound it works out how much the direct sound is blocked by walls (occlusion), how much of it gets through them anyway and in which frequencies (transmission), and what the room sounds like, including echoes and reverb that depend on the shape and materials of the surroundings (reflections). It can also optionally let sound be heard bending around obstacles such as doorways (pathing), using paths baked ahead of time.</p>
+<p>The world the sound travels through is provided by a raycaster, currently a physics_world, and the acoustic properties of its surfaces come from the physics_material of the bodies in it. This class is part of the nvgt_phonon plugin, so your script needs the line <code>#pragma plugin nvgt_phonon</code>.</p>
+<p><code>sound_environment@ sound_environment(audio_engine@ engine = sound_default_engine);</code></p>
+<h4>Arguments:</h4>
+<ul>
+<li>audio_engine@ engine = sound_default_engine: the audio engine whose sounds the environment will process.</li>
+</ul>
+<h4>Remarks:</h4>
+<p>An exception is thrown if Steam Audio could not be initialized.</p>
+<p>The typical way to use an environment is:</p>
+<ol>
+<li>Create it and give it a raycaster with <code>set_raycaster()</code> - usually that's a physics_world.</li>
+<li>Create a mixer for each object in your world that makes sound with <code>new_mixer()</code> (or use <code>attach()</code> for existing sounds and mixers), and move each mixer with its object using <code>set_position_3d()</code>.</li>
+<li>Play the object's sounds through its mixer.</li>
+<li>Every frame, position the listener of the engine and call <code>update()</code>.</li>
+</ol>
+<p>Sounds are positioned with the engine's usual 3D functions, and other than attenuation where the curve is less dramatic to acomidate audio games, the environment treats one unit of distance as one meter. Occlusion and transmission are simulated on every call to <code>update()</code>, while reflections are simulated on a background thread and therefore could get a little behind in a full scene. Reflections are not simulated for every sound separately but for a limited number of groups that nearby sounds share, see <code>max_sources</code> and <code>reflection_group_size</code>.</p>
+<p>Each attached sound or mixer is given a sound_environment_source, retrievable with <code>get_source()</code>, with settings and simulation results for just that sound.</p>
+<h4>Example:</h4>
+<pre><code>void main() {
+	physics_world world;
+	// A concrete floor and a brick wall splitting the room in two.
+	world.create_and_add_body(physics_box_shape_create(vector(10, 10, 0.25), 0.05, physics_material_get(&quot;concrete&quot;)), vector(0, 0, -0.25), IDENTITY_QUATERNION, PHYSICS_BODY_STATIC, PHYSICS_LAYER_NON_MOVING);
+	world.create_and_add_body(physics_box_shape_create(vector(0.1, 10, 2), 0.05, physics_material_get(&quot;brick&quot;)), vector(0, 0, 2), IDENTITY_QUATERNION, PHYSICS_BODY_STATIC, PHYSICS_LAYER_NON_MOVING);
+	sound_environment env;
+	env.set_raycaster(world);
+	sound_default_engine.set_listener_position(0, -3, 0, 1.5);
+	mixer@ source = env.new_mixer();
+	source.set_position_3d(3, 0, 1.5); // On the other side of the wall.
+	sound@ s = sound();
+	s.load(&quot;music.ogg&quot;);
+	s.set_mixer(source);
+	s.play_looped();
+	sound_environment_source@ info = env.get_source(source);
+	while (!key_pressed(KEY_ESCAPE)) {
+		wait(5);
+		env.update();
+		if (key_pressed(KEY_SPACE)) screen_reader_speak(&quot;Occlusion: &quot; + info.occlusion, true);
+	}
+}
+</code></pre>
+<h4>Methods</h4>
+<h5>add_probe</h5>
+<p>Add a single probe at a position.</p>
+<p><code>void sound_environment::add_probe(const vector&amp;in position, float radius = 2);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const vector&amp;in position: the center of the probe.</li>
+<li>float radius = 2: the influence radius of the probe in meters, within which the listener is considered to be at the probe.</li>
+</ul>
+<h6>Remarks:</h6>
+<p>Any baked data is discarded.</p>
+<h5>attach</h5>
+<p>Attach an existing sound or mixer to this environment.</p>
+<p><code>bool sound_environment::attach(mixer@ sound_or_mixer);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>mixer@ sound_or_mixer: the sound or mixer to attach.</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true if the object is now attached to this environment, false otherwise.</p>
+<h6>Remarks:</h6>
+<p>An object can only belong to one environment (or reverb3d) at a time, attaching it to this one removes it from the previous one. The environment is applied before the sound is panned, so that what it simulates is the sound itself.</p>
+<p>Everything that plays through an attached mixer is covered by the mixer's simulation, including sounds that are added to it later.</p>
+<h5>bake</h5>
+<p>Simulate reverb at every probe and the paths between them ahead of time.</p>
+<p>bool sound_environment::bake(sound_environment_bake_callback@ progress = null, int rays = 16384, int bounces = 64);</p>
+<h6>Arguments:</h6>
+<ul>
+<li><p>sound_environment_bake_callback@ progress = null: an optional function with the signature <code>void callback(float progress)</code> that is called with a number from 0 to 1 as baking proceeds.</p>
+</li>
+<li><p>int rays = 16384: the number of rays traced per probe, clamped between 1 and 1048576.</p>
+</li>
+<li><p>int bounces = 64: the number of bounces per ray, clamped between 1 and 1024.</p>
+</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true if baking completed, false if there is no raycaster or no probes.</p>
+<h6>Remarks:</h6>
+<p>This blocks until baking is finished, so it should be done while loading or in a separate tool, and the result stored with <code>save_baked_data()</code>. Baking traces many more rays and bounces than real time simulation can afford.</p>
+<p>Baked reverb is used for the listener's reverb when <code>use_baked_reverb</code> is enabled and the listener is within a probe, and baked paths are used when <code>pathing</code> is enabled. Baked data is created with the environment's current <code>reflection_duration</code>, <code>reflection_order</code>, <code>diffuse_samples</code> and <code>irradiance_min_distance</code>, and should be used with the same values.</p>
+<h6>Example:</h6>
+<pre><code class="language-NVGT">void progress(float amount) {
+	screen_reader_speak(round(amount * 100, 0) + &quot; percent&quot;, true);
+}
+void main() {
+	physics_world world;
+	// ... create level ...
+	sound_environment env;
+	env.set_raycaster(world);
+	env.generate_probes(vector(0, 0, 0), vector(50, 50, 5));
+	if (env.bake(progress)) alert(&quot;Baked&quot;, &quot;Baked &quot; + env.probe_count + &quot; probes.&quot;);
+}
+</code></pre>
+<h5>clear_probes</h5>
+<p>Remove every probe.</p>
+<p><code>void sound_environment::clear_probes();</code></p>
+<h6>Remarks:</h6>
+<p>Any baked data is discarded.</p>
+<h5>detach</h5>
+<p>Remove a sound or mixer from this environment.</p>
+<p><code>void sound_environment::detach(mixer@ sound_or_mixer);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>mixer@ sound_or_mixer: the sound or mixer to detach.</li>
+</ul>
+<h6>Remarks:</h6>
+<p>Nothing happens if the object is not attached to this environment.</p>
+<h5>generate_probes</h5>
+<p>Automatically place probes above every floor within a box.</p>
+<p>uint sound_environment::generate_probes(const vector&amp;in minimum, const vector&amp;in maximum, float spacing = 2, float height = 1.5);</p>
+<h6>Arguments:</h6>
+<ul>
+<li><p>const vector&amp;in minimum: the lowest corner of the box to place probes in.</p>
+</li>
+<li><p>const vector&amp;in maximum: the highest corner of the box.</p>
+</li>
+<li><p>float spacing = 2: the distance in meters between probes.</p>
+</li>
+<li><p>float height = 1.5: how many meters above the floor the probes are placed, which should be about the height of the listener's ears.</p>
+</li>
+</ul>
+<h6>Returns:</h6>
+<p>uint: the number of probes placed, or 0 if there is no raycaster or spacing is not positive.</p>
+<h6>Remarks:</h6>
+<p>Probes mark the places the listener can be. Once baked with <code>bake()</code>, reverb at every probe and the paths that sound takes between them are looked up rather than simulated. Floors are found by tracing rays down through the box from the raycaster, so a raycaster must be set first.</p>
+<p>The probes are added to any that already exist, and any baked data is discarded.</p>
+<p>The reasoning for this is that replaying precalculated reflections from probes is exceedingly less CPU intensive than generating them in realtime. They can be downloaded over the network or extracted from a pack, so a map builder in a game could generate these once while building their map then distribute the probes to players who will then have a much less CPU intensive experience hearing good reflections.</p>
+<h6>Example:</h6>
+<pre><code class="language-NVGT">void main() {
+	physics_world world;
+	// ... create level ...
+	sound_environment env;
+	env.set_raycaster(world);
+	uint count = env.generate_probes(vector(0, 0, 0), vector(50, 50, 5));
+	alert(&quot;Probes&quot;, &quot;Placed &quot; + count + &quot; probes.&quot;);
+}
+</code></pre>
+<h5>get_source</h5>
+<p>Retrieve the sound_environment_source of a sound or mixer attached to this environment, which holds its settings and simulation results.</p>
+<p>sound_environment_source@ sound_environment::get_source(mixer@ sound_or_mixer) const;</p>
+<h6>Arguments:</h6>
+<ul>
+<li>mixer@ sound_or_mixer: the sound or mixer to look up.</li>
+</ul>
+<h6>Returns:</h6>
+<p>sound_environment_source@: the source, or null if the object isn't attached to this environment.</p>
+<h6>Example:</h6>
+<pre><code class="language-NVGT">void main() {
+	sound_environment env;
+	mixer@ m = env.new_mixer();
+	sound_environment_source@ src = env.get_source(m);
+	src.apply_reflections = false; // This mixer's sounds are heard without reverb.
+}
+</code></pre>
+<h5>load_baked_data</h5>
+<p>Replace the environment's probes and baked data with data saved by <code>save_baked_data()</code>.</p>
+<p>bool sound_environment::load_baked_data(const string&amp;in data);</p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in data: the data to load.</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true if the data was valid and has been loaded, false otherwise, in which case nothing changes.</p>
+<h6>Example:</h6>
+<pre><code class="language-NVGT">void main() {
+	sound_environment env;
+	if (!env.load_baked_data(file_get_contents(&quot;level1.baked&quot;))) alert(&quot;Error&quot;, &quot;The baked data could not be loaded.&quot;);
+}
+</code></pre>
+<h5>new_mixer</h5>
+<p>Create a new mixer that is already attached to this environment.</p>
+<p>mixer@ sound_environment::new_mixer();</p>
+<h6>Returns:</h6>
+<p>mixer@: the new mixer, or null if it could not be created.</p>
+<h6>Remarks:</h6>
+<p>The recommended way to use an environment is to create one mixer per object that makes sound, such as the player, an enemy or a machine, position that mixer with <code>set_position_3d()</code> wherever the object is, and play all of the object's sounds through the mixer. The object is then simulated once however many sounds it is making.</p>
+<h6>Example:</h6>
+<pre><code class="language-NVGT">void main() {
+	sound_environment env;
+	mixer@ player = env.new_mixer();
+	player.set_position_3d(10, 5, 1);
+	sound@ footstep = sound();
+	footstep.load(&quot;footstep.ogg&quot;);
+	footstep.set_mixer(player); // The sound is heard at the mixer's position, with the environment's occlusion and reflections.
+	footstep.play();
+}
+</code></pre>
+<h5>new_sound</h5>
+<p>Create a new sound that is already attached to this environment.</p>
+<p><code>sound@ sound_environment::new_sound();</code></p>
+<h6>Returns:</h6>
+<p>sound@: the new sound, or null if it could not be created.</p>
+<h6>Remarks:</h6>
+<p>This is equivalent to creating a sound from the environment's engine and passing it to <code>attach()</code>. Every attached sound or mixer is simulated separately though nvgt does try to reduce processing when many sounds near each other play even without a mixer, so for an object that makes several sounds it is cheaper to create one mixer with <code>new_mixer()</code> and play the sounds through that.</p>
+<h5>save_baked_data</h5>
+<p>Serialize the environment's probes and baked data.</p>
+<p>string sound_environment::save_baked_data() const;</p>
+<h6>Returns:</h6>
+<p>string: the data, which can be written to a file and given to <code>load_baked_data()</code> later.</p>
+<h6>Remarks:</h6>
+<p>The data contains the probes and everything baked at them, which is about 5 kilobytes per probe at the default reflection settings. It does not contain the scene, so it is only meaningful for the same level.</p>
+<h6>Example:</h6>
+<pre><code class="language-NVGT">void main() {
+	physics_world world;
+	// ... create level ...
+	sound_environment env;
+	env.set_raycaster(world);
+	env.generate_probes(vector(0, 0, 0), vector(50, 50, 5));
+	env.bake();
+	file_put_contents(&quot;level1.baked&quot;, env.save_baked_data());
+}
+</code></pre>
+<h5>set_raycaster</h5>
+<p>Set the object this environment traces rays through to determine occlusion, transmission and reflections.</p>
+<p>bool sound_environment::set_raycaster(ref@ raycaster);</p>
+<h6>Arguments:</h6>
+<ul>
+<li>ref@ raycaster: the object to trace rays through, currently a physics_world, or null to remove the current one.</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true if the raycaster was accepted, false if the object cannot be used as a raycaster.</p>
+<h6>Remarks:</h6>
+<p>With no raycaster, nothing blocks sound, so sounds are never occluded and no reflections are produced. A failed call leaves the previous raycaster in place.</p>
+<p>The acoustic properties of what a ray hits come from the physics_material of the body that was hit, and bodies and materials marked as acoustically transparent are ignored. The new scene is used from the first <code>update()</code> call after any reflection simulation in progress has finished.</p>
+<h6>Example:</h6>
+<pre><code class="language-NVGT">void main() {
+	physics_world world;
+	// ... create the bodies of your level here ...
+	sound_environment env;
+	if (!env.set_raycaster(world)) alert(&quot;Error&quot;, &quot;The physics world can't be used as a raycaster.&quot;);
+}
+</code></pre>
+<h5>update</h5>
+<p>Run the environment's simulations and publish their results to the audio thread.</p>
+<p>void sound_environment::update();</p>
+<h6>Remarks:</h6>
+<p>Call this once per frame from your main loop, after positioning the listener and the environment's sounds. The listener's position and orientation are read from the first listener of the environment's engine.</p>
+<p>Each call runs the direct simulation (occlusion and transmission) of every source on the calling thread. The much more expensive reflection simulation is handed to a worker thread at most once per <code>simulation_interval</code>, and its results are picked up by later calls. Changes to settings that rebuild the simulator are also applied here, once the worker thread is idle.</p>
+<h6>Example:</h6>
+<pre><code class="language-NVGT">void main() {
+	physics_world world;
+	// ... create level ...
+	sound_environment env;
+	env.set_raycaster(world);
+	while (!key_pressed(KEY_ESCAPE)) {
+		wait(5);
+		sound_default_engine.set_listener_position(0, 0, 0, 1.6);
+		env.update();
+	}
+}
+</code></pre>
+<h4>Properties</h4>
+<h5>active_reflection_groups</h5>
+<p>The number of reflection groups that currently have sounds assigned to them.</p>
+<p><code>const uint active_reflection_groups;</code></p>
+<h6>Remarks:</h6>
+<p>Reflections are simulated and convolved per group rather than per sound, see the <code>max_sources</code> and <code>reflection_group_size</code> properties.</p>
+<h5>binaural</h5>
+<p>Whether reflections (and pathed sound) are decoded binaurally with an HRTF when the engine outputs stereo.</p>
+<p><code>bool binaural;</code></p>
+<h6>Remarks:</h6>
+<p>The default is true. When false, or when the engine does not have 2 channels, they are decoded to plain speaker channels, which sounds less spacious on headphones.</p>
+<h5>diffuse_samples</h5>
+<p>The number of rays traced for each diffuse (scattered) reflection at every bounce.</p>
+<p><code>int diffuse_samples;</code></p>
+<h6>Remarks:</h6>
+<p>The default is 32 and values are clamped between 1 and 4096. Higher values give smoother diffuse reverb at the cost of simulation time.</p>
+<p>Changing this rebuilds the environment's simulator and audio effects the next time the simulation is idle and <code>update()</code> is called, which cuts off reverb tails, so reflections briefly drop out. Avoid changing it every frame.</p>
+<h5>direct_simulation_time</h5>
+<p>How long the most recent direct simulation (occlusion and transmission) took, in milliseconds.</p>
+<p><code>const float direct_simulation_time;</code></p>
+<h6>Remarks:</h6>
+<p>This simulation runs on the thread that calls <code>update()</code> every time it is called, so it is part of your frame time.</p>
+<h5>engine</h5>
+<p>The audio_engine this environment was created for.</p>
+<p><code>const audio_engine@ engine;</code></p>
+<h5>has_baked_paths</h5>
+<p>Whether the paths sound can take between the environment's probes have been baked.</p>
+<p><code>const bool has_baked_paths;</code></p>
+<h6>Remarks:</h6>
+<p>This becomes true after a successful call to <code>bake()</code> or <code>load_baked_data()</code> that had path data, and false again when the probes change. Paths are only used when the <code>pathing</code> property is enabled.</p>
+<h5>has_baked_reverb</h5>
+<p>Whether reverb has been baked at the environment's probes.</p>
+<p><code>const bool has_baked_reverb;</code></p>
+<h6>Remarks:</h6>
+<p>This becomes true after a successful call to <code>bake()</code> or <code>load_baked_data()</code> that had reverb data, and false again when the probes change.</p>
+<h5>hybrid_overlap</h5>
+<p>For hybrid reflections, how much the convolved and parametric parts overlap around the transition, as a fraction between 0 and 1.</p>
+<p><code>float hybrid_overlap;</code></p>
+<h6>Remarks:</h6>
+<p>The default is 0.25 and values are clamped between 0 and 1. This is only used when <code>reflection_type</code> is <code>SOUND_ENVIRONMENT_REFLECTIONS_HYBRID</code>.</p>
+<h5>hybrid_transition_time</h5>
+<p>For hybrid reflections, the time in seconds after which the convolved early reflections give way to the parametric reverb tail.</p>
+<p><code>float hybrid_transition_time;</code></p>
+<h6>Remarks:</h6>
+<p>The default is 1 and the minimum is 0. This is only used when <code>reflection_type</code> is <code>SOUND_ENVIRONMENT_REFLECTIONS_HYBRID</code>.</p>
+<h5>irradiance_min_distance</h5>
+<p>The smallest distance in meters at which a reflection is considered to be arriving from a surface, which limits how loud reflections from surfaces very close to the listener can become.</p>
+<p><code>float irradiance_min_distance;</code></p>
+<h6>Remarks:</h6>
+<p>The default is 0.25 and the minimum is 0.01. Raise it if you hear harsh or overly loud reflections when standing close to a wall. This takes effect at the next reflection simulation, and baked reverb is only valid for the value it was baked with.</p>
+<h5>max_sources</h5>
+<p>The number of reflection groups, which is the maximum number of separate places reflections are simulated for at once.</p>
+<p><code>int max_sources;</code></p>
+<h6>Remarks:</h6>
+<p>The default is 16 and values are clamped between 0 and 1024. Rather than simulating and convolving reflections for every sound, the environment keeps this many groups, and each attached sound adds its signal to the group nearest to it, hearing the reflections simulated at that position. A sound that cannot get a group of its own shares the nearest group it can, or otherwise hears the listener's reverb. Setting this to 0 leaves only the listener's reverb.</p>
+<p>The cost of reflections is proportional to this number rather than to the number of sounds, so it is the main control over performance. See also <code>reflection_group_size</code>.</p>
+<p>Changing this rebuilds the environment's simulator and audio effects the next time the simulation is idle and <code>update()</code> is called, which cuts off reverb tails, so reflections briefly drop out. Avoid changing it every frame.</p>
+<h5>output_mixer</h5>
+<p>The mixer that the environment's reflections and pathed sound are sent to.</p>
+<p><code>mixer@ output_mixer;</code></p>
+<h6>Remarks:</h6>
+<p>Sounds and mixers attached to the environment keep playing into their own mixers, only the reverberation the environment adds is routed here. Set it to a mixer of your own to apply effects or volume to all of an environment's reflections together.</p>
+<h5>pathing</h5>
+<p>Whether sound is heard travelling around obstacles between the probes of the environment.</p>
+<p><code>bool pathing;</code></p>
+<h6>Remarks:</h6>
+<p>The default is false. Pathing needs paths to be baked, see <code>bake()</code>, and then lets a sound that is occluded by a wall still be heard coming from where it actually reaches the listener, such as through a doorway. It is heard in proportion to how occluded the direct sound is, and uses each source's <code>apply_occlusion</code> and <code>apply_pathing</code> properties.</p>
+<p>Changing this rebuilds the environment's simulator and audio effects the next time the simulation is idle and <code>update()</code> is called, which cuts off reverb tails, so reflections briefly drop out. Avoid changing it every frame.</p>
+<h5>pathing_level</h5>
+<p>The volume multiplier of pathed sound.</p>
+<p><code>float pathing_level;</code></p>
+<h6>Remarks:</h6>
+<p>The default is 1 and the minimum is 0.</p>
+<h5>pathing_simulation_time</h5>
+<p>How long the most recent pathing simulation took, in milliseconds.</p>
+<p><code>const float pathing_simulation_time;</code></p>
+<h6>Remarks:</h6>
+<p>This is 0 while <code>pathing</code> is disabled or no paths have been baked.</p>
+<h5>probe_count</h5>
+<p>The number of probes placed with <code>generate_probes()</code> and <code>add_probe()</code>.</p>
+<p><code>const uint probe_count;</code></p>
+<h5>raycaster</h5>
+<p>The object this environment traces rays through, as last set with <code>set_raycaster()</code>.</p>
+<p><code>const ref@ raycaster;</code></p>
+<h6>Remarks:</h6>
+<p>This is null until a raycaster has been set, and is not cleared by a call to <code>set_raycaster()</code> that fails.</p>
+<h5>reflection_bounces</h5>
+<p>The number of times each ray may bounce around the scene.</p>
+<p><code>int reflection_bounces;</code></p>
+<h6>Remarks:</h6>
+<p>The default is 32 and values are clamped between 1 and 64. The length of reverb that can be heard depends on this, as a ray that has reached its bounce limit stops contributing, so few bounces produce short reverb tails even if <code>reflection_duration</code> is long. This takes effect at the next reflection simulation.</p>
+<h5>reflection_duration</h5>
+<p>The length in seconds of the reverb tail that is simulated, and thus the longest reverb the environment can produce.</p>
+<p><code>float reflection_duration;</code></p>
+<h6>Remarks:</h6>
+<p>The default is 1 and values are clamped between 0.1 and 10. Convolution cost grows with this value, and <code>reflection_bounces</code> must be high enough to fill it.</p>
+<p>Changing this rebuilds the environment's simulator and audio effects the next time the simulation is idle and <code>update()</code> is called, which cuts off reverb tails, so reflections briefly drop out. Avoid changing it every frame.</p>
+<h5>reflection_group_size</h5>
+<p>How many meters apart sounds can be and still share a reflection group.</p>
+<p><code>float reflection_group_size;</code></p>
+<h6>Remarks:</h6>
+<p>The default is 3 and values are clamped between 0 and 1000. A sound joins an existing group if it is within this distance of the group and nothing blocks the view between them, otherwise it takes a group of its own while any are free. Larger values let more sounds share reflections and save groups, at the cost of those sounds hearing slightly less accurate reverb. This takes effect at the next update.</p>
+<h5>reflection_order</h5>
+<p>The ambisonic order that reflections are simulated and decoded at.</p>
+<p><code>int reflection_order;</code></p>
+<h6>Remarks:</h6>
+<p>The default is 1 and values are clamped between 0 and 3. Higher orders resolve the direction of reflections more precisely but the cost grows with the square of (order + 1). Order 0 has no directional information at all.</p>
+<p>Changing this rebuilds the environment's simulator and audio effects the next time the simulation is idle and <code>update()</code> is called, which cuts off reverb tails, so reflections briefly drop out. Avoid changing it every frame.</p>
+<h5>reflection_rays</h5>
+<p>The number of rays traced from each reflection group per reflection simulation.</p>
+<p><code>int reflection_rays;</code></p>
+<h6>Remarks:</h6>
+<p>The default is 2048 and values are clamped between 1 and 65536. More rays give smoother, more accurate reflections at the cost of simulation time. Because Steam Audio averages the results of consecutive simulations, a modest number of rays works well.</p>
+<p>Changing this rebuilds the environment's simulator and audio effects the next time the simulation is idle and <code>update()</code> is called, which cuts off reverb tails, so reflections briefly drop out. Avoid changing it every frame.</p>
+<h5>reflection_simulation_time</h5>
+<p>How long the most recent reflection simulation took, in milliseconds.</p>
+<p><code>const float reflection_simulation_time;</code></p>
+<h6>Remarks:</h6>
+<p>Compare this to <code>simulation_interval</code>. If simulations take much longer than the interval, reflections will update less often than you asked, and lowering <code>reflection_rays</code>, <code>max_sources</code> or <code>reflection_order</code> will help.</p>
+<h5>reflection_simulations</h5>
+<p>The number of reflection simulations that have completed since the environment was created.</p>
+<p><code>const uint reflection_simulations;</code></p>
+<h6>Remarks:</h6>
+<p>This is mostly useful for waiting until the first reflections of a new environment or scene are ready if you find that some initial sounds in your environment don't sound fully reflected, for example <code>while (env.reflection_simulations &lt; 2) { env.update(); wait(10); }</code>.</p>
+<h5>reflection_type</h5>
+<p>The kind of reflection effect the environment uses.</p>
+<p><code>sound_environment_reflection_type reflection_type;</code></p>
+<h6>Remarks:</h6>
+<p>The default is <code>SOUND_ENVIRONMENT_REFLECTIONS_HYBRID</code>. See the <code>sound_environment_reflection_type</code> enum for what each type does.</p>
+<p>Parametric and hybrid reflections cannot use Steam Audio's reflection mixer, so for them <code>use_reflection_mixer</code> has no effect.</p>
+<p>Changing this rebuilds the environment's simulator and audio effects the next time the simulation is idle and <code>update()</code> is called, which cuts off reverb tails, so reflections briefly drop out. Avoid changing it every frame.</p>
+<h5>reflections_highpass</h5>
+<p>The cutoff in hertz of a high pass filter applied to the environment's reflections.</p>
+<p><code>float reflections_highpass;</code></p>
+<h6>Remarks:</h6>
+<p>The default is 160 and values are clamped between 0 and 45 percent of the engine's sample rate. Simulated reflections tend to sound boomy in the low end, and filtering it out makes them cleaner. 0 disables the filter.</p>
+<h5>reflections_level</h5>
+<p>The volume multiplier of all reflections in the environment.</p>
+<p><code>float reflections_level;</code></p>
+<h6>Remarks:</h6>
+<p>The default is 0.5 and the minimum is 0. Simulated reflections are quite loud when taken at face value, so the default is toned down. This is multiplied by each source's own <code>reflections_level</code>, and 0 effectively turns reflections off.</p>
+<h5>reflections_width</h5>
+<p>How wide the stereo image of reflections is.</p>
+<p><code>float reflections_width;</code></p>
+<h6>Remarks:</h6>
+<p>The default is 4 and values are clamped between 0 and 8. Binaurally decoded reverb is highly correlated between the ears and sounds narrow, so the difference between the channels is multiplied by this value. 1 leaves the decoded reflections untouched and 0 makes them mono. This only has an effect on stereo output.</p>
+<h5>reverb3d</h5>
+<p>The reverb3d object that routes sounds through this environment.</p>
+<p><code>const reverb3d@ reverb3d;</code></p>
+<h6>Remarks:</h6>
+<p>Every sound and mixer attached to the environment is attached to this reverb3d, and its output mixer is the one returned by <code>output_mixer</code>. You rarely need to touch it directly, <code>attach()</code> and <code>detach()</code> are the intended way to move sounds in and out of the environment if <code>sound_environment::new_sound</code> is not enough.</p>
+<h5>simulating_reflections</h5>
+<p>Whether a reflection simulation is running on the environment's worker thread right now.</p>
+<p><code>const bool simulating_reflections;</code></p>
+<h5>simulation_interval</h5>
+<p>The minimum time in seconds between the starts of two reflection simulations.</p>
+<p><code>float simulation_interval;</code></p>
+<h6>Remarks:</h6>
+<p>The default is 0.1 and the minimum is 0. A reflection simulation only starts when the previous one has finished, so the real interval is the greater of this value and <code>reflection_simulation_time</code>. Lower values make reflections follow movement more closely but use more processor time.</p>
+<h5>simulation_threads</h5>
+<p>The number of threads Steam Audio uses to trace reflection rays.</p>
+<p><code>int simulation_threads;</code></p>
+<h6>Remarks:</h6>
+<p>The default is half of the machine's processor threads, and values are clamped between 1 and 64. These threads compete with the audio thread, so more is not always better.</p>
+<p>Changing this rebuilds the environment's simulator and audio effects the next time the simulation is idle and <code>update()</code> is called, which cuts off reverb tails, so reflections briefly drop out. Avoid changing it every frame.</p>
+<h5>source_count</h5>
+<p>The number of sounds and mixers currently attached to the environment.</p>
+<p><code>const uint source_count;</code></p>
+<h5>use_baked_reverb</h5>
+<p>Whether the listener's reverb is looked up from baked data when the listener is within one of the environment's probes.</p>
+<p><code>bool use_baked_reverb;</code></p>
+<h6>Remarks:</h6>
+<p>The default is true. This only does anything once reverb has been baked, see <code>bake()</code>. Looking the reverb up is much cheaper than simulating it and allows for higher quality than can be afforded in real time, but it is only used for the listener's own reverb, groups elsewhere are still simulated.</p>
+<h5>use_listener_reverb</h5>
+<p>Whether sounds that have no reflection group of their own hear reflections simulated at the listener's position.</p>
+<p><code>bool use_listener_reverb;</code></p>
+<h6>Remarks:</h6>
+<p>The default is true. This is what lets a brand new sound, such as a footstep, reverberate immediately before its own group has been simulated, and also what sounds hear when every group is taken. The reverb is attenuated by the sound's distance from the listener. When false, such sounds have no reflections.</p>
+<h5>use_reflection_mixer</h5>
+<p>Whether convolved reflections of all groups are combined by Steam Audio's reflection mixer before being decoded.</p>
+<p><code>bool use_reflection_mixer;</code></p>
+<h6>Remarks:</h6>
+<p>The default is true. The mixer decodes the sound field once for the whole environment rather than once per group, which is cheaper, and it is only used when <code>reflection_type</code> is <code>SOUND_ENVIRONMENT_REFLECTIONS_CONVOLUTION</code>. Parametric and hybrid reflections are summed without it whatever this is set to.</p>
+<h3>sound_environment_source</h3>
+<p>A sound_environment_source holds the settings and simulation results that a sound_environment keeps for one attached sound or mixer. It is created by the environment when a sound or mixer is attached, and cannot be created directly. Retrieve one with <code>sound_environment::get_source()</code>.</p>
+<p>The settings (the properties beginning with <code>apply_</code> and the occlusion and transmission settings) can be changed at any time and are used by the next simulation. The remaining read only properties show the results of the most recent simulation run, which is useful for debugging or for driving gameplay, for example making an enemy notice a sound that isn't blocked by walls.</p>
+<p>A source stays valid for as long as you hold a handle to it, but once its sound or mixer is detached or destroyed it no longer updates.</p>
+<h4>Properties</h4>
+<h5>apply_occlusion</h5>
+<p>Whether the simulated occlusion is applied to this sound, so that it is muffled and quieter when something is between it and the listener.</p>
+<p><code>bool apply_occlusion;</code></p>
+<h6>Remarks:</h6>
+<p>The default is true. When false, the sound is also not affected by transmission or pathing.</p>
+<h5>apply_pathing</h5>
+<p>Whether this sound is heard around obstacles through baked paths.</p>
+<p><code>bool apply_pathing;</code></p>
+<h6>Remarks:</h6>
+<p>The default is true, but nothing happens unless the environment's <code>pathing</code> property is enabled and paths have been baked. This has no effect if <code>apply_occlusion</code> is false.</p>
+<h5>apply_reflections</h5>
+<p>Whether this sound contributes to and hears the environment's reflections.</p>
+<p><code>bool apply_reflections;</code></p>
+<h6>Remarks:</h6>
+<p>The default is true. When false, the sound is heard without reverb.</p>
+<h5>apply_transmission</h5>
+<p>Whether sound that passes through obstacles is heard.</p>
+<p><code>bool apply_transmission;</code></p>
+<h6>Remarks:</h6>
+<p>The default is true. When an obstacle occludes the sound, transmission decides how much gets through the material of the obstacle, separately in the low, mid and high frequency bands. When false, an occluded sound is fully silent unless it is heard through pathing. This has no effect if <code>apply_occlusion</code> is false.</p>
+<h5>occlusion</h5>
+<p>How much of the direct sound reaches the listener unobstructed, from 0 (completely occluded) to 1 (in plain view).</p>
+<p><code>const float occlusion;</code></p>
+<h6>Remarks:</h6>
+<p>With volumetric occlusion this can be anywhere in between when the sound is partially visible.</p>
+<h5>occlusion_radius</h5>
+<p>The radius in meters of the sphere that this sound is treated as coming from when its occlusion type is volumetric.</p>
+<p><code>float occlusion_radius;</code></p>
+<h6>Remarks:</h6>
+<p>The default is 1 and the minimum is 0. A larger radius means the sound is partially heard as it moves past the edge of an obstacle over a larger distance. This is ignored for raycast occlusion.</p>
+<h5>occlusion_samples</h5>
+<p>The number of points on the sound's sphere that are tested when its occlusion type is volumetric.</p>
+<p><code>int occlusion_samples;</code></p>
+<h6>Remarks:</h6>
+<p>The default is 16 and values are clamped between 1 and 16, the most that the environment's simulator supports. More samples give smoother changes in occlusion but cost more simulation time. This is ignored for raycast occlusion.</p>
+<h5>occlusion_type</h5>
+<p>How occlusion of this sound is determined.</p>
+<p><code>sound_environment_occlusion_type occlusion_type;</code></p>
+<h6>Remarks:</h6>
+<p>The default is <code>SOUND_ENVIRONMENT_OCCLUSION_RAYCAST</code>. See the <code>sound_environment_occlusion_type</code> enum for the difference.</p>
+<h5>reflection_group</h5>
+<p>The index of the reflection group this sound is currently assigned to, or -1 if it has none.</p>
+<p><code>const int reflection_group;</code></p>
+<h6>Remarks:</h6>
+<p>A sound without a group of its own is heard with the listener's reverb attenuated if the environment's <code>use_listener_reverb</code> is enabled. Groups are numbered from 0 up to the environment's <code>max_sources</code> and sounds near each other are likely to be in the same group. You will probably rarely have to touch this property on your own unless you are trying to debug performance bottlenecks.</p>
+<h5>reflections_level</h5>
+<p>The volume multiplier of this sound's reflections.</p>
+<p><code>float reflections_level;</code></p>
+<h6>Remarks:</h6>
+<p>The default is 1 and the minimum is 0. This is multiplied by the environment's <code>reflections_level</code>, so a value of 2 makes this sound's reflections twice as loud as those of a sound with the default.</p>
+<h5>reflections_simulated</h5>
+<p>Whether the reflections of the group this sound belongs to have been simulated at the group's current position.</p>
+<p><code>const bool reflections_simulated;</code></p>
+<h6>Remarks:</h6>
+<p>While this is false, the sound is heard with the listener's reverb attenuated to the sources distance or the reflections of the group it last belonged to.</p>
+<h5>reverb_time_high</h5>
+<p>The time in seconds the high frequencies of the reverb heard by this sound take to decay by 60 decibels.</p>
+<p><code>const float reverb_time_high;</code></p>
+<h6>Remarks:</h6>
+<p>See <code>reverb_time_low</code>.</p>
+<h5>reverb_time_low</h5>
+<p>The time in seconds the low frequencies of the reverb heard by this sound take to decay by 60 decibels.</p>
+<p><code>const float reverb_time_low;</code></p>
+<h6>Remarks:</h6>
+<p>This is estimated from the reflections of the sound's group, and is 0 until they have been simulated. A small furnished room has a short reverb time, while a large hard room has a long one.</p>
+<h5>reverb_time_mid</h5>
+<p>The time in seconds the middle frequencies of the reverb heard by this sound take to decay by 60 decibels.</p>
+<p><code>const float reverb_time_mid;</code></p>
+<h6>Remarks:</h6>
+<p>See <code>reverb_time_low</code>.</p>
+<h5>simulated</h5>
+<p>Whether the direct simulation of this sound has completed at least once.</p>
+<p><code>const bool simulated;</code></p>
+<h6>Remarks:</h6>
+<p>Until then the occlusion and transmission values below hold their defaults. Before it has been simulated, the sound is treated as fully occluded, so that a brand new sound doesn't briefly play at full volume through a wall.</p>
+<h5>transmission_high</h5>
+<p>How much of the high frequencies (above about 8000 hertz) of the sound passes through the obstacles between it and the listener, from 0 to 1.</p>
+<p><code>const float transmission_high;</code></p>
+<h6>Remarks:</h6>
+<p>See <code>transmission_low</code>.</p>
+<h5>transmission_low</h5>
+<p>How much of the low frequencies (below about 800 hertz) of the sound passes through the obstacles between it and the listener, from 0 to 1.</p>
+<p><code>const float transmission_low;</code></p>
+<h6>Remarks:</h6>
+<p>The transmission values describe what remains of an occluded sound, and are 1 when nothing is in the way. A brick wall, for example, lets through only about 1.5 percent of the sound at every frequency, while thin materials let through more of the low end than the high end.</p>
+<h5>transmission_mid</h5>
+<p>How much of the middle frequencies (about 800 to 8000 hertz) of the sound passes through the obstacles between it and the listener, from 0 to 1.</p>
+<p><code>const float transmission_mid;</code></p>
+<h6>Remarks:</h6>
+<p>See <code>transmission_low</code>.</p>
+<h5>transmission_rays</h5>
+<p>The number of rays traced from the listener to this sound to find the materials that sound passes through.</p>
+<p><code>int transmission_rays;</code></p>
+<h6>Remarks:</h6>
+<p>The default is 3 and values are clamped between 1 and 64. More rays give a better result when the sound is behind several obstacles of different materials.</p>
+<h2>enums</h2>
+<h3>sound_environment_occlusion_type</h3>
+<p>This is a list of the ways a sound_environment_source can determine how occluded it is, set with <code>sound_environment_source::occlusion_type</code>.</p>
+<ul>
+<li>SOUND_ENVIRONMENT_OCCLUSION_RAYCAST: a single ray is traced between the sound and the listener, so a sound is either occluded or not. This is the cheapest type, and ignores <code>occlusion_radius</code> and <code>occlusion_samples</code>.</li>
+<li>SOUND_ENVIRONMENT_OCCLUSION_VOLUMETRIC: the sound is treated as a sphere with the source's <code>occlusion_radius</code>, and the fraction of <code>occlusion_samples</code> points on it that the listener can see gives the occlusion. Sounds fade in and out gradually as they pass the edge of an obstacle, which is smoother and more realistic.</li>
+</ul>
+<h3>sound_environment_reflection_type</h3>
+<p>This is a list of the kinds of reflection effects a sound_environment can use, set with <code>sound_environment::reflection_type</code>.</p>
+<ul>
+<li>SOUND_ENVIRONMENT_REFLECTIONS_CONVOLUTION: the most accurate type, which convolves each reflection group's sound with the full simulated impulse response of the room, including the direction each reflection comes from. This is the most expensive on the audio thread, and the only type that can use the environment's reflection mixer.</li>
+<li>SOUND_ENVIRONMENT_REFLECTIONS_PARAMETRIC: the cheapest type, which instead of convolving the room's response applies a simple reverb whose decay times in each frequency band come from the simulation. It captures the character of a room but not the individual echoes or their directions, and tends to sound rather mono - best used in limited resource sanarios if wanted.</li>
+<li>SOUND_ENVIRONMENT_REFLECTIONS_HYBRID: convolves the early part of the response, which has the most perceptible detail, and replaces the long tail with a parametric reverb. This is the default, and approaches the quality of convolution at a much lower cost for long reverbs. See <code>sound_environment::hybrid_transition_time</code> and <code>sound_environment::hybrid_overlap</code>.</li>
+</ul>
+<h2>global properties</h2>
+<h3>audio_attenuator_phonon</h3>
+<p>A value for the audio_attenuator enum's place that selects Steam Audio's attenuator, which makes sounds quieter with distance and dulls them with air absorption.</p>
+<p><code>const int audio_attenuator_phonon;</code></p>
+<h4>Remarks:</h4>
+<p>Though it's internally registered as a standard integer, this is in all practicality an extension of the <code>audio_attenuator</code> enum. It can be used anywhere an audio_attenuator is accepted, such as <code>set_sound_default_3d_attenuator()</code> and <code>sound::set_3d_attenuator()</code>.</p>
+<p>The volume follows NVGT's usual distance curve, so a sound's min_distance, max_distance and rolloff behave as they do with <code>audio_attenuator_basic</code>. On top of this, Steam Audio's air absorption muffles high frequencies with distance, taking one unit of distance to be about 0.3 meters by default. NVGT's built in <code>audio_attenuator_hrtf</code> does something very similar.</p>
+<h3>audio_panner_phonon_hrtf</h3>
+<p>A value for the audio_panner enum's place that selects Steam Audio's HRTF panner, which makes sounds seem to come from a direction around the listener and works best with headphones.</p>
+<p>const int audio_panner_phonon_hrtf;</p>
+<h4>Remarks:</h4>
+<p>This is an integer rather than a member of the <code>audio_panner</code> enum because plugins cannot add values to builtin enums. It can be used anywhere an audio_panner is accepted, such as <code>set_sound_default_3d_panner()</code> and <code>sound::set_3d_panner()</code>.</p>
+<p>Within 5 units of the listener, sounds are increasingly unpositioned, so that sounds situated at the same position as the listener are not snapped to one direction. NVGT also has its own built in HRTF, <code>audio_panner_hrtf</code>, which is derived from the Synthizer library and is used by <code>set_sound_global_hrtf()</code>. The two sound slightly different, so this one exists for choosing Steam Audio's if you prefer it.</p>
+<h4>Example:</h4>
+<pre><code class="language-NVGT">#pragma plugin nvgt_phonon
+void main() {
+	set_sound_default_3d_panner(audio_panner_phonon_hrtf);
+	set_sound_default_3d_attenuator(audio_attenuator_phonon);
+	sound s;
+	s.load(&quot;music.ogg&quot;);
+	s.set_position_3d(5, 0, 0);
+	s.play_looped();
+	alert(&quot;HRTF&quot;, &quot;A sound should be playing to your right.&quot;);
+}
+</code></pre>
+
+</body>
+</html>

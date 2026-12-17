@@ -1,0 +1,2 @@
+audio_panner_hrtf = 1;
+audio_panner_basic = 0;

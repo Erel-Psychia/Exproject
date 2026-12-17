@@ -1,0 +1,665 @@
+//Sound management system
+
+#include "Sound.nvgt"
+#include "Stereo.nvgt"
+
+//Filter list
+enum sound_filters
+{
+filters_band_pass,
+filters_high_pass,
+filters_high_shelf,
+filters_low_pass,
+filters_low_shelf,
+filters_notch_q,
+filters_peak_q
+}
+
+//Classes
+class aud
+{
+//Audio class
+
+//Sound filter handle
+private audio_node@ filter;
+//Sound reverb handle
+private audio_node@ reverb;
+//Is position calculated
+private bool calculate;
+//Is looping
+private bool loop;
+//Sound pan
+private float balance;
+//Sound pitch
+float p;
+//Pan step
+float pan_step;
+//Seek amount
+private float seek;
+//Tone step
+private float pitch_step;
+//Sound volume
+float v;
+//Volume step
+private float volume_step;
+//Location
+float x;
+float y;
+float z;
+//Size
+float xl;
+float yl;
+float zl;
+//Sound handle
+private sound@ s;
+//Sound name
+private string name;
+
+//Automatically set default values
+aud()
+{
+reset();
+}
+
+//Sound loop
+bool act()
+{
+if(@s is null)
+return true;
+if(s.playing==false)
+{
+reset();
+return true;
+}
+set_controls(p, balance, v);
+return false;
+}
+
+//Add delay on the sound
+bool add_delay(const uint time, const float volume=0.1)
+{
+if(@s is null)
+return false;
+s.effects_chain.add_node(audio_delay_node(time, volume));
+return true;
+}
+
+//Add a delay-based reverb on the sound
+bool add_delay_reverb(const float width=1, const float late_reflections_delay=0, const float t60=1, const float diffusion=1, const float modulation_depth=0.05, const float modulation_frequency=0.5, const float mean_free_path=0.01, const float wet=0.1, const float dry=1)
+{
+if(@s is null)
+return false;
+audio_fdn_reverb_node new_reverb;
+new_reverb.wet=wet;
+new_reverb.dry=dry;
+new_reverb.input_lowpass=10000;
+new_reverb.input_highpass=50;
+new_reverb.mean_free_path=mean_free_path;
+new_reverb.t60=t60;
+new_reverb.lf_rolloff=1;
+new_reverb.hf_rolloff=2;
+new_reverb.diffusion=diffusion;
+new_reverb.width=width;
+new_reverb.late_reflections_delay=late_reflections_delay;
+s.effects_chain.add_node(new_reverb);
+@reverb=new_reverb;
+return true;
+}
+
+//Add filter on the sound
+bool add_filter(const sound_filters type, const float frequency, const float alteration=0)
+{
+if(@filter !is null||@s is null)
+return false;
+if(type==filters_band_pass)
+@filter=audio_band_pass_filter(frequency, alteration);
+if(type==filters_high_pass)
+@filter=audio_high_pass_filter(frequency, alteration);
+if(type==filters_high_shelf)
+@filter=audio_high_shelf_filter(5, alteration, frequency);
+if(type==filters_low_pass)
+@filter=audio_low_pass_filter(frequency, alteration);
+if(type==filters_low_shelf)
+@filter=audio_low_shelf_filter(5, alteration, frequency);
+if(type==filters_notch_q)
+@filter=audio_notch_filter(alteration, frequency);
+if(type==filters_peak_q)
+@filter=audio_peak_filter(5, alteration, frequency);
+if(@filter !is null)
+{
+s.effects_chain.add_node(filter);
+return true;
+}
+return false;
+}
+
+//Add reverb on the sound
+bool add_reverb(const float room_size, const float damping, const float stereo_width, const float signal_wet=0.01, const float signal_dry=1)
+{
+if(@s is null)
+return false;
+audio_freeverb_node new_reverb;
+new_reverb.room_size=room_size;
+new_reverb.damping=damping;
+new_reverb.width=stereo_width;
+new_reverb.wet=signal_wet;
+new_reverb.dry=signal_dry;
+s.effects_chain.add_node(new_reverb);
+@reverb=new_reverb;
+return true;
+}
+
+//Remove filter
+bool delete_filter()
+{
+if(@filter is null||@s is null)
+return false;
+s.effects_chain.remove_node(filter);
+return true;
+}
+
+//Remove reverb
+bool delete_reverb()
+{
+if(@reverb is null||@s is null)
+return false;
+s.effects_chain.remove_node(reverb);
+return true;
+}
+
+//Is sound empty, specifying if silent sounds should not be treated as empty
+bool empty(const bool only_quiet=false)
+{
+if(only_quiet==true)
+return @s !is null;
+return @s !is null&&s.active==true;
+}
+
+//Check if a sound is far away
+bool far(const float ax, const float ay, const float az=0, const float av=0)
+{
+float distance;
+if(av==0)
+distance=1000;
+else
+distance=100/av;
+sound s;
+s.set_position_3d(ax, ay, az);
+return s.get_distance_to_listener()>distance;
+}
+
+//Check if the sound is playing
+bool playing()
+{
+return @s !is null&&s.playing;
+}
+
+//Get reverb volume available
+float get_reverb_volume()
+{
+//If there is no reverb or sound, return nothing
+if(@reverb is null&&@s is null)
+return 0;
+//First reverb attempt
+audio_fdn_reverb_node@ first_chosen=cast<audio_fdn_reverb_node>(reverb);
+if(@first_chosen !is null)
+return first_chosen.wet;
+//Second reverb attempt
+audio_freeverb_node@ second_chosen=cast<audio_freeverb_node>(reverb);
+if(@second_chosen !is null)
+return second_chosen.wet;
+//Nothing obtained
+return 0;
+}
+
+//Update sound information, with an option to allow information calculations or play immediately
+void sinfo(const string new_name, const float new_pitch=100, const float new_seek=0, const float new_balance=0, const float new_volume=0, const bool new_loop=false, const bool new_calculate=false)
+{
+name=new_name;
+p=new_pitch;
+seek=new_seek;
+balance=new_balance;
+v=new_volume;
+loop=new_loop;
+calculate=new_calculate;
+}
+
+//Load mono sound
+void slc(const string new_name, const float new_pitch=100, const float new_volume=0, const bool new_loop=false)
+{
+slce(new_name, new_pitch, 0, 0, new_volume, new_loop);
+}
+
+//Load mono sound with extra options
+void slce(const string new_name, const float new_pitch=100, const float new_seek=0, const float new_balance=0, const float new_volume=0, const bool new_loop=false)
+{
+@s=play_custom(new_name, new_pitch, new_seek, new_balance, new_volume, new_loop);
+if(empty()==false)
+return;
+sinfo(new_name, new_pitch, new_seek, new_balance, new_volume, new_loop);
+}
+
+//Load sound from memory in mono
+void slm(string new_name, const float new_pitch=100, const float new_volume=0, const bool new_loop=false)
+{
+slme(new_name, new_pitch, 0, 0, new_volume, new_loop);
+}
+
+//Load sound from memory in mono, extended version
+void slme(const string new_name, const float new_pitch=100, const float new_seek=0, const float new_balance=0, const float new_volume=0, const bool new_loop=false)
+{
+@s=load_memory(new_name);
+if(empty()==false)
+return;
+sinfo("Memory sound", new_pitch, new_seek, new_balance, new_volume, new_loop);
+}
+
+//Load stereo sound
+void sls(const string new_name, const float new_pitch=100, const float new_x=0, const float new_y=0, const float new_z=0, const float new_volume=0, const bool new_loop=false)
+{
+slse(new_name, new_pitch, 0, new_x, new_y, new_z, new_volume, pan, vol, dec, new_loop);
+}
+
+//Load stereo sound with more options
+void slse(const string new_name, const float new_pitch=100, const float new_seek=0, const float new_x=0, const float new_y=0, const float new_z=0, const float new_volume=0, const float new_pan_step=pan, const float new_volume_step=vol, const float new_pitch_step=dec, const bool new_loop=false)
+{
+slze(new_name, new_pitch, new_seek, new_x, 0, new_y, 0, new_z, 0, new_volume, new_pan_step, new_volume_step, new_pitch_step, new_loop);
+}
+
+//Load large sound
+void slz(const string new_name, const float new_pitch=100, const float new_x=0, const float new_xl=0, const float new_y=0, const float new_yl=0, const float new_z=0, const float new_zl=0, const float new_volume=0, const bool new_loop=false)
+{
+slze(new_name, new_pitch, 0, new_x, new_xl, new_y, new_yl, new_z, new_zl, new_volume, pan, vol, dec, new_loop);
+}
+
+//Load large sound with extra options
+void slze(const string new_name, const float new_pitch=100, const float new_seek=0, const float new_x=0, const float new_xl=0, const float new_y=0, const float new_yl=0, const float new_z=0, const float new_zl=0, const float new_volume=0, const float new_pan_step=pan, const float new_volume_step=vol, const float new_pitch_step=dec, const bool new_loop=false)
+{
+if(far(new_x, new_y, new_z, new_volume_step))
+return;
+@s=load(new_name);
+if(empty()==false)
+return;
+sinfo(new_name, new_pitch, new_seek, 0, new_volume, new_loop, true);
+set_steps(new_pan_step, new_volume_step, new_pitch_step, true);
+set_full(new_x, new_xl, new_y, new_yl, new_z, new_zl, new_volume);
+play();
+}
+
+//Fade out sound
+void fade(const float start_volume, const float end_volume, const float time)
+{
+if(@s !is null)
+s.set_fade_in_milliseconds(start_volume, end_volume, time);
+}
+
+//Pause sound
+void pause()
+{
+if(@s is null)
+return;
+s.pause();
+if(@reverb !is null)
+s.effects_chain.remove_node(reverb);
+}
+
+//Play sound
+void play()
+{
+if(@s is null)
+return;
+quick_cal();
+play_sound(s, s.pitch, seek, v, loop);
+if(@reverb !is null)
+s.effects_chain.add_node(reverb);
+}
+
+//Calculate sound position quickly
+void quick_cal()
+{
+//If there is no sound, do nothing
+if(@s is null)
+return;
+//Only calculate if the sound is not stationary
+if(calculate==true)
+{
+//Adjustable position
+float ax=x;
+float ay=y;
+float az=z;
+//Listener position
+vector i=sound_get_listener_position();
+//The calculation is influenced by both position and size
+if(xl>0)
+{
+if(i.x>=x&&i.x<=x+xl)
+ax=i.x;
+else if(i.x>x+xl)
+ax+=xl;
+}
+if(yl>0)
+{
+if(i.y>=y&&i.y<=y+yl)
+ay=i.y;
+else if(i.y>y+yl)
+ay+=yl;
+}
+if(zl>0)
+{
+if(i.z>=z&&i.z<=z+zl)
+az=i.z;
+else if(i.z>z+zl)
+az+=zl;
+}
+cal(s, p, ax, ay, az, v, pitch_step);
+}
+//Otherwise, adjust the pitch and volume as normal
+else
+{
+set_pitch(p);
+set_balance(balance);
+set_volume(v);
+}
+}
+
+//Reset audio to default values
+void reset()
+{
+@s=unload(s);
+set_full(0, 0, 0, 0, 0, 0);
+set_steps(pan, vol, dec);
+sinfo("");
+}
+
+//Set position and volume
+void set(const float new_x, const float new_y, const float new_z=0, const float new_v=0)
+{
+set_full(new_x, xl, new_y, yl, new_z, zl, new_v);
+}
+
+//Set pan
+void set_balance(const float new_balance)
+{
+if(calculate==true||@s is null)
+return;
+balance=new_balance;
+if(balance<-100)
+balance=-100;
+else if(balance>100)
+balance=100;
+s.pan=balance;
+}
+
+//Set sound controls
+void set_controls(const float new_pitch, const float new_balance, const float new_volume)
+{
+set_pitch(new_pitch);
+set_balance(new_balance);
+set_volume(new_volume);
+}
+
+//Set position, size and volume
+void set_full(const float new_x, const float new_xl, const float new_y, const float new_yl, const float new_z=0, const float new_zl=0, const float new_volume=0)
+{
+x=new_x;
+xl=new_xl;
+y=new_y;
+yl=new_yl;
+z=new_z;
+zl=new_zl;
+set_volume(new_volume);
+quick_cal();
+}
+
+//Set sound pitch
+void set_pitch(const float new_pitch)
+{
+if(@s is null)
+return;
+p=new_pitch;
+if(p<5)
+p=5;
+else if(p>500)
+p=500;
+s.pitch=p;
+}
+
+//Set reverb volume
+void set_reverb_volume(const float new_volume)
+{
+if(@reverb is null||@s is null)
+return;
+//First reverb attempt
+audio_fdn_reverb_node@ first_chosen=cast<audio_fdn_reverb_node>(reverb);
+if(@first_chosen !is null)
+{
+first_chosen.wet=new_volume;
+if(first_chosen.wet<0)
+first_chosen.wet=0;
+else if(first_chosen.wet>5)
+first_chosen.wet=5;
+}
+//Second reverb attempt
+audio_freeverb_node@ second_chosen=cast<audio_freeverb_node>(reverb);
+if(@second_chosen !is null)
+{
+second_chosen.wet=new_volume;
+if(second_chosen.wet<0)
+second_chosen.wet=0;
+else if(second_chosen.wet>5)
+second_chosen.wet=5;
+}
+}
+
+//Set steps
+void set_steps(const float new_pan_step=pan, const float new_volume_step=vol, const float new_pitch_step=dec, const bool no_movement=false)
+{
+pan_step=new_pan_step;
+pitch_step=new_pitch_step;
+volume_step=new_volume_step;
+if(@s !is null)
+{
+s.directional_attenuation_factor=new_pan_step;
+s.rolloff=new_volume_step;
+if(new_volume_step!=0)
+s.max_distance=(100/new_volume_step);
+else
+s.max_distance=100;
+if(no_movement==false)
+quick_cal();
+}
+}
+
+//Set volume
+void set_volume(const float new_volume)
+{
+v=new_volume;
+if(v<-100)
+v=-100;
+else if(v>0)
+v=0;
+if(@s !is null)
+s.volume=v;
+}
+
+//End
+}
+
+//Reset an audio
+aud@ unload(aud@ a)
+{
+if(@a !is null)
+a.reset();
+return null;
+}
+
+class sampler
+{
+//Sampler class
+//Audio handle array
+private aud@[] auds;
+//Number of playing sounds
+private uint l;
+//Total number of sounds
+private uint total=200;
+
+//Sampler constructor
+sampler()
+{
+auds.reserve(total);
+mixer m;
+m.effects_chain.add_node(audio_high_pass_filter(30, 3));
+@sound_default_mixer=m;
+}
+
+//Handle sound loading
+aud@ add_sound(aud@ a)
+{
+//If the sound is blank, return nothing
+if(@a is null)
+return null;
+//If the length has reached a limit, reset the sound and return it as blank
+if(l>=total)
+return unload(a);
+//Run a loop
+for(uint c=0; c<l; c++)
+{
+//If the current spot is not blank, continue
+if(@auds[c] !is null)
+continue;
+//Otherwise, assign the sound to the current spot and return it
+@auds[c]=a;
+return a;
+}
+//If there is no empty spot, insert the sound into the audio handle and return it
+auds.insert_last(a);
+l++;
+return a;
+}
+
+//Load mono sound
+aud@ slc(const string name, const float pitch=100, const float volume=0, const bool loop=false)
+{
+return slce(name, pitch, 0, 0, volume, loop);
+}
+
+//Load mono sound with more options
+aud@ slce(const string name, const float pitch=100, const float seek=0, const float pan=0, const float volume=0, const bool loop=false)
+{
+aud a;
+a.slce(name, pitch, seek, pan, volume, loop);
+return add_sound(a);
+}
+
+//Load sound from memory and add to array, the audio may be returned
+aud@ slm(string name, const float pitch=100, const float volume=0, const bool loop=false)
+{
+return slme(name, pitch, 0, 0, volume, loop);
+}
+
+//Load sound from memory, extended version, the audio may be returned
+aud@ slme(string name, const float pitch=100, const float seek=0, const float pan=0, const float volume=0, const bool loop=false)
+{
+aud a;
+a.slme(name, pitch, seek, pan, volume, loop);
+return add_sound(a);
+}
+
+//Load stereo sound and add to array, the audio may be returned
+aud@ sls(const string name, const float pitch=100, const float x=0, const float y=0, const float z=0, const float volume=0, const bool loop=false)
+{
+return slse(name, pitch, 0, x, y, z, volume, pan, vol, dec, loop);
+}
+
+//Load stereo sound with more options and add to array, the audio may be returned
+aud@ slse(const string name, const float pitch=100, const float seek=0, const float x=0, const float y=0, const float z=0, const float volume=0, const float pans=pan, const float volumes=vol, const float tones=dec, const bool loop=false)
+{
+aud a;
+a.slse(name, pitch, seek, x, y, z, volume, pans, volumes, tones, loop);
+return add_sound(a);
+}
+
+//Load large audio and add to array, the audio may be returned
+aud@ slz(const string name, const float pitch=100, const float x=0, const float xl=0, const float y=0, const float yl=0, const float z=0, const float zl=0, const float volume=0, const bool loop=false)
+{
+return slze(name, pitch, 0, x, xl, y, yl, z, zl, volume, pan, vol, dec, loop);
+}
+
+//Load large sound with more options and add to array, the audio may be returned
+aud@ slze(const string name, const float pitch=100, const float seek=0, const float x=0, const float xl=0, const float y=0, const float yl=0, const float z=0, const float zl=0, const float volume=0, const float pans=pan, const float volumes=vol, const float tones=dec, bool loop=false)
+{
+aud a;
+a.slze(name, pitch, seek, x, xl, y, yl, z, zl, volume, pans, volumes, tones, loop);
+return add_sound(a);
+}
+
+//Count playing sounds
+uint16 count_sounds()
+{
+uint result=0;
+for(uint c=0; c<l; c++)
+{
+if(@auds[c] !is null&&auds[c].playing())
+result++;
+}
+return result;
+}
+
+//Sound loop
+void act()
+{
+for(uint c=0; c<l; c++)
+{
+if(@auds[c] is null)
+continue;
+if(auds[c].act())
+{
+@auds[c]=null;
+auds.remove_at(c);
+l--;
+}
+}
+}
+
+//Pause all sound
+void pause()
+{
+for(uint c=0; c<l; c++)
+{
+if(@auds[c] !is null)
+auds[c].pause();
+}
+}
+
+//Reset all sounds
+void reset()
+{
+for(uint c=0; c<l; c++)
+@auds[c]=unload(auds[c]);
+auds.resize(0);
+l=0;
+}
+
+//Resume all sounds
+void resume()
+{
+for(uint c=0; c<l; c++)
+{
+if(@auds[c] !is null)
+auds[c].play();
+}
+}
+
+//End
+}
+
+//Global object: Sampler
+sampler sa;
+
+//Calculate listener position
+void cals(const float x, const float y, const float z)
+{
+sound_set_listener_position(x, y, z);
+}
+
+//End

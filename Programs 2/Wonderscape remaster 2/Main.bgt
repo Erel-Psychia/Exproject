@@ -1,0 +1,799 @@
+#include "Characters.bgt"
+#include "Library\Game.bgt"
+#include "Library\Input.bgt"
+#include "Places.bgt"
+#include "Story.bgt"
+#include "W.dat"
+
+//Global variables: Existence target cursor
+uint8 ec=0;
+//Main function
+void main()
+{
+show_game_window("Wonderscape");
+sg();
+lsd("Log", 50);
+rm(1);
+}
+//Set up game
+void sg()
+{
+@clk=info("Clk", 50);
+@dlg=info("Dlg", 50);
+@etr=info("Etr", 50);
+@msg=info("Msg", 50);
+@sce=info("Sce", 50);
+@scb=info("Scl", 50);
+@scf=info("Scl", 50);
+@wrp=info("Wrp", 25);
+lst();
+}
+//Display menu
+void rm(uint8 k, uint8 d=0)
+{
+if(k==0)
+return;
+smn s;
+uint8 o;
+if(k==1)
+{
+st.play("Gst1");
+if(file_exists("Data\\Save.mem"))
+s.add("Load saved game");
+s.add("New game");
+s.add("Speaker test");
+s.add("Change settings");
+s.add("Exit game");
+o=s.run("Main menu", d);
+if(file_exists("Data\\Save.mem"))
+{
+if(o==1||o==2)
+{
+if(o==1)
+lsv();
+if(o==2)
+sto.oi();
+pg();
+return;
+}
+if(o==3)
+{
+st.fo();
+st.res();
+pw("Tst", 50);
+rm(1, 3);
+return;
+}
+if(o==4)
+{
+stm();
+sst();
+rm(1, 4);
+return;
+}
+st.fo();
+sst("z//z=11=");
+garbage_collect();
+exit();
+return;
+}
+if(o==1)
+{
+sto.oi();
+pg();
+return;
+}
+if(o==2)
+{
+st.fo();
+st.res();
+pw("Tst", 50);
+rm(1, 2);
+return;
+}
+if(o==3)
+{
+stm();
+sst("z//z=11=");
+rm(1, 3);
+return;
+}
+st.fo();
+sst("z//z=11=");
+garbage_collect();
+exit();
+}
+if(k==2)
+{
+s.add("Resume game");
+s.add("Return to main menu");
+o=s.run("Pause menu");
+if(o==2)
+{
+res();
+sto.oi(true);
+rm(1);
+}
+}
+}
+//Play the game
+void pg()
+{
+ec=0;
+st.fo();
+if(sto.done.length()>0)
+read(sto.done[sto.done.length()-1], true);
+else
+read(1);
+csa(sto.lp);
+nc(-1, sto.x, sto.y, sto.z, true, sto.r);
+while(true)
+{
+if(key_pressed(KEY_F10))
+{
+gpause();
+rm(2);
+gresume();
+}
+lc();
+ac();
+mc();
+ic();
+gl();
+}
+}
+//Action commands
+void ac()
+{
+if(@mp is null)
+return;
+if(key_pressed(KEY_F2)&&(@mp.lw !is null||@mp.rw !is null||@mp.lws !is null||mp.rws !is null))
+{
+if(mp.sfp(3))
+return;
+timer t;
+while(t.elapsed<500)
+{
+if(key_pressed(KEY_Q))
+{
+mp.tlw();
+return;
+}
+if(key_pressed(KEY_SPACE)&&mp.ih(false)==false&&mp.ih(true)==false)
+{
+mp.tlw();
+mp.trw();
+return;
+}
+if(key_pressed(KEY_RBRACKET))
+{
+mp.trw();
+return;
+}
+gl();
+}
+}
+if(key_pressed(KEY_F3))
+{
+string i=char.length()+", "+exis.length()+", "+move.length()+", "+sa.cps();
+if(@mp.lws !is null)
+i+=", "+mp.lws.f+" "+mp.lws.m;
+if(@mp.rws !is null)
+i+=", "+mp.rws.f+" "+mp.rws.m;
+spe(i, 1);
+}
+if(key_pressed(KEY_F4)&&mp.tech.length()>0)
+{
+if(mp.pa>0)
+mp.mpa(0);
+else
+mp.tcp();
+}
+if(key_down(KEY_J))
+{
+if(sf())
+mp.jp(1);
+else if(ct())
+mp.jp(-1);
+else
+mp.jp(0);
+}
+if(key_down(KEY_SPACE))
+{
+if(at())
+mp.cas(-1);
+else
+mp.cas(1);
+}
+if(mp.lw !is null&&mp.lw.pt()&&mp.wla==true)
+{
+if(key_pressed(KEY_1))
+mp.uw(false, 2);
+else if(key_pressed(KEY_Q))
+{
+if(at())
+mp.lw.rel();
+else
+mp.uw(false, 1);
+}
+else if(key_pressed(KEY_A))
+mp.uw(false, 0);
+if(mp.lw.cs())
+{
+if(key_down(KEY_1))
+mp.uw(false, 2);
+else if(key_down(KEY_Q))
+mp.uw(false, 1);
+else if(key_down(KEY_A))
+mp.uw(false, 0);
+}
+}
+if(@mp.rw !is null&&mp.rw.pt()&&mp.wra==true)
+{
+if(key_pressed(KEY_EQUALS))
+mp.uw(true, 2);
+else if(key_pressed(KEY_RBRACKET))
+{
+if(at())
+mp.rw.rel();
+else
+mp.uw(true, 1);
+}
+else if(key_pressed(KEY_APOSTROPHE))
+mp.uw(true, 0);
+if(mp.rw.cs())
+{
+if(key_down(KEY_EQUALS))
+mp.uw(true, 2);
+else if(key_down(KEY_RBRACKET))
+mp.uw(true, 1);
+else if(key_down(KEY_APOSTROPHE))
+mp.uw(true, 0);
+}
+}
+if(@mp.lws !is null&&mp.lws.pt())
+{
+if(key_pressed(KEY_1))
+mp.uw(false, 2, tag(), true);
+else if(key_pressed(KEY_Q))
+{
+if(at())
+mp.lws.rel();
+else
+mp.uw(false, 1, tag(), true);
+}
+else if(key_pressed(KEY_A))
+mp.uw(false, 0, tag(), true);
+}
+if(@mp.rws !is null&&mp.rws.pt())
+{
+if(key_pressed(KEY_EQUALS))
+mp.uw(true, 2, tag(), true);
+else if(key_pressed(KEY_RBRACKET))
+{
+if(at())
+mp.rws.rel();
+else
+mp.uw(true, 1, tag(), true);
+}
+else if(key_pressed(KEY_APOSTROPHE))
+mp.uw(true, 0, tag(), true);
+}
+else
+{
+if(key_pressed(KEY_1))
+{
+if(at())
+mp.bks();
+mp.sk(false, 2);
+}
+if(key_pressed(KEY_6))
+{
+if(sf())
+mp.sg(false, 2);
+else if(ct())
+mp.sg(false, 0);
+else
+mp.sg(false, 1);
+}
+if(key_pressed(KEY_7))
+{
+if(sf())
+mp.sg(true, 2);
+else if(ct())
+mp.sg(true, 0);
+else
+mp.sg(true, 1);
+}
+if(key_pressed(KEY_EQUALS))
+{
+if(at())
+mp.bks();
+mp.sk(true, 2);
+}
+if(key_pressed(KEY_Q))
+{
+if(at())
+mp.bks();
+mp.sk(false, 1);
+}
+if(key_pressed(KEY_RBRACKET))
+{
+if(at())
+mp.bks();
+mp.sk(true, 1);
+}
+if(key_pressed(KEY_A))
+{
+if(at())
+mp.bks();
+mp.sk(false, 0);
+}
+if(key_pressed(KEY_APOSTROPHE))
+{
+if(at())
+mp.bks();
+mp.sk(true, 0);
+}
+}
+}
+//Item tagger
+itm@ tag()
+{
+if(ec>0)
+return char[ec-1];
+return null;
+}
+//Tagger item name
+string tn(ctr@ c)
+{
+if(@c !is null&&c.tags.length()>0)
+return c.tags[0].n();
+return "Nothing";
+}
+//Information commands
+void ic()
+{
+if(@mp is null)
+return;
+ctr@ f;
+if(sf()&&mp.tags.length()>0&&ec>0)
+@f=mp.tags[mp.tags.length()-1];
+else
+@f=mp;
+if(key_pressed(KEY_W))
+{
+string n1;
+string n2;
+if(f.lws !is null)
+n1=f.lws.n();
+else if(f.lw !is null)
+n1=f.lw.n();
+else
+n1="Nothing";
+if(f.rws !is null)
+n2=f.rws.n();
+else if(f.rw !is null)
+n2=f.rw.n();
+else
+n2="Nothing";
+if(n1==n2)
+spe(n1+" in both hands", 1);
+else
+spe(n1+" on left hand, "+n2+" on right hand", 1);
+}
+if(key_pressed(KEY_E))
+spe(atw(f.a)+" and "+etw(f.gx, f.gy), 1);
+if(key_pressed(KEY_R))
+spe("Facing "+rtw(f.r), 1);
+if(key_pressed(KEY_T))
+spe("Temperature, "+round(f.tr, 0), 1);
+if(key_pressed(KEY_O))
+{
+if(f.pors.length()>0)
+{
+string t;
+for(uint8 c=0; c<f.pors.length(); c++)
+{
+if(c>0)
+{
+if(f.pors.length()-1==c)
+t+=" and ";
+else
+t+=", ";
+}
+t+=ptw(f.pors[c].k);
+}
+spe(t, 1);
+}
+else
+spe("None", 1);
+}
+if(key_pressed(KEY_P))
+spe("Position: "+f.x+", "+f.y+", "+f.z, 1);
+if(key_pressed(KEY_S))
+{
+if(ct())
+{
+@se=lc("Psv", 25);
+csv();
+}
+else
+spe("Stamina, "+round(f.ps, 0), 1);
+}
+if(key_pressed(KEY_F))
+spe("Focusing on "+tn(f), 1);
+if(key_pressed(KEY_H))
+spe("Health, "+round(f.ht, 0), 1);
+if(key_pressed(KEY_L))
+{
+if(f.lv>1)
+spe("Level, "+f.lv+" bars", 1);
+else
+spe("Level, "+f.lv+" bar", 1);
+}
+if(key_pressed(KEY_N))
+spe("Balance, "+round(f.nb, 0), 1);
+if(key_pressed(KEY_M))
+spe("Mental stamina, "+round(f.ms, 0), 1);
+}
+//Skill commands
+void lc()
+{
+if(@mp is null)
+return;
+if(mp.tech.length()==0)
+return;
+uint8 m=0;
+if(sf())
+{
+if(key_pressed(KEY_F1))
+m=1;
+if(key_pressed(KEY_F2))
+m=2;
+if(key_pressed(KEY_F3))
+m=3;
+if(key_pressed(KEY_F4))
+m=4;
+if(key_pressed(KEY_F5))
+m=5;
+if(key_pressed(KEY_F6))
+m=6;
+if(key_pressed(KEY_F7))
+m=7;
+if(key_pressed(KEY_F8))
+m=8;
+}
+else if(ct())
+{
+if(sf())
+{
+if(key_pressed(KEY_F1))
+m=17;
+if(key_pressed(KEY_F2))
+m=18;
+if(key_pressed(KEY_F3))
+m=19;
+if(key_pressed(KEY_F4))
+m=20;
+if(key_pressed(KEY_F5))
+m=21;
+if(key_pressed(KEY_F6))
+m=22;
+if(key_pressed(KEY_F7))
+m=23;
+if(key_pressed(KEY_F8))
+m=24;
+}
+else
+{
+if(key_pressed(KEY_F1))
+m=9;
+if(key_pressed(KEY_F2))
+m=10;
+if(key_pressed(KEY_F3))
+m=11;
+if(key_pressed(KEY_F4))
+m=12;
+if(key_pressed(KEY_F5))
+m=13;
+if(key_pressed(KEY_F6))
+m=14;
+if(key_pressed(KEY_F7))
+m=15;
+if(key_pressed(KEY_F8))
+m=16;
+}
+}
+if(m==0||m>mp.tech.length())
+return;
+if(mp.pa==0)
+spe(qtw(mp.tech[m-1]), 1);
+else
+mp.uq(mp.tech[m-1], sn(mp.tech[m-1]));
+}
+//Choose hand
+uint8 sn(uint8 q)
+{
+if(qr(q)==false)
+return 0;
+sa.slc("Mcg"+random(3, 4), random(11, 13), random(-5, 0));
+timer t;
+while(t.elapsed<500)
+{
+if(key_pressed(KEY_DOWN))
+return 1;
+if(key_pressed(KEY_LEFT))
+return 2;
+if(key_pressed(KEY_UP))
+return 3;
+if(key_pressed(KEY_RIGHT))
+return 4;
+if(key_pressed(KEY_SPACE))
+{
+if(ct())
+return 6;
+return 5;
+}
+gl();
+}
+return 0;
+}
+//Technique commands
+void tc(itm@ i)
+{
+if(@i is null)
+return;
+if(i.tech.length()==0)
+return;
+smn s;
+for(uint8 c=0; c<i.tech.length(); c++)
+s.add(qtw(i.tech[c]));
+s.run("List of techniques possessed by "+i.n());
+}
+//Gift commands
+void gc(itm@ i)
+{
+if (@i is null)
+return;
+if(i.gift.length()==0)
+return;
+smn s;
+for(uint8 c=0; c<i.gift.length(); c++)
+s.add(gtw(i.gift[c]));
+s.run("List of gifts possessed by "+i.n());
+}
+//Motion and interaction commands
+void mc()
+{
+if(@mp is null)
+return;
+if(key_pressed(KEY_TAB))
+{
+if(ct())
+{
+if(sf())
+{
+if(ec==0)
+ec=char.length();
+else
+ec--;
+}
+else
+{
+if(ec==char.length())
+ec=0;
+else
+ec++;
+}
+if(ec>0&&char.length()>0)
+{
+if(mp.tags.length()>0)
+mp.tags.resize(0);
+mp.tags.insert_last(char[ec-1]);
+spe(char[ec-1].n(), 1);
+}
+else
+{
+mp.tags.resize(0);
+spe("Nothing", 1);
+}
+}
+else
+{
+if(mp.ifos.length()==0)
+spe("No items near by", 1);
+else
+{
+if(sf())
+{
+if(mp.ic>1)
+mp.ic--;
+else
+mp.ic=mp.ifos.length();
+}
+else
+{
+if(mp.ic<mp.ifos.length())
+mp.ic++;
+else
+mp.ic=1;
+}
+spe(mp.ifos[mp.ic-1].n(), 1);
+}
+}
+}
+if(ck())
+{
+if(sf())
+mp.uf(2);
+else if(ct())
+mp.uf(3);
+else if(at())
+mp.uf(4);
+else
+mp.uf(1);
+}
+int8 ax=0;
+int8 ay=0;
+if(key_down(KEY_LEFT))
+{
+if(ct())
+mp.ta(-1);
+else if(at())
+mp.cg(-1, 0);
+else
+ax=-1;
+}
+if(key_down(KEY_UP))
+{
+if(ct())
+mp.ca(1);
+else if(at())
+mp.cg(0, 1);
+else
+ay=1;
+}
+if(key_down(KEY_RIGHT))
+{
+if(ct())
+mp.ta(1);
+else if(at())
+mp.cg(1, 0);
+else
+ax=1;
+}
+if(key_down(KEY_DOWN))
+{
+if(ct())
+mp.ca(-1);
+else if(at())
+mp.cg(0, -1);
+else
+ay=-1;
+}
+if(key_down(KEY_LEFT)||key_down(KEY_UP)||key_down(KEY_RIGHT)||key_down(KEY_DOWN))
+mp.em(ax, ay);
+}
+//Game loop
+void gl()
+{
+if(@mp !is null&&mp.ht>0)
+{
+float mt=400+(mp.ps*8);
+if(mt>2000)
+mt=1600;
+if(ut.elapsed>mt)
+{
+ut.restart();
+if(mp.ht<=75)
+sa.slc("Hb", 100-(mp.ht/2), -(mp.ht/4));
+if(mp.ms<=7)
+sa.slc("Mb", 100-(mp.ms*2), -(mp.ms*4));
+if(mp.ps<=75)
+sa.slc("Pb", 100-(mp.ps/2), -(mp.ps/4));
+}
+}
+for(uint16 c=0; c<char.length(); c++)
+char[c].cl();
+for(uint16 c=0; c<exis.length(); c++)
+{
+if(exis[c].idt())
+{
+exis[c].es();
+break;
+}
+exis[c].act();
+}
+for(uint16 c=0; c<move.length(); c++)
+move[c].act();
+upd(sa);
+st.act();
+dwc();
+}
+//Pause game
+void gpause()
+{
+sa.ps();
+st.ps();
+for(uint8 c=0; c<exis.length(); c++)
+exis[c].pause();
+ut.pause();
+}
+//Resume game
+void gresume()
+{
+sa.rs();
+if(@mp !is null&&mp.sfp(3))
+{
+}
+else
+st.rs();
+for(uint8 c=0; c<exis.length(); c++)
+exis[c].resume();
+ut.resume();
+}
+//Reset game
+void res(bool s=false)
+{
+if(s==true)
+sa.res(true);
+else
+{
+sa.res();
+}
+st.res();
+if(gt>0)
+gt=0;
+for(uint8 c=0; c<char.length(); c++)
+{
+if(@char !is null)
+{
+if(s==true)
+continue;
+if(char[c].eq(mp))
+@mp=null;
+for(uint8 t=0; t<char[c].tags.length(); t++)
+@char[c].tags[t]=null;
+char[c].tags.resize(0);
+@char[c]=null;
+char.remove_at(c);
+}
+}
+for(uint8 c=0; c<exis.length(); c++)
+{
+if(@exis[c] !is null)
+{
+if(s==true)
+continue;
+@exis[c]=null;
+exis.remove_at(c);
+}
+}
+for(uint8 c=0; c<move.length(); c++)
+{
+if(@move[c] !is null)
+{
+if(s==true)
+continue;
+@move[c]=null;
+move.remove_at(c);
+}
+}
+if(@ar !is null)
+{
+for(uint16 a=0; a<ar.item.length(); a++)
+{
+for(uint16 b=0; b<ar.item[a].length(); b++)
+{
+if(@ar.item[a][b] !is null)
+@ar.item[a][b]=null;
+}
+ar.item[a].resize(0);
+}
+ar.item.resize(0);
+@ar=null;
+}
+garbage_collect();
+}
+//End

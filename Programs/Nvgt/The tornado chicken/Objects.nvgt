@@ -1,0 +1,246 @@
+//Objects in the game
+
+#include "Characters.nvgt"
+#include "System.nvgt"
+
+class flying_disk : chaotic_item
+{
+
+void hit(orderly_item@ chosen, const bool deadly=false)
+{
+sls("fht"+random(1, 3), random(50, 150));
+if(deadly==true)
+erased=true;
+else
+{
+@a=unload(a);
+health=0;
+if(@chosen !is null)
+chosen.hit(this);
+}
+}
+
+void set_act()
+{
+define("flb", x);
+}
+
+//End
+}
+
+class laughing_kid : chaotic_item
+{
+
+void custom_act()
+{
+if(@carried !is null)
+{
+if(random_bool(1))
+sls("kp", random(90, 110));
+}
+}
+
+void hit(orderly_item@ chosen, const bool deadly=false)
+{
+if(deadly==true)
+{
+sls("kh"+random(1, 2), random(100, 150));
+erased=true;
+}
+else if(@carried is null&&@chosen !is null&&@chosen.owner is null&&chosen.z==0)
+{
+if(health==1)
+{
+@a=unload(a);
+@a=sls("kh"+random(1, 2), random(50, 100));
+health=0;
+}
+else
+{
+connect(chosen);
+sls("tn", random(20, 30));
+if(@carried !is null)
+{
+carried.conditions[held_kid]=true;
+carried.define("cph", carried.x);
+}
+}
+}
+else if(carried !is null)
+{
+sls("tn", random(40, 60));
+health--;
+if(health==1)
+{
+define("ks", x);
+carried.conditions[held_kid]=false;
+@carried.a=unload(carried.a);
+@carried=null;
+}
+}
+}
+
+void set_act()
+{
+define("kd", x);
+}
+
+//End
+}
+
+class moving_slide : chaotic_item
+{
+
+void hit(orderly_item@ chosen, const bool deadly=false)
+{
+if(deadly==true)
+{
+sls("ms", random(100, 200));
+erased=true;
+}
+else if(@carried !is null)
+{
+sls("mf", random(90, 110));
+@carried=null;
+erased=true;
+}
+else if(@chosen !is null&&@chosen.owner is null)
+{
+if(chosen.z>0)
+{
+connect(chosen);
+sls("mn", random(90, 110));
+}
+else
+{
+sls("ms", random(50, 150));
+chosen.kill();
+}
+}
+}
+
+void set_act()
+{
+define("ml"+random(1, 2), x);
+}
+
+//End
+}
+
+class running_car : chaotic_item
+{
+
+void hit(orderly_item@ chosen, const bool deadly=false)
+{
+if(@chosen !is null&&@chosen.owner is null&&chosen.z==0)
+{
+sls("cs", random(50, 150));
+chosen.kill();
+}
+else if(deadly==true)
+{
+sls("cs", random(100, 200));
+erased=true;
+}
+}
+
+void set_act()
+{
+define("cl", x);
+}
+
+//End
+}
+
+class motor_bird : chaotic_item
+{
+
+void hit(orderly_item@ chosen, const bool deadly=false)
+{
+if(deadly==true)
+{
+sls("bs", random(100, 200));
+erased=true;
+}
+else if(@carried !is null)
+{
+sls("bh", random(50, 150));
+health--;
+if(health==0)
+{
+sls("if", random(50, 150));
+carried.conditions[held_bird]=false;
+@carried=null;
+erased=true;
+}
+}
+else if(@chosen !is null&&@chosen.owner is null)
+{
+if(chosen.z>0)
+{
+connect(chosen);
+sls("in", random(50, 150));
+if(@carried !is null)
+carried.conditions[held_bird]=true;
+}
+else
+{
+sls("bs", random(50, 150));
+chosen.kill();
+}
+}
+}
+
+void set_act()
+{
+define("bl", x);
+}
+
+//End
+}
+
+//Create an object and add it to the objects array
+void create_object(const uint8 kind, const int position)
+{
+if(@mp is null)
+return;
+chaotic_item@ c;
+if(kind==flying_disks)
+{
+flying_disk f;
+@c=f;
+}
+if(kind==laughing_kids)
+{
+laughing_kid l;
+@c=l;
+}
+if(kind==moving_slides)
+{
+moving_slide m;
+@c=m;
+}
+if(kind==running_cars)
+{
+running_car r;
+@c=r;
+}
+if(kind==motor_birds)
+{
+motor_bird m;
+@c=m;
+}
+if(@c is null)
+return;
+c.x=position;
+float health=random(1, score.difficulty_level);
+float speed=250-random(score.difficulty_level, score.difficulty_level*20);
+if(kind==flying_disks)
+speed/=2;
+c.set(health, speed);
+if(mp.x<position)
+c.forward=false;
+objects.insert_last(c);
+}
+
+//End

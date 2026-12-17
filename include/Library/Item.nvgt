@@ -1,0 +1,142 @@
+//Item class for unifying game items
+
+//For playing audio
+#include "Audio.nvgt"
+
+class game_existence
+{
+//Game existence class
+
+float defense=0;
+float health=0;
+
+//End
+}
+
+class game_item_1 : game_existence
+{
+//Game item, 1-dimensional
+float x=0;
+
+//Play a sound for this item
+aud@ sls(const string name, const float pitch=100, const float volume=0, const bool loop=false)
+{
+return sa.sls(name, pitch, x, 0, 0, volume, loop);
+}
+
+//Play item sound, with custom settings
+aud@ slse(const string name, const float pitch=100, const float seek=0, const float volume=0, const float pan_step=pan, const float volume_step=vol, const float pitch_step=dec, const bool loop=false)
+{
+return sa.slse(name, pitch, seek, x, 0, 0, volume, pan_step, volume_step, pitch_step, loop);
+}
+
+//End
+}
+
+class game_item_2 : game_item_1
+{
+//Game item, 2-dimensional
+float z=0;
+
+//Play an item sound
+aud@ sls(const string name, const float pitch=100, const float volume=0, const bool loop=false)
+{
+return sa.sls(name, pitch, x, 0, z, volume, loop);
+}
+
+//Play item sound, with custom settings
+aud@ slse(const string name, const float pitch=100, const float seek=0, const float volume=0, const float pan_step=pan, const float volume_step=vol, const float pitch_step=dec, const bool loop=false)
+{
+return sa.slse(name, pitch, seek, x, 0, z, volume, pan_step, volume_step, pitch_step, loop);
+}
+
+//End
+}
+
+class game_item_3 : game_item_2
+{
+//Game item, 3-dimensional
+float y=0;
+int8 rotation=0;
+
+//Play item sound
+aud@ sls(const string name, const float pitch=100, const float volume=0, const bool loop=false)
+{
+return sa.sls(name, pitch, x, y, z, volume, loop);
+}
+
+//Play item sound, with custom settings
+aud@ slse(const string name, const float pitch=100, const float seek=0, const float volume=0, const float pan_step=pan, const float volume_step=vol, const float pitch_step=dec, const bool loop=false)
+{
+return sa.slse(name, pitch, seek, x, y, z, volume, pan_step, volume_step, pitch_step, loop);
+}
+
+//Update position
+void update(const float new_x, const float new_y)
+{
+x=new_x;
+y=new_y;
+}
+
+//Update position and height
+void update(const float new_x, const float new_y, const float new_z)
+{
+update(new_x, new_y);
+z=new_z;
+}
+
+//Update position, height and rotation
+void update(const float new_x, const float new_y, const float new_z, const int8 new_rotation)
+{
+update(new_x, new_y, new_z);
+rotation=new_rotation;
+}
+
+//End}
+}
+
+class game_object : game_item_3
+{
+//Game object class
+
+//Size
+float xl=0;
+float yl=0;
+float zl=0;
+
+//Play large item sound
+aud@ slz(const string name, const float pitch=100, const float volume=0, const bool loop=false)
+{
+return slze(name, pitch, 0, volume, pan, vol, dec, loop);
+}
+
+//Play large item sound, with custom settings
+aud@ slze(const string name, const float pitch=100, const float seek=0, const float volume=0, const float pan_step=pan, const float volume_step=vol, const float pitch_step=dec, const bool loop=false)
+{
+return sa.slze(name, pitch, seek, x-xl, xl*2, y-yl, yl*2, z, zl, volume, pan_step, volume_step, pitch_step, loop);
+}
+
+//Check if the item is surrounding a target
+bool check_surrounding(game_object@ target)
+{
+return @target !is null&&target.x-target.xl>=x-xl&&target.x+target.xl<=x+xl&&target.y-target.yl>=y-yl&&target.y+target.yl<=y+yl;
+}
+
+//Original update function
+void update_original(const float new_x, const float new_y, const float new_z=0, const int8 new_rotation=0)
+{
+game_item_3::update(new_x, new_y, new_z, new_rotation);
+}
+
+//Update size
+void update_size(const float new_xl, const float new_yl, const float new_zl)
+{
+xl=clamp(new_xl, 0, new_xl);
+yl=clamp(new_yl, 0, new_yl);
+zl=clamp(new_zl, 0, new_zl);
+}
+
+//End
+}
+
+//End

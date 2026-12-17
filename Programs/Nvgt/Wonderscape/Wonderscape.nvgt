@@ -1,0 +1,1015 @@
+//Main game
+
+#include "Library\Clock.nvgt"
+#include "Magic.nvgt"
+#pragma embed "W1.pcv"
+
+//Main function
+void main()
+{
+//Configure game screen
+tap.add_section(0.0, 0.5, 0.0, 0.35);
+tap.add_command(-1, KEY_A);
+tap.add_command(-2, KEY_W);
+tap.add_command(-3, KEY_D);
+tap.add_command(-4, KEY_S);
+tap.add_command(1, KEY_Q);
+tap.add_command(2, KEY_Z);
+tap.add_section(0.5, 1.0, 0.0, 0.35);
+tap.add_command(-1, KEY_LEFT);
+tap.add_command(-2, KEY_UP);
+tap.add_command(-3, KEY_RIGHT);
+tap.add_command(-4, KEY_DOWN);
+tap.add_command(1, KEY_E);
+tap.add_command(2, KEY_X);
+tap.add_section(0.0, 0.35, 0.35, 0.7, false);
+tap.add_command(1, KEY_S);
+tap.add_section(0.35, 0.7, 0.35, 0.7);
+tap.add_command(-1, KEY_Y);
+tap.add_command(-2, KEY_R);
+tap.add_command(-3, KEY_N);
+tap.add_command(-4, KEY_H);
+tap.add_command(1, KEY_G);
+tap.add_section(0.7, 1.0, 0.35, 0.7, false);
+tap.add_command(1, KEY_DOWN);
+tap.add_section(0.0, 0.35, 0.7, 1.0);
+tap.add_command(-1, {KEY_LSHIFT, KEY_F});
+tap.add_command(-2, KEY_C);
+tap.add_command(-3, KEY_F);
+tap.add_command(-4, KEY_B);
+tap.add_command(2, KEY_V);
+tap.add_command(3, KEY_ESCAPE);
+tap.add_section(0.35, 0.7, 0.7, 1.0);
+tap.add_command(-1, {KEY_LSHIFT, KEY_Y});
+tap.add_command(-3, {KEY_LSHIFT, KEY_N});
+tap.add_command(-4, {KEY_LSHIFT, KEY_H});
+tap.add_section(0.7, 1.0, 0.7, 1.0);
+tap.add_command(-1, {KEY_LCTRL, KEY_LSHIFT, KEY_TAB});
+tap.add_command(-2, {KEY_LSHIFT, KEY_TAB});
+tap.add_command(-3, {KEY_LCTRL, KEY_TAB});
+tap.add_command(-4, KEY_TAB);
+tap.add_command(2, KEY_RETURN);
+tap.add_screen("Game screen");
+//Configure player rotation and game composition
+player_rotation=0;
+game.compose_game_actions(game_load, game_save, game_loop, game_pause, game_resume, game_reset, game_winning);
+game.compose_menu_actions(open_game, play_game, learn_sounds, configure_game, help_menu, credits_menu, game_finished);
+game.run("Wonderscape");
+}
+
+//Open game
+void open_game()
+{
+st.play("gt1");
+}
+
+//Play game
+bool play_game()
+{
+st.play("gt2");
+menu s;
+s.add("actions.practice");
+s.add("actions.adventure");
+s.add("actions.battle");
+s.add("actions.battle_random");
+if(score.total_enemies!=1||score.total_players!=1)
+{
+s.add("actions.battle_team");
+s.add("actions.battle_random_allies");
+s.add("actions.battle_random_enemies");
+s.add("actions.battle_random_allies_and_enemies");
+}
+s.add("actions.return");
+uint8 l=s.items();
+uint8 o=s.run(lang.get_expression("actions.title"));
+if(o>0&&o<l)
+{
+score.create_queue();
+return prepare_game(o);
+}
+return false;
+}
+
+//Learn game sounds
+void learn_sounds()
+{
+learn_sounds_act();
+}
+
+//Learn game sounds menu
+void learn_sounds_act(uint8 d=0)
+{
+menu s;
+string name;
+s.add("learn.health");
+s.add("learn.physical_stamina");
+s.add("learn.magical_stamina");
+s.add("learn.player_fall");
+s.add("learn.enemy_fall");
+s.add("learn.player_defeated");
+s.add("learn.enemy_defeated");
+s.add("learn.track");
+uint8 l=s.items();
+uint8 o=s.run(lang.get_expression("learn.title"), d, d>0, true);
+if(o==1)
+name="hb"+random(1, 2);
+if(o==2)
+name="eb"+random(1, 2);
+if(o==3)
+name="mb"+random(1, 2);
+if(o==4)
+name="pt1";
+if(o==5)
+name="pt2";
+if(o==6)
+name="pt3";
+if(o==7)
+name="pt4";
+if(o==8)
+name="tcg";
+if(name!="")
+@user_events=play_mono(name);
+if(o>0)
+learn_sounds_act(o);
+}
+
+//Configure gameplay
+void configure_game()
+{
+configure_game_act();
+}
+
+//Configure game menu
+void configure_game_act(uint8 d=0)
+{
+menu s;
+s.add("game.profile");
+s.add("game.general");
+s.add("game.announcement");
+s.add("game.team");
+s.add("game.library");
+s.add("game.reset");
+s.add("game.return");
+uint8 l=s.items();
+uint8 o=s.run(lang.get_expression("game.title"), d);
+if(o==1)
+profile_act();
+if(o==2)
+configure_general_act();
+if(o==3)
+configure_announcement_act();
+if(o==4)
+configure_team_act();
+if(o==5)
+library_act();
+if(o==l-1)
+{
+s.reset();
+s.add("game_reset.yes");
+s.add("game_reset.no");
+if(s.run(lang.get_expression("game_reset.title"))==1)
+score.reset_game();
+}
+if(o>0&&o<l)
+configure_game_act(o);
+}
+
+//Character profiles menu
+void profile_act(const uint8 d=0)
+{
+menu s;
+s.add("game_profile.player");
+for(uint c=1; c<unknown_character; c++)
+s.add("characters."+c);
+s.add("game_profile.return");
+uint8 l=s.items();
+uint8 o=s.run(lang.get_expression("game_profile.title"), d);
+if(o>0&&o<l)
+{
+profile_read_act(o-1);
+profile_act(o);
+}
+}
+
+//Read character profile
+void profile_read_act(const uint8 d)
+{
+menu s;
+string title;
+if(d>0)
+{
+title=lang.get_expression("game_character.title")+" "+lang.get("characters."+d);
+character@ c=create_character_act(d);
+s.add_contextual("game_character.level", c.get_level());
+s.add_contextual("game_character.masteries", {c.get_physical_mastery(), c.get_balance_mastery(), c.get_flow_mastery(), c.get_mental_mastery(), c.get_magical_mastery()});
+}
+else
+title=lang.get_expression("game_player.title");
+float losses=score.profiles[d].get_total_losses();
+float victories=score.profiles[d].get_total_victories();
+float percent=0;
+if(score.profiles[d].total_battles>0)
+percent=(victories/score.profiles[d].total_battles)*100.0;
+s.add_contextual("game_profile.victory_total", {round(percent, 0), victories, losses, score.profiles[d].draws});
+s.add_contextual("game_profile.victory_count", {score.profiles[d].easy_victories, score.profiles[d].hard_victories, score.profiles[d].perfect_victories, score.profiles[d].standard_victories});
+for(uint c=0; c<unknown_character; c++)
+s.add_contextual("game_profile.victory_stat", {"characters."+c, score.profiles[d].characters_defeated[c]});
+s.run(title);
+}
+
+//Configure general battle
+void configure_general_act(const uint8 d=0)
+{
+menu s;
+s.add_contextual("game_general.rounds", score.total_rounds);
+s.add_contextual("game_general.time_limit", score.time_limit);
+if(score.total_cities>1)
+{
+s.add_contextual("game_general.city", "city."+score.current_city);
+s.add_contextual("game_general.allow_weapons", score.allow_weapons);
+}
+if(score.total_cities>2)
+{
+s.add_contextual("game_general.allow_characters", score.allow_characters);
+s.add_contextual("game_general.allow_magic", score.allow_magic);
+}
+if(score.total_cities>3)
+{
+s.add_contextual("game_general.players", character_count_to_words(score.total_players));
+s.add_contextual("game_general.enemies", character_count_to_words(score.total_enemies));
+}
+if(score.total_cities==unknown_city)
+s.add_contextual("game_general.strong_mode", score.strong_mode);
+s.add("game_general.return");
+uint8 l=s.items();
+uint o=s.run(lang.get_expression("game_general.title"), d);
+string name=s.get_item(o);
+if(name=="game_general.rounds")
+score.total_rounds=s.slider(lang.get_expression("rounds.title"), 1, max_rounds, score.total_rounds);
+if(name=="game_general.time_limit")
+score.time_limit=s.slider(lang.get_expression("time_limit.title"), 1, max_time_limit, score.time_limit);
+if(name=="game_general.city")
+{
+s.reset();
+for(uint c=1; c<score.total_cities; c++)
+s.add("city."+c);
+s.add("city.return");
+uint l2=s.items();
+uint o2=s.run(lang.get_expression("city.title"), score.current_city);
+if(o2>0&&o2<l2)
+score.current_city=o2;
+}
+if(name=="game_general.allow_weapons")
+score.allow_weapons=!score.allow_weapons;
+if(name=="game_general.allow_characters")
+score.allow_characters=!score.allow_characters;
+if(name=="game_general.allow_magic")
+score.allow_magic=!score.allow_magic;
+if(name=="game_general.players")
+{
+s.reset();
+for(uint c=0; c<=max_characters; c++)
+s.add(character_count_to_words(c));
+uint choice=s.run(lang.get_expression("players.title"), score.total_players+1);
+if(choice>0)
+score.total_players=(choice-1);
+}
+if(name=="game_general.enemies")
+{
+s.reset();
+for(uint c=0; c<=max_characters; c++)
+s.add(character_count_to_words(c));
+uint choice=s.run(lang.get_expression("enemies.title"), score.total_enemies+1);
+if(choice>0)
+score.total_enemies=(choice-1);
+}
+if(name=="game_general.strong_mode")
+score.strong_mode=!score.strong_mode;
+if(o>0&&o<l)
+configure_general_act(o);
+}
+
+//Configure announcements
+void configure_announcement_act(const uint8 d=0)
+{
+menu s;
+s.add_contextual("game_announcement.health_sound", score.report_health);
+s.add_contextual("game_announcement.character_defeat", score.report_defeats);
+s.add_contextual("game_announcement.character_equipment", score.report_weapons);
+s.add_contextual("game_announcement.magic_branch", score.report_branches);
+s.add("game_announcement.return");
+uint l=s.items();
+uint o=s.run(lang.get_expression("game_announcement.title"), d);
+if(o==1)
+score.report_health=!score.report_health;
+if(o==2)
+score.report_defeats=!score.report_defeats;
+if(o==3)
+score.report_weapons=!score.report_weapons;
+if(o==4)
+score.report_branches=!score.report_branches;
+if(o>0&&o<l)
+configure_announcement_act(o);
+}
+
+//Configure team battle
+void configure_team_act(const uint8 d=0)
+{
+menu s;
+s.add("game_team.players");
+s.add("game_team.enemies");
+s.add("game_team.return");
+uint8 l=s.items();
+uint8 o=s.run(lang.get_expression("game_team.title"), d);
+if(o==1)
+configure_player_team();
+if(o==2)
+configure_enemy_team();
+if(o>0&&o<l)
+configure_team_act(o);
+}
+
+//Configure player team
+void configure_player_team(const uint8 d=0)
+{
+menu s;
+for(uint c=0; c<score.total_players; c++)
+s.add_contextual("game_team.player", {c+1, "characters."+score.team_players[c]});
+s.add("game_team.player_return");
+uint8 l=s.items();
+uint8 o=s.run(lang.get_expression("game_team.player_title"), d);
+if(o>0&&o<l)
+{
+s.reset();
+for(uint8 c=1; c<=unknown_character; c++)
+s.add("characters."+c);
+uint8 choice=s.run(lang.get("game_team.new_player_title"), score.team_players[d]);
+if(choice>0)
+score.team_players[o-1]=choice;
+configure_player_team(o);
+}
+}
+
+//Configure enemy team
+void configure_enemy_team(const uint8 d=0)
+{
+menu s;
+for(uint c=0; c<score.total_enemies; c++)
+s.add_contextual("game_team.enemy", {c+1, "characters."+score.team_enemies[c]});
+s.add("game_team.enemy_return");
+uint8 l=s.items();
+uint8 o=s.run(lang.get_expression("game_team.enemy_title"), d);
+if(o>0&&o<l)
+{
+s.reset();
+for(uint8 c=1; c<=unknown_character; c++)
+s.add("characters."+c);
+uint8 choice=s.run(lang.get_expression("game_team.new_enemy_title"), score.team_enemies[d]);
+if(choice>0)
+score.team_enemies[o-1]=choice;
+configure_enemy_team(o);
+}
+}
+
+//Read the library
+void library_act(uint d=0)
+{
+menu s;
+for(uint count=0; count<unknown_subject; count++)
+s.add("library."+count);
+s.add("library.return");
+uint l=s.items();
+uint o=s.run(lang.get_expression("library.title"), d);
+if(o==0||o==l)
+return;
+o--;
+s.reset();
+if(o==character_names)
+{
+for(uint count=0; count<=unknown_creature; count++)
+s.add("characters."+count);
+}
+if(o==magic_branches)
+{
+for(uint count=0; count<unknown_magic_branch; count++)
+s.add("magic_branch."+count);
+}
+if(o==magic_forms)
+{
+for(uint count=0; count<unknown_magic_form; count++)
+s.add("magic_form."+count);
+}
+if(o==magic_spells)
+{
+for(uint count=0; count<unknown_magic_spell; count++)
+s.add("magic_spell."+count);
+}
+if(o==magic_types)
+{
+for(uint count=0; count<unknown_magic_type; count++)
+s.add("magic_type."+count);
+}
+if(o==object_names)
+{
+for(uint count=0; count<unknown_object_branch; count++)
+s.add("objects."+count);
+}
+if(o==projectile_names)
+{
+for(uint count=0; count<unknown_magic_projectile; count++)
+s.add("projectiles."+count);
+}
+if(o==weapon_names)
+{
+for(uint count=0; count<unknown_weapon; count++)
+s.add("weapons."+count);
+}
+s.run(lang.get_context("library.subject_title", "library."+o));
+library_act(o+1);
+}
+
+//Help menu
+void help_menu()
+{
+menu s;
+s.add_list(lang.get_list("help.list"));
+s.run(lang.get_expression("help.title"));
+}
+
+//Credits menu
+void credits_menu()
+{
+menu s;
+s.add_list(lang.get_list("credit.list"));
+s.run(lang.get_expression("credit.title"));
+}
+
+//Load game configuration
+void game_load()
+{
+score.load_game();
+}
+
+//Save game configuration
+void game_save()
+{
+score.save_game();
+}
+
+//Game loop
+void game_loop()
+{
+//Run player commands
+if(@mp !is null)
+{
+if(mp.action==travel)
+travel_commands();
+else if(mp.action==battle)
+battle_commands();
+else if(mp.action==special)
+special_commands();
+}
+other_commands();
+//Run the rest of the game loop
+for(uint branch=0; branch<unknown_object_branch; branch++)
+{
+objects[branch].act(object_skip(branch));
+}
+sa.act();
+st.act();
+}
+
+//Pause the game
+void game_pause()
+{
+for(uint branch=0; branch<unknown_object_branch; branch++)
+objects[branch].pause();
+sa.pause();
+score.pause();
+}
+
+//Resume game
+void game_resume()
+{
+for(uint branch=0; branch<unknown_object_branch; branch++)
+objects[branch].resume();
+sa.resume();
+score.resume();
+}
+
+//Reset game
+void game_reset()
+{
+reset_act(true);
+}
+
+//Game winning condition
+bool game_winning()
+{
+//The battle has ended
+if(objects[allies].get_total()==0||objects[enemies].get_total()==0||score.time_limit_reached())
+{
+//Celebrate the battle
+game_finished_act();
+//There are more battles
+if(game_winning_act()==false)
+{
+//Decide on how to proceed
+uint8 advance=continue_battle;
+//The battle is won
+if(score.story_mode==true&&score.rounds_won>=score.total_rounds)
+{
+advance=story_battle;
+score.reset();
+}
+//Attempt to dvance and do nothing on failure
+if(prepare_game(advance)==false)
+return true;
+}
+}
+return game_winning_act();
+}
+
+bool game_winning_act()
+{
+return (score.rounds_won==score.total_rounds||score.rounds_lost==score.total_rounds)&&score.story_mode==false;
+}
+
+//Game is over
+void game_finished()
+{
+if(is_character_champion(score.enemy_signiture))
+{
+}
+}
+
+//Battle is over
+void game_finished_act()
+{
+//Check if the time limit has been reached
+bool time=score.time_limit_reached();
+if(time==true)
+{
+@system_events=play_mono("pt"+random(5, 6));
+reset_act();
+}
+//Check if the player won the battle
+bool won=false;
+uint8 type=unknown_victory;
+uint enemy_count=objects[enemies].get_total();
+uint player_count=objects[allies].get_total();
+if(player_count>0&&enemy_count==0)
+{
+won=true;
+score.rounds_won++;
+}
+else if(enemy_count>0&&player_count==0)
+score.rounds_lost++;
+//Stop the battle, adjust the screen, and create a post game timer
+score.stop();
+tap.set(0);
+timer t;
+//Watch the game before it ends
+while(t.elapsed<5000)
+{
+if(proceed()||cancel())
+break;
+if(time==false)
+game_loop();
+dw();
+}
+//Partially reset the game, fade out music and display game scores
+reset_act();
+st.fade_out();
+menu s;
+//Time out
+if(time==true)
+{
+type=canceled_victory;
+s.add("report.time_limit");
+}
+//Draw
+else if(enemy_count==0&&player_count==0)
+{
+type=canceled_victory;
+s.add("report.draw");
+}
+//Player victories
+else if(player_count>0)
+{
+st.play("gt3");
+//Hard
+if(player_count<score.total_players)
+{
+type=hard_victory;
+s.add_contextual("report.hard_victory", {"characters."+score.player_signiture, player_count, score.total_players});
+}
+else
+{
+uint healthy_players=0;
+for(uint count=0; count<player_count; count++)
+{
+item@ chosen=objects[allies][count];
+if(@chosen is null)
+continue;
+if(chosen.health==chosen.full_health())
+healthy_players++;
+}
+//Easy
+if(healthy_players==player_count)
+{
+type=easy_victory;
+s.add_contextual("report.easy_victory", "characters."+score.player_signiture);
+}
+//Perfect
+else if(score.total_players>1)
+{
+type=perfect_victory;
+s.add_contextual("report.perfect_victory", {"characters."+score.player_signiture, (player_count-healthy_players), player_count});
+}
+//Standard
+else
+{
+type=standard_victory;
+s.add_contextual("report.standard_victory", "characters."+score.player_signiture);
+}
+}
+}
+//Enemy victories
+else if(enemy_count>0)
+{
+st.play("gt4");
+//Hard
+if(enemy_count<score.total_enemies)
+{
+type=hard_victory;
+s.add_contextual("report.hard_defeat", {"characters."+score.enemy_signiture, enemy_count, score.total_enemies});
+}
+else
+{
+uint healthy_enemies=0;
+for(uint count=0; count<enemy_count; count++)
+{
+item@ chosen=objects[enemies][count];
+if(@chosen is null)
+continue;
+if(chosen.health==chosen.full_health())
+healthy_enemies++;
+}
+//Easy
+if(healthy_enemies==enemy_count)
+{
+type=easy_victory;
+s.add_contextual("report.easy_defeat", "characters."+score.enemy_signiture);
+}
+//Perfect
+else if(score.total_enemies>1)
+{
+type=perfect_victory;
+s.add_contextual("report.perfect_defeat", {"characters."+score.enemy_signiture, (enemy_count-healthy_enemies), enemy_count});
+}
+//Standard
+else
+{
+type=standard_victory;
+s.add_contextual("report.standard_defeat", "characters."+score.enemy_signiture);
+}
+}
+}
+//Save victory record
+score.save_victory(type, won);
+//Add battle duration
+s.add_contextual("report.time", get_time(score.playing_time.elapsed));
+//Alter the translation based on the number of surviving characters
+string name;
+if(player_count>score.total_players&&enemy_count>score.total_enemies)
+name="report.total_extra";
+else if(player_count>score.total_players)
+name="report.total_players_extra";
+else if(enemy_count>score.total_enemies)
+name="report.total_enemies_extra";
+else
+name="report.total";
+s.add_contextual(name, {score.total_players-player_count, score.total_enemies-enemy_count, player_count, enemy_count, player_count-score.total_players, enemy_count-score.total_enemies});
+//Count the fall, rounds completed, and rounds won, then display the menu
+s.add_contextual("report.falls", {score.player_falls, score.enemy_falls});
+s.add_contextual("report.rounds", {score.rounds, score.rounds_won, score.rounds_lost});
+s.run(lang.get_expression("report.title"));
+}
+
+//Prepare the game
+bool prepare_game(const uint8 option)
+{
+//Make sure that the map exists
+if(@map is null)
+create_area(score.current_city*10, score.current_city*10, concrete);
+//Calculate the total number of players and enemies
+uint current_enemies=objects[enemies].get_total();
+uint current_players=objects[allies].get_total();
+uint total_enemies=0;
+uint total_players=0;
+if(option==story_battle)
+total_enemies=1;
+else if(option==continue_battle)
+{
+if(current_enemies>0)
+total_enemies=current_enemies;
+else
+total_enemies=1;
+}
+else if(score.total_enemies>0)
+total_enemies=score.total_enemies;
+else
+total_enemies=random(1, max_characters);
+if(option==story_battle)
+total_players=1;
+else if(option==continue_battle)
+{
+if(current_players>0)
+total_players=current_players;
+else
+total_players=1;
+}
+else if(score.total_players>0)
+total_players=score.total_players;
+else
+total_players=random(1, max_characters);
+//Choose players
+for(uint c=1; c<=total_players; c++)
+{
+uint default_character=0;
+if(option==story_battle||option==continue_battle)
+{
+if(score.player_signiture>-1&&current_players==0)
+default_character=score.player_signiture;
+else if(option==continue_battle&&score.battles>0)
+break;
+}
+else if(option==random_battle||option==random_ally_battle||option==random_ally_enemy_battle)
+default_character=unknown_character;
+else if(option==team_battle)
+default_character=score.team_players[c-1];
+create_character(default_character, (map.xl/2)+random(-(c*2), c*2), (map.yl/2)-c, c);
+//If no main player is chosen, reset the game
+if(@mp is null)
+return false;
+}
+//If story mode is chosen, extend the master queue
+if(option==story_battle&&score.battles==0)
+{
+score.story_mode=true;
+score.create_queue(true);
+}
+//Choose opponents
+for(uint c=1; c<=total_enemies; c++)
+{
+uint default_character=0;
+if(option==continue_battle)
+{
+if(score.enemy_signiture>-1&&current_enemies==0)
+default_character=score.enemy_signiture;
+else
+break;
+}
+else if(option==story_battle||option==random_battle||option==random_enemy_battle||option==random_ally_enemy_battle)
+default_character=unknown_character;
+else if(option==team_battle)
+default_character=score.team_enemies[c-1];
+create_character(default_character, (map.xl/2)+random(-(c*2), c*2), (map.yl/1.5)-c, option==practice_battle ? 0 : -c);
+//If no main opponent is chosen, reset the game and do nothing
+if(option!=practice_battle&&@np is null)
+return false;
+}
+//List and display the chosen competitors
+menu s;
+string result;
+//Display allies
+total_players=objects[allies].get_total();
+for(uint count=0; count<total_players; count++)
+{
+if(count>0)
+result+=", ";
+result+=objects[allies][count].name();
+}
+s.add_contextual("battle.allies", {total_players, result});
+//Display enemies
+total_enemies=objects[enemies].get_total();
+for(uint count=0; count<total_enemies; count++)
+{
+if(count>0)
+result+=", ";
+else
+result="";
+result+=objects[enemies][count].name();
+}
+s.add_contextual("battle.enemies", {total_enemies, result});
+s.add("battle.yes");
+s.add("battle.no");
+if(is_character_champion(score.enemy_signiture))
+result="battle.champion_title";
+else
+result="battle.title";
+uint total=s.items();
+uint o=s.run(lang.get_context(result, score.rounds+1));
+if(o>0&&o<total)
+{
+//Change music and start the game
+music_advantage_act();
+score.start();
+return true;
+}
+//Otherwise, reset and do not start the game
+return false;
+}
+
+//Battle commands
+void battle_commands()
+{
+if(@mp is null)
+return;
+if(key_pressed(KEY_Q))
+mp.equipt(false);
+if(key_pressed(KEY_E))
+mp.equipt(true);
+if(key_pressed(KEY_A))
+mp.attack(1, -1);
+if(key_pressed(KEY_W))
+mp.attack(1);
+if(key_pressed(KEY_D))
+mp.attack(1, 1);
+if(key_pressed(KEY_S))
+mp.defend(false);
+if(key_pressed(KEY_Z))
+mp.alternative(false);
+if(key_pressed(KEY_X))
+mp.alternative(true);
+if(key_pressed(KEY_LEFT))
+mp.attack(2, -1);
+if(key_pressed(KEY_UP))
+mp.attack(2);
+if(key_pressed(KEY_RIGHT))
+mp.attack(2, 1);
+if(key_pressed(KEY_DOWN))
+mp.defend(true);
+}
+
+//Other commands
+void other_commands()
+{
+if(key_pressed(KEY_TAB))
+{
+if(control())
+{
+if(shift())
+track.scroll(false);
+else
+track.scroll(true);
+}
+else
+{
+if(shift())
+track.scroll(false, true);
+else
+track.scroll(true, true);
+}
+}
+if(@mp is null)
+return;
+if(key_pressed(KEY_1))
+{
+if(shift())
+mp.info(8);
+else
+mp.info(1);
+}
+if(key_pressed(KEY_2))
+{
+if(shift())
+mp.info(9);
+else
+mp.info(2);
+}
+if(key_pressed(KEY_3))
+{
+if(shift())
+mp.info(10);
+else
+mp.info(3);
+}
+if(key_pressed(KEY_4))
+{
+if(shift())
+mp.info(11);
+else
+mp.info(4);
+}
+if(key_pressed(KEY_5))
+{
+if(shift())
+mp.info(12);
+else
+mp.info(5);
+}
+if(key_pressed(KEY_6))
+{
+if(shift())
+mp.info(13);
+else
+mp.info(6);
+}
+if(key_pressed(KEY_7))
+{
+if(shift())
+mp.info(14);
+else
+mp.info(7);
+}
+if(key_pressed(KEY_R))
+mp.charge_magic(true);
+if(key_pressed(KEY_T))
+mp.jump(0, -1);
+if(key_pressed(KEY_Y))
+mp.jump();
+if(key_pressed(KEY_U))
+mp.jump(0, 1);
+if(key_pressed(KEY_F))
+{
+if(shift())
+mp.set_commitment(weak);
+else
+mp.set_commitment(strong);
+}
+if(key_pressed(KEY_G))
+mp.dodge(true);
+if(key_pressed(KEY_RETURN))
+mp.set_target(track.get_item());
+if(key_pressed(KEY_C))
+mp.set_action(special);
+if(key_pressed(KEY_V))
+mp.set_action(travel);
+if(key_pressed(KEY_B))
+mp.set_action(battle);
+}
+
+//Special commands
+void special_commands()
+{
+if(@mp is null)
+return;
+if(key_pressed(KEY_A)||key_pressed(KEY_LEFT))
+mp.perform(1);
+if(key_pressed(KEY_W)||key_pressed(KEY_UP))
+mp.perform(2);
+if(key_pressed(KEY_D)||key_pressed(KEY_RIGHT))
+mp.perform(3);
+if(key_pressed(KEY_S)||key_pressed(KEY_DOWN))
+mp.perform(4);
+}
+
+//Travel commands
+void travel_commands()
+{
+if(@mp is null)
+return;
+if(key_pressed(KEY_Q))
+mp.attack(3, random(-1, 1));
+if(key_pressed(KEY_E))
+mp.attack(4, random(-1, 1));
+if(key_down(KEY_A))
+mp.move(-1, 0);
+if(key_down(KEY_W))
+mp.move(0, 1);
+if(key_down(KEY_D))
+mp.move(1, 0);
+if(key_down(KEY_S))
+mp.move(0, -1);
+if(key_down(KEY_LEFT))
+mp.turn(false);
+if(key_down(KEY_UP))
+mp.posture_change(true);
+if(key_down(KEY_RIGHT))
+mp.turn(true);
+if(key_down(KEY_DOWN))
+mp.posture_change(false);
+}
+
+//Reset function
+void reset_act(const bool full=false)
+{
+sa.reset();
+if(full==true)
+{
+@map=null;
+for(uint branch=0; branch<unknown_object_branch; branch++)
+objects[branch].reset();
+@mp=null;
+@np=null;
+score.reset(true);
+st.fade_out();
+st.reset();
+track.reset();
+garbage_collect();
+}
+}
+
+//End

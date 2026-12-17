@@ -1,0 +1,4 @@
+English
+Hilsafarre
+Iralshar
+Rigshag

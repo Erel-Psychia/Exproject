@@ -1,0 +1,2181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offline QR Code Scanner</title>
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & THEME (100% Offline System Font Stack, Light & Dark Mode)
+       ========================================================================= */
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #dde3ec;
+      --border-strong: #c2ccd9;
+      --text: #0f172a;
+      --text-muted: #526075;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: rgba(37, 99, 235, 0.1);
+      --success: #059669;
+      --success-bg: rgba(5, 150, 105, 0.12);
+      --warning: #d97706;
+      --warning-bg: rgba(217, 119, 6, 0.12);
+      --danger: #dc2626;
+      --danger-bg: rgba(220, 38, 38, 0.12);
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #131c31;
+        --surface-alt: #1a2540;
+        --border: #263452;
+        --border-strong: #394b72;
+        --text: #f1f5f9;
+        --text-muted: #94a3b8;
+        --primary: #3b82f6;
+        --primary-hover: #60a5fa;
+        --primary-soft: rgba(59, 130, 246, 0.16);
+        --success: #10b981;
+        --success-bg: rgba(16, 185, 129, 0.16);
+        --warning: #f59e0b;
+        --warning-bg: rgba(245, 158, 11, 0.16);
+        --danger: #ef4444;
+        --danger-bg: rgba(239, 68, 68, 0.16);
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+        --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 20px 16px 40px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-md);
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      text-decoration: none;
+      min-height: 40px;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-alt);
+      border-color: var(--border-strong);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-success {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    /* Main Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 820px) {
+      .grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        align-items: start;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Dropzone */
+    .dropzone {
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--surface-alt);
+      padding: 28px 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.15s ease;
+      outline: none;
+    }
+
+    .dropzone:hover,
+    .dropzone:focus-visible,
+    .dropzone.drag-active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .dropzone.drag-active {
+      transform: scale(1.005);
+    }
+
+    .dropzone-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+    }
+
+    .dropzone h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .dropzone p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      color: var(--text);
+    }
+
+    #fileInput {
+      display: none;
+    }
+
+    /* Preview Canvas Area */
+    .preview-wrap {
+      margin-top: 16px;
+      display: none;
+    }
+
+    .preview-wrap.visible {
+      display: block;
+    }
+
+    .canvas-stage {
+      width: 100%;
+      background: repeating-conic-gradient(var(--surface-alt) 0% 25%, var(--surface) 0% 50%) 50% / 16px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 200px;
+      max-height: 440px;
+      padding: 8px;
+    }
+
+    #previewCanvas {
+      max-width: 100%;
+      max-height: 420px;
+      width: auto;
+      height: auto;
+      border-radius: 6px;
+      display: block;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .file-meta {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    /* Status Banner */
+    .status-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+    }
+
+    .status-banner.success {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--text);
+    }
+
+    .status-banner.warning {
+      background: var(--warning-bg);
+      border-color: var(--warning);
+      color: var(--text);
+    }
+
+    .status-banner.error {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--text);
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-top: 6px;
+      flex-shrink: 0;
+      background: var(--text-muted);
+    }
+
+    .status-banner.success .status-dot { background: var(--success); }
+    .status-banner.warning .status-dot { background: var(--warning); }
+    .status-banner.error .status-dot { background: var(--danger); }
+
+    .status-title {
+      font-weight: 700;
+      display: block;
+    }
+
+    .status-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Metadata Chips */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .chip {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    /* Output Textarea */
+    .output-box {
+      width: 100%;
+      min-height: 170px;
+      resize: vertical;
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      line-height: 1.55;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .output-box:focus {
+      border-color: var(--primary);
+    }
+
+    .output-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .char-count {
+      margin-left: auto;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <path d="M14 14h3v3h-3z"></path>
+            <path d="M20 14v3h-3"></path>
+            <path d="M14 20h7"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>Offline QR Code Scanner</h1>
+          <p>100% local &amp; zero-dependency image-to-text QR recognizer</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="btnTestQR" class="btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          Load Test QR
+        </button>
+        <button type="button" id="btnClear" class="btn" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>
+          Clear
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="grid">
+      <!-- Left Column: Input & Preview -->
+      <section class="card" aria-label="Image Input">
+        <div class="card-title">
+          <span>1. Upload or Paste Image</span>
+          <span class="chip" id="engineSupportChip">Checking engine...</span>
+        </div>
+
+        <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Upload QR code image">
+          <div class="dropzone-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+          </div>
+          <h2>Drop an image here, or click to browse</h2>
+          <p>Supports PNG, JPG, WebP, GIF, BMP, SVG, AVIF, ICO &bull; Or press <span class="kbd">Ctrl+V</span> / <span class="kbd">⌘V</span> to paste</p>
+        </div>
+        <input type="file" id="fileInput" accept="image/*,.png,.jpg,.jpeg,.webp,.gif,.bmp,.svg,.avif,.ico">
+
+        <div id="previewWrap" class="preview-wrap">
+          <div class="canvas-stage">
+            <canvas id="previewCanvas"></canvas>
+          </div>
+          <div class="file-meta">
+            <span id="fileNameLabel">—</span>
+            <span id="fileDimLabel">—</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Recognition Result & Copyable Text -->
+      <section class="card" aria-label="Decoded Output">
+        <div class="card-title">
+          <span>2. Decoded Result</span>
+        </div>
+
+        <div id="statusBanner" class="status-banner" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <div>
+            <span id="statusTitle" class="status-title">Waiting for an image</span>
+            <span id="statusSub" class="status-sub">Upload, drag &amp; drop, paste an image, or click "Load Test QR".</span>
+          </div>
+        </div>
+
+        <div id="metaChips" class="chips" style="display:none;"></div>
+
+        <textarea id="outputText" class="output-box" readonly placeholder="Decoded QR code text will appear here..."></textarea>
+
+        <div class="output-actions">
+          <button type="button" id="btnCopy" class="btn btn-primary" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <span id="btnCopyLabel">Copy Text</span>
+          </button>
+          <a id="btnOpenUrl" class="btn" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+            Open URL
+          </a>
+          <span id="charCount" class="char-count">0 characters</span>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Runs completely in your browser with zero external requests. Images never leave your device.
+    </footer>
+  </div>
+
+  <script>
+    'use strict';
+
+    /* =========================================================================
+       PART 1: GF(256) ARITHMETIC & REED-SOLOMON ERROR CORRECTION
+       Primitive Polynomial: x^8 + x^4 + x^3 + x^2 + 1 (0x11D)
+       ========================================================================= */
+    const GF = (() => {
+      const EXP = new Uint8Array(512);
+      const LOG = new Uint8Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        EXP[i] = x;
+        LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11D;
+      }
+      for (let i = 255; i < 512; i++) {
+        EXP[i] = EXP[i - 255];
+      }
+
+      function mul(a, b) {
+        if (a === 0 || b === 0) return 0;
+        return EXP[LOG[a] + LOG[b]];
+      }
+
+      function div(a, b) {
+        if (b === 0) throw new Error('GF divide by zero');
+        if (a === 0) return 0;
+        return EXP[(LOG[a] + 255 - LOG[b]) % 255];
+      }
+
+      function inv(a) {
+        if (a === 0) throw new Error('GF inverse of zero');
+        return EXP[255 - LOG[a]];
+      }
+
+      function polyEval(poly, xVal) {
+        let y = poly[0];
+        for (let i = 1; i < poly.length; i++) {
+          y = mul(y, xVal) ^ poly[i];
+        }
+        return y;
+      }
+
+      function polyMul(a, b) {
+        const res = new Uint8Array(a.length + b.length - 1);
+        for (let i = 0; i < a.length; i++) {
+          if (a[i] === 0) continue;
+          for (let j = 0; j < b.length; j++) {
+            res[i + j] ^= mul(a[i], b[j]);
+          }
+        }
+        return res;
+      }
+
+      /**
+       * Generates Reed-Solomon EC codewords for encoding (used by Test QR generator).
+       */
+      function rsEncode(data, ecCount) {
+        let gen = new Uint8Array([1]);
+        for (let i = 0; i < ecCount; i++) {
+          gen = polyMul(gen, new Uint8Array([1, EXP[i]]));
+        }
+        const rem = new Uint8Array(ecCount);
+        for (let i = 0; i < data.length; i++) {
+          const factor = data[i] ^ rem[0];
+          rem.copyWithin(0, 1);
+          rem[ecCount - 1] = 0;
+          if (factor !== 0) {
+            for (let j = 0; j < ecCount; j++) {
+              rem[j] ^= mul(gen[j + 1], factor);
+            }
+          }
+        }
+        return rem;
+      }
+
+      /**
+       * Decodes and corrects a Reed-Solomon codeword block in-place.
+       * Uses Syndromes -> Berlekamp-Massey -> Chien Search -> Forney Algorithm.
+       * Returns true if valid/corrected, false if uncorrectable.
+       */
+      function rsDecode(received, ecCount) {
+        const n = received.length;
+        const syndromes = new Uint8Array(ecCount);
+        let hasError = false;
+        for (let i = 0; i < ecCount; i++) {
+          const s = polyEval(received, EXP[i]);
+          syndromes[i] = s;
+          if (s !== 0) hasError = true;
+        }
+        if (!hasError) return true;
+
+        // Berlekamp-Massey to find error locator polynomial C(x) = 1 + c1*x + ...
+        let C = new Uint8Array([1]);
+        let B = new Uint8Array([1]);
+        let L = 0;
+        let m = 1;
+        let b = 1;
+
+        for (let r = 0; r < ecCount; r++) {
+          let d = syndromes[r];
+          for (let i = 1; i <= L; i++) {
+            d ^= mul(C[i], syndromes[r - i]);
+          }
+          if (d === 0) {
+            m++;
+          } else {
+            const T = C.slice();
+            const coef = div(d, b);
+            const neededLen = Math.max(C.length, B.length + m);
+            const nextC = new Uint8Array(neededLen);
+            nextC.set(C);
+            for (let i = 0; i < B.length; i++) {
+              nextC[i + m] ^= mul(coef, B[i]);
+            }
+            C = nextC;
+            if (2 * L <= r) {
+              L = r + 1 - L;
+              B = T;
+              b = d;
+              m = 1;
+            } else {
+              m++;
+            }
+          }
+        }
+
+        if (L === 0 || L > (ecCount >> 1)) return false;
+
+        // Trim trailing zeros in C
+        let degC = C.length - 1;
+        while (degC > 0 && C[degC] === 0) degC--;
+        if (degC !== L) return false;
+
+        // Chien search: find roots X_k^-1 = alpha^j of C(x)
+        const errPositions = []; // power p_k where X_k = alpha^p_k
+        for (let p = 0; p < n; p++) {
+          const xInv = EXP[(255 - p) % 255];
+          let sum = C[0];
+          let xPow = 1;
+          for (let i = 1; i <= L; i++) {
+            xPow = mul(xPow, xInv);
+            sum ^= mul(C[i], xPow);
+          }
+          if (sum === 0) {
+            errPositions.push(p);
+          }
+        }
+        if (errPositions.length !== L) return false;
+
+        // Error evaluator polynomial Omega(x) = (S(x) * C(x)) mod x^ecCount
+        const omega = new Uint8Array(ecCount);
+        for (let i = 0; i < ecCount; i++) {
+          let val = 0;
+          for (let j = 0; j <= Math.min(i, L); j++) {
+            val ^= mul(C[j], syndromes[i - j]);
+          }
+          omega[i] = val;
+        }
+
+        // Forney's algorithm to compute error magnitudes
+        for (let k = 0; k < errPositions.length; k++) {
+          const p = errPositions[k];
+          const xk = EXP[p];
+          const xkInv = EXP[(255 - p) % 255];
+
+          // Evaluate Omega(xkInv)
+          let num = 0;
+          let xPow = 1;
+          for (let i = 0; i < ecCount; i++) {
+            num ^= mul(omega[i], xPow);
+            xPow = mul(xPow, xkInv);
+          }
+
+          // Evaluate formal derivative C'(xkInv) (odd terms only in GF(2^m))
+          let den = 0;
+          let xPowOdd = 1; // (xkInv)^(i-1) for odd i
+          for (let i = 1; i <= L; i += 2) {
+            den ^= mul(C[i], xPowOdd);
+            xPowOdd = mul(xPowOdd, mul(xkInv, xkInv));
+          }
+
+          if (den === 0) return false;
+          const mag = mul(xk, div(num, den));
+          received[n - 1 - p] ^= mag;
+        }
+
+        // Verify all syndromes are now zero
+        for (let i = 0; i < ecCount; i++) {
+          if (polyEval(received, EXP[i]) !== 0) return false;
+        }
+        return true;
+      }
+
+      return { EXP, LOG, mul, div, inv, rsEncode, rsDecode };
+    })();
+
+    /* =========================================================================
+       PART 2: QR CODE SPECIFICATION TABLES (VERSIONS 1–40, EC LEVELS L/M/Q/H)
+       ========================================================================= */
+    const QRSpec = (() => {
+      // Alignment pattern center coordinates for Versions 1..40
+      const ALIGNMENT_CENTERS = [
+        [],
+        [6, 18], [6, 22], [6, 26], [6, 30], [6, 34],
+        [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50], [6, 30, 54],
+        [6, 32, 58], [6, 34, 62], [6, 26, 46, 66], [6, 26, 48, 70], [6, 26, 50, 74],
+        [6, 30, 54, 78], [6, 30, 56, 82], [6, 30, 58, 86], [6, 34, 62, 90],
+        [6, 28, 50, 72, 94], [6, 26, 50, 74, 98], [6, 30, 54, 78, 102], [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110], [6, 30, 58, 86, 114], [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122], [6, 30, 54, 78, 102, 126], [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134], [6, 34, 60, 86, 112, 138], [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146], [6, 30, 54, 78, 102, 126, 150], [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158], [6, 32, 58, 84, 110, 136, 162], [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+      ];
+
+      // EC Table for Versions 1..40, indexed by EC level: 0=L, 1=M, 2=Q, 3=H
+      // Each entry: [ecCodewordsPerBlock, numBlocksGroup1, dataPerBlockGroup1, numBlocksGroup2, dataPerBlockGroup2]
+      const EC_BLOCKS = [
+        // V1
+        [[7,1,19,0,0],[10,1,16,0,0],[13,1,13,0,0],[17,1,9,0,0]],
+        // V2
+        [[10,1,34,0,0],[16,1,28,0,0],[22,1,22,0,0],[28,1,16,0,0]],
+        // V3
+        [[15,1,55,0,0],[26,1,44,0,0],[18,2,17,0,0],[22,2,13,0,0]],
+        // V4
+        [[20,1,80,0,0],[18,2,32,0,0],[26,2,24,0,0],[16,4,9,0,0]],
+        // V5
+        [[26,1,108,0,0],[24,2,43,0,0],[18,2,15,2,16],[22,2,11,2,12]],
+        // V6
+        [[18,2,68,0,0],[16,4,27,0,0],[24,4,19,0,0],[28,4,15,0,0]],
+        // V7
+        [[20,2,78,0,0],[18,4,31,0,0],[18,2,14,4,15],[26,4,13,1,14]],
+        // V8
+        [[24,2,97,0,0],[22,2,38,2,39],[22,4,18,2,19],[26,4,14,2,15]],
+        // V9
+        [[30,2,116,0,0],[22,3,36,2,37],[20,4,16,4,17],[24,4,12,4,13]],
+        // V10
+        [[18,2,68,2,69],[26,4,43,1,44],[24,6,19,2,20],[28,6,15,2,16]],
+        // V11
+        [[20,4,81,0,0],[30,1,50,4,51],[28,4,22,4,23],[24,3,12,8,13]],
+        // V12
+        [[24,2,92,2,93],[22,6,36,2,37],[26,4,20,6,21],[28,7,14,4,15]],
+        // V13
+        [[26,4,107,0,0],[22,8,37,1,38],[24,8,20,4,21],[22,12,11,4,12]],
+        // V14
+        [[30,3,115,1,116],[24,4,40,5,41],[20,11,16,5,17],[24,11,12,5,13]],
+        // V15
+        [[22,5,87,1,88],[24,5,41,5,42],[30,5,24,7,25],[24,11,12,7,13]],
+        // V16
+        [[24,5,98,1,99],[28,7,45,3,46],[24,15,19,2,20],[30,3,15,13,16]],
+        // V17
+        [[28,1,107,5,108],[28,10,46,1,47],[28,1,22,15,23],[28,2,14,17,15]],
+        // V18
+        [[30,5,120,1,121],[26,9,43,4,44],[28,17,22,1,23],[28,2,14,19,15]],
+        // V19
+        [[28,3,113,4,114],[26,3,44,11,45],[26,17,21,4,22],[26,9,13,16,14]],
+        // V20
+        [[28,3,107,5,108],[26,3,41,13,42],[30,15,24,5,25],[28,15,15,10,16]],
+        // V21
+        [[28,4,116,4,117],[26,17,42,0,0],[28,17,22,6,23],[30,19,16,6,17]],
+        // V22
+        [[28,2,111,7,112],[28,17,46,0,0],[30,7,24,16,25],[24,34,13,0,0]],
+        // V23
+        [[30,4,121,5,122],[28,4,47,14,48],[30,11,24,14,25],[30,16,15,14,16]],
+        // V24
+        [[30,6,117,4,118],[28,6,45,14,46],[30,11,24,16,25],[30,30,16,2,17]],
+        // V25
+        [[26,8,106,4,107],[28,8,47,13,48],[30,7,24,22,25],[30,22,15,13,16]],
+        // V26
+        [[28,10,114,2,115],[28,19,46,4,47],[28,28,22,6,23],[30,33,16,4,17]],
+        // V27
+        [[30,8,122,4,123],[28,22,45,3,46],[30,8,23,26,24],[30,12,15,28,16]],
+        // V28
+        [[30,3,117,10,118],[28,3,45,23,46],[30,4,24,31,25],[30,11,15,31,16]],
+        // V29
+        [[30,7,116,7,117],[28,21,45,7,46],[30,1,23,37,24],[30,19,15,26,16]],
+        // V30
+        [[30,5,115,10,116],[28,19,47,10,48],[30,15,24,25,25],[30,23,15,25,16]],
+        // V31
+        [[30,13,115,3,116],[28,2,46,29,47],[30,42,24,1,25],[30,23,15,28,16]],
+        // V32
+        [[30,17,115,0,0],[28,10,46,23,47],[30,10,24,35,25],[30,19,15,35,16]],
+        // V33
+        [[30,17,115,1,116],[28,14,46,21,47],[30,29,24,19,25],[30,11,15,46,16]],
+        // V34
+        [[30,13,115,6,116],[28,14,46,23,47],[30,44,24,7,25],[30,59,16,1,17]],
+        // V35
+        [[30,12,121,7,122],[28,12,47,26,48],[30,39,24,14,25],[30,22,15,41,16]],
+        // V36
+        [[30,6,121,14,122],[28,6,47,34,48],[30,46,24,10,25],[30,2,15,64,16]],
+        // V37
+        [[30,17,122,4,123],[28,29,46,14,47],[30,49,24,10,25],[30,24,15,46,16]],
+        // V38
+        [[30,4,122,18,123],[28,13,46,32,47],[30,48,24,14,25],[30,42,15,32,16]],
+        // V39
+        [[30,20,117,4,118],[28,40,47,7,48],[30,43,24,22,25],[30,10,15,67,16]],
+        // V40
+        [[30,19,118,6,119],[28,18,47,31,48],[30,34,24,34,25],[30,20,15,61,16]]
+      ];
+
+      // Precompute all 32 valid 15-bit BCH(15,5) format strings (masked with 0x5412)
+      const FORMAT_TABLE = [];
+      for (let data = 0; data < 32; data++) {
+        let d = data << 10;
+        for (let i = 4; i >= 0; i--) {
+          if ((d >> (i + 10)) & 1) d ^= (0x537 << i);
+        }
+        FORMAT_TABLE.push(((data << 10) | d) ^ 0x5412);
+      }
+
+      // Precompute all 34 valid 18-bit BCH(18,6) version strings (Versions 7..40)
+      const VERSION_TABLE = [];
+      for (let v = 7; v <= 40; v++) {
+        let d = v << 12;
+        for (let i = 5; i >= 0; i--) {
+          if ((d >> (i + 12)) & 1) d ^= (0x1F25 << i);
+        }
+        VERSION_TABLE.push({ version: v, bits: (v << 12) | d });
+      }
+
+      // Map 2-bit EC indicator in format info -> [index (0=L,1=M,2=Q,3=H), label]
+      const EC_MAP = {
+        1: { idx: 0, name: 'L' }, // 01
+        0: { idx: 1, name: 'M' }, // 00
+        3: { idx: 2, name: 'Q' }, // 11
+        2: { idx: 3, name: 'H' }  // 10
+      };
+
+      const ALPHANUMERIC_CHARS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:';
+
+      function popcount(n) {
+        let c = 0;
+        while (n) { n &= (n - 1); c++; }
+        return c;
+      }
+
+      function decodeFormatBits(bits1, bits2) {
+        let bestDist = 4;
+        let bestIdx = -1;
+        for (let i = 0; i < 32; i++) {
+          const target = FORMAT_TABLE[i];
+          const d1 = popcount(bits1 ^ target);
+          if (d1 < bestDist) { bestDist = d1; bestIdx = i; }
+          if (bits2 !== undefined) {
+            const d2 = popcount(bits2 ^ target);
+            if (d2 < bestDist) { bestDist = d2; bestIdx = i; }
+          }
+        }
+        if (bestIdx === -1) return null;
+        const ecBits = (bestIdx >> 3) & 3;
+        const mask = bestIdx & 7;
+        return { ec: EC_MAP[ecBits], mask };
+      }
+
+      function decodeVersionBits(bits1, bits2) {
+        let bestDist = 4;
+        let bestVer = -1;
+        for (let i = 0; i < VERSION_TABLE.length; i++) {
+          const { version, bits } = VERSION_TABLE[i];
+          const d1 = popcount(bits1 ^ bits);
+          if (d1 < bestDist) { bestDist = d1; bestVer = version; }
+          if (bits2 !== undefined) {
+            const d2 = popcount(bits2 ^ bits);
+            if (d2 < bestDist) { bestDist = d2; bestVer = version; }
+          }
+        }
+        return bestVer;
+      }
+
+      function maskBit(mask, r, c) {
+        switch (mask) {
+          case 0: return ((r + c) & 1) === 0;
+          case 1: return (r & 1) === 0;
+          case 2: return (c % 3) === 0;
+          case 3: return ((r + c) % 3) === 0;
+          case 4: return (((r >> 1) + Math.floor(c / 3)) & 1) === 0;
+          case 5: return ((r * c) & 1) + ((r * c) % 3) === 0;
+          case 6: return ((((r * c) & 1) + ((r * c) % 3)) & 1) === 0;
+          case 7: return ((((r + c) & 1) + ((r * c) % 3)) & 1) === 0;
+          default: return false;
+        }
+      }
+
+      return {
+        ALIGNMENT_CENTERS, EC_BLOCKS, FORMAT_TABLE, ALPHANUMERIC_CHARS,
+        decodeFormatBits, decodeVersionBits, maskBit
+      };
+    })();
+
+    /* =========================================================================
+       PART 3: PURE VANILLA JS QR CODE MODEL 2 DECODER
+       ========================================================================= */
+    const PureQRDecoder = (() => {
+      /**
+       * Converts RGBA ImageData to grayscale Uint8Array.
+       */
+      function toGrayscale(rgba, w, h) {
+        const gray = new Uint8Array(w * h);
+        for (let i = 0, p = 0; i < gray.length; i++, p += 4) {
+          gray[i] = (rgba[p] * 77 + rgba[p + 1] * 150 + rgba[p + 2] * 29) >> 8;
+        }
+        return gray;
+      }
+
+      /**
+       * Adaptive local thresholding using an integral image (summed-area table).
+       * Returns Uint8Array where 1 = dark, 0 = light.
+       */
+      function adaptiveThreshold(gray, w, h) {
+        const integral = new Uint32Array((w + 1) * (h + 1));
+        for (let y = 0; y < h; y++) {
+          let rowSum = 0;
+          const rowOff = y * w;
+          const intOff = (y + 1) * (w + 1);
+          const prevOff = y * (w + 1);
+          for (let x = 0; x < w; x++) {
+            rowSum += gray[rowOff + x];
+            integral[intOff + x + 1] = integral[prevOff + x + 1] + rowSum;
+          }
+        }
+
+        const bin = new Uint8Array(w * h);
+        const radius = Math.max(8, Math.min(48, Math.floor(Math.min(w, h) / 16)));
+        for (let y = 0; y < h; y++) {
+          const y1 = Math.max(0, y - radius);
+          const y2 = Math.min(h - 1, y + radius);
+          const y1Off = y1 * (w + 1);
+          const y2Off = (y2 + 1) * (w + 1);
+          const rowOff = y * w;
+          for (let x = 0; x < w; x++) {
+            const x1 = Math.max(0, x - radius);
+            const x2 = Math.min(w - 1, x + radius);
+            const count = (x2 - x1 + 1) * (y2 - y1 + 1);
+            const sum = integral[y2Off + x2 + 1] - integral[y2Off + x1]
+                      - integral[y1Off + x2 + 1] + integral[y1Off + x1];
+            // Pixel is dark if noticeably darker than local mean
+            bin[rowOff + x] = (gray[rowOff + x] * count < sum * 0.92) ? 1 : 0;
+          }
+        }
+        return bin;
+      }
+
+      /**
+       * Global Otsu thresholding fallback.
+       */
+      function otsuThreshold(gray, w, h) {
+        const hist = new Uint32Array(256);
+        const total = w * h;
+        for (let i = 0; i < total; i++) hist[gray[i]]++;
+
+        let sum = 0;
+        for (let i = 0; i < 256; i++) sum += i * hist[i];
+
+        let sumB = 0, wB = 0, maxVar = -1, thresh = 128;
+        for (let t = 0; t < 256; t++) {
+          wB += hist[t];
+          if (wB === 0) continue;
+          const wF = total - wB;
+          if (wF === 0) break;
+          sumB += t * hist[t];
+          const mB = sumB / wB;
+          const mF = (sum - sumB) / wF;
+          const diff = mB - mF;
+          const between = wB * wF * diff * diff;
+          if (between > maxVar) {
+            maxVar = between;
+            thresh = t;
+          }
+        }
+
+        const bin = new Uint8Array(total);
+        for (let i = 0; i < total; i++) bin[i] = gray[i] <= thresh ? 1 : 0;
+        return bin;
+      }
+
+      function invertBinary(bin) {
+        const inv = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) inv[i] = bin[i] ^ 1;
+        return inv;
+      }
+
+      /* -----------------------------------------------------------------------
+         Finder Pattern Detection (1:1:3:1:1 ratio)
+         ----------------------------------------------------------------------- */
+      function checkRatio(counts) {
+        let total = 0;
+        for (let i = 0; i < 5; i++) {
+          if (counts[i] === 0) return false;
+          total += counts[i];
+        }
+        if (total < 7) return false;
+        const mod = total / 7;
+        const tol = mod * 0.55;
+        return Math.abs(mod - counts[0]) < tol &&
+               Math.abs(mod - counts[1]) < tol &&
+               Math.abs(3 * mod - counts[2]) < 3 * tol &&
+               Math.abs(mod - counts[3]) < tol &&
+               Math.abs(mod - counts[4]) < tol;
+      }
+
+      function centerFromEnd(counts, end) {
+        return (end - counts[4] - counts[3]) - counts[2] / 2;
+      }
+
+      function crossCheckVertical(bin, w, h, startY, centerX, maxCount, origTotal) {
+        const cx = Math.round(centerX);
+        if (cx < 0 || cx >= w) return NaN;
+        const counts = [0, 0, 0, 0, 0];
+        let y = startY;
+        while (y >= 0 && bin[y * w + cx] === 1) { counts[2]++; y--; }
+        if (y < 0) return NaN;
+        while (y >= 0 && bin[y * w + cx] === 0 && counts[1] <= maxCount) { counts[1]++; y--; }
+        if (y < 0 || counts[1] > maxCount) return NaN;
+        while (y >= 0 && bin[y * w + cx] === 1 && counts[0] <= maxCount) { counts[0]++; y--; }
+        if (counts[0] > maxCount) return NaN;
+
+        y = startY + 1;
+        while (y < h && bin[y * w + cx] === 1) { counts[2]++; y++; }
+        if (y === h) return NaN;
+        while (y < h && bin[y * w + cx] === 0 && counts[3] < maxCount) { counts[3]++; y++; }
+        if (y === h || counts[3] >= maxCount) return NaN;
+        while (y < h && bin[y * w + cx] === 1 && counts[4] < maxCount) { counts[4]++; y++; }
+        if (counts[4] >= maxCount) return NaN;
+
+        const total = counts[0] + counts[1] + counts[2] + counts[3] + counts[4];
+        if (5 * Math.abs(total - origTotal) >= 2 * origTotal) return NaN;
+        return checkRatio(counts) ? centerFromEnd(counts, y) : NaN;
+      }
+
+      function crossCheckHorizontal(bin, w, h, startX, centerY, maxCount, origTotal) {
+        const cy = Math.round(centerY);
+        if (cy < 0 || cy >= h) return NaN;
+        const rowOff = cy * w;
+        const counts = [0, 0, 0, 0, 0];
+        let x = startX;
+        while (x >= 0 && bin[rowOff + x] === 1) { counts[2]++; x--; }
+        if (x < 0) return NaN;
+        while (x >= 0 && bin[rowOff + x] === 0 && counts[1] <= maxCount) { counts[1]++; x--; }
+        if (x < 0 || counts[1] > maxCount) return NaN;
+        while (x >= 0 && bin[rowOff + x] === 1 && counts[0] <= maxCount) { counts[0]++; x--; }
+        if (counts[0] > maxCount) return NaN;
+
+        x = startX + 1;
+        while (x < w && bin[rowOff + x] === 1) { counts[2]++; x++; }
+        if (x === w) return NaN;
+        while (x < w && bin[rowOff + x] === 0 && counts[3] < maxCount) { counts[3]++; x++; }
+        if (x === w || counts[3] >= maxCount) return NaN;
+        while (x < w && bin[rowOff + x] === 1 && counts[4] < maxCount) { counts[4]++; x++; }
+        if (counts[4] >= maxCount) return NaN;
+
+        const total = counts[0] + counts[1] + counts[2] + counts[3] + counts[4];
+        if (5 * Math.abs(total - origTotal) >= origTotal) return NaN;
+        return checkRatio(counts) ? centerFromEnd(counts, x) : NaN;
+      }
+
+      function findFinderPatterns(bin, w, h) {
+        const centers = [];
+        const step = Math.max(1, Math.floor(h / 260));
+
+        function handlePossibleCenter(counts, y, endX) {
+          const total = counts[0] + counts[1] + counts[2] + counts[3] + counts[4];
+          let cx = centerFromEnd(counts, endX);
+          const cy = crossCheckVertical(bin, w, h, y, cx, counts[2], total);
+          if (isNaN(cy)) return;
+          cx = crossCheckHorizontal(bin, w, h, Math.round(cx), cy, counts[2], total);
+          if (isNaN(cx)) return;
+
+          const modSize = total / 7;
+          for (let i = 0; i < centers.length; i++) {
+            const c = centers[i];
+            if (Math.abs(cy - c.y) <= modSize * 2 && Math.abs(cx - c.x) <= modSize * 2) {
+              const diff = Math.abs(modSize - c.modSize);
+              if (diff <= 1.5 || diff <= c.modSize) {
+                const n = c.count + 1;
+                c.x = (c.count * c.x + cx) / n;
+                c.y = (c.count * c.y + cy) / n;
+                c.modSize = (c.count * c.modSize + modSize) / n;
+                c.count = n;
+                return;
+              }
+            }
+          }
+          centers.push({ x: cx, y: cy, modSize, count: 1 });
+        }
+
+        for (let y = step - 1; y < h; y += step) {
+          const rowOff = y * w;
+          const counts = [0, 0, 0, 0, 0];
+          let state = 0;
+          for (let x = 0; x < w; x++) {
+            if (bin[rowOff + x] === 1) {
+              if ((state & 1) === 1) state++;
+              counts[state]++;
+            } else {
+              if ((state & 1) === 0) {
+                if (state === 4) {
+                  if (checkRatio(counts)) {
+                    handlePossibleCenter(counts, y, x);
+                    counts[0] = counts[2]; counts[1] = counts[3]; counts[2] = counts[4];
+                    counts[3] = 1; counts[4] = 0;
+                    state = 3;
+                  } else {
+                    counts[0] = counts[2]; counts[1] = counts[3]; counts[2] = counts[4];
+                    counts[3] = 1; counts[4] = 0;
+                    state = 3;
+                  }
+                } else {
+                  state++;
+                  counts[state]++;
+                }
+              } else {
+                counts[state]++;
+              }
+            }
+          }
+          if (state === 4 && checkRatio(counts)) {
+            handlePossibleCenter(counts, y, w);
+          }
+        }
+
+        if (centers.length < 3) return null;
+
+        // Sort by observation count descending, keep top candidates
+        centers.sort((a, b) => b.count - a.count);
+        const top = centers.slice(0, Math.min(centers.length, 10));
+
+        // Pick best triple with consistent module size & right-angle geometry
+        let bestTriple = null;
+        let bestScore = Infinity;
+        for (let i = 0; i < top.length; i++) {
+          for (let j = i + 1; j < top.length; j++) {
+            for (let k = j + 1; k < top.length; k++) {
+              const pts = [top[i], top[j], top[k]];
+              const avgMod = (pts[0].modSize + pts[1].modSize + pts[2].modSize) / 3;
+              const modVar = (Math.abs(pts[0].modSize - avgMod) +
+                              Math.abs(pts[1].modSize - avgMod) +
+                              Math.abs(pts[2].modSize - avgMod)) / avgMod;
+              if (modVar > 0.6) continue;
+
+              const d01 = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+              const d12 = Math.hypot(pts[1].x - pts[2].x, pts[1].y - pts[2].y);
+              const d20 = Math.hypot(pts[2].x - pts[0].x, pts[2].y - pts[0].y);
+              const ds = [d01, d12, d20].sort((a, b) => a - b);
+              if (ds[0] < avgMod * 10) continue;
+
+              // Expect legs ds[0] ~= ds[1] and hypotenuse ds[2] ~= sqrt(2) * leg
+              const legRatio = Math.abs(ds[0] - ds[1]) / ds[1];
+              const hypRatio = Math.abs(ds[2] - Math.SQRT2 * ((ds[0] + ds[1]) / 2)) / ds[2];
+              const score = modVar * 2 + legRatio * 2 + hypRatio * 2 - Math.log(pts[0].count + pts[1].count + pts[2].count) * 0.05;
+              if (score < bestScore) {
+                bestScore = score;
+                bestTriple = pts;
+              }
+            }
+          }
+        }
+        if (!bestTriple || bestScore > 1.2) return null;
+
+        // Order into TL, TR, BL
+        const [p0, p1, p2] = bestTriple;
+        const d01 = Math.hypot(p0.x - p1.x, p0.y - p1.y);
+        const d12 = Math.hypot(p1.x - p2.x, p1.y - p2.y);
+        const d20 = Math.hypot(p2.x - p0.x, p2.y - p0.y);
+
+        let tl, a, b;
+        if (d12 >= d01 && d12 >= d20) { tl = p0; a = p1; b = p2; }
+        else if (d20 >= d01 && d20 >= d12) { tl = p1; a = p0; b = p2; }
+        else { tl = p2; a = p0; b = p1; }
+
+        // Cross product (a - tl) x (b - tl): in screen coords (y down),
+        // TR is clockwise from BL, so (TR - TL) x (BL - TL) > 0
+        const cross = (a.x - tl.x) * (b.y - tl.y) - (a.y - tl.y) * (b.x - tl.x);
+        const tr = cross > 0 ? a : b;
+        const bl = cross > 0 ? b : a;
+        return { tl, tr, bl };
+      }
+
+      /* -----------------------------------------------------------------------
+         Alignment Pattern Search (Version >= 2)
+         ----------------------------------------------------------------------- */
+      function findAlignmentPattern(bin, w, h, estX, estY, modSize) {
+        const searchR = Math.max(6, Math.round(modSize * 5));
+        const minX = Math.max(0, Math.floor(estX - searchR));
+        const maxX = Math.min(w - 1, Math.ceil(estX + searchR));
+        const minY = Math.max(0, Math.floor(estY - searchR));
+        const maxY = Math.min(h - 1, Math.ceil(estY + searchR));
+        const tol = modSize * 0.6;
+
+        for (let dy = 0; dy <= searchR; dy++) {
+          for (const sign of (dy === 0 ? [0] : [-1, 1])) {
+            const y = Math.round(estY + sign * dy);
+            if (y < minY || y > maxY) continue;
+            const rowOff = y * w;
+            const counts = [0, 0, 0]; // light, dark, light
+            let state = 0;
+            for (let x = minX; x <= maxX; x++) {
+              const isDark = bin[rowOff + x] === 1;
+              if (state === 0) {
+                if (!isDark) counts[0]++;
+                else { state = 1; counts[1] = 1; }
+              } else if (state === 1) {
+                if (isDark) counts[1]++;
+                else { state = 2; counts[2] = 1; }
+              } else {
+                if (!isDark) counts[2]++;
+                else {
+                  if (Math.abs(counts[0] - modSize) < tol &&
+                      Math.abs(counts[1] - modSize) < tol &&
+                      Math.abs(counts[2] - modSize) < tol) {
+                    const cx = x - counts[2] - counts[1] / 2;
+                    // Quick vertical check for dark center surrounded by light
+                    const ix = Math.round(cx);
+                    if (ix >= 0 && ix < w) {
+                      let up = y, down = y;
+                      while (up >= minY && bin[up * w + ix] === 1) up--;
+                      while (down <= maxY && bin[down * w + ix] === 1) down++;
+                      const vDark = down - up - 1;
+                      if (Math.abs(vDark - modSize) < tol * 1.5) {
+                        return { x: cx, y: (up + down) / 2 };
+                      }
+                    }
+                  }
+                  counts[0] = counts[2]; counts[1] = 1; counts[2] = 0;
+                  state = 1;
+                }
+              }
+            }
+          }
+        }
+        return null;
+      }
+
+      /* -----------------------------------------------------------------------
+         Perspective Homography (8x8 Gaussian Elimination)
+         Maps QR module coordinates (u, v) -> image pixel coordinates (x, y)
+         ----------------------------------------------------------------------- */
+      function computeHomography(srcPts, dstPts) {
+        const A = [];
+        const b = [];
+        for (let i = 0; i < 4; i++) {
+          const u = srcPts[i][0], v = srcPts[i][1];
+          const x = dstPts[i][0], y = dstPts[i][1];
+          A.push([u, v, 1, 0, 0, 0, -u * x, -v * x]);
+          b.push(x);
+          A.push([0, 0, 0, u, v, 1, -u * y, -v * y]);
+          b.push(y);
+        }
+
+        const n = 8;
+        for (let col = 0; col < n; col++) {
+          let pivot = col;
+          for (let row = col + 1; row < n; row++) {
+            if (Math.abs(A[row][col]) > Math.abs(A[pivot][col])) pivot = row;
+          }
+          if (Math.abs(A[pivot][col]) < 1e-10) return null;
+          [A[col], A[pivot]] = [A[pivot], A[col]];
+          [b[col], b[pivot]] = [b[pivot], b[col]];
+
+          const div = A[col][col];
+          for (let j = col; j < n; j++) A[col][j] /= div;
+          b[col] /= div;
+
+          for (let row = 0; row < n; row++) {
+            if (row === col) continue;
+            const factor = A[row][col];
+            for (let j = col; j < n; j++) A[row][j] -= factor * A[col][j];
+            b[row] -= factor * b[col];
+          }
+        }
+        return [b[0], b[1], b[2], b[3], b[4], b[5], b[6], b[7], 1];
+      }
+
+      function applyHomography(H, u, v) {
+        const denom = H[6] * u + H[7] * v + H[8];
+        return {
+          x: (H[0] * u + H[1] * v + H[2]) / denom,
+          y: (H[3] * u + H[4] * v + H[5]) / denom
+        };
+      }
+
+      /* -----------------------------------------------------------------------
+         Grid Sampling, Function Pattern Masking & Codeword Extraction
+         ----------------------------------------------------------------------- */
+      function sampleGrid(bin, w, h, dim, H) {
+        const grid = new Uint8Array(dim * dim);
+        for (let r = 0; r < dim; r++) {
+          for (let c = 0; c < dim; c++) {
+            const pt = applyHomography(H, c + 0.5, r + 0.5);
+            const ix = Math.round(pt.x);
+            const iy = Math.round(pt.y);
+            if (ix >= 0 && ix < w && iy >= 0 && iy < h) {
+              grid[r * dim + c] = bin[iy * w + ix];
+            }
+          }
+        }
+        return grid;
+      }
+
+      function readFormatInfo(grid, dim) {
+        // Copy 1: around top-left finder
+        let b1 = 0;
+        const coords1 = [
+          [8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],
+          [7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]
+        ];
+        for (let i = 0; i < 15; i++) {
+          b1 = (b1 << 1) | grid[coords1[i][0] * dim + coords1[i][1]];
+        }
+        // Copy 2: bottom-left & top-right
+        let b2 = 0;
+        for (let r = dim - 1; r >= dim - 7; r--) b2 = (b2 << 1) | grid[r * dim + 8];
+        for (let c = dim - 8; c < dim; c++) b2 = (b2 << 1) | grid[8 * dim + c];
+
+        return QRSpec.decodeFormatBits(b1, b2);
+      }
+
+      function readVersionInfo(grid, dim) {
+        // Top-right 6x3 block
+        let b1 = 0;
+        for (let r = 5; r >= 0; r--) {
+          for (let c = dim - 9; c >= dim - 11; c--) {
+            b1 = (b1 << 1) | grid[r * dim + c];
+          }
+        }
+        // Bottom-left 3x6 block
+        let b2 = 0;
+        for (let c = 5; c >= 0; c--) {
+          for (let r = dim - 9; r >= dim - 11; r--) {
+            b2 = (b2 << 1) | grid[r * dim + c];
+          }
+        }
+        return QRSpec.decodeVersionBits(b1, b2);
+      }
+
+      function buildFunctionMask(version, dim) {
+        const fn = new Uint8Array(dim * dim);
+        const markRect = (r0, c0, h, w) => {
+          for (let r = r0; r < r0 + h; r++) {
+            for (let c = c0; c < c0 + w; c++) {
+              if (r >= 0 && r < dim && c >= 0 && c < dim) fn[r * dim + c] = 1;
+            }
+          }
+        };
+
+        // Finder patterns + separators + format info areas
+        markRect(0, 0, 9, 9);
+        markRect(0, dim - 8, 9, 8);
+        markRect(dim - 8, 0, 8, 9);
+
+        // Timing patterns
+        for (let i = 0; i < dim; i++) {
+          fn[6 * dim + i] = 1;
+          fn[i * dim + 6] = 1;
+        }
+
+        // Alignment patterns
+        const centers = QRSpec.ALIGNMENT_CENTERS[version - 1];
+        for (let i = 0; i < centers.length; i++) {
+          for (let j = 0; j < centers.length; j++) {
+            const r = centers[i], c = centers[j];
+            if ((r === 6 && c === 6) || (r === 6 && c === dim - 7) || (r === dim - 7 && c === 6)) continue;
+            markRect(r - 2, c - 2, 5, 5);
+          }
+        }
+
+        // Version info areas (Version >= 7)
+        if (version >= 7) {
+          markRect(0, dim - 11, 6, 3);
+          markRect(dim - 11, 0, 3, 6);
+        }
+
+        return fn;
+      }
+
+      function extractCodewords(grid, version, dim, mask) {
+        const fnMask = buildFunctionMask(version, dim);
+        const codewords = [];
+        let curByte = 0;
+        let bitCount = 0;
+        let upward = true;
+
+        for (let col = dim - 1; col > 0; col -= 2) {
+          if (col === 6) col--; // Skip vertical timing column
+          for (let i = 0; i < dim; i++) {
+            const r = upward ? (dim - 1 - i) : i;
+            for (let offset = 0; offset < 2; offset++) {
+              const c = col - offset;
+              if (!fnMask[r * dim + c]) {
+                let bit = grid[r * dim + c];
+                if (QRSpec.maskBit(mask, r, c)) bit ^= 1;
+                curByte = (curByte << 1) | bit;
+                bitCount++;
+                if (bitCount === 8) {
+                  codewords.push(curByte);
+                  curByte = 0;
+                  bitCount = 0;
+                }
+              }
+            }
+          }
+          upward = !upward;
+        }
+        return new Uint8Array(codewords);
+      }
+
+      /* -----------------------------------------------------------------------
+         De-interleaving, Reed-Solomon Correction & Bitstream Decoding
+         ----------------------------------------------------------------------- */
+      function decodeCodewords(rawCodewords, version, ecIdx) {
+        const [ecPerBlock, g1Blocks, g1Data, g2Blocks, g2Data] = QRSpec.EC_BLOCKS[version - 1][ecIdx];
+        const totalBlocks = g1Blocks + g2Blocks;
+        const blocks = [];
+        for (let i = 0; i < g1Blocks; i++) blocks.push({ data: new Uint8Array(g1Data), ec: new Uint8Array(ecPerBlock) });
+        for (let i = 0; i < g2Blocks; i++) blocks.push({ data: new Uint8Array(g2Data), ec: new Uint8Array(ecPerBlock) });
+
+        const maxDataLen = Math.max(g1Data, g2Data);
+        let idx = 0;
+        for (let col = 0; col < maxDataLen; col++) {
+          for (let b = 0; b < totalBlocks; b++) {
+            if (col < blocks[b].data.length) {
+              if (idx >= rawCodewords.length) return null;
+              blocks[b].data[col] = rawCodewords[idx++];
+            }
+          }
+        }
+        for (let col = 0; col < ecPerBlock; col++) {
+          for (let b = 0; b < totalBlocks; b++) {
+            if (idx >= rawCodewords.length) return null;
+            blocks[b].ec[col] = rawCodewords[idx++];
+          }
+        }
+
+        // Correct each block with Reed-Solomon
+        const dataChunks = [];
+        let totalDataLen = 0;
+        for (let b = 0; b < totalBlocks; b++) {
+          const full = new Uint8Array(blocks[b].data.length + ecPerBlock);
+          full.set(blocks[b].data, 0);
+          full.set(blocks[b].ec, blocks[b].data.length);
+          if (!GF.rsDecode(full, ecPerBlock)) return null;
+          const correctedData = full.slice(0, blocks[b].data.length);
+          dataChunks.push(correctedData);
+          totalDataLen += correctedData.length;
+        }
+
+        const dataBytes = new Uint8Array(totalDataLen);
+        let off = 0;
+        for (const chunk of dataChunks) {
+          dataBytes.set(chunk, off);
+          off += chunk.length;
+        }
+        return parseBitstream(dataBytes, version);
+      }
+
+      function parseBitstream(bytes, version) {
+        let bitPos = 0;
+        const totalBits = bytes.length * 8;
+        const readBits = (n) => {
+          if (bitPos + n > totalBits) return -1;
+          let val = 0;
+          for (let i = 0; i < n; i++) {
+            const byteIdx = bitPos >> 3;
+            const bitIdx = 7 - (bitPos & 7);
+            val = (val << 1) | ((bytes[byteIdx] >> bitIdx) & 1);
+            bitPos++;
+          }
+          return val;
+        };
+
+        const verBand = version <= 9 ? 0 : (version <= 26 ? 1 : 2);
+        const charCountBits = {
+          1: [10, 12, 14], // Numeric
+          2: [9, 11, 13],  // Alphanumeric
+          4: [8, 16, 16],  // Byte
+          8: [8, 10, 12]   // Kanji
+        };
+
+        let result = '';
+        let eciAssignment = -1;
+
+        while (bitPos + 4 <= totalBits) {
+          const mode = readBits(4);
+          if (mode === 0 || mode === -1) break; // Terminator
+
+          if (mode === 7) { // ECI
+            const first = readBits(8);
+            if (first < 0) break;
+            if ((first & 0x80) === 0) eciAssignment = first & 0x7F;
+            else if ((first & 0xC0) === 0x80) eciAssignment = ((first & 0x3F) << 8) | readBits(8);
+            else if ((first & 0xE0) === 0xC0) eciAssignment = ((first & 0x1F) << 16) | readBits(16);
+          } else if (mode === 5 || mode === 9) {
+            // FNC1 first / second position: no length bits
+            continue;
+          } else if (mode === 3) {
+            // Structured append: skip 16 bits
+            readBits(16);
+          } else if (mode === 1) { // Numeric
+            let count = readBits(charCountBits[1][verBand]);
+            if (count < 0) return null;
+            while (count >= 3) {
+              const v = readBits(10);
+              if (v < 0 || v >= 1000) return null;
+              result += String(v).padStart(3, '0');
+              count -= 3;
+            }
+            if (count === 2) {
+              const v = readBits(7);
+              if (v < 0 || v >= 100) return null;
+              result += String(v).padStart(2, '0');
+            } else if (count === 1) {
+              const v = readBits(4);
+              if (v < 0 || v >= 10) return null;
+              result += String(v);
+            }
+          } else if (mode === 2) { // Alphanumeric
+            let count = readBits(charCountBits[2][verBand]);
+            if (count < 0) return null;
+            while (count >= 2) {
+              const v = readBits(11);
+              if (v < 0 || v >= 2025) return null;
+              result += QRSpec.ALPHANUMERIC_CHARS[Math.floor(v / 45)] + QRSpec.ALPHANUMERIC_CHARS[v % 45];
+              count -= 2;
+            }
+            if (count === 1) {
+              const v = readBits(6);
+              if (v < 0 || v >= 45) return null;
+              result += QRSpec.ALPHANUMERIC_CHARS[v];
+            }
+          } else if (mode === 4) { // Byte
+            const count = readBits(charCountBits[4][verBand]);
+            if (count < 0) return null;
+            const buf = new Uint8Array(count);
+            for (let i = 0; i < count; i++) {
+              const b = readBits(8);
+              if (b < 0) return null;
+              buf[i] = b;
+            }
+            try {
+              const enc = (eciAssignment === 3) ? 'iso-8859-1' : 'utf-8';
+              result += new TextDecoder(enc, { fatal: false }).decode(buf);
+            } catch (_) {
+              for (let i = 0; i < buf.length; i++) result += String.fromCharCode(buf[i]);
+            }
+          } else if (mode === 8) { // Kanji
+            const count = readBits(charCountBits[8][verBand]);
+            if (count < 0) return null;
+            const sjis = new Uint8Array(count * 2);
+            for (let i = 0; i < count; i++) {
+              const v = readBits(13);
+              if (v < 0) return null;
+              let assembled = ((Math.floor(v / 0xC0) << 8) | (v % 0xC0));
+              assembled += (assembled < 0x1F00) ? 0x8140 : 0xC140;
+              sjis[i * 2] = (assembled >> 8) & 0xFF;
+              sjis[i * 2 + 1] = assembled & 0xFF;
+            }
+            try {
+              result += new TextDecoder('shift-jis').decode(sjis);
+            } catch (_) {
+              for (let i = 0; i < sjis.length; i++) result += String.fromCharCode(sjis[i]);
+            }
+          } else {
+            return null; // Unsupported/corrupted mode
+          }
+        }
+        return result;
+      }
+
+      /* -----------------------------------------------------------------------
+         Single-Pass Decode Attempt on a Binary Matrix
+         ----------------------------------------------------------------------- */
+      function decodeBinary(bin, w, h) {
+        const finders = findFinderPatterns(bin, w, h);
+        if (!finders) return null;
+        const { tl, tr, bl } = finders;
+
+        const modSize = (tl.modSize + tr.modSize + bl.modSize) / 3;
+        const distTop = Math.hypot(tr.x - tl.x, tr.y - tl.y);
+        const distLeft = Math.hypot(bl.x - tl.x, bl.y - tl.y);
+        const avgDist = (distTop + distLeft) / 2;
+
+        let estDim = Math.round(avgDist / modSize) + 7;
+        let rem = (estDim - 17) % 4;
+        if (rem === 1) estDim--;
+        else if (rem === 3) estDim++;
+        else if (rem === 2) estDim -= 2;
+
+        const baseVer = Math.max(1, Math.min(40, Math.round((estDim - 17) / 4)));
+        const candidateVersions = [baseVer];
+        if (baseVer > 1) candidateVersions.push(baseVer - 1);
+        if (baseVer < 40) candidateVersions.push(baseVer + 1);
+
+        for (const ver of candidateVersions) {
+          const dim = ver * 4 + 17;
+          // Estimated bottom-right corner via parallelogram
+          const brEst = { x: tr.x + bl.x - tl.x, y: tr.y + bl.y - tl.y };
+
+          let srcPts, dstPts;
+          if (ver >= 2) {
+            const alignRatio = (dim - 10) / (dim - 7);
+            const alignEstX = tl.x + (tr.x - tl.x) * alignRatio + (bl.x - tl.x) * alignRatio;
+            const alignEstY = tl.y + (tr.y - tl.y) * alignRatio + (bl.y - tl.y) * alignRatio;
+            const alignPt = findAlignmentPattern(bin, w, h, alignEstX, alignEstY, modSize);
+            if (alignPt) {
+              srcPts = [[3.5, 3.5], [dim - 3.5, 3.5], [3.5, dim - 3.5], [dim - 6.5, dim - 6.5]];
+              dstPts = [[tl.x, tl.y], [tr.x, tr.y], [bl.x, bl.y], [alignPt.x, alignPt.y]];
+            }
+          }
+          if (!srcPts) {
+            srcPts = [[3.5, 3.5], [dim - 3.5, 3.5], [3.5, dim - 3.5], [dim - 3.5, dim - 3.5]];
+            dstPts = [[tl.x, tl.y], [tr.x, tr.y], [bl.x, bl.y], [brEst.x, brEst.y]];
+          }
+
+          const H = computeHomography(srcPts, dstPts);
+          if (!H) continue;
+
+          const grid = sampleGrid(bin, w, h, dim, H);
+          const fmt = readFormatInfo(grid, dim);
+          if (!fmt) continue;
+
+          let finalVer = ver;
+          if (ver >= 7) {
+            const vRead = readVersionInfo(grid, dim);
+            if (vRead >= 7 && vRead <= 40 && vRead === ver) {
+              finalVer = vRead;
+            }
+          }
+
+          const codewords = extractCodewords(grid, finalVer, dim, fmt.mask);
+          const text = decodeCodewords(codewords, finalVer, fmt.ec.idx);
+          if (text !== null) {
+            const corners = [
+              applyHomography(H, 0, 0),
+              applyHomography(H, dim, 0),
+              applyHomography(H, dim, dim),
+              applyHomography(H, 0, dim)
+            ];
+            return {
+              text,
+              version: finalVer,
+              ecLevel: fmt.ec.name,
+              corners
+            };
+          }
+        }
+        return null;
+      }
+
+      /**
+       * Full multi-pass decode pipeline:
+       * Adaptive threshold -> Otsu -> Inverted Adaptive -> Inverted Otsu
+       * across multiple scales if the image is large.
+       */
+      function decodeFromCanvas(srcCanvas) {
+        const origW = srcCanvas.width;
+        const origH = srcCanvas.height;
+        const maxDim = Math.max(origW, origH);
+
+        const scales = [1];
+        if (maxDim > 1100) scales.unshift(900 / maxDim);
+        if (maxDim > 1800) scales.push(600 / maxDim);
+
+        const workCanvas = document.createElement('canvas');
+        const workCtx = workCanvas.getContext('2d', { willReadFrequently: true });
+
+        for (const scale of scales) {
+          const w = Math.max(1, Math.round(origW * scale));
+          const h = Math.max(1, Math.round(origH * scale));
+          workCanvas.width = w;
+          workCanvas.height = h;
+          workCtx.fillStyle = '#ffffff';
+          workCtx.fillRect(0, 0, w, h);
+          workCtx.drawImage(srcCanvas, 0, 0, w, h);
+
+          const imgData = workCtx.getImageData(0, 0, w, h);
+          const gray = toGrayscale(imgData.data, w, h);
+
+          const passes = [
+            () => adaptiveThreshold(gray, w, h),
+            () => otsuThreshold(gray, w, h),
+            () => invertBinary(adaptiveThreshold(gray, w, h)),
+            () => invertBinary(otsuThreshold(gray, w, h))
+          ];
+
+          for (const getBin of passes) {
+            const bin = getBin();
+            const res = decodeBinary(bin, w, h);
+            if (res) {
+              // Scale corner points back to original canvas coordinates
+              res.corners = res.corners.map(pt => ({ x: pt.x / scale, y: pt.y / scale }));
+              return res;
+            }
+          }
+        }
+        return null;
+      }
+
+      return { decodeFromCanvas };
+    })();
+
+    /* =========================================================================
+       PART 4: MINI OFFLINE QR ENCODER (FOR "LOAD TEST QR" BUTTON)
+       Generates a valid Version 3-M QR code in Byte mode offline.
+       ========================================================================= */
+    function generateTestQRCanvas(text) {
+      const version = 3;
+      const dim = version * 4 + 17; // 29x29
+      const ecIdx = 1; // M
+      const [ecPerBlock, , dataLen] = QRSpec.EC_BLOCKS[version - 1][ecIdx]; // [26, 1, 44]
+      const bytes = new TextEncoder().encode(text);
+
+      // Build bitstream: Mode(0100) + Length(8 bits) + Data + Terminator + Pad
+      const bits = [];
+      const pushBits = (val, n) => {
+        for (let i = n - 1; i >= 0; i--) bits.push((val >> i) & 1);
+      };
+      pushBits(4, 4);
+      pushBits(bytes.length, 8);
+      for (const b of bytes) pushBits(b, 8);
+      for (let i = 0; i < 4 && bits.length < dataLen * 8; i++) bits.push(0);
+      while (bits.length % 8 !== 0) bits.push(0);
+
+      const dataCodewords = new Uint8Array(dataLen);
+      for (let i = 0; i < bits.length / 8; i++) {
+        let v = 0;
+        for (let b = 0; b < 8; b++) v = (v << 1) | bits[i * 8 + b];
+        dataCodewords[i] = v;
+      }
+      const pads = [0xEC, 0x11];
+      for (let i = bits.length / 8, p = 0; i < dataLen; i++, p ^= 1) {
+        dataCodewords[i] = pads[p];
+      }
+
+      const ecCodewords = GF.rsEncode(dataCodewords, ecPerBlock);
+      const allCodewords = new Uint8Array(dataLen + ecPerBlock);
+      allCodewords.set(dataCodewords, 0);
+      allCodewords.set(ecCodewords, dataLen);
+
+      const grid = new Uint8Array(dim * dim);
+      const isFn = new Uint8Array(dim * dim);
+
+      const setMod = (r, c, val) => {
+        if (r >= 0 && r < dim && c >= 0 && c < dim) {
+          grid[r * dim + c] = val ? 1 : 0;
+          isFn[r * dim + c] = 1;
+        }
+      };
+
+      const drawFinder = (r0, c0) => {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const inside = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+            const dark = inside && (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4));
+            setMod(r0 + r, c0 + c, dark);
+          }
+        }
+      };
+
+      drawFinder(0, 0);
+      drawFinder(0, dim - 7);
+      drawFinder(dim - 7, 0);
+
+      // Alignment pattern at (22, 22) for V3
+      for (let r = -2; r <= 2; r++) {
+        for (let c = -2; c <= 2; c++) {
+          const dark = Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0);
+          setMod(22 + r, 22 + c, dark);
+        }
+      }
+
+      // Timing patterns
+      for (let i = 8; i < dim - 8; i++) {
+        setMod(6, i, (i & 1) === 0);
+        setMod(i, 6, (i & 1) === 0);
+      }
+      // Dark module
+      setMod(dim - 8, 8, 1);
+
+      // Reserve format areas
+      for (let i = 0; i < 9; i++) { isFn[8 * dim + i] = 1; isFn[i * dim + 8] = 1; }
+      for (let i = 0; i < 8; i++) { isFn[8 * dim + (dim - 1 - i)] = 1; isFn[(dim - 1 - i) * dim + 8] = 1; }
+
+      // Place data bits with mask 0
+      const mask = 0;
+      let bitIdx = 0;
+      let upward = true;
+      for (let col = dim - 1; col > 0; col -= 2) {
+        if (col === 6) col--;
+        for (let i = 0; i < dim; i++) {
+          const r = upward ? (dim - 1 - i) : i;
+          for (let off = 0; off < 2; off++) {
+            const c = col - off;
+            if (!isFn[r * dim + c]) {
+              let bit = 0;
+              if (bitIdx < allCodewords.length * 8) {
+                bit = (allCodewords[bitIdx >> 3] >> (7 - (bitIdx & 7))) & 1;
+                bitIdx++;
+              }
+              if (QRSpec.maskBit(mask, r, c)) bit ^= 1;
+              grid[r * dim + c] = bit;
+            }
+          }
+        }
+        upward = !upward;
+      }
+
+      // Write format info (M=00, mask=000 -> index 0)
+      const fmtBits = QRSpec.FORMAT_TABLE[0];
+      const coords1 = [
+        [8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],
+        [7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]
+      ];
+      for (let i = 0; i < 15; i++) {
+        const b = (fmtBits >> (14 - i)) & 1;
+        grid[coords1[i][0] * dim + coords1[i][1]] = b;
+      }
+      for (let i = 0; i < 7; i++) grid[(dim - 1 - i) * dim + 8] = (fmtBits >> (14 - i)) & 1;
+      for (let i = 0; i < 8; i++) grid[8 * dim + (dim - 8 + i)] = (fmtBits >> (7 - i)) & 1;
+
+      // Render onto canvas with 4-module quiet zone
+      const scale = 10;
+      const quiet = 4;
+      const size = (dim + quiet * 2) * scale;
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, size, size);
+      ctx.fillStyle = '#0f172a';
+      for (let r = 0; r < dim; r++) {
+        for (let c = 0; c < dim; c++) {
+          if (grid[r * dim + c]) {
+            ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+          }
+        }
+      }
+      return canvas;
+    }
+
+    /* =========================================================================
+       PART 5: UI CONTROLLER & DUAL-ENGINE ORCHESTRATION
+       ========================================================================= */
+    (() => {
+      const dropzone = document.getElementById('dropzone');
+      const fileInput = document.getElementById('fileInput');
+      const previewWrap = document.getElementById('previewWrap');
+      const previewCanvas = document.getElementById('previewCanvas');
+      const fileNameLabel = document.getElementById('fileNameLabel');
+      const fileDimLabel = document.getElementById('fileDimLabel');
+      const statusBanner = document.getElementById('statusBanner');
+      const statusTitle = document.getElementById('statusTitle');
+      const statusSub = document.getElementById('statusSub');
+      const metaChips = document.getElementById('metaChips');
+      const outputText = document.getElementById('outputText');
+      const btnCopy = document.getElementById('btnCopy');
+      const btnCopyLabel = document.getElementById('btnCopyLabel');
+      const btnOpenUrl = document.getElementById('btnOpenUrl');
+      const btnClear = document.getElementById('btnClear');
+      const btnTestQR = document.getElementById('btnTestQR');
+      const charCount = document.getElementById('charCount');
+      const engineSupportChip = document.getElementById('engineSupportChip');
+
+      let nativeDetector = null;
+      let copyTimer = null;
+
+      // Initialize native BarcodeDetector if available and supports qr_code
+      (async () => {
+        try {
+          if (typeof BarcodeDetector !== 'undefined') {
+            const formats = await BarcodeDetector.getSupportedFormats();
+            if (formats && formats.includes('qr_code')) {
+              nativeDetector = new BarcodeDetector({ formats: ['qr_code'] });
+              engineSupportChip.textContent = 'Dual Engine (Native + Pure JS)';
+              return;
+            }
+          }
+        } catch (_) {}
+        engineSupportChip.textContent = 'Pure JS Offline Engine';
+      })();
+
+      function setStatus(type, title, sub) {
+        statusBanner.className = 'status-banner' + (type ? ' ' + type : '');
+        statusTitle.textContent = title;
+        statusSub.textContent = sub;
+      }
+
+      function setMetaChips(items) {
+        metaChips.innerHTML = '';
+        if (!items || !items.length) {
+          metaChips.style.display = 'none';
+          return;
+        }
+        for (const text of items) {
+          const span = document.createElement('span');
+          span.className = 'chip';
+          span.textContent = text;
+          metaChips.appendChild(span);
+        }
+        metaChips.style.display = 'flex';
+      }
+
+      function updateOutput(text) {
+        outputText.value = text || '';
+        const len = text ? text.length : 0;
+        charCount.textContent = `${len} character${len === 1 ? '' : 's'}`;
+        btnCopy.disabled = !text;
+
+        const trimmed = (text || '').trim();
+        if (/^https?:\/\/\S+$/i.test(trimmed)) {
+          btnOpenUrl.href = trimmed;
+          btnOpenUrl.style.display = 'inline-flex';
+        } else {
+          btnOpenUrl.style.display = 'none';
+          btnOpenUrl.href = '#';
+        }
+      }
+
+      function drawOverlay(ctx, corners) {
+        if (!corners || corners.length < 4) return;
+        const lw = Math.max(3, Math.round(Math.max(ctx.canvas.width, ctx.canvas.height) / 140));
+        ctx.save();
+        ctx.strokeStyle = '#10b981';
+        ctx.lineWidth = lw;
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(corners[0].x, corners[0].y);
+        for (let i = 1; i < corners.length; i++) ctx.lineTo(corners[i].x, corners[i].y);
+        ctx.closePath();
+        ctx.stroke();
+
+        ctx.fillStyle = '#10b981';
+        for (const pt of corners) {
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, lw * 1.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      async function analyzeCanvas(sourceCanvas, label) {
+        // Composite onto white background on previewCanvas
+        const w = sourceCanvas.width;
+        const h = sourceCanvas.height;
+        previewCanvas.width = w;
+        previewCanvas.height = h;
+        const ctx = previewCanvas.getContext('2d', { willReadFrequently: true });
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(sourceCanvas, 0, 0);
+
+        previewWrap.classList.add('visible');
+        fileNameLabel.textContent = label;
+        fileDimLabel.textContent = `${w} × ${h} px`;
+        btnClear.disabled = false;
+
+        setStatus('', 'Scanning image...', 'Analyzing for QR code patterns locally.');
+        setMetaChips([]);
+        updateOutput('');
+
+        let result = null;
+        let engineName = '';
+
+        // 1. Try Native BarcodeDetector fast path
+        if (nativeDetector) {
+          try {
+            const barcodes = await nativeDetector.detect(previewCanvas);
+            if (barcodes && barcodes.length > 0 && barcodes[0].rawValue) {
+              const b = barcodes[0];
+              result = {
+                text: b.rawValue,
+                corners: b.cornerPoints || null,
+                version: null,
+                ecLevel: null
+              };
+              engineName = 'Native BarcodeDetector';
+            }
+          } catch (_) {
+            // Fall through seamlessly to Pure JS engine
+          }
+        }
+
+        // 2. Fallback to Pure Vanilla JS QR Decoder
+        if (!result) {
+          try {
+            const pureRes = PureQRDecoder.decodeFromCanvas(previewCanvas);
+            if (pureRes) {
+              result = pureRes;
+              engineName = 'Pure JS Decoder';
+            }
+          } catch (err) {
+            console.error('Pure JS decoder error:', err);
+          }
+        }
+
+        if (result) {
+          if (result.corners) drawOverlay(ctx, result.corners);
+          setStatus('success', 'QR Code Recognized', 'Successfully decoded QR code from image.');
+          const chips = [`Engine: ${engineName}`, `Length: ${result.text.length} chars`];
+          if (result.version) chips.push(`Version ${result.version}`);
+          if (result.ecLevel) chips.push(`EC Level ${result.ecLevel}`);
+          setMetaChips(chips);
+          updateOutput(result.text);
+        } else {
+          setStatus(
+            'warning',
+            'No QR Code Detected in Image',
+            'Make sure the QR code is sharp, well-lit, and has a clear quiet zone around its borders.'
+          );
+          setMetaChips([`Engine: ${nativeDetector ? 'Native + Pure JS' : 'Pure JS'}`]);
+          updateOutput('');
+        }
+      }
+
+      function processImageFile(file) {
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          const off = document.createElement('canvas');
+          off.width = img.naturalWidth || img.width || 300;
+          off.height = img.naturalHeight || img.height || 300;
+          const ctx = off.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, off.width, off.height);
+          ctx.drawImage(img, 0, 0, off.width, off.height);
+          analyzeCanvas(off, file.name || 'Pasted Image');
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          setStatus(
+            'error',
+            'Unsupported or Corrupted Image',
+            'This browser could not decode the selected file format. Try PNG, JPG, WebP, GIF, BMP, or SVG.'
+          );
+          setMetaChips([]);
+          updateOutput('');
+        };
+        img.src = url;
+      }
+
+      // Click & Keyboard on Dropzone
+      dropzone.addEventListener('click', () => fileInput.click());
+      dropzone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          fileInput.click();
+        }
+      });
+
+      fileInput.addEventListener('change', () => {
+        if (fileInput.files && fileInput.files[0]) {
+          processImageFile(fileInput.files[0]);
+          fileInput.value = '';
+        }
+      });
+
+      // Drag & Drop
+      ['dragenter', 'dragover'].forEach(ev => {
+        dropzone.addEventListener(ev, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropzone.classList.add('drag-active');
+        });
+      });
+
+      ['dragleave', 'drop'].forEach(ev => {
+        dropzone.addEventListener(ev, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropzone.classList.remove('drag-active');
+        });
+      });
+
+      dropzone.addEventListener('drop', (e) => {
+        const files = e.dataTransfer && e.dataTransfer.files;
+        if (files && files[0]) processImageFile(files[0]);
+      });
+
+      // Global Clipboard Paste (Ctrl+V / Cmd+V)
+      window.addEventListener('paste', (e) => {
+        const items = e.clipboardData && e.clipboardData.items;
+        if (!items) return;
+        for (let i = 0; i < items.length; i++) {
+          if (items[i].type && items[i].type.startsWith('image/')) {
+            const blob = items[i].getAsFile();
+            if (blob) {
+              e.preventDefault();
+              processImageFile(blob);
+              return;
+            }
+          }
+        }
+      });
+
+      // Copy Button with file:// fallback
+      btnCopy.addEventListener('click', async () => {
+        const text = outputText.value;
+        if (!text) return;
+        let copied = false;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            copied = true;
+          }
+        } catch (_) {}
+
+        if (!copied) {
+          outputText.focus();
+          outputText.select();
+          try { copied = document.execCommand('copy'); } catch (_) {}
+        }
+
+        if (copied) {
+          btnCopy.classList.add('btn-success');
+          btnCopyLabel.textContent = 'Copied!';
+          clearTimeout(copyTimer);
+          copyTimer = setTimeout(() => {
+            btnCopy.classList.remove('btn-success');
+            btnCopyLabel.textContent = 'Copy Text';
+          }, 1800);
+        }
+      });
+
+      // Clear Button
+      btnClear.addEventListener('click', () => {
+        previewWrap.classList.remove('visible');
+        const ctx = previewCanvas.getContext('2d');
+        ctx.clearRect(0, 0, previewCanvas.width, previewCanvas.height);
+        fileNameLabel.textContent = '—';
+        fileDimLabel.textContent = '—';
+        btnClear.disabled = true;
+        setStatus('', 'Waiting for an image', 'Upload, drag & drop, paste an image, or click "Load Test QR".');
+        setMetaChips([]);
+        updateOutput('');
+      });
+
+      // Load Test QR Button
+      btnTestQR.addEventListener('click', () => {
+        const sampleText = 'https://example.com/offline-qr-test';
+        const testCanvas = generateTestQRCanvas(sampleText);
+        analyzeCanvas(testCanvas, 'Generated Test QR (Offline)');
+      });
+    })();
+  </script>
+</body>
+</html>

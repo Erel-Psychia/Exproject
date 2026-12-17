@@ -1,0 +1,194 @@
+//This contains functions for positioning sound based on the player's current location and rotation.
+#include "Error.bgt"
+//Global variables
+//Sound positioning variables: Amount of pitch changes, pan step, volume step,
+const float dec=10;
+const float pan=1;
+const float vol=1;
+//Player position and rotational direction, player position is decimal to make calculations easier
+float px=0;
+float py=0;
+float pz=0;
+int8 pr=2;
+//Calculate sound position, this complex function must be treated with care!
+void cal(sound@ s, float p, float x, float y, float z, float v=0, float ps=pan, float vs=vol, float ts=dec)
+{
+if(@s is null)
+{
+dev("An empty sound cannot be moved");
+return;
+}
+float fp=0;
+float ft=p;
+float fv=v;
+if(x<px)
+{
+if(pr==-2)
+{
+fp+=(px-x)*ps;
+fv-=(px-x)*vs;
+}
+if(pr==-1)
+{
+if(ts!=0)
+{
+ft+=(px-x)*vs;
+if(ft>(p+(p/(ts*2))))
+ft=p+(p/(ts*2));
+}
+fv-=(px-x)*vs;
+}
+if(pr==0)
+{
+fp-=(px-x)*ps;
+fv-=(px-x)*vs;
+}
+if(pr==1)
+{
+if(ts!=0)
+{
+ft-=(px-x)*vs;
+if(ft<(p-(p/ts)))
+ft=p-(p/ts);
+}
+fv-=(px-x)*vs;
+}
+}
+if(x>px)
+{
+if(pr==-2)
+{
+fp-=(x-px)*ps;
+fv-=(x-px)*vs;
+}
+if(pr==-1)
+{
+if(ts!=0)
+{
+ft-=(x-px)*vs;
+if(ft<(p-(p/ts)))
+ft=p-(p/ts);
+}
+fv-=(x-px)*vs;
+}
+if(pr==0)
+{
+fp+=(x-px)*ps;
+fv-=(x-px)*vs;
+}
+if(pr==1)
+{
+if(ts!=0)
+{
+ft+=(x-px)*vs;
+if(ft>(p-(p/(ts*2))))
+ft=p+(p/(ts*2));
+}
+fv-=(x-px)*vs;
+}
+}
+if(y<py)
+{
+if(pr==-2)
+{
+if(ts!=0)
+{
+ft+=(py-y)*vs;
+if(ft>(p+(p/(ts*2))))
+ft=p+(p/(ts*2));
+}
+fv-=(py-y)*vs;
+}
+if(pr==-1)
+{
+fp-=(py-y)*ps;
+fv-=(py-y)*vs;
+}
+if(pr==0)
+{
+if(ts!=0)
+{
+ft-=(py-y)*vs;
+if(ft<(p-(p/ts)))
+ft=p-(p/ts);
+}
+fv-=(py-y)*vs;
+}
+if(pr==1)
+{
+fp+=(py-y)*ps;
+fv-=(py-y)*vs;
+}
+}
+if(y>py)
+{
+if(pr==-2)
+{
+if(ts!=0)
+{
+ft-=(y-py)*vs;
+if(ft<(p-(p/ts)))
+ft=p-(p/ts);
+}
+fv-=(y-py)*vs;
+}
+if(pr==-1)
+{
+fp+=(y-py)*ps;
+fv-=(y-py)*vs;
+}
+if(pr==0)
+{
+if(ts!=0)
+{
+ft+=(y-py)*vs;
+if(ft>(p+(p/(ts*2))))
+ft=p+(p/(ts*2));
+}
+fv-=(y-py)*vs;
+}
+if(pr==1)
+{
+fp-=(y-py)*ps;
+fv-=(y-py)*vs;
+}
+}
+if(z<pz)
+{
+if(ts!=0)
+{
+ft-=(pz-z)*vs;
+if(ft<(p-(p/(ts*2))))
+ft=p-(p/(ts*2));
+}
+fv-=(pz-z)*vs;
+}
+if(z>pz)
+{
+if(ts!=0)
+{
+ft+=(z-pz)*vs;
+if(ft>(p+(p/(ts*4))))
+ft=p+(p/(ts*4));
+}
+fv-=(z-pz)*vs;
+}
+//Make sure that the numbers are in range
+if(fp<-100)
+fp=-100;
+if(fp>100)
+fp=100;
+if(ft<0)
+ft=0;
+if(ft>250)
+ft=250;
+if(fv<-100)
+fv=-100;
+if(fv>0)
+fv=0;
+//Finish calculating
+s.pan=fp;
+s.pitch=ft;
+s.volume=fv;
+}
+//End

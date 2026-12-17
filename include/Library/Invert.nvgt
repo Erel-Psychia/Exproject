@@ -1,0 +1,12 @@
+//Invert a number based on a minimum and maximum range
+//For example, 0 becomes 1 and 1 becomes 0
+float invert(const float minimum, const float maximum, const float value)
+{
+//Handle edge cases
+if(value<minimum||value>maximum)
+return value;
+//Otherwise, invert as normal
+return maximum+minimum-value;
+}
+
+//End

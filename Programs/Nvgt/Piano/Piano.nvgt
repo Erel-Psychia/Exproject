@@ -1,0 +1,542 @@
+//Simple piano player
+#include "Library\Audio.nvgt"
+#include "Library\Game.nvgt"
+#pragma embed "P.pcv"
+
+//Constants
+const float max_volume=0;
+const float min_volume=-50;
+const float volume_move=5;
+const uint8 max_beat=200;
+const uint8 max_notes=50;
+const uint8 min_beat=50;
+const uint8 move_beat=10;
+
+//Announcements
+enum announcements
+{
+text_beep,
+text,
+beep,
+silent
+}
+
+//Instruments
+enum instruments
+{
+close_grand,
+stage_grand,
+unknown_instrument
+}
+
+//Convert announcement to words
+string announcement_to_words(const uint8 kind)
+{
+if(kind==text_beep)
+return "Speech and clicks";
+if(kind==text)
+return "Speech";
+if(kind==beep)
+return "Clicks";
+if(kind==silent)
+return "Silent";
+return "Unknown announcement value "+kind;
+}
+
+//Convert instrument to words
+string instrument_to_words(const uint8 kind)
+{
+if(kind==close_grand)
+return "Close Grand";
+if(kind==stage_grand)
+return "Stage Grand";
+return "Unknown Instrument value "+kind;
+}
+
+//Classes
+class piano_key
+{
+//Piano key class
+
+//Key voice and command trigger
+private aud@ voice;
+private key_code command=KEY_UNKNOWN;
+
+//Check if the command trigger is released
+bool check_command(const int target_command)
+{
+return command==target_command;
+}
+
+//Play piano key
+bool play(const uint8 new_key, const key_code new_command=KEY_UNKNOWN, const float volume=0)
+{
+if(new_key>88)
+return false;
+@voice=sa.slc(instrument_to_words(player.get_instrument())+" "+new_key, 100, volume);
+command=new_command;
+return true;
+}
+
+//Stop playing
+void stop()
+{
+if(@voice is null)
+return;
+voice.fade(0, -100, 200);
+@voice=null;
+}
+
+//End
+}
+
+class piano_manager
+{
+//Piano manager class
+
+private bool metranome;
+private bool pedal;
+private float beat;
+private float beat_measure;
+private float volume;
+private int8 transpose;
+private piano_key[] keys;
+private timer beat_time;
+private uint8 announcement;
+private uint8 instrument;
+private uint8 key_count;
+private uint8 metranome_count;
+private uint8 octave;
+
+//Piano manager constructor
+piano_manager()
+{
+reset();
+}
+
+//Obtain instrument ID
+uint8 get_instrument()
+{
+return instrument;
+}
+
+//Piano loop
+void act()
+{
+if(metranome==true&&beat_time.elapsed>beat)
+metranome_step();
+}
+
+//Announce message
+void announce(const string phrase)
+{
+if(announcement==text||announcement==text_beep)
+say(phrase);
+}
+
+//Change announcement method
+void change_announcement(const bool right)
+{
+if(right==true)
+{
+if(announcement==silent)
+announcement=0;
+else
+announcement++;
+}
+else
+{
+if(announcement==0)
+announcement=silent;
+else
+announcement--;
+}
+click();
+say("Announcement "+announcement_to_words(announcement));
+}
+
+//Change piano instrument
+void change_instrument(const bool right)
+{
+click();
+if(right==true)
+{
+if(instrument==unknown_instrument-1)
+instrument=0;
+else
+instrument++;
+}
+else
+{
+if(instrument==0)
+instrument=(unknown_instrument-1);
+else
+instrument--;
+}
+announce(instrument_to_words(instrument));
+}
+
+//Change metranome speed
+void change_metranome(const bool right)
+{
+click();
+if(right==true&&beat_measure<max_beat)
+beat_measure+=move_beat;
+else if(right==false&&beat_measure>min_beat)
+beat_measure-=move_beat;
+announce("Metranome "+beat_measure);
+beat=(60/beat_measure)*1000;
+}
+
+//Change octave
+void change_octave(const bool right)
+{
+click();
+if(right==true&&octave<7)
+octave++;
+else if(right==false&&octave>0)
+octave--;
+announce("Octave "+octave);
+}
+
+//Change pedal
+void change_pedal()
+{
+pedal=!pedal;
+announce("Sustain pedal is "+bool_to_string(pedal));
+if(pedal==true)
+click();
+else
+stop();
+}
+
+//Change transposition
+void change_transpose(const bool right)
+{
+click();
+if(right==true&&transpose<12)
+transpose++;
+else if(right==false&&transpose>-12)
+transpose--;
+announce("Transpose "+transpose);
+}
+
+//Change volume
+void change_volume(const bool right)
+{
+click();
+if(right==true&&volume<max_volume)
+volume+=volume_move;
+else if(right==false&&volume>min_volume)
+volume-=volume_move;
+announce("Volume "+(volume+100));
+}
+
+//Play click sound
+void click()
+{
+if(announcement==beep||announcement==text_beep)
+sa.slc("Click", random(90, 110));
+}
+
+//Perform metranome step
+void metranome_step()
+{
+beat_time.restart();
+if(metranome_count==3)
+{
+sa.slc("Metranome 1");
+metranome_count=0;
+}
+else
+{
+sa.slc("Metranome 2");
+metranome_count++;
+}
+}
+
+//Toggle metranome sound
+void metranome_toggle()
+{
+click();
+metranome=!metranome;
+if(metranome==true)
+{
+beat=(60/beat_measure)*1000;
+beat_time.force(beat);
+metranome_count=3;
+}
+else
+beat=0;
+announce("Metranome "+bool_to_string(metranome));
+}
+
+//Pause metranome timer
+void pause()
+{
+beat_time.pause();
+}
+
+//Play piano key
+void play(const uint8 note, const key_code command)
+{
+if(key_count==max_notes)
+{
+keys[0].stop();
+keys.remove_at(0);
+}
+piano_key key;
+key.play(note+(octave*12)+transpose, command, volume);
+keys.insert_last(key);
+key_count++;
+}
+
+//Release a note with a given command
+void release(int target_command)
+{
+if(pedal==true||key_count==0)
+return;
+for(uint8 counter=0; counter<key_count; counter++)
+{
+if(keys[counter].check_command(target_command))
+{
+keys[counter].stop();
+keys.remove_at(counter);
+key_count--;
+break;
+}
+}
+}
+
+//Reset
+void reset()
+{
+metranome=false;
+pedal=false;
+beat=0;
+beat_measure=100;
+volume=0;
+transpose=0;
+keys.resize(0);
+announcement=0;
+instrument=0;
+key_count=0;
+metranome_count=0;
+octave=0;
+}
+
+//Resume metranome timer
+void resume()
+{
+beat_time.resume();
+}
+
+//Stop all notes
+void stop()
+{
+click();
+for(uint counter=0; counter<key_count; counter++)
+keys[counter].stop();
+keys.resize(0);
+key_count=0;
+}
+
+//End
+}
+
+//Global object: Piano manager
+piano_manager player;
+
+//Main function
+void main()
+{
+on_key_release+=release;
+game.compose_game_actions(game_load, game_save, game_loop, game_pause, game_resume, game_reset, check_nothing_opposite);
+game.compose_menu_actions(null, check_nothing, null, null, help_menu, credits_menu, null);
+game.run("Piano");
+}
+
+void help_menu()
+{
+menu s;
+s.add("Piano controls.");
+s.add("F1 and f2. Change announcement methods.");
+s.add("F3. Toggle metranome.");
+s.add("F5 and f6. Change metranome speed.");
+s.add("F7 and f8. Change instrument.");
+s.add("Space. Toggle sustain pedal.");
+s.add("Alt plus space. Stop all notes.");
+s.add("Left or right arrow. Change octave.");
+s.add("Alt plus left or right arrow. Change transpose.");
+s.add("Up or down arrow. Change volume.");
+s.add("Piano keys.");
+s.add("2 3, 5 6 7, 9 0, equals.");
+s.add("Q w e r t y u i o p left bracket right bracket.");
+s.add("s d, g h j, l semicolon.");
+s.add("z x c v b n m comma period slash.");
+s.add("Thank you and enjoy!");
+s.run("Help menu");
+}
+
+void credits_menu()
+{
+}
+
+//Game composition
+void game_load()
+{
+}
+
+void game_save()
+{
+wait(1000);
+}
+
+void game_loop()
+{
+//Piano controls
+if(key_pressed(KEY_F1))
+player.change_announcement(false);
+if(key_pressed(KEY_F2))
+player.change_announcement(true);
+if(key_pressed(KEY_F3))
+player.metranome_toggle();
+if(key_pressed(KEY_F5))
+player.change_metranome(false);
+if(key_pressed(KEY_F6))
+player.change_metranome(true);
+if(key_pressed(KEY_F7))
+player.change_instrument(false);
+if(key_pressed(KEY_F8))
+player.change_instrument(true);
+if(key_pressed(KEY_SPACE))
+{
+if(alt())
+player.stop();
+else
+player.change_pedal();
+}
+if(key_pressed(KEY_LEFT))
+{
+if(alt())
+player.change_transpose(false);
+else
+player.change_octave(false);
+}
+if(key_pressed(KEY_UP))
+player.change_volume(true);
+if(key_pressed(KEY_RIGHT))
+{
+if(alt())
+player.change_transpose(true);
+else
+player.change_octave(true);
+}
+if(key_pressed(KEY_DOWN))
+player.change_volume(false);
+//Row 1
+if(key_pressed(KEY_2))
+player.play(29, KEY_2);
+if(key_pressed(KEY_3))
+player.play(31, KEY_3);
+if(key_pressed(KEY_5))
+player.play(34, KEY_5);
+if(key_pressed(KEY_6))
+player.play(36, KEY_6);
+if(key_pressed(KEY_7))
+player.play(38, KEY_7);
+if(key_pressed(KEY_9))
+player.play(41, KEY_9);
+if(key_pressed(KEY_0))
+player.play(43, KEY_0);
+if(key_pressed(KEY_EQUALS))
+player.play(46, KEY_EQUALS);
+//Row 2
+if(key_pressed(KEY_Q))
+player.play(28, KEY_Q);
+if(key_pressed(KEY_W))
+player.play(30, KEY_W);
+if(key_pressed(KEY_E))
+player.play(32, KEY_E);
+if(key_pressed(KEY_R))
+player.play(33, KEY_R);
+if(key_pressed(KEY_T))
+player.play(35, KEY_T);
+if(key_pressed(KEY_Y))
+player.play(37, KEY_Y);
+if(key_pressed(KEY_U))
+player.play(39, KEY_U);
+if(key_pressed(KEY_I))
+player.play(40, KEY_I);
+if(key_pressed(KEY_O))
+player.play(42, KEY_O);
+if(key_pressed(KEY_P))
+player.play(44, KEY_P);
+if(key_pressed(KEY_LEFTBRACKET))
+player.play(45, KEY_LEFTBRACKET);
+if(key_pressed(KEY_RIGHTBRACKET))
+player.play(47, KEY_RIGHTBRACKET);
+//Row 3
+if(key_pressed(KEY_S))
+player.play(17, KEY_S);
+if(key_pressed(KEY_D))
+player.play(19, KEY_D);
+if(key_pressed(KEY_G))
+player.play(22, KEY_G);
+if(key_pressed(KEY_H))
+player.play(24, KEY_H);
+if(key_pressed(KEY_J))
+player.play(26, KEY_J);
+if(key_pressed(KEY_L))
+player.play(29, KEY_L);
+if(key_pressed(KEY_SEMICOLON))
+player.play(31, KEY_SEMICOLON);
+//Row 4
+if(key_pressed(KEY_Z))
+player.play(16, KEY_Z);
+if(key_pressed(KEY_X))
+player.play(18, KEY_X);
+if(key_pressed(KEY_C))
+player.play(20, KEY_C);
+if(key_pressed(KEY_V))
+player.play(21, KEY_V);
+if(key_pressed(KEY_B))
+player.play(23, KEY_B);
+if(key_pressed(KEY_N))
+player.play(25, KEY_N);
+if(key_pressed(KEY_M))
+player.play(27, KEY_M);
+if(key_pressed(KEY_COMMA))
+player.play(28, KEY_COMMA);
+if(key_pressed(KEY_PERIOD))
+player.play(30, KEY_PERIOD);
+if(key_pressed(KEY_SLASH))
+player.play(32, KEY_SLASH);
+//Piano loop
+player.act();
+sa.act();
+}
+
+void game_pause()
+{
+sa.pause();
+}
+
+void game_resume()
+{
+sa.resume();
+}
+
+void game_reset()
+{
+player.reset();
+sa.reset();
+}
+
+//Note release
+void release(int target_command)
+{
+player.release(target_command);
+}
+
+//End

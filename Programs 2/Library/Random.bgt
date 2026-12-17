@@ -1,0 +1,9 @@
+//Extra functions
+//Decide if an action is to be done using the random number generator
+bool dc(uint8 m)
+{
+if(m==0)
+return false;
+uint8 d=random(0, m);
+return d==0;
+}

@@ -1,0 +1,242 @@
+//Characters
+#include "System.nvgt"
+
+enum wing_positions
+{
+left,
+centered,
+right,
+}
+
+class character : chaotic_item
+{
+//Character class
+
+private bool jumping=false;
+private timer j;
+private timer w;
+private wing_positions wing;
+
+//Obtain full health
+float full_health()
+{
+return 250;
+}
+
+//Obtain jump time
+float jump_time()
+{
+if(jumping==true&&z==-10)
+return 2000;
+return 200;
+}
+
+//Block with wings
+void block(const bool east)
+{
+if(w.elapsed<300)
+return;
+w.restart();
+float pitch=random(90, 110);
+if(east==true)
+pitch*=2;
+sa.slc("cb"+random(1, 3), pitch);
+if(east==true)
+wing=right;
+else
+wing=left;
+}
+
+//Character act
+void custom_act()
+{
+if(w.elapsed>250&&wing!=centered)
+wing=centered;
+if(j.elapsed<jump_time())
+return;
+j.restart();
+if(@owner !is null)
+{
+if(z>=10&&conditions[held_wall]==false&&conditions[held_kid]==false&&conditions[held_bird]==false)
+{
+jumping=false;
+owner.hit(this);
+@owner=null;
+}
+else if(conditions[held_wall]==false&&conditions[held_kid]==false&&z<10)
+z++;
+}
+else
+{
+if(jumping==true)
+{
+if(z==0||z>=2)
+jumping=false;
+else
+z++;
+}
+else if(z!=0)
+{
+z--;
+if(z==0)
+step(true);
+}
+}
+cals(x, 0, z);
+}
+
+//Flap wings
+void flap()
+{
+if(@owner !is null&&conditions[held_kid]==true)
+owner.hit(this);
+}
+
+//Character hit
+void hit(orderly_item@ chosen, const bool deadly=false)
+{
+if(@chosen !is null&&wing!=centered)
+{
+if(wing==left&&chosen.forward==true)
+score.hits_blocked++;
+else if(wing==right&&chosen.forward==false)
+score.hits_blocked++;
+return;
+}
+sls("chb"+random(1, 12), random(50, 150));
+if(@owner !is null)
+{
+owner.hit(chosen, deadly);
+if(owner.erased==true)
+@owner=null;
+else
+return;
+}
+@a=unload(a);
+float result=0;
+if(deadly==true)
+{
+@a=sls("cph", random(100, 200));
+erased=true;
+result=random(25, 50);
+}
+else
+{
+@a=sls("cht", random(100, 200));
+result=random(1, 5);
+}
+score.hits_taken++;
+health-=result;
+if(health<0)
+health=0;
+}
+
+//Character jump
+void jump()
+{
+if(@owner !is null||z!=0||j.elapsed<100)
+return;
+sa.slc("jp", random(90, 110));
+jumping=true;
+z=1;
+j.restart();
+}
+
+//Kill the character
+void kill()
+{
+if(@owner !is null)
+@owner=null;
+hit(null, true);
+health=0;
+z=-1;
+}
+
+//Movement act
+void move_act()
+{
+uint l=items.length();
+for(uint c=0; c<l; c++)
+{
+if(@items[c] !is null&&items[c].x==x)
+{
+items[c].interact(this);
+break;
+}
+}
+step();
+}
+
+//Footsteps
+void step(const bool landing=false)
+{
+cals(x, 0, z);
+if(@owner !is null||z!=0)
+return;
+float volume=0;
+if(landing==false)
+{
+if(speed<100)
+volume=-5-(speed/10);
+else
+volume=-5;
+}
+else
+{
+j.restart();
+t.restart();
+}
+sls("fs"+random(1, 22), random(90, 110), volume);
+}
+
+//Paralize character
+void paralize()
+{
+jumping=true;
+z=-1;
+}
+
+//Peck a wall
+void peck()
+{
+if(@owner !is null&&conditions[held_wall]==true)
+{
+owner.hit(this);
+if(owner.health<=0)
+conditions[held_wall]=false;
+}
+}
+
+//Turn to the chosen direction
+void turn(const bool right)
+{
+if(right==forward||z!=0||@owner !is null)
+return;
+float pitch=random(90, 110);
+if(right==true)
+pitch*=1.5;
+sa.slc("tn", pitch);
+forward=right;
+}
+
+//End
+}
+
+//Global object: Main player handle
+character@ mp;
+
+//Create character
+void create_character()
+{
+//If the area is not specified, do nothing
+if(map.xl==0)
+return;
+//Otherwise, create as normal
+character c;
+c.set(c.full_health(), c.full_health());
+c.x=random(0, map.xl);
+@mp=c;
+cals(c.x, 0, c.z);
+}
+
+//End

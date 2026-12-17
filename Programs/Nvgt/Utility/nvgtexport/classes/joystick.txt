@@ -1,0 +1,72 @@
+joystick::uint get_joysticks() const property
+joystick::bool get_has_x() const property
+joystick::bool get_has_y() const property
+joystick::bool get_has_z() const property
+joystick::bool get_has_r_x() const property
+joystick::bool get_has_r_y() const property
+joystick::bool get_has_r_z() const property
+joystick::uint get_buttons() const property
+joystick::uint get_sliders() const property
+joystick::uint get_povs() const property
+joystick::string get_name() const property
+joystick::bool get_active() const property
+joystick::int get_preferred_joystick() const property
+joystick::void set_preferred_joystick(int index) property
+joystick::int get_x() const property
+joystick::int get_y() const property
+joystick::int get_z() const property
+joystick::int get_r_x() const property
+joystick::int get_r_y() const property
+joystick::int get_r_z() const property
+joystick::int get_slider_1() const property
+joystick::int get_slider_2() const property
+joystick::int get_pov_1() const property
+joystick::int get_pov_2() const property
+joystick::int get_pov_3() const property
+joystick::int get_pov_4() const property
+joystick::int get_v_x() const property
+joystick::int get_v_y() const property
+joystick::int get_v_z() const property
+joystick::int get_vr_x() const property
+joystick::int get_vr_y() const property
+joystick::int get_vr_z() const property
+joystick::int get_v_slider_1() const property
+joystick::int get_v_slider_2() const property
+joystick::int get_a_x() const property
+joystick::int get_a_y() const property
+joystick::int get_a_z() const property
+joystick::int get_ar_x() const property
+joystick::int get_ar_y() const property
+joystick::int get_ar_z() const property
+joystick::int get_a_slider_1() const property
+joystick::int get_a_slider_2() const property
+joystick::int get_f_x() const property
+joystick::int get_f_y() const property
+joystick::int get_f_z() const property
+joystick::int get_fr_x() const property
+joystick::int get_fr_y() const property
+joystick::int get_fr_z() const property
+joystick::int get_f_slider_1() const property
+joystick::int get_f_slider_2() const property
+joystick::bool button_down(int button)
+joystick::bool button_pressed(int button)
+joystick::bool button_released(int button)
+joystick::bool button_up(int button)
+joystick::array<int>@ buttons_down()
+joystick::array<int>@ buttons_pressed()
+joystick::array<int>@ buttons_released()
+joystick::array<int>@ buttons_up()
+joystick::array<string>@ list_joysticks()
+joystick::bool pov_centered(int pov)
+joystick::bool refresh_joystick_list()
+joystick::bool set(int index)
+joystick::uint get_type() const property
+joystick::joystick_power_info get_power_info() const property
+joystick::bool get_has_led() const property
+joystick::bool get_can_vibrate() const property
+joystick::bool get_can_vibrate_triggers() const property
+joystick::int get_touchpads() const property
+joystick::string get_serial() const property
+joystick::bool set_led(uint8 red, uint8 green, uint8 blue)
+joystick::bool vibrate(uint16 low_frequency, uint16 high_frequency, int duration)
+joystick::bool vibrate_triggers(uint16 left, uint16 right, int duration)

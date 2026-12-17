@@ -1,0 +1,5 @@
+enum pyramid
+{
+first=-2, previous=-1, none=0, next=1, last=2
+}
+

@@ -1,0 +1,28 @@
+atomic_uint8::bool is_lock_free() const
+atomic_uint8::void store(uint8 val, memory_order order = MEMORY_ORDER_SEQ_CST)
+atomic_uint8::uint8 opAssign(uint8 val)
+atomic_uint8::uint8 load(memory_order order = MEMORY_ORDER_SEQ_CST) const
+atomic_uint8::uint8 opImplConv() const
+atomic_uint8::uint8 exchange(uint8 desired, memory_order order = MEMORY_ORDER_SEQ_CST)
+atomic_uint8::bool compare_exchange_weak(uint8&inout expected, uint8 desired, memory_order success, memory_order failure)
+atomic_uint8::bool compare_exchange_weak(uint8&inout expected, uint8 desired, memory_order order = MEMORY_ORDER_SEQ_CST)
+atomic_uint8::bool compare_exchange_strong(uint8&inout expected, uint8 desired, memory_order success, memory_order failure)
+atomic_uint8::bool compare_exchange_strong(uint8&inout expected, uint8 desired, memory_order order = MEMORY_ORDER_SEQ_CST)
+atomic_uint8::void wait(uint8 old, memory_order order = MEMORY_ORDER_SEQ_CST) const
+atomic_uint8::void notify_one()
+atomic_uint8::void notify_all()
+atomic_uint8::uint8 fetch_add(uint8 arg, memory_order order = MEMORY_ORDER_SEQ_CST)
+atomic_uint8::uint8 fetch_sub(uint8 arg, memory_order order = MEMORY_ORDER_SEQ_CST)
+atomic_uint8::uint8 opAddAssign(uint8 arg)
+atomic_uint8::uint8 opSubAssign(uint8 arg)
+atomic_uint8::uint8 opPreInc()
+atomic_uint8::uint8 opPostInc()
+atomic_uint8::uint8 opPreDec()
+atomic_uint8::uint8 opPostDec()
+atomic_uint8::uint8 fetch_and(uint8 arg, memory_order order = MEMORY_ORDER_SEQ_CST)
+atomic_uint8::uint8 fetch_or(uint8 arg, memory_order order = MEMORY_ORDER_SEQ_CST)
+atomic_uint8::uint8 fetch_xor(uint8 arg, memory_order order = MEMORY_ORDER_SEQ_CST)
+atomic_uint8::uint8 opAndAssign(uint8 arg)
+atomic_uint8::uint8 opOrAssign(uint8 arg)
+atomic_uint8::uint8 opXorAssign(uint8 arg)
+atomic_uint8::bool get_is_always_lock_free() property

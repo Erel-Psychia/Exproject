@@ -1,0 +1,90 @@
+mixer::uint get_input_bus_count() const property
+mixer::uint get_output_bus_count() const property
+mixer::uint get_input_channels(uint bus) const
+mixer::uint get_output_channels(uint bus) const
+mixer::bool attach_output_bus(uint output_bus, audio_node@ destination, uint destination_input_bus)
+mixer::bool detach_output_bus(uint bus)
+mixer::bool detach_all_output_buses()
+mixer::bool set_output_bus_volume(uint bus, float volume)
+mixer::float get_output_bus_volume(uint bus)
+mixer::bool set_state(audio_node_state state)
+mixer::audio_node_state get_state()
+mixer::bool set_state_time(audio_node_state state, uint64 time)
+mixer::uint64 get_state_time(audio_node_state state)
+mixer::audio_node_state get_state_by_time(uint64 global_time)
+mixer::audio_node_state get_state_by_time_range(uint64 global_time_begin, uint64 global_time_end)
+mixer::uint64 get_time() const
+mixer::bool set_time(uint64 local_time)
+mixer::audio_node@ opImplCast()
+mixer::audio_engine@ get_engine() const property
+mixer::bool set_mixer(mixer@ parent_mixer)
+mixer::mixer@ get_mixer() const
+mixer::void set_3d_panner(int panner_id)
+mixer::int get_3d_panner() const property
+mixer::void set_3d_attenuator(int attenuator_id)
+mixer::int get_3d_attenuator() const property
+mixer::int get_preferred_3d_panner() const property
+mixer::int get_preferred_3d_attenuator() const property
+mixer::void set_hrtf(bool enabled) property
+mixer::bool get_hrtf() const property
+mixer::bool set_shape(ref shape)
+mixer::ref get_shape() const property
+mixer::void set_reverb3d(reverb3d@ reverb) property
+mixer::void set_reverb3d_at(reverb3d@ reverb, reverb3d_placement placement)
+mixer::reverb3d@ get_reverb3d() const property
+mixer::audio_node@ get_reverb3d_attachment() const property
+mixer::reverb3d_placement get_reverb3d_placement() const property
+mixer::audio_node_chain@ get_effects_chain() property
+mixer::audio_node_chain@ get_internal_node_chain() property
+mixer::bool play(bool reset_loop_state = true)
+mixer::bool play_looped()
+mixer::bool stop()
+mixer::void set_volume(float volume) property
+mixer::float get_volume() const property
+mixer::void set_pan(float pan) property
+mixer::float get_pan() const property
+mixer::void set_pan_mode(audio_pan_mode mode) property
+mixer::audio_pan_mode get_pan_mode() const property
+mixer::void set_pitch(float pitch) property
+mixer::float get_pitch() const property
+mixer::void set_spatialization_enabled(bool enabled) property
+mixer::bool get_spatialization_enabled() const property
+mixer::void set_pinned_listener(uint index) property
+mixer::uint get_pinned_listener() const property
+mixer::uint get_listener() const property
+mixer::vector@ get_direction_to_listener() const
+mixer::float get_distance_to_listener() const
+mixer::void set_position_3d(float x, float y, float z)
+mixer::void set_position_3d(const vector&in position)
+mixer::vector@ get_position_3d() const
+mixer::void set_direction(float x, float y, float z)
+mixer::void set_direction(const vector&in direction)
+mixer::vector@ get_direction() const
+mixer::void set_velocity(float x, float y, float z)
+mixer::void set_velocity(const vector&in velocity)
+mixer::vector@ get_velocity() const
+mixer::void set_positioning(audio_positioning_mode mode) property
+mixer::audio_positioning_mode get_positioning() const property
+mixer::void set_rolloff(float rolloff) property
+mixer::float get_rolloff() const property
+mixer::void set_min_gain(float gain) property
+mixer::float get_min_gain() const property
+mixer::void set_max_gain(float gain) property
+mixer::float get_max_gain() const property
+mixer::void set_min_distance(float distance) property
+mixer::float get_min_distance() const property
+mixer::void set_max_distance(float distance) property
+mixer::float get_max_distance() const property
+mixer::void set_cone(float inner_radians, float outer_radians, float outer_gain)
+mixer::void get_cone(float&out inner_radians, float&out outer_radians, float&out outer_gain)
+mixer::void set_doppler_factor(float factor) property
+mixer::float get_doppler_factor() const property
+mixer::void set_directional_attenuation_factor(float factor) property
+mixer::float get_directional_attenuation_factor() const property
+mixer::void set_fade(float start_volume, float end_volume, uint64 length)
+mixer::void set_fade_in_frames(float start_volume, float end_volume, uint64 length_frames)
+mixer::void set_fade_in_milliseconds(float start_volume, float end_volume, uint64 length_ms)
+mixer::float get_current_fade_volume() const property
+mixer::void set_start_time(uint64 absolute_time) property
+mixer::void set_stop_time(uint64 absolute_time)
+mixer::bool get_playing() const property

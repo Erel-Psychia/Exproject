@@ -1,0 +1,7 @@
+//Obtain engine protector
+string get_engine_key()
+{
+return string_to_hex(NVGT_VERSION+NVGT_VERSION_TYPE+NVGT_VERSION_COMMIT_HASH).reverse_bytes();
+}
+
+//End

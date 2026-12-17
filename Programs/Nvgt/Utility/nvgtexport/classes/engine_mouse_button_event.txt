@@ -1,0 +1,19 @@
+engine_mouse_button_event::int find(engine_mouse_button_event_listener@ listener) const
+engine_mouse_button_event::bool insert(engine_mouse_button_event_listener@ listener, int index = -1)
+engine_mouse_button_event::bool opAddAssign(engine_mouse_button_event_listener@ listener)
+engine_mouse_button_event::bool remove(engine_mouse_button_event_listener@ listener)
+engine_mouse_button_event::bool opSubAssign(engine_mouse_button_event_listener@ listener)
+engine_mouse_button_event::int find(engine_mouse_button_event_callback@ listener) const
+engine_mouse_button_event::bool insert(engine_mouse_button_event_callback@ listener, int index = -1)
+engine_mouse_button_event::bool opAddAssign(engine_mouse_button_event_callback@ listener)
+engine_mouse_button_event::bool remove(engine_mouse_button_event_callback@ listener)
+engine_mouse_button_event::bool opSubAssign(engine_mouse_button_event_callback@ listener)
+engine_mouse_button_event::int find(engine_mouse_button_event_passthrough_callback@ listener) const
+engine_mouse_button_event::bool insert(engine_mouse_button_event_passthrough_callback@ listener, int index = -1)
+engine_mouse_button_event::bool opAddAssign(engine_mouse_button_event_passthrough_callback@ listener)
+engine_mouse_button_event::bool remove(engine_mouse_button_event_passthrough_callback@ listener)
+engine_mouse_button_event::bool opSubAssign(engine_mouse_button_event_passthrough_callback@ listener)
+engine_mouse_button_event::bool remove(uint index)
+engine_mouse_button_event::void opCall(int button, int clicks)
+engine_mouse_button_event::void clear()
+engine_mouse_button_event::uint get_count() const property

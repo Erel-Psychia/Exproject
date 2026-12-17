@@ -1,0 +1,6 @@
+#include "Library\Runtime.nvgt"
+void main()
+{
+alert("Info display", get_engine_info());
+}
+

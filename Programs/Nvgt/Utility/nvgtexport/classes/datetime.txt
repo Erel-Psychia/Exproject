@@ -1,0 +1,48 @@
+datetime::datetime& opAssign(const datetime&in other)
+datetime::datetime& opAssign(const timestamp&in value)
+datetime::datetime& opAssign(double julian_day)
+datetime::datetime& set(int year, int month, int day, int hour = 0, int minute = 0, int second = 0, int millisecond = 0, int microsecond = 0)
+datetime::int get_year() const property
+datetime::int get_yearday() const property
+datetime::int get_month() const property
+datetime::int week(int first_day_of_week = 1) const
+datetime::int get_weekday() const property
+datetime::int get_day() const property
+datetime::int get_hour() const property
+datetime::int get_hour12() const property
+datetime::bool get_AM() const property
+datetime::bool get_PM() const property
+datetime::int get_minute() const property
+datetime::int get_second() const property
+datetime::int get_millisecond() const property
+datetime::int get_microsecond() const property
+datetime::double get_julian_day() const property
+datetime::timestamp get_timestamp() const property
+datetime::int64 get_UTC_time() const property
+datetime::bool opEquals(const datetime&in other) const
+datetime::int opCmp(const datetime&in other) const
+datetime::datetime@ opAdd(const timespan&in value) const
+datetime::datetime@ opSub(const timespan&in value) const
+datetime::timespan opSub(const datetime&in other) const
+datetime::datetime& opAddAssign(const timespan&in value)
+datetime::datetime& opSubAssign(const timespan&in value)
+datetime::void make_UTC(int timezone_offset)
+datetime::void make_local(int timezone_offset)
+datetime::void reset()
+datetime::string get_month_name() const property
+datetime::string get_weekday_name() const property
+datetime::bool add_days(int amount)
+datetime::bool add_hours(int amount)
+datetime::bool add_minutes(int amount)
+datetime::bool add_seconds(int amount)
+datetime::bool add_months(int amount)
+datetime::bool add_years(int amount)
+datetime::int64 diff_days(const datetime&in other)
+datetime::int64 diff_hours(const datetime&in other)
+datetime::int64 diff_minutes(const datetime&in other)
+datetime::int64 diff_seconds(const datetime&in other)
+datetime::double diff_years(const datetime&in other)
+datetime::int64 diff_months(const datetime&in other)
+datetime::bool get_valid() const property
+datetime::bool get_leap_year()
+datetime::string format(const string&in fmt, int tzd = 0xffff)

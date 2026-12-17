@@ -1,0 +1,21 @@
+//Wonderscape pre-made areas
+
+//For adding objects, includes system
+#include "Objects.nvgt"
+
+//Create a pre-made area
+void csa(uint8 k)
+{
+//No pre-made area is specified
+if(k==0)
+return;
+//Empty room
+if(k==1)
+{
+ca(100, 100);
+as("r", "", 0, 100, 0, 100, 0, zone, 1, "Room for testing");
+asp("r", 50, 50);
+}
+}
+
+//End

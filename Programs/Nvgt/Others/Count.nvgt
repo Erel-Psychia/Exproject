@@ -1,0 +1,20 @@
+void main()
+{
+string text;
+uint64 count_factor=1;
+uint64 count=0;
+while(count<1000000000000000)
+{
+show_window("Counting, "+count_factor+"...");
+text+=count+".\n";
+if(count>=(count_factor*100))
+count_factor*=10;
+count+=count_factor;
+refresh_window();
+}
+file f;
+f.open(cwdir()+"\\Count.txt", "w");
+f.write(text);
+f.close();
+}
+

@@ -1,0 +1,8 @@
+Walk Table.
+Material ID, Material Name, material stats.
+0, Dirt, 22-20-7.
+1, Concrete, 20-22-8.
+2, Cement, 21-20-4.
+3, Ceramic, 20-20-6.
+4, Bed, 20-16-3.
+5, wood, 22-20-6

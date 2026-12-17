@@ -1,0 +1,18 @@
+physics_plane_shape::uint8 get_type() const property
+physics_plane_shape::uint8 get_sub_type() const property
+physics_plane_shape::aabb@ get_local_bounds() const property
+physics_plane_shape::float get_volume() const property
+physics_plane_shape::float get_mass() const property
+physics_plane_shape::bool get_must_be_static() const property
+physics_plane_shape::vector@ get_center_of_mass() const property
+physics_plane_shape::float get_inner_radius() const property
+physics_plane_shape::bool contains_point(const vector&in point) const
+physics_plane_shape::vector@ closest_point(const vector&in point) const
+physics_plane_shape::bool cast_ray(const vector&in origin, const vector&in direction, float&out hit_fraction) const
+physics_plane_shape::bool is_valid_scale(const vector&in scale) const
+physics_plane_shape::vector@ make_scale_valid(const vector&in scale) const
+physics_plane_shape::physics_shape@ scaled(const vector&in scale) const
+physics_plane_shape::physics_shape@ opImplCast()
+physics_plane_shape::plane@ get_plane() const property
+physics_plane_shape::float get_half_extent() const property
+physics_plane_shape::physics_material@ get_material() const property

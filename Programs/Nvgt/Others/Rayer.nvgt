@@ -1,0 +1,136 @@
+//Rayer
+#include "Library\Window.nvgt"
+
+//Main function
+void main()
+{
+show_window("Rayer");
+speech.using_screen_reader=false;
+//Pick a sound device
+menu p;
+p.add_list(sound_output_devices, text_item);
+uint8 o=p.run("Pick an audio device");
+if(o==0)
+return;
+sound_output_device=(o-1);
+//Obtain a sound file to ray
+say("Choose a file to ray");
+string name=open_file_dialog("*.wav", cwdir());
+if(name=="")
+return;
+sound target;
+target.load(name);
+if(target.active==false)
+return;
+float factor=0.05;
+float peak=5000;
+int chance=0;
+//Raying has started
+say("Now raying. Press f1 for help.");
+while(true)
+{
+if(key_pressed(KEY_ESCAPE))
+{
+factor=0;
+peak=0;
+chance=0;
+target.close();
+say("Exitting", true, true);
+break;
+}
+if(key_pressed(KEY_F1))
+say("Press f1 for help. Press 1 through 4 to hear raying stats. Press R to reset. Press A, S and D to begin the scramble, life, and death rays. Press space to play or pause. Press the arrow keys to adjust raying parameters.");
+if(key_pressed(KEY_1))
+say("Ray peak is "+peak);
+if(key_pressed(KEY_2))
+say("Ray factor is "+factor);
+if(key_pressed(KEY_3))
+say("Ray frequency is "+chance+" out of "+peak);
+if(key_pressed(KEY_4))
+say("Pan and pitch changes for the current raying frequency is "+(factor*chance));
+if(key_pressed(KEY_R))
+{
+factor=0.05;
+peak=5000;
+chance=0;
+target.pan=0;
+target.pitch=100;
+}
+if(key_pressed(KEY_A)&&chance==0)
+chance=1;
+if(key_pressed(KEY_S)&&chance==0)
+{
+target.play_looped();
+target.pitch=5;
+chance=-2;
+}
+if(key_pressed(KEY_D)&&chance==0)
+chance=-1;
+if(key_pressed(KEY_SPACE))
+{
+if(target.playing)
+target.pause();
+else
+target.play_looped();
+}
+if(key_pressed(KEY_LEFT)&&factor>0)
+{
+factor-=0.01;
+say("Ray factor "+factor);
+}
+if(key_pressed(KEY_UP)&&peak<100000)
+{
+peak+=100;
+say("Raying peak "+peak);
+}
+if(key_pressed(KEY_RIGHT)&&factor<10)
+{
+factor+=0.01;
+say("Ray factor "+factor);
+}
+if(key_pressed(KEY_DOWN)&&peak>100)
+{
+peak-=100;
+say("Raying peak "+peak);
+}
+if(target.playing)
+{
+if(random(0, peak)<chance)
+{
+target.pan=0+(random(-chance, chance)*factor);
+target.pitch=100+(random(-chance, chance*5)*factor);
+target.seek(random(0, target.length));
+if(chance<=peak)
+chance++;
+else
+chance=peak;
+}
+if(chance==-1)
+{
+float o=target.pitch;
+target.pitch-=(target.pitch/peak);
+if(o==target.pitch)
+{
+target.volume-=0.25;
+if(target.volume==-25)
+{
+chance=0;
+target.stop();
+target.pitch=100;
+target.volume=0;
+}
+}
+}
+if(chance==-2)
+{
+target.pitch+=(target.pitch*factor*factor);
+if(target.pitch>100)
+{
+chance=0;
+target.pitch=100;
+}
+}
+}
+wait(1);
+}
+}

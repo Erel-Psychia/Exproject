@@ -1,0 +1,31 @@
+bool = send_immediately 0;
+network::void destroy(bool flush = true)
+network::bool setup_client(uint8 max_channels, uint16 max_peers)
+network::bool setup_server(uint16 port, uint8 max_channels, uint16 max_peers)
+network::bool setup_local_server(uint16 port, uint8 max_channels, uint16 max_peers)
+network::uint64 connect(const string&in host, uint16 port)
+network::const network_event@ request(uint timeout = 0)
+network::string get_peer_address(uint64 peer_id) const
+network::uint get_peer_average_round_trip_time(uint64 peer_id) const
+network::bool send(uint64 peer_id, const string&in message, uint8 channel, bool reliable = true)
+network::bool send_reliable(uint64 peer_id, const string&in message, uint8 channel)
+network::bool send_unreliable(uint64 peer_id, const string&in message, uint8 channel)
+network::bool send_peer(uint64 peer_pointer, const string&in message, uint8 channel, bool reliable = true)
+network::bool send_reliable_peer(uint64 peer_pointer, const string&in message, uint8 channel)
+network::bool send_unreliable_peer(uint64 peer_pointer, const string&in message, uint8 channel)
+network::bool flush()
+network::bool disconnect_peer_softly(uint64 peer_id)
+network::bool disconnect_peer(uint64 peer_id)
+network::bool disconnect_peer_forcefully(uint64 peer_id)
+network::array<uint64>@ get_peer_list() const
+network::uint64 get_connected_peers() const property
+network::bool get_packet_compression() const property
+network::void set_packet_compression(bool compressed) property
+network::uint get_duplicate_peers() const property
+network::void set_duplicate_peers(uint max_duplicates) property
+network::uint get_bytes_received() const property
+network::uint get_bytes_sent() const property
+network::uint get_packets_received() const property
+network::uint get_packets_sent() const property
+network::void set_bandwidth_limits(uint max_incoming_bytes_per_second, uint max_outgoing_bytes_per_second)
+network::bool get_active() const property

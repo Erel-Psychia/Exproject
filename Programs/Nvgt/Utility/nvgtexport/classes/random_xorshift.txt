@@ -1,0 +1,11 @@
+random_xorshift::uint next()
+random_xorshift::float nextf()
+random_xorshift::int64 next64()
+random_xorshift::int range(int min, int max)
+random_xorshift::void seed(uint s)
+random_xorshift::void seed64(uint64 s)
+random_xorshift::string get_state() const
+random_xorshift::bool set_state(const string&in state)
+random_xorshift::bool next_bool(int percent = 50)
+random_xorshift::string next_character(const string&in min, const string&in max)
+random_xorshift::random_interface@ opImplCast()

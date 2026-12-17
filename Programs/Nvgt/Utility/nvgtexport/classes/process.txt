@@ -1,0 +1,9 @@
+process::bool get_valid() const property
+process::int64 get_pid() const property
+process::bool get_running() const property
+process::bool kill(bool force = true)
+process::int wait()
+process::string read()
+process::datastream@ get_stdin() property
+process::datastream@ get_stdout() property
+process::datastream@ get_stderr() property

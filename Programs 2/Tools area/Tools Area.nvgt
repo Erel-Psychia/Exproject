@@ -1,0 +1,504 @@
+//Tool package
+//For the timer
+#include "Library\Clock.nvgt"
+//For saving settings
+#include "Library\Game.nvgt"
+//For the virtual user interface
+#include "Old library\Input.nvgt"
+//For program sounds
+#pragma embed "A.dat"
+
+//Main function
+void main()
+{
+//Display window
+game.run("Tools Area");
+//Play music
+st.play("gt");
+//Create a menu
+ctl@ m=i.add_menu("Tools menu", {"Ascii to character converter", "Bpm calculator", "Calendar", "Character to ascii converter", "Edit box", "Rayer", "Settings", "Simple calculator", "Stopwatch"});
+//Read the menu
+wait(100);
+i.read();
+//Run the main loop
+while(true)
+{
+//When the menu is clicked
+if(m.has(ic))
+//Run the chosen program
+run(m.itm());
+//Manage input events
+mev(i);
+}
+}
+
+//Display a given result and rerun the given form
+void dis(string r="", ipt@ t=null)
+{
+if(r=="")
+r="No result";
+ipt n;
+n.add_edit("Info", r);
+ctl@ o=n.add_button("Ok", primary);
+n.run("Data display");
+while(true)
+{
+if(o.has(ic))
+{
+if(@t !is null)
+t.run();
+break;
+}
+mev(n);
+}
+}
+
+//Manage the events of an input
+void mev(ipt@ t)
+{
+if(@t is null)
+return;
+t.act(true);
+if(t.has(open))
+pes("dlg", true);
+if(t.has(prev)||t.has(prevs))
+pes("scb");
+if(t.has(next)||t.has(nexts))
+pes("scf");
+if(t.has(edge))
+pes("wrp", true);
+if(t.has(edges))
+pes("sce", true);
+if(t.has(ic))
+pes("etr");
+if(t.has(ics))
+pes("msg");
+if(t.has(off))
+pes("cbf", true);
+if(t.has(on))
+pes("cbn", true);
+if(t.has(letter))
+pes("kd"+random(1, 7), false, random(90, 110), random(-15, 0));
+if(t.has(number))
+pes("km"+random(1, 2), false, random(90, 110), random(-10, 0));
+if(t.has(space))
+pes("ks", false, random(90, 110), random(-5, 0));
+if(t.has(symbol))
+pes("ks");
+if(t.has(back))
+pes("kb"+random(1, 2));
+dw();
+}
+
+//Play event sounds
+void pes(string n, bool s=false, float p=100, float v=0)
+{
+if(s==true)
+@se=play_mono(n, p, v);
+else
+@ue=play_mono(n, p, v);
+}
+
+//Run a given program
+void run(string n="")
+{
+if(n=="")
+{
+st.fade_out();
+exit();
+}
+n=n.lower_this();
+if(n=="ascii to character converter")
+atc();
+if(n=="bpm calculator")
+bct();
+if(n=="calendar")
+cnd();
+if(n=="character to ascii converter")
+cta();
+if(n=="edit box")
+ebo();
+if(n=="rayer")
+ryr();
+if(n=="settings")
+settings_menu();
+if(n=="simple calculator")
+scr();
+if(n=="stopwatch")
+stw();
+i.read();
+}
+
+//Ascii to character converter
+void atc()
+{
+ipt n;
+ctl@ e=n.add_edit("Enter an ascii value");
+ctl@ o=n.add_button("Ok", primary);
+ctl@ l=n.add_button("Cancel", secondary);
+n.run("Ascii to character converter");
+while(true)
+{
+if(o.has(ic))
+{
+string r=e.itm();
+if(r.is_digits())
+r=ascii_to_character(parse_int(r));
+dis(r, n);
+}
+if(l.has(ic))
+break;
+mev(n);
+}
+}
+
+//Bpm calculator
+void bct()
+{
+ipt n;
+ctl@ e=n.add_edit("Enter a bpm value or time in seconds");
+ctl@ c=n.add_list("Action", {"Convert bpm to time", "Convert time to bpm"});
+ctl@ o=n.add_button("Ok", primary);
+ctl@ l=n.add_button("Cancel", secondary);
+n.run("Bpm calculator");
+while(true)
+{
+if(o.has(ic))
+{
+float t=parse_float(e.itm());
+uint8 r=c.ips()+1;
+if(r==1)
+t=60/t;
+if(r==2)
+t=(1/t)*60;
+dis(t, n);
+}
+if(l.has(ic))
+break;
+mev(n);
+}
+}
+
+//Calendar
+void cnd()
+{
+calendar c;
+ipt m;
+uint16 t=c.yearday;
+ctl@ e=m.add_edit("What year would you like to read", c.year);
+ctl@ o=m.add_button("Ok", primary);
+ctl@ l=m.add_button("Cancel", secondary);
+m.run("Calendar");
+while(true)
+{
+if(o.has(ic))
+{
+c.set(parse_int(e.itm()), 1, 1);
+float d=c.julian_day;
+ipt n;
+ctl@ v=n.add_menu("Dates");
+for(uint16 i=0; i<367; i++)
+{
+calendar r(d);
+v.add(r.yearday+". "+r.format("%W, %B %e, %Y"));
+d++;
+}
+v.sep(t);
+n.run("Calendar");
+while(true)
+{
+if(v.has(ic))
+{
+m.set(1, true);
+m.run();
+break;
+}
+mev(n);
+}
+}
+if(l.has(ic))
+break;
+mev(m);
+}
+}
+
+//Character to ascii converter
+void cta()
+{
+ipt n;
+ctl@ e=n.add_edit("Enter a text");
+ctl@ o=n.add_button("ok", primary);
+ctl@ l=n.add_button("Cancel", secondary);
+n.run("Character to ascii converter");
+while(true)
+{
+if(o.has(ic))
+{
+string d;
+string r=e.itm();
+uint s=r.length();
+for(uint c=0; c<s; c++)
+{
+d+=character_to_ascii(r[c]);
+if(c<s-1)
+d+=", ";
+}
+dis(d, n);
+break;
+}
+if(l.has(ic))
+break;
+mev(n);
+}
+}
+
+//Edit box
+void ebo()
+{
+ipt n;
+ctl@ e=n.add_edit("Text");
+ctl@ i=n.add_list("Action", {"None", "Character count", "Convert from hexadecimal", "Convert to hexadecimal", "Decode base64", "Encode base64", "Reverse text", "Word count"});
+ctl@ o=n.add_button("Ok", primary);
+ctl@ l=n.add_button("Cancel", secondary);
+n.run("Edit box");
+while(true)
+{
+if(o.has(ic))
+{
+string r=e.itm();
+uint8 c=i.ips()+1;
+if(c>2&&c!=8)
+e.res(true);
+if(c==2)
+dis(r.length(), n);
+if(c==3)
+e.add(hex_to_string(r));
+if(c==4)
+e.add(string_to_hex(r));
+if(c==5)
+e.add(string_base64_decode(r));
+if(c==6)
+e.add(string_base64_encode(r));
+if(c==7)
+e.add(r.reverse());
+if(c==8)
+dis(r.split(" ").length(), n);
+n.set(1, false);
+}
+if(l.has(ic))
+break;
+mev(n);
+}
+}
+
+//Rayer
+void ryr()
+{
+st.fade_out();
+float m=0;
+float s=0;
+int16 i=0;
+ipt n;
+sound t;
+ctl@ e=n.add_edit("Enter a sound to ray");
+ctl@ b=n.add_button("Browse");
+ctl@ k=n.add_edit("Enter the ray speed", "3000");
+ctl@ o=n.add_button("Ok", primary);
+ctl@ l=n.add_button("Cancel", secondary);
+n.run("Rayer");
+while(true)
+{
+if(b.has(ic))
+{
+e.res(true);
+e.add(open_file_dialog());
+n.read();
+}
+if(o.has(ic))
+{
+s=parse_float(k.itm());
+m=100/s;
+string r=e.itm();
+if(r=="")
+{
+dis("No sound to ray", n);
+break;
+}
+t.load(r);
+if(t.active==false)
+{
+dis("Cannot load "+r);
+break;
+}
+spe("Now raying "+r+". Press f1 for help.");
+while(true)
+{
+if(key_pressed(KEY_ESCAPE))
+{
+m=0;
+s=0;
+i=0;
+t.close();
+n.run();
+break;
+}
+if(key_pressed(KEY_F1))
+spe("Press f1 for help. Press R to reset. Press A to begin the scramble ray. Press S to hear raying stats. Press D to begin the death ray. Press space to play or pause.");
+if(key_pressed(KEY_R))
+{
+i=0;
+t.pan=0;
+t.pitch=100;
+}
+if(key_pressed(KEY_A)&&i==0)
+i=1;
+if(key_pressed(KEY_S))
+spe("Raying speed is "+s+". Range of pan and pitch changes for the scramble ray is "+(i*m)+". Frequency for the scramble ray is "+i+".");
+if(key_pressed(KEY_D)&&i==0)
+i=-1;
+if(key_pressed(KEY_SPACE))
+{
+if(t.playing)
+t.pause();
+else
+t.play_looped();
+}
+if(t.playing)
+{
+if(random(0, s)<i)
+{
+t.pan=0+(random(-i, i)*m);
+t.pitch=100+(random(-i, i*5)*m);
+t.seek(random(0, t.length));
+if(i<=s)
+i++;
+}
+if(i==-1)
+{
+float o=t.pitch;
+t.pitch-=(t.pitch/s);
+if(o==t.pitch)
+{
+t.volume-=0.25;
+if(t.volume==-25)
+{
+i=0;
+t.stop();
+t.pitch=100;
+t.volume=0;
+}
+}
+}
+}
+wait(1);
+}
+}
+if(l.has(ic))
+break;
+mev(n);
+}
+st.play("gt");
+}
+
+//Simple calculator
+void scr()
+{
+ipt n;
+ctl@ e=n.add_edit("Simple operation", "0");
+ctl@ o=n.add_button("Ok", primary);
+ctl@ l=n.add_button("Cancel", secondary);
+n.run("Simple calculator");
+while(true)
+{
+if(o.has(ic))
+{
+float a=0;
+string r=e.itm();
+if(r.is_digits())
+a=parse_float(r);
+else
+{
+uint8 b=0;
+uint d=0;
+uint t=r.length();
+for(uint c=0; c<t; c++)
+{
+if(r[c]==".")
+continue;
+if(c==t-1||r[c].is_digits()==false)
+{
+float f=parse_float(r.slice(d>0&&d<t ? d+1 : d, c==t-1 ? t : c));
+if(b==0)
+a=f;
+else if(b==1)
+a+=f;
+else if(b==2)
+a-=f;
+else if(b==3)
+a*=f;
+else if(b==4)
+a/=f;
+if(r[c]=="+")
+b=1;
+else if(r[c]=="-")
+b=2;
+else if(r[c]=="*")
+b=3;
+else if(r[c]=="/")
+b=4;
+d=c;
+}
+}
+}
+e.res(true);
+e.add(a);
+n.set(1, false);
+}
+if(l.has(ic))
+break;
+mev(n);
+}
+}
+
+//Stopwatch
+void stw()
+{
+ipt n;
+timer t;
+t.pause();
+n.add_text("Press the start button to begin the timer. Pause and stop buttons will then be available. The timer's result can be viewed and reset.");
+ctl@ r=n.add_text(get_time(t.elapsed));
+ctl@ s=n.add_button("Start", primary);
+ctl@ e=n.add_button("Reset");
+ctl@ b=n.add_button("Exit", secondary);
+n.run("Stopwatch");
+while(true)
+{
+if(s.has(ic))
+{
+if(t.paused)
+{
+s.sen("Stop");
+t.resume();
+}
+else
+{
+s.sen("Continue");
+t.pause();
+}
+}
+if(e.has(ic))
+{
+t.force(0);
+r.sen(get_time(t.elapsed));
+s.sen("Start");
+n.set(1, false);
+}
+if(b.has(ic))
+break;
+if(t.paused==false)
+r.sen(get_time(t.elapsed));
+mev(n);
+}
+}
+

@@ -1,0 +1,22 @@
+//Calculation functions
+
+//Convert a divided number to it's percentage based on the total amount, then round the result
+float get_percent(const float devided, const float total, const float rounding=0)
+{
+if(total==0)
+return 0;
+return round((devided/total)*100, rounding);
+}
+
+//Calculate the multiplicative inverse of a given number
+float get_inverse(const float number, const float rounding=2)
+{
+//N is usually a number other than 100
+//The multiplicative inverse of n is a number that, when used to divide n, gives 100
+//For example, the multiplicative inverse of 200 is 0.5, since 200 divided by 0.5 is 100
+if(number==0)
+return 0;
+return round(100/number, rounding);
+}
+
+//End

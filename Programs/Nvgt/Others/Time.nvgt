@@ -1,0 +1,15 @@
+#include "Library\Window.nvgt"
+
+void main()
+{
+display("Time");
+menu s;
+s.add(1);
+s.add(1*1000);
+s.add(1*1000*60);
+s.add(1*1000*60*60);
+s.add(1*1000*60*60*24);
+s.add(1*1000*60*60*24*7);
+s.add(1*1000*60*60*24*365);
+s.run("Time");
+}

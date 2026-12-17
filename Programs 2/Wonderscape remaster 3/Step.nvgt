@@ -1,0 +1,63 @@
+//Play a foot step or wall sound at the specified location, using the specified platform kind and sound type
+void fs(uint8 k, uint8 s, uint16 x, uint16 y, uint16 z=0)
+{
+//Sound name
+string n;
+//Sound random value, 0 means no value
+uint8 r=0;
+//Set the sound name and value, depending on the sound type stored in s and the available values for each type
+if(s==1)
+{
+//Walking
+n="s";
+//Walk on dirt or wood
+if(k==0||k==5)
+r=random(1, 22);
+//Walk on cement
+else if(k==2)
+r=random(1, 21);
+//Other tiles share the same values
+else
+r=random(1, 20);
+}
+else if(s==2)
+{
+//Running
+n="r";
+//Run on concrete
+if(k==1)
+r=random(1, 22);
+//Run on bed
+if(k==4)
+r=random(1, 16);
+//Other tiles share the same value
+else
+r=random(1, 20);
+}
+else if(s==3)
+{
+//Landing
+n="l";
+//Land on dirt
+if(k==0)
+r=random(1, 7);
+//Land on concrete
+if(k==1)
+r=random(1, 8);
+//Land on cement
+else if(k==2)
+r=random(1, 4);
+//Land on ceramic or wood
+else if(k==3||k==5)
+r=random(1, 6);
+//Land on bed
+if(k==4)
+r=random(1, 3);
+}
+else
+//Wall
+n="w";
+//Play the sound accordingly
+sa.sls(n+k+(r>0 ? "-"+r : ""), s>0 ? random(45, 55) : random(49, 51), x, y, z, s>0 ? random(-5, 0) : 0);
+}
+//End

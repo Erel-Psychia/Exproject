@@ -1,0 +1,45 @@
+/*
+This program contains the following.
+A log class for logging messages with different catigories, while storing them in the all catigory. For example, there are chat and notification catigories. All chats will be stored in the chat catigory, and all notifications will be stored in the notification catigory. But, all those messages will also be stored in the all catigory.
+*/
+class log
+{
+//Log class: Log catigory array, log entry double array
+string[] head;
+string[][] logs;
+//Create a log entry
+bool cl(string e, uint8 c)
+{
+if(logs.length()==0||c==0||c>logs.length())
+return false;
+logs[0].insert_last(e);
+logs[c].insert_last(e);
+return true;
+}
+//End
+}
+//Create a log with the specified catigories
+log@ cl(string n)
+{
+string[] list=string_split(n, ", ", true);
+if(list.length()==0)
+return null;
+log l;
+for(uint8 c=0; c<list.length(); c++)
+l.head.insert_last(list[c]);
+l.logs.resize(list.length());
+return l;
+}
+//Global object: Log handle
+log@ note;
+//Destroy note
+void denote()
+{
+if(@note is null)
+return;
+for(uint8 a=0; a<note.logs.length(); a++)
+note.logs[a].resize(0);
+note.logs.resize(0);
+@note=null;
+}
+//End

@@ -1,0 +1,249 @@
+//Game management system
+
+#include "Audio.nvgt"
+#include "Screen.nvgt"
+#include "Toggle.nvgt"
+#include "Window.nvgt"
+
+class game
+{
+private bool play_logo=true;
+private pack p;
+
+protected bool pause()
+{
+menu m;
+uint choice;
+m.add("Resume game");
+m.add("Configure options");
+m.add("Return to main menu");
+do
+{
+choice=m.run("Pause menu");
+if(choice==2)
+settings();
+if(choice==3)
+return true;
+else
+break;
+}
+while(choice==2);
+return false;
+}
+
+private scroll_modes integer_to_scroll_mode(uint8 target)
+{
+if(target==2)
+return side_scrolling;
+if(target==3)
+return mixed;
+return normal;
+}
+
+private string scroll_mode_to_words(uint8 target)
+{
+if(target==side_scrolling)
+return "Side scrolling. Left to scroll back, right to scroll forward.";
+if(target==mixed)
+return "Mixed. Both left and up to scroll back, right and down to scroll forward.";
+return "Normal. Up to scroll back, down to scroll forward.";
+}
+
+protected void close()
+{
+exit();
+}
+
+protected void configure()
+{
+say_message("No game configuration yet");
+}
+
+protected void gesture(uint8 option=0)
+{
+}
+
+protected void help()
+{
+say_message("No help documentation yet");
+}
+
+protected void load()
+{
+say_message("Cannot load game data yet");
+}
+
+protected void loop()
+{
+}
+
+protected void menu(int option=-1)
+{
+menu m;
+uint choice;
+m.add("Play");
+m.add("Test speakers");
+m.add("Learn game sounds");
+m.add("Configure gameplay");
+m.add("Configure options");
+m.add("Help");
+if(OS==OS_ANDROID)
+m.add("Learn touch screen gestures");
+m.add("Exit game");
+do
+{
+choice=m.run("Main menu", option);
+if(choice==1)
+play();
+if(choice==2)
+test();
+if(choice==3)
+sounds();
+if(choice==4)
+configure();
+if(choice==5)
+settings();
+if(choice==6)
+help();
+if(OS==OS_ANDROID&&choice==7)
+gesture();
+else
+close();
+}
+while(choice>0&&choice<m.items);
+}
+
+protected void play()
+{
+while(true)
+{
+if(cancel())
+{
+if(pause())
+break;
+}
+loop();
+window_loop();
+}
+}
+
+protected void resume()
+{
+}
+
+void run()
+{
+menu();
+}
+
+protected void save()
+{
+}
+
+protected void sounds()
+{
+say_message("No game sounds to learn yet");
+}
+
+protected void settings(uint option=0)
+{
+menu m;
+m.configure(false, false);
+m.add("Output sound device, "+sound_output_devices[sound_output_device]);
+m.add("Play logo on startup, "+bool_to_word(play_logo));
+m.add("Allow menu wrapping, "+bool_to_word(menu_wrapping));
+m.add("Menu mode, "+scroll_mode_to_words(scroll_mode));
+m.add("Use a screen reader when speaking, "+bool_to_word(using_screen_reader));
+m.add("Current voice, "+speaker.get_voice_name(speaker.voice));
+m.add("Voice rate, "+(speaker.rate+10));
+m.add("Voice pitch, "+(speaker.pitch+10));
+m.add("Voice volume, "+speech_volume);
+m.add("Master volume, "+(sound_master_volume+100));
+m.add("Music volume, "+song.volume_percent);
+if(OS==OS_ANDROID)
+m.add("Screen orientation, "+screen.orientation_to_words());
+m.add("Return to main menu");
+uint choice;
+uint count=m.items;
+do
+{
+choice=m.run("Game settings", option);
+if(choice==1)
+{
+uint old_device=sound_output_device;
+m.add(get_sound_output_devices());
+m.add("Return to previous menu");
+uint new_device=m.run("Change output audio device", sound_output_device+1);
+if(new_device>0&&new_device<m.items)
+sound_output_device=new_device-1;
+else
+sound_output_device=old_device;
+}
+if(choice==2)
+play_logo=!play_logo;
+if(choice==3)
+menu_wrapping=!menu_wrapping;
+if(choice==4)
+{
+m.reset(true);
+uint choice2;
+for(choice2=0; choice2<3; choice2++)
+m.add(scroll_mode_to_words(choice2));
+m.add("Return to previous menu");
+choice2=m.run("Change menu mode", scroll_mode+1);
+if(choice2>0&&choice2<m.items)
+scroll_mode=integer_to_scroll_mode(choice2);
+}
+if(choice==5)
+using_screen_reader!=using_screen_reader;
+if(choice==6)
+{
+uint old_voice=speaker.voice;
+m.add(speaker.list_voices());
+m.add("Return to previous menu");
+uint new_voice=m.run("Change voice", old_voice+1);
+if(new_voice<0&&new_voice>=m.items)
+new_voice=old_voice;
+else if(speaker.set_voice(new_voice-1)==false)
+{
+speaker.set_voice(old_voice);
+say_message("The new voice cannot be loaded");
+}
+}
+if(choice==7)
+speaker.rate=m.slider("Change voice rate", 0, 20, speaker.rate+10)-10;
+if(choice==8)
+speaker.pitch=m.slider("Change voice pitch", 0, 20, speaker.pitch+10)-10;
+if(choice==9)
+speech_volume=m.slider("Change voice volume", 50, 100, speech_volume+100, 5)-100;
+if(choice==10)
+sound_master_volume=m.slider("Change master volume to", 50, 100, sound_master_volume+100, 5)-100;
+if(choice==11)
+song.volume=m.slider("Change music volume to", 50, 100, song.volume+100, 5)-100;
+if(OS==OS_ANDROID&&choice==12)
+{
+m.reset(true);
+int8 choice2;
+for(choice2=0; choice2<4; choice2++)
+{
+m.add(screen.orientation_to_words(choice2-1));
+choice2++;
+}
+m.add("Return to previous menu");
+choice2=m.run("Change screen orientation", screen.orientation+1);
+if(choice2>0&&choice2<m.items)
+screen.set_orientation(choice2);
+}
+}
+while(choice>0&&choice<count);
+}
+
+protected void test()
+{
+play_wait("tst", 50);
+}
+
+//End
+}
+
+//End

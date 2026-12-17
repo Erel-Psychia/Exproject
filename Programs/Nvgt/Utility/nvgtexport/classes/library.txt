@@ -1,0 +1,5 @@
+library::bool load(const string&in filename)
+library::bool unload()
+library::bool get_active() const property
+library::library_function@ get(const string&in sig)
+library::var@ call(const string&in sig, ?&in...)

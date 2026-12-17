@@ -1,0 +1,352 @@
+/*
+This contains the following:
+Includes: Speech Keys Handle.bgt and sound.bgt.
+Functions for displaying silent dialogues and audio messages.
+Simple but flexible item and menu classes. The menu can play sounds.
+*/
+#include "Sound.bgt"
+#include "Speech Keys Handle.bgt"
+//Global variables: Menu wrap, system sounds, user sounds
+bool wp=false;
+sound@ se;
+sound@ ue;
+//Timed waiting loop that can return a value, based on the keys pressed or if the timer reaches the specified limit
+uint8 wl(uint16 u=0)
+{
+timer t;
+while(true)
+{
+if(u>=100)
+{
+if(t.elapsed>u)
+return 3;
+}
+if(key_pressed(KEY_ESCAPE))
+break;
+if(ck())
+return 1;
+if(key_pressed(KEY_SPACE))
+return 2;
+dw();
+}
+return 0;
+}
+//Play a sound and wait until it is finished playing, or interrupt the wait
+void pw(string n, float p=100)
+{
+@se=lc(n, p);
+while(se.playing)
+{
+if(ck())
+{
+fs(se, 0, -100, 500);
+break;
+}
+dw();
+}
+}
+//Classes
+class aif
+{
+//Audio information class: Sound pitch, sound name
+float p=100;
+string n;
+//End
+}
+//Audio information for system sounds
+//Character entered
+aif@ clk;
+//Dialogue open
+aif@ dlg;
+//Item entered
+aif@ etr;
+//Message
+aif@ msg;
+//Menu scrolls
+aif@ scb;
+aif@ sce;
+aif@ scf;
+//Menu wrap
+aif@ wrp;
+//Create an audio information
+aif@ info(string n, float p=100)
+{
+aif a;
+a.p=p;
+a.n=n;
+return a;
+}
+//Play a system or user audio using the specified information
+void ps(aif@ a, bool s=false)
+{
+if(@a is null)
+return;
+if(s==true)
+@se=lc(a.n, a.p);
+else
+@ue=lc(a.n, a.p);
+}
+//Audio message
+bool mg(string t)
+{
+ps(msg, true);
+spe(t, 1);
+while(true)
+{
+if(key_pressed(KEY_ESCAPE))
+break;
+if(ck(true))
+{
+sp.stop();
+return true;
+}
+if(ak(1)||ak(2)||ak(3)||ak(4))
+{
+ps(msg, true);
+spe(t, 1);
+}
+dwc();
+}
+sp.stop();
+return false;
+}
+class li
+{
+//List Item class: Item description, identifier, item name
+string d;
+string i;
+string n="Blank";
+//End
+}
+class smn
+{
+//Simple menu class: Item handle array, word navigation, timer, item selector
+li@[] item;
+string w;
+timer m;
+uint16 s=0;
+//Reset menu
+void res()
+{
+for(uint16 c=0; c<item.length(); c++)
+@item[c]=null;
+item.resize(0);
+}
+//Add item
+void add(string n, string d="", string i="")
+{
+li l;
+l.d=d;
+l.i=i;
+l.n=n;
+item.insert_last(l);
+}
+//Make a slider using the menu
+uint16 sl(string n="Enter a value", uint16 a=0, uint16 s=0, int d=0)
+{
+if(a==0)
+return 0;
+res();
+for(uint16 p=0; p<a; p++)
+{
+add(s);
+s++;
+}
+uint16 c;
+if(d>1)
+c=run(n, d);
+else
+c=run(n);
+if(c>0)
+return c;
+return d;
+}
+//Turn an array of strings into a menu
+void lst(string[]@ list)
+{
+for(uint16 c=0; c<list.length(); c++)
+add(list[c]);
+}
+//Run menu
+uint16 run(string t="Untitled menu", uint16 p=0)
+{
+//Reset word nagivation
+get_characters();
+//Play menu open sound if one is specified, then speak the title of the menu
+ps(dlg, true);
+spe(t, 1);
+//If a default cursor position is specified, jump to it, then speak the item in the cursor
+if(item.length()>0)
+{
+if(p>1&&p<=item.length())
+s=p;
+else
+s=1;
+}
+si(s, true);
+while(true)
+{
+//Escape or enter exits or chooses an item
+if(key_pressed(KEY_ESCAPE))
+{
+res();
+return co(0);
+}
+if(ck())
+break;
+//Jump to the first item
+if(key_pressed(KEY_HOME))
+{
+if(s>1)
+{
+s=1;
+si(s);
+}
+else
+ps(sce);
+}
+//Jump to the last item
+if(key_pressed(KEY_END))
+{
+if(s<item.length())
+{
+s=item.length();
+si(s);
+}
+else
+ps(sce);
+}
+//Strengthen music volume
+if(key_pressed(KEY_PRIOR))
+st.sv(st.mv+5);
+//Weaken music volume
+if(key_pressed(KEY_NEXT))
+st.sv(st.mv-5);
+//Repeat item on cursor
+if(key_pressed(KEY_SPACE))
+{
+ps(msg);
+si(s, false, true);
+}
+//Scroll through items
+if(key_pressed(KEY_UP))
+{
+m.restart();
+sm(false);
+}
+if(key_pressed(KEY_DOWN))
+{
+m.restart();
+sm(true);
+}
+//Continuously scroll through items
+if(key_down(KEY_UP)&&m.elapsed>500)
+{
+m.force(450);
+sm(false);
+}
+if(key_down(KEY_DOWN)&&m.elapsed>500)
+{
+m.force(450);
+sm(true);
+}
+//Word navigation and default wait
+wn();
+dwc();
+}
+return co(s);
+}
+//Choose the specified option, stopping speech and optionally playing an enter sound
+uint16 co(uint16 o)
+{
+ps(etr);
+res();
+sp.stop();
+return o;
+}
+//Speak the selected item. If none is selected, speak the message saying that the menu is empty
+void si(uint16 s=0, bool f=false, bool r=false)
+{
+string t;
+if(s>0)
+t=item[s-1].n;
+else
+t="This menu is empty";
+if(f==true)
+spe(t);
+else
+{
+spe(t, 1);
+}
+}
+//Scroll menu forward or backward
+void sm(bool f)
+{
+uint16 os=s;
+if(f==true)
+{
+if(s<item.length())
+s++;
+else if(s==item.length()&&wp==true)
+{
+ps(wrp, true);
+s=1;
+}
+}
+if(f==false)
+{
+if(s>1)
+s--;
+else if(s==1&&wp==true)
+{
+ps(wrp, true);
+s=item.length();
+}
+}
+if(os!=s)
+si(s);
+else
+ps(sce);
+}
+//Word navigation function, used for jumping to the first item that matches with the word stored in the w variable
+void wn()
+{
+if(s==0)
+return;
+string l=string_to_lower_case(get_characters());
+if(l.length()!=1)
+return;
+if(l==" ")
+return;
+if(m.elapsed>300)
+w=l;
+else
+w+=l;
+m.restart();
+ps(clk, true);
+bool i=false;
+uint16 c=s;
+uint8 os=s;
+while(true)
+{
+if(c==s&&i==true)
+break;
+if(string_distance(w, string_to_lower_case(string_left(item[c-1].n, w.length())))==0)
+{
+s=c;
+break;
+}
+if(c==item.length())
+{
+c=1;
+i=true;
+}
+else
+c++;
+}
+if(os!=s)
+si(s);
+}
+//End
+}
+//End

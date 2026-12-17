@@ -1,0 +1,6 @@
+uint64 = size 0;
+memory_buffer<T>::T& opIndex(uint64 index)
+memory_buffer<T>::const T& opIndex(uint64 index) const
+memory_buffer<T>::array<T>@ opImplConv() const
+memory_buffer<T>::memory_buffer<T>& opAssign(array<T>@ array)
+memory_buffer<T>::int get_element_size() const property

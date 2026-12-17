@@ -1,0 +1,45 @@
+//Sound management
+
+#include "Sound.nvgt"
+#include "Stereo.nvgt"
+
+class audio
+{
+private sound@ s;
+private string name;
+
+//End
+}
+
+class sampler
+{
+audio@[] sounds;
+uint count=0;
+uint16 limit;
+
+sampler(uint16 new_limit=100)
+{
+limit=new_limit;
+sounds.reserve(new_limit);
+}
+
+void loop()
+{
+}
+
+void pause()
+{
+}
+
+void reset()
+{
+}
+
+void resume()
+{
+}
+
+//End
+}
+
+//End

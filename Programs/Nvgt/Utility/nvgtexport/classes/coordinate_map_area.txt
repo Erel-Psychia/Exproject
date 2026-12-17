@@ -1,0 +1,9 @@
+int64 = flags 0;
+const = bool framed;
+any@ = primary_data 0;
+coordinate_map_area::void unframe()
+coordinate_map_area::void reframe()
+coordinate_map_area::void set(float minx, float maxx, float miny, float maxy, float minz, float maxz, float theta)
+coordinate_map_area::void set_area(float minx, float maxx, float miny, float maxy, float minz, float maxz)
+coordinate_map_area::void set_rotation(float theta)
+coordinate_map_area::bool is_in_area(float x, float y, float z, float d = 0.0, coordinate_map_filter_callback@ filter_callback = null, int64 required_flags = 0, int64 excluded_flags = 0) const

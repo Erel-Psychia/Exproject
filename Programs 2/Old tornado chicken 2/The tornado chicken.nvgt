@@ -1,0 +1,1872 @@
+//Main game
+
+//For converting time into text
+#include "Library\Clock.nvgt"
+//For the game system
+#include "Library\Game.nvgt"
+//Game items
+#include "Items.nvgt"
+//Objects
+#include "Objects.nvgt
+//The pack file
+#pragma embed "t.dat"
+
+//Classes
+class score
+{
+//Score class, specific to this game
+
+//Game information
+//Flying disk setting
+bool flying_disk;
+//Difficulty level
+uint8 difficulty;
+
+//Load information
+void load_game()
+{
+file f;
+if(f.open(game.path()+"Save.dat", "r")==false)
+{
+reset_game();
+return;
+}
+string[] data=game.unlock(f.read()).split(" ");
+f.close();
+if(data.length()!=2)
+{
+reset_game();
+return;
+}
+flying_disk=string_to_bool(data[0]);
+difficulty=parse_float(data[1]);
+}
+
+//Reset information
+void reset_game()
+{
+flying_disk=true;
+difficulty=0;
+}
+
+//Save information
+void save_game()
+{
+file f;
+f.open(game.path()+"Save.dat", "w");
+f.write(game.lock(flying_disk+" "+difficulty));
+f.close();
+}
+
+//Game information
+//The character is killed by this method
+uint8 kill_method;
+//Number of hits taken from frisbees
+uint hits;
+//Number of blocked frisbees
+uint hits_blocked;
+//Number of hits blocked by the motorbird
+uint hits_blocked_motorbird;
+//Number of jumps taken
+uint jump_count;
+//Number of avoided lightning strikes
+uint lightning_evasions;
+//Number of lightning hits
+uint lightning_hits;
+//Number of steps taken
+uint step_count;
+//Number of pecks on walls
+uint wall_pecks;
+
+//Constructor, reset to default
+score()
+{
+reset();
+}
+
+//Reset the scores
+void reset()
+{
+kill_method=0;
+hits=0;
+hits_blocked=0;
+hits_blocked_motorbird=0;
+jump_count=0;
+lightning_evasions=0;
+lightning_hits=0;
+step_count=0;
+wall_pecks=0;
+}
+
+//End
+}
+
+//Global object: Game recorder
+score scores;
+
+//Radius of effect
+int8 radius(const bool small=false)
+{
+//The range of lightning strikes
+if(small==true)
+return 10;
+//The range of item or object spawning
+return 30;
+}
+
+class object : stationary_item
+{
+//Object class
+
+//Is moving forward
+bool forward=true;
+//Object health
+int8 health=0;
+//Position z
+int8 z=0;
+//Movement speed
+int16 speed=0;
+//Movement timer
+timer time;
+
+//Play a sound and return it, object class version
+aud@ sls(const string name, const float pitch=100, const float volume=0, const bool loop=false)
+{
+return sa.sls(name, pitch, x, 0, z, volume, loop);
+}
+
+//Move the object, with an option to specify if the movement should be continuous
+bool move(const bool continuous=false)
+{
+//Do not move if the object is below ground level
+if(z<0)
+return false;
+//If the timer has reached the object speed
+if(time.elapsed<speed)
+//The returned value is influenced by the c variable
+return continuous;
+//Move as normal
+time.restart();
+//If f is true, move forward
+if(forward==true)
+{
+//If the edge of the map is reached, go back to the starting point and return false
+if(x>=xl)
+{
+x=0;
+return false;
+}
+//Otherwise, move as normal
+x++;
+}
+//If f is false, move backward
+if(forward==false==false)
+{
+//If the edge of the map is reached, go back to the ending point and return false
+if(x<=0)
+{
+x=xl;
+return false;
+}
+//Otherwise, move as normal
+x--;
+}
+//Otherwise, return true, since the movement is successful
+return true;
+}
+
+//Object loop
+void act()
+{
+//If there is no sound, do nothing
+if(@a is null)
+return;
+//Calculate sound position
+a.set(x, 0, z, a.v);
+//If the object has no health remaining
+if(health<=0)
+{
+//Decrease the sound's pitch until it is ready to stop
+if(a.p>=5)
+a.p--;
+else
+@a=ra(a);
+return;
+}
+//Otherwise, use a different method of playback for objects that are supposedly erased
+else
+{
+a.p=clamp(a.p+=random(-1, 1), 50, 150);
+a.v+=random(-1, 1);
+//When the player is being carried by an object, play sounds using different volumes
+if(@mp !is null&&@mp.o !is null)
+{
+if(a.v<-10)
+a.v=-10;
+if(a.v>-5)
+a.v=-5;
+}
+//Otherwise, play the sound in normal volumes
+else
+{
+if(a.v<-5)
+a.v=-5;
+if(a.v>0)
+a.v=0;
+}
+}
+}
+}
+//Constantly move the object and check for movement failures
+if(mv(true)==false)
+{
+//If the object's health reaches 0, stop it's sound from playing and supposedly erase it
+if(h==0)
+{
+@a=ra(a);
+e=true;
+}
+return;
+}
+//The object encounters the player
+if(@mp !is null&&mp.x==x&&mp.z>=0)
+{
+//The player is supposedly erased do to being carried by a feather
+if(mp.e==true)
+{
+//Run a loop
+for(uint8 c=0; c<5; c++)
+//Play a wind gust sound
+sls("wg"+random(1, 10), random(50, 150));
+//All objects will lose their meaning, finish their cycle, and be erased
+c=true;
+e=true;
+h=0;
+}
+//The object is normal and will be erased normally
+else if(h==0)
+{
+//The object is a feather
+if(c==true)
+{
+say("Bird feather!");
+//Play a feather pick up sound
+sa.slc("wn");
+//The feather and the player are supposedly erased
+e=true;
+mp.e=true;
+//If the player is being carried by an object, remove the object
+if(@mp.o !is null)
+@mp.o=null;
+//Restart the player's erased timer
+mp.et.restart();
+//Increase the number of encountered feathers
+sc.tu++;
+}
+else
+{
+//The object is a flying disk
+@a=ra(a);
+e=true;
+mp.hit(f);
+}
+return;
+}
+if(mp.b>1)
+{
+//The object is blocked
+if(mp.b!=2&&f==true)
+return;
+if(mp.b!=4&&f==false)
+return;
+//The player have picked up an iron plant
+sa.sls("ftp", random(100, 200), x, 0, 0);
+//Create toxic plant
+if(f==true)
+ci(poison, x+1);
+else
+ci(poison, x-1);
+//Finish the cycle and erase the object
+c=true;
+e=true;
+h=0;
+return;
+}
+//If the player is riding an object, do nothing
+if(@mp.o !is null)
+return;
+//Otherwise, the object encounters the player
+if(h<0)
+{
+//Moving slide
+if(e==true)
+{
+//Crashed against the player
+if(mp.z==0)
+ds("ms", 5);
+else if(mp.r==0)
+{
+//Picked up the player, if the player is not against a wall
+sc.nl++;
+sa.slc("mn");
+mp.j=true;
+@mp.o=this;
+}
+}
+else if(c==false)
+{
+//Car
+if(mp.z==0)
+//Crashed against the player
+ds("cs", 4);
+else
+{
+//Passed by
+c=true;
+sc.nr++;
+}
+}
+}
+if(h>0)
+{
+if(e==true)
+{
+//Motorbird
+if(mp.z==0)
+//Crashed against the player
+ds("bs", 6);
+else if(mp.r==0)
+{
+//Picked up the player, if the player is not against a wall
+sc.nm++;
+sa.slc("in", random(50, 150));
+//If frisbees are not allowed, make the motorbird temporary, like a slide
+if(sc.fd==false)
+h=-random(15, 30);
+mp.j=true;
+@mp.o=this;
+}
+}
+else if(mp.z==0&&mp.r==0)
+{
+//A kid picks up the player, if the player is not against a wall
+sc.nk++;
+sa.slc("cb"+random(1, 2), random(45, 55), random(-5, 0));
+@mp.a=ra(mp.a);
+@mp.a=mp.sls("cph", random(100, 200), 0, true);
+@mp.o=this;
+}
+}
+}
+}
+
+//Define the object's sound name, starting health, and movement speed
+void df(string nn, int8 nh, uint16 ns)
+{
+//Do not move faster than the speed limit
+if(ns>1000)
+ns=1000;
+//Assign the given name, health and speed
+@a=sls(nn, random(50, 150), 0, true);
+h=nh;
+s=ns;
+}
+
+//Pause object
+void pause()
+{
+t.pause();
+}
+
+//Resume object
+void resume()
+{
+t.resume();
+}
+
+//End
+}
+
+//Global object: Object handle array
+obj@[] thin;
+
+//A clear event that erases all items and objects
+void ce()
+{
+//Obtain the number of items
+uint16 l=item.length();
+//Run a loop
+for(uint16 c=0; c<l; c++)
+{
+//If the number of items is somehow surpassed, break out of the loop
+if(c>=item.length())
+break;
+//If there is no item in the current slot, continue
+if(@item[c] is null)
+continue;
+//Erase the item normally
+if(@item[c].a !is null)
+item[c].a.res();
+@item[c].a=null;
+@item[c]=null;
+}
+item.resize(0);
+//Erase the object carrying the player
+if(@mp !is null&&@mp.o !is null)
+@mp.o=null;
+//Obtain the number of objects
+l=thin.length();
+//Run a second loop
+for(uint16 c=0; c<l; c++)
+{
+//If the number of objects is somehow surpassed, break out of the loop
+if(c>=thin.length())
+break;
+//If there is no object on the current slot, continue
+if(@thin[c] is null)
+continue;
+//Otherwise, erase the object normally
+thin[c].c=true;
+thin[c].e=true;
+thin[c].h=0;
+}
+}
+
+//Create an object with the specified kind and speed
+void co(uint8 k, uint16 x, bool v=false)
+{
+//Create an object and specify it's coordinate
+obj o;
+o.x=x;
+//Make sure that the object follows the player
+if(@mp !is null)
+{
+//The player is on the right side
+if(mp.x>x)
+o.f=true;
+//The player is on the left side
+else if(mp.x<x)
+o.f=false;
+//If the object is reversed, adjust the object accordingly
+if(v==true)
+o.f=!o.f;
+}
+//Health
+int8 h;
+//Name
+string n;
+//Speed
+uint16 s;
+//Flying disk
+if(k==disk)
+{
+h=0;
+n="flb";
+s=random(900, 950);
+}
+//Kid
+if(k==kid)
+{
+h=random(3, 15);
+n="kd";
+s=random(800, 850);
+}
+//Car
+if(k==car)
+{
+h=-1;
+//If the player has an old speed, play a different car sound
+if(@mp !is null&&mp.os!=0)
+n="clo";
+//Otherwise, play a normal car sound
+else
+n="cl";
+s=random(700, 750);
+}
+//All vehicle objects
+if(k>3&&k<6)
+o.e=true;
+//Slide
+if(k==slide)
+{
+h=random(-15, -3);
+n="ml"+random(1, 2);
+s=random(600, 650);
+}
+//Motorbird
+if(k==motor)
+{
+h=random(2, 10);
+n="bl";
+s=random(500, 550);
+}
+//Feather
+if(k==feather)
+{
+h=0;
+n="wr";
+s=random(400, 450);
+o.c=true;
+}
+//Define the object
+o.df(n, h, s);
+//Insert it into the objects array
+thin.insert_last(o);
+}
+
+//Death sound and event for the player
+void ds(string n, uint8 k)
+{
+//If there is no player, do nothing
+if(@mp is null)
+return;
+//Reset player sound
+@mp.a=ra(mp.a);
+//Play the specified sound
+sa.slc(n, random(50, 150));
+//Play screaming sound
+@mp.a=sa.slc("cph", random(100, 200));
+//Set the death method
+sc.km=k;
+//Make sure that the player's health is 0 and make the player fall below the ground
+mp.h=0;
+mp.j=false;
+mp.z=-1;
+}
+
+//Spawn an item or object in the map
+void sn(uint8 k)
+{
+//Do not spawn an item if there is no player
+if(@mp is null)
+return;
+//Random number chooser
+int16 x;
+//If a random boolean is true, put the object to the right
+if(random_bool(50))
+x=mp.x+radius();
+//Otherwise, put the object to the left
+else
+x=mp.x-radius();
+//Make sure that the object is not outside of the map
+if(x<0)
+x=0;
+if(x>xl)
+x=xl;
+//Spawn the object, including feathers if they are unlocked
+if(k>0)
+{
+co(k, x);
+return;
+}
+//Otherwise, spawn an item, including treasures if they are unlocked
+ci(random(0, 11), x);
+}
+
+class ctr : obj
+{
+//Character class, specific to this game, with propperties and methods from object class: Variables will be explained below
+//Is jumping
+bool j=false;
+//Is lightning about to strike
+bool l=false;
+//Is protected
+bool p=false;
+//Block direction
+int8 b=0;
+//Speed enhancing direction after picking up a prawn circle
+int8 d=0;
+//Wall size, water amount if negative
+int8 w=0;
+//Old speed
+int16 os=0;
+//Object handle
+obj@ o;
+//Block timer
+timer bt;
+//Erased timer
+timer et;
+//Jump timer
+timer jt;
+//Lightning strike timer
+timer lt;
+//Protection timer
+timer pt;
+//Wall kind
+uint8 q=0;
+//Wall resistence
+uint8 r=0;
+
+//Assign direction, default health, default speed, and position
+ctr()
+{
+f=true;
+h=150;
+s=750;
+x=16000;
+}
+
+//Jump time, longer if the character is paralized
+uint16 jl()
+{
+if(j==true&&z<0)
+return 2000;
+return 200;
+}
+
+//Character loop
+void act()
+{
+//If flying on a feather for a long time, automatically land
+if(e==true&&et.elapsed>30000)
+{
+sa.slc("wf");
+e=false;
+z=10;
+et.restart();
+}
+//Update player's point of view
+cals(x, 0, z);
+//If a sound is playing, update it accordingly
+if(@a !is null)
+{
+a.set(x, 0, z, a.v);
+//If the character is dead, decrease the sound's pitch
+if(h<=0)
+{
+if(a.p>5)
+a.p-=(a.p/100);
+else
+{
+//If the pitch is very low, decrease the sound volume until it is ready to stop
+if(a.v>-50)
+a.v--;
+//Then, erase the sound
+else
+@a=ra(a);
+}
+}
+//Otherwise, play the sound normally
+else
+{
+//Randomize sound pitch
+a.p=random(a.p-5, a.p+5);
+//Make sure that the sound pitch stays in a certain range
+if(a.p<100)
+a.p=100;
+if(a.p>200)
+a.p=200;
+}
+}
+//While blocking
+if(b!=0)
+{
+//If carried by a feather
+if(e==true&&bt.elapsed<300)
+{
+//Generate wind
+sls("wg"+random(1, 10), random(5, 250));
+//The wind will turn the character around depending on it's direction
+if(b==-1||b==2)
+f=true;
+else if(b==1||b==3)
+f=false;
+}
+//Automatically stop blocking
+if(bt.elapsed>1300)
+{
+//If the block is special, set the block value to a special number
+if(b>1)
+b=3;
+//Otherwise, reset it normally
+else
+b=0;
+}
+}
+//Automatically ascend or descend while jumping
+if(jt.elapsed>jl()&&z!=0)
+{
+jt.restart();
+//Ascend
+if(j==true)
+{
+//When not riding a vehicle, stop ascending when the character is 2 feet high
+if(@o is null&&z==2)
+j=false;
+else
+{
+//When riding a vehicle, keep ascending until the character is 10 feet high
+if(z<10)
+{
+z++;
+//If the character reaches ground level do to being underground, cancel the jump
+if(z==0)
+j=false;
+}
+//If the vehicle is a moving slide, gradually manipulate it's health until it is ready to be removed
+if(@o !is null&&o.e==true&&o.h<0)
+{
+o.h++;
+//If the vehicle is ready, remove it and cancel the character's jump
+if(o.h==0)
+{
+sa.slc("mf");
+j=false;
+o.c=true;
+@o=null;
+}
+}
+}
+}
+//Otherwise, descend back to the ground
+else
+{
+z--;
+//When ground level is reached, play a landing sound
+if(z==0)
+{
+fs(true);
+//Restart timer
+t.restart();
+}
+}
+}
+//Automatically cause lightning to strike when it is set to
+if(l==true&&lt.elapsed>1000)
+{
+//Reset lightning strike variables
+l=false;
+lt.restart();
+//Silence the character
+@a=ra(a);
+//Destroy any walls near the player
+if(r>0)
+{
+r=0;
+w=0;
+sa.slc("wh", random(50, 150));
+}
+//And clear the map
+ce();
+//Determine if the character should be struck by lightning, the probability is 2/3, but set to always when the environment is transformed into water
+int sp=random(-2, 0);
+if(sp<0||w<0)
+{
+if(w<0)
+{
+j=false;
+z=0;
+}
+//If the lightning should strike the character, set lightning position to character position
+sp=x;
+}
+//Otherwise, set the lightning coordinate at a random point within a radius around the character
+else
+sp=random(x-radius(true), x+radius(true));
+//Play lightning sound
+sa.sls("ls1", 100, sp, 0, z);
+//If the character has taken an iron plant, the lightning will not affect them and remove the iron plant's protection, only works when the environment is not transformed into water
+if(w>=0&&b>1)
+{
+sa.slc("co", random(50, 150));
+b=0;
+}
+//If the character is hit by lightning, decrease the character's health
+else if(sp==x&&z==0)
+{
+sa.slc("ls2", random(40, 200), -10);
+if(w<0)
+{
+//The damage is greater if the environment is transformed into water
+sa.slc("ro", random(75, 125));
+h-=(random(20, 40)*abs(w));
+w=0;
+}
+//Otherwise, the damage is normal
+else
+h-=random(20, 40);
+//If the character is killed, set the cause of death to a lightning strike
+if(h<=0)
+sc.km=8;
+//Otherwise, paralize the character
+else
+{
+j=true;
+jt.restart();
+}
+z=-1;
+sc.lh++;
+}
+//If the character is not hit
+else
+{
+//Force the character to stop ascending when in a vehicle or under the effects of a feather
+if(e==true)
+t.force(2000);
+if(z>2)
+{
+j=false;
+if(@mp.o !is null)
+@mp.o=null;
+}
+sa.sls("ls2", random(40, 200), sp, 0, z);
+//If the character have picked up a prawn circle, create a wall
+if(os!=0)
+{
+ci(5, sp, true);
+co(3, sp);
+}
+//Otherwise, create a pit
+else
+ci(4, sp, true);
+sc.lv++;
+}
+}
+//Automatically disable the protection of prawn shields
+if(p==true)
+{
+if(pt.elapsed>20000||z==-8)
+{
+sa.slc("sd");
+p=false;
+}
+}
+//If the character is dead, automatically disable the protection of iron plants
+if(z==-10&&b>1)
+{
+sa.slc("co", random(50, 150));
+b=0;
+}
+//If the character is dead, automatically forget the old speed
+if(os!=0&&z==-12)
+{
+sa.slc("tif", random(75, 125));
+//Reset speed enhancing direction
+d=0;
+os=0;
+}
+//If the character has encountered a wall, do not move
+if(r>0)
+return;
+//If the character is not riding a vehicle, move normally
+if(@o is null)
+{
+//Interact with items as the character moves
+if(mv())
+{
+//When the character is not on the ground, only interact with walls, as long as the character is lower than the wall's maximum height
+if(z>=0)
+{
+uint16 l=item.length();
+for(uint16 c=0; c<l; c++)
+{
+if(@item[c] is null)
+continue;
+if(item[c].x!=x)
+continue;
+it(item[c].k);
+//Remove the sound of an item if it is not a pit or a wall
+if(item[c].k==4||item[c].k==5)
+continue;
+@item[c].a=ra(item[c].a);
+@item[c]=null;
+item.remove_at(c);
+l=item.length();
+}
+}
+//Only play footstep sounds when the character is on the ground
+if(z==0)
+fs();
+}
+}
+//When riding a vehicle
+else
+{
+//If being picked up by a kid, randomly jump
+if(o.e==false&&o.h>0&&random_bool(1))
+jp(true);
+//Update the character's coordinate to match the vehicle
+x=o.x;
+//Update the vehicle's coordinates to match the character
+o.z=z;
+if(z>0)
+return;
+//While unable to pick up items, the character can fall on pits
+uint16 l=item.length();
+for(uint16 c=0; c<l; c++)
+{
+if(@item[c] is null)
+continue;
+if(item[c].k==4&&item[c].x==x)
+{
+it(item[c].k);
+break;
+}
+}
+}
+}
+
+//Block in a specified direction
+void bc(bool d)
+{
+//Do not block while paralized
+if(z<0)
+return;
+//If already blocking, do nothing
+if(b!=0&&b!=3)
+return;
+//Reset the block timer and block
+if(e==true)
+bt.restart();
+else
+bt.force(1000);
+if(b==0)
+{
+if(d==true)
+{
+sa.slc("cb"+random(1, 2), random(105, 110));
+b=1;
+}
+if(d==false)
+{
+sa.slc("cb"+random(1, 2), random(90, 95));
+b=-1;
+}
+}
+if(b==3)
+{
+if(d==true)
+{
+sa.slc("cb"+random(1, 2), random(190, 200));
+b=4;
+}
+if(d==false)
+{
+sa.slc("cb"+random(1, 2), random(140, 150));
+b=2;
+}
+}
+}
+
+//Foot step or land sound
+void fs(bool l=false)
+{
+//Do not play when the character is riding an object
+if(@o !is null)
+return;
+//The landing sound is louder than normal
+if(l==true)
+{
+sls("fs"+random(1, 22), random(95, 105));
+return;
+}
+//The footstep sounds will get weaker as the character approaches tornado speed
+float i=-5;
+if(s>900)
+i-=((s-900)/10);
+sls("fs"+random(1, 22), random(95, 105), random(i-5, i));
+//Increase the number of steps taken every step
+sc.ns++;
+//If aquatic plant is in effect, speed up until old speed is reached
+if(w<0&&s<os)
+s++;
+}
+
+//The character is hit
+void hit(bool t)
+{
+//Play hit sound
+sa.slc("fht"+random(1, 3), random(50, 150));
+//If protected by a prawn shield, turn the projectile into a plant
+if(p==true)
+{
+sa.sls("ftp", random(50, 150), x, 0, 0);
+if(f==true)
+ci(random(0, 1), x+1);
+else
+ci(random(0, 1), x-1);
+return;
+}
+//If a frisbee is blocked, increase the number of blocked frisbees
+if(t==true)
+{
+if(b==-1||b==2)
+{
+sc.nb++;
+return;
+}
+}
+if(t==false)
+{
+if(b==1||b==4)
+{
+sc.nb++;
+return;
+}
+}
+//Otherwise, hit the character normally
+sls("chb"+random(1, 12), random(50, 150));
+//When protected by a motorbird, decrease the motorbird's health until it is ready to be removed
+if(@o !is null&&o.h>0)
+{
+if(o.e==true)
+{
+sa.slc("bh", random(50, 150), random(-10, 0));
+o.h--;
+//Increase the number of hits blocked by the motorbird
+sc.hb++;
+//If the motorbird is destroyed
+if(o.h==0)
+{
+//Remove the motorbird
+sa.slc("if", random(50, 150));
+j=false;
+o.c=true;
+@o=null;
+}
+}
+return;
+}
+//The character is hit normally, decreasing health
+@a=ra(a);
+h-=random(2, 4);
+//Increase the number of times the character is hit
+sc.ny++;
+//If the character is killed, set the cause of death to being hit many times
+if(h<=0)
+{
+@a=sa.slc("cht", random(50, 100));
+sc.km=1;
+j=false;
+z=-1;
+}
+//Otherwise, proceed as normal
+else
+@a=sa.slc("cht", random(100, 200));
+}
+
+//Interact with an item
+void it(uint8 k, bool ft=false)
+{
+//If the item is not a wall and the character is above ground
+if(k!=wall&&z>0)
+{
+if(k==pit)
+//Passed by a pit
+sc.np++;
+else if(k==mine)
+//Pass by a landmine
+sc.lp++;
+return;
+}
+//When encountering treasures, turn them into normal plants when they are not unlocked
+if(k==iron&&sc.td==0)
+//Turn iron plants into speed increasing plants
+k=speed_up;
+if(k==water&&sc.tq==0)
+//Turn aquatic plants into healing plants
+k=heal;
+//Carefully handle treasure chests
+if(k==chess)
+{
+//Perform a treasure chest lottery
+uint8[] tre;
+if(sc.td==0)
+tre.insert_last(0);
+if(sc.tq==0)
+tre.insert_last(1);
+if(sc.tu==0)
+tre.insert_last(2);
+if(sc.tw==0)
+tre.insert_last(3);
+uint8 l=tre.length();
+//If all treasure chests has been unlocked, turn remaining ones into prawn shields
+if(l==0)
+k=shield;
+//Otherwise, unlock a remaining treasure
+else
+{
+ctc(tre[random(0, l-1)]);
+return;
+}
+}
+if(k==circle&&sc.tw==0)
+//Turn prawn circles into prawn shields
+k=shield;
+if(k==speed_up)
+{
+//Speed increasing plant
+sa.slc("pp");
+s+=random(5, 10);
+if(s>1000)
+s=1000;
+sc.nd++;
+}
+if(k==heal)
+{
+//Healing plant
+sa.slc("hr", 30);
+h+=random(5, 10);
+if(h>150)
+h=150;
+sc.nh++;
+}
+if(k==poison)
+{
+//Toxic plant
+sa.slc("tp");
+h-=random(4, 8);
+//If the character is killed, set the cause of death to eating a toxic plant
+if(h<=0)
+{
+sc.km=2;
+z=-1;
+}
+//Toxic plants can also decrease speed
+s-=random(3, 6);
+if(s<0)
+s=0;
+sc.nt++;
+}
+if(k==shield)
+{
+//Prawn shield, only works when flying disks are on
+if(sc.fd==true)
+{
+sa.slc("sp");
+p=true;
+pt.restart();
+sc.nn++;
+}
+//Otherwise, make a lightning strike instead
+else
+{
+sa.slc("go", random(200, 400));
+sa.slc("lw");
+l=true;
+lt.restart();
+}
+}
+if(k==pit)
+{
+//Pit
+if(e==true)
+{
+//When riding a feather, cancel the feather's effect
+sa.slc("wf");
+e=false;
+z=10;
+}
+else
+{
+//Otherwise, fall into the pit
+sa.slc("fl");
+z=-1;
+//If a kid is carrying the character, allow the kid to release the character
+if(@o !is null)
+{
+@a=ra(a);
+@o=null;
+//Set the cause of death to being thrown
+sc.km=7;
+}
+//Otherwise, set the cause of death to falling
+else
+sc.km=3;
+}
+}
+//Wall, only interact when the character is not higher than the wall
+if(k==wall&&e==false&&r==0&&z<=2)
+{
+sa.slc("wh", random(150, 250));
+q=random(1, 7);
+r=random(1, 10);
+w=random(50, 150);
+//If the character has an old speed, restore the old speed
+if(os!=0)
+{
+sa.slc("tif", random(75, 125));
+z=2;
+//Reset speed enhancing direction
+d=0;
+s=os;
+os=0;
+}
+}
+//Speed decreasing plant
+if(k==speed_down)
+{
+sa.slc("pp", 200);
+s-=random(4, 8);
+if(s<0)
+s=0;
+sc.nc++;
+}
+//Iron plant
+if(k==iron)
+{
+say("Iron plant");
+sa.slc("ca", random(50, 150));
+b=3;
+sc.td++;
+}
+//Aquatic plant
+if(k==water)
+{
+say("Aquatic plant!");
+sa.slc("ra", random(75, 125));
+s-=random(100, 200);
+w--;
+sc.tq++;
+}
+//Prawn circle
+if(k==circle)
+{
+say("Prawn circle!");
+sa.slc("tin", random(75, 125));
+z=5;
+os=s;
+sc.tw++;
+if(f==true)
+d=1;
+else
+d=-1;
+}
+//Landmine
+if(k==mine)
+{
+sa.slc("le"+random(1, 2), random(75, 125));
+@a=ra(a);
+@a=sls("cph", random(100, 200));
+h-=random(10, 20);
+sc.lx++;
+if(h<=0)
+{
+h=0;
+sc.km=9;
+z=-1;
+}
+}
+}
+
+//The character jumped
+void jp(bool f=false)
+{
+//Only jump when not in front of a wall and not paralized
+if(j==true||w>0||z>0||jt.elapsed<100)
+return;
+//Do not jump when not forced and not in a vehicle
+if(f==false&&@o !is null)
+return;
+//If the jump is forced, play a different sound
+if(f==true)
+{
+sa.slc("kp", random(40, 60));
+if(z<10)
+z++;
+}
+//Otherwise, play a normal sound and increase the number of jumps taken
+else
+{
+sa.slc("jp");
+sc.nj++;
+j=true;
+z++;
+}
+//Restart jump timer
+jt.restart();
+}
+
+//Pause character
+void pause()
+{
+bt.pause();
+jt.pause();
+lt.pause();
+pt.pause();
+t.pause();
+}
+
+//Peck a wall
+void pw()
+{
+if(t.elapsed<sd())
+return;
+if(r>0)
+{
+sa.slc("wp"+q, w);
+r--;
+if(r==0)
+{
+sa.slc("wh", random(50, 150));
+w=0;
+q=0;
+uint16 l=item.length();
+for(uint16 c=0; c<l; c++)
+{
+if(@item[c] !is null&&item[c].x==x&&item[c].k==5)
+{
+if(@item[c].a !is null)
+{
+item[c].a.res();
+@item[c]=null;
+}
+@item[c]=null;
+item.remove_at(c);
+break;
+}
+}
+sc.nw++;
+}
+}
+}
+
+//Resume character
+void resume()
+{
+bt.resume();
+jt.resume();
+lt.resume();
+pt.resume();
+t.resume();
+}
+
+//Spin around
+void sn()
+{
+//If the character is riding an object, does not have an old speed, or some time have not passed, do nothing
+if(@o !is null||os==0||t.elapsed<(1000-s)/3)
+return;
+//Only work if the character is facing the speed enhancing direction
+if(d>0&&f==true)
+{
+sa.slc("kp", random(30, 40));
+s+=random(1, 2);
+}
+else if(d==-1&&f==false)
+{
+sa.slc("kp", random(20, 30));
+s+=random(1, 2);
+}
+if(s>1000)
+s=1000;
+}
+
+//Turn around
+void tn(bool r)
+{
+//Do not turn when on a feather or paralized
+if(e==true||z<0)
+return;
+if(@o !is null)
+{
+//Do not turn on a vehicle
+if(o.e==true||t.elapsed<sd())
+return;
+//When the character is being caried by a kid, turn around and decrease the kid's hold on the character
+t.restart();
+if(r==true)
+sa.slc("tn", random(55, 60));
+if(r==false)
+sa.slc("tn", random(40, 45));
+o.h--;
+//When the kid can no longer hold the character, allow the kid to release the character
+if(o.h==0)
+{
+//Stop the character and kid from screaming
+@a=ra(a);
+@o.a=ra(o.a);
+//Make the kid move away and run slower
+if(o.f==true)
+o.x++;
+if(o.f==false)
+o.x--;
+o.s/=2;
+//Make the kid scream
+@o.a=o.sls("ks", random(50, 150), 0, true);
+z=2;
+@o=null;
+}
+return;
+}
+//The character turns normally
+if(r==true&&f==false)
+sa.slc("tn", random(90, 95));
+if(r==false&&f==true)
+sa.slc("tn", random(105, 110));
+f=r;
+}
+
+//End
+}
+
+//Global object
+//Player handle
+ctr@ mp;
+//Make a new character and return it
+ctr@ cc()
+{
+ctr c;
+return c;
+}
+
+//Unlock a treasure chest
+void ctc(uint8 k)
+{
+string n;
+if(k==0&&sc.td==0)
+{
+say("Iron plants discovered!");
+n="dn";
+sc.td++;
+}
+if(k==1&&sc.tq==0)
+{
+say("Aquatic plants discovered!");
+n="rn";
+sc.tq++;
+}
+if(k==2&&sc.tu==0)
+{
+say("Bird feathers discovered!");
+n="un";
+sc.tu++;
+}
+if(k==3&&sc.tw==0)
+{
+say("Prawn circles discovered!");
+n="ti";
+sc.tw++;
+}
+if(n!="")
+sa.slc(n, random(50, 150));
+}
+
+//Main function
+void main()
+{
+tap.add_section(0.2, 0.8, 0.2, 0.8);
+tap.add_command_scroll(false, true);
+tap.add_command(1, KEY_H);
+tap.add_section(0.0, 0.2, 0.2, 0.8, false);
+tap.add_command(1, KEY_F);
+tap.add_section(0.0, 1.0, 0.8, 1.0, false);
+tap.add_command(1, KEY_RCTRL);
+tap.add_section(0.8, 1.0, 0.2, 0.8, false);
+tap.add_command(1, KEY_J);
+tap.add_section(0.0, 1.0, 0.0, 0.2, false);
+tap.add_command(1, KEY_SPACE);
+tap.add_screen("Game screen");
+game.run("The tornado chicken", "V5.2");
+sc.load_game();
+player_rotation=0;
+rm(1, -1);
+}
+
+//Run the specified menu, using the specified starting position of the cursor
+void rm(const uint8 k, const int8 d=0)
+{
+menu s;
+uint8 o=0;
+//Main menu
+if(k==1)
+{
+st.play("et1");
+o=main_menu(d);
+//Play the game
+if(o==1)
+pg();
+//Test the speakers
+if(o==2)
+{
+st.fade_out();
+play_wait("tst", random(50, 100));
+}
+//Learn game sounds
+if(o==3)
+lgs();
+//Configure gameplay
+if(o==4)
+rm(2);
+//Configure settings
+if(o==5)
+settings_menu();
+//Read the help menu
+if(o==6)
+rm(3);
+//Check for updates
+if(o==7)
+game.update_check();
+//Learn touch screen gestures
+if(o==8)
+screen_gestures();
+//If the game is not exitted, run the main menu again using the last cursor position
+if(o!=0)
+rm(1, o);
+//Otherwise, exit the game
+else
+{
+save_settings();
+st.fade_out();
+close();
+}
+}
+//Gameplay settings
+if(k==2)
+{
+s.add("Difficulty level, "+(sc.ds+1));
+s.add("Flying disks, "+bool_to_string(sc.fd));
+s.add("Return to main menu");
+uint8 l=s.items();
+o=s.run("Gameplay settings", d);
+if(o==1)
+sc.ds=s.slider("Change difficulty level to", 1, 10, sc.ds+1)-1;
+if(o==2)
+sc.fd=!sc.fd;
+sc.save_game();
+if(o>0&&o<l)
+rm(2, o);
+}
+//Help menu
+if(k==3)
+{
+}
+}
+
+//Play game
+void pg()
+{
+//Change screen interface to game screen
+tap.set(1);
+//Play game song
+st.play("et2");
+//Reset all stats and scores
+sc.hb=0;
+sc.km=0;
+sc.lh=0;
+sc.lp=0;
+sc.lv=0;
+sc.lx=0;
+sc.nb=0;
+sc.nc=0;
+sc.nd=0;
+sc.nh=0;
+sc.nj=0;
+sc.nk=0;
+sc.nl=0;
+sc.nm=0;
+sc.nn=0;
+sc.np=0;
+sc.ns=0;
+sc.nt=0;
+sc.nw=0;
+sc.ny=0;
+sc.td=0;
+sc.tq=0;
+sc.tu=0;
+sc.tw=0;
+//Create player
+@mp=cc();
+//Create character spawn timer
+timer ct;
+//Create lightning spawn timer
+timer et;
+//Create object spawn timer
+timer ot;
+//Create playing duration timer
+timer pt;
+//Create item spawn timer
+timer t;
+//Run the game loop as long as the player is alive
+while(@mp !is null)
+{
+//If the character is killed, end the loop
+if(mp.j==false&&mp.z<0)
+break;
+//Pause the game
+if(cancel())
+{
+ct.pause();
+et.pause();
+ot.pause();
+pt.pause();
+t.pause();
+psg();
+if(pause_menu())
+{
+rsg();
+ct.resume();
+et.resume();
+ot.resume();
+pt.resume();
+t.resume();
+}
+else
+{
+res();
+return;
+}
+}
+if(key_pressed(KEY_BACK))
+co(feather, mp.x);
+//Block to the left
+if(key_pressed(KEY_F))
+mp.bc(false);
+//Check the character's health
+if(key_pressed(KEY_H))
+say(mp.h);
+//Block to the right
+if(key_pressed(KEY_J))
+mp.bc(true);
+//Peck an encountered wall
+if(key_pressed(KEY_SPACE))
+mp.pw();
+//Jump
+if(key_down(KEY_UP))
+mp.jp();
+//Spin
+if(key_pressed(KEY_DOWN))
+mp.sn();
+//Turn around when not in a vehicle
+if(@mp.o is null)
+{
+if(key_pressed(KEY_LEFT)&&mp.f==true)
+mp.tn(false);
+if(key_pressed(KEY_RIGHT)&&mp.f==false)
+mp.tn(true);
+}
+//Turn around when carried by a kid
+if(@mp.o !is null)
+{
+if(key_pressed(KEY_LCTRL))
+mp.tn(false);
+if(key_pressed(KEY_RCTRL))
+mp.tn(true);
+}
+//Summon special objects, they are summoned faster when in greater difficulty
+if(ct.elapsed>random(10000, 10000000)/(sc.ds*sc.ds+1))
+{
+ct.restart();
+//If the treasure of clouds is unlocked, include the feather in the list of special objects that will be summoned
+sn(random(2, sc.tu>0 ? 6 : 5));
+}
+//Summon a lightning strike, faster in greater difficulty
+if(et.elapsed>random(100000, 100000000)/(sc.ds+1))
+{
+et.restart();
+mp.lt.restart();
+sa.slc("lw");
+mp.l=true;
+}
+//Summon usual frisbees, faster in greater difficulty, will not work if the frisbee setting is disabled
+if(sc.fd==true&&ot.elapsed>random(1000, 1000000)/(sc.ds*sc.ds+1))
+{
+ot.restart();
+sn(1);
+}
+//Summon an item, faster in greater difficulty
+if(t.elapsed>random(5000, 5000000)/(sc.ds*sc.ds+1))
+{
+t.restart();
+sn(0);
+}
+//Pause the playing timer when the character is killed
+if(mp.z<0&&mp.h==0&&pt.running==true)
+pt.pause();
+//Run the game loop
+gl();
+}
+//Play game over sound and reset game music
+sa.slc("go", random(100, 200));
+st.reset();
+//Set screen to menu screen
+tap.set(0);
+//The game is over, but the game will continue running for a while
+timer s;
+while(s.elapsed<5000)
+{
+if(proceed()||cancel())
+break;
+gl();
+}
+//When the game stops running, the scores will be displayed
+res();
+gm(pt.elapsed);
+}
+
+//Pause game
+void psg()
+{
+tap.set(0);
+mp.pause();
+uint16 l=thin.length();
+for(uint16 c=0; c<l; c++)
+thin[c].pause();
+sa.ps();
+}
+
+//Resume game
+void rsg()
+{
+tap.set(1);
+if(@mp !is null)
+mp.resume();
+uint16 l=thin.length();
+for(uint16 c=0; c<l; c++)
+thin[c].resume();
+sa.rs();
+}
+
+//Game loop
+void gl()
+{
+if(@mp !is null)
+mp.act();
+uint8 l=thin.length();
+for(uint8 c=0; c<l; c++)
+{
+if(@thin[c] is null)
+continue;
+thin[c].act();
+if(c>=l)
+break;
+if(@thin[c].a is null&&thin[c].c==false&&thin[c].e==true&&thin[c].h==0)
+{
+@thin[c]=null;
+thin.remove_at(c);
+l=thin.length();
+}
+}
+sa.upd();
+dw();
+}
+
+//Reset the game
+void res()
+{
+if(@mp !is null)
+{
+if(@mp.o !is null)
+@mp.o=null;
+@mp=null;
+}
+uint8 l=item.length();
+for(uint8 c=0; c<l; c++)
+@item[c]=null;
+item.resize(0);
+l=thin.length();
+for(uint8 c=0; c<l; c++)
+@thin[c]=null;
+thin.resize(0);
+sa.res();
+}
+
+//Game over menu, asking how long the game is played in milliseconds
+void gm(float t)
+{
+//Achievement lister
+string[] avs;
+//Play score music
+st.play("et3");
+//Create menu and add menu items
+menu s;
+//The first item will change depending on the character's cause of death
+if(sc.km==1)
+s.add("You got hit so many times, you can no longer keep running");
+if(sc.km==2)
+s.add("You ate a toxic plant that made you very sick");
+if(sc.km==3)
+s.add("You fell into a deep pit");
+if(sc.km==4)
+s.add("You got ran over by a small but fast car");
+if(sc.km==5)
+s.add("A moving slide crashed against you");
+if(sc.km==6)
+s.add("You have been grinded to pieces by a motorbird");
+if(sc.km==7)
+s.add("A kid threw you into a deep pit");
+if(sc.km==8)
+s.add("You have been struck by lightning and never survived");
+if(sc.km==9)
+s.add("You have been killed by an explosion");
+//Increase achievement counter if the player survived long enough
+if(t>180000)
+avs.insert_last("Great survival time. "+get_time(t));
+s.add("You played for "+get_time(t));
+//Increase achievement counter if the player traveled far enough
+if(sc.ns>=1000)
+avs.insert_last("An amazing journey. "+sc.ns+" steps");
+s.add("You ran a distance of "+sc.ns+" feet, and jumped "+sc.nj+" times");
+s.add("You jumped over "+sc.np+" pits and "+sc.nr+" cars");
+//Increase achievements when the number of blocked frisbees is greater than the number of hits taken
+if(sc.nb>sc.ny)
+{
+//If there are no hits taken, the reflexes are lightning fast
+if(sc.ny==0)
+avs.insert_last("Lightning fast reflexes. "+sc.nb+" blocked frisbees and "+sc.ny+" hits taken");
+//Otherwise, the reflexes are only fast
+else
+avs.insert_last("Fast reflexes. "+sc.nb+" blocked frisbees and "+sc.ny+" hits taken");
+}
+s.add("You blocked "+sc.nb+" flying disks, and "+sc.ny+" managed to hit you");
+//Notice if the number of found shields and pecked walls is great enough
+if(sc.nn>20)
+avs.insert_last("Well protected. Found "+sc.nn+" prawn shields");
+if(sc.nw>25)
+avs.insert_last("Wall pecker. Destroyed "+sc.nw+" walls");
+s.add("You managed to find "+sc.nn+" prawn shields and pecked "+sc.nw+" walls");
+s.add(sc.nk+" kids picked you up, "+sc.nl+" slides captured you, and you rode "+sc.nm+" motorbirds");
+//Notice if the motorbird have protected from a great enough number of hits
+if(sc.hb>50)
+avs.insert_last("Well protected. Motorbirds blocked "+sc.hb+" hits");
+s.add("Motorbirds blocked "+sc.hb+" hits");
+s.add("You picked up "+sc.nd+" speed increasing plants and "+sc.nc+" speed decreasing plants");
+s.add("You picked up "+sc.nh+" healing plants and "+sc.nt+" toxic plants");
+s.add("You have avoided "+sc.lv+" lightning strikes and took "+sc.lh+" hits from them");
+s.add("You have avoided "+sc.lp+" landmines and took "+sc.lx+" hits from them");
+if(sc.td>0&&sc.tq>0&&sc.tu>0&&sc.tw>0)
+{
+//Notice when the player unlocks all treasures
+avs.insert_last("Very fortunate. Unlocked all treasures");
+s.add("You have unlocked all the treasures, picking up "+(sc.td-1)+" iron plants, "+(sc.tq-1)+" aquatic plants, "+(sc.tu-1)+" bird feathers, and "+(sc.tw-1)+" prawn circles");
+}
+else
+{
+//Only add treasures that has been unlocked
+if(sc.td>0)
+{
+avs.insert_last("Discovered iron plants, one of the four treasures");
+s.add("You picked up "+(sc.td-1)+" iron plants");
+}
+if(sc.tq>0)
+{
+avs.insert_last("Discovered aquatic plants, one of the four treasures");
+s.add("You picked up "+(sc.tq-1)+" aquatic plants");
+}
+if(sc.tu>0)
+{
+avs.insert_last("Discovered bird feathers, one of the four treasures");
+s.add("You have picked up "+(sc.tu-1)+" bird feathers");
+}
+if(sc.tw>0)
+{
+avs.insert_last("Discovered prawn circles, one of the four treasures");
+s.add("You have picked up "+(sc.tw-1)+" prawn circles");
+}
+}
+s.run("Gameplay stats and scores");
+//Display the achievements unlocked by the player during this gameplay
+uint8 l=avs.length();
+if(l>0)
+{
+play_wait("acm"+random(1, 5), random(50, 100));
+s.reset();
+s.add_list(avs);
+s.run("You have unlocked "+l+" achievements!");
+}
+}
+
+//Learn game sounds
+void lgs(uint8 k=0)
+{
+//End

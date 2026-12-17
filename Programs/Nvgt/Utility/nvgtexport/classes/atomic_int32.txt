@@ -1,0 +1,28 @@
+atomic_int32::bool is_lock_free() const
+atomic_int32::void store(int val, memory_order order = MEMORY_ORDER_SEQ_CST)
+atomic_int32::int opAssign(int val)
+atomic_int32::int load(memory_order order = MEMORY_ORDER_SEQ_CST) const
+atomic_int32::int opImplConv() const
+atomic_int32::int exchange(int desired, memory_order order = MEMORY_ORDER_SEQ_CST)
+atomic_int32::bool compare_exchange_weak(int&inout expected, int desired, memory_order success, memory_order failure)
+atomic_int32::bool compare_exchange_weak(int&inout expected, int desired, memory_order order = MEMORY_ORDER_SEQ_CST)
+atomic_int32::bool compare_exchange_strong(int&inout expected, int desired, memory_order success, memory_order failure)
+atomic_int32::bool compare_exchange_strong(int&inout expected, int desired, memory_order order = MEMORY_ORDER_SEQ_CST)
+atomic_int32::void wait(int old, memory_order order = MEMORY_ORDER_SEQ_CST) const
+atomic_int32::void notify_one()
+atomic_int32::void notify_all()
+atomic_int32::int fetch_add(int arg, memory_order order = MEMORY_ORDER_SEQ_CST)
+atomic_int32::int fetch_sub(int arg, memory_order order = MEMORY_ORDER_SEQ_CST)
+atomic_int32::int opAddAssign(int arg)
+atomic_int32::int opSubAssign(int arg)
+atomic_int32::int opPreInc()
+atomic_int32::int opPostInc()
+atomic_int32::int opPreDec()
+atomic_int32::int opPostDec()
+atomic_int32::int fetch_and(int arg, memory_order order = MEMORY_ORDER_SEQ_CST)
+atomic_int32::int fetch_or(int arg, memory_order order = MEMORY_ORDER_SEQ_CST)
+atomic_int32::int fetch_xor(int arg, memory_order order = MEMORY_ORDER_SEQ_CST)
+atomic_int32::int opAndAssign(int arg)
+atomic_int32::int opOrAssign(int arg)
+atomic_int32::int opXorAssign(int arg)
+atomic_int32::bool get_is_always_lock_free() property

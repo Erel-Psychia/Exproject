@@ -1,0 +1,138 @@
+#include "Library\Game.nvgt"
+
+float pitch=100;
+float volume=0;
+sound player;
+string[] list;
+string data;
+uint count=0;
+uint cursor=0;
+
+void main()
+{
+game.compose_game_actions(do_nothing, do_nothing, loop_player, do_nothing, do_nothing, do_nothing, check_nothing);
+game.compose_menu_actions(do_nothing, check_nothing, do_nothing, do_nothing, do_nothing, do_nothing, do_nothing);
+game.run("Song player");
+}
+
+void loop_player()
+{
+if(key_pressed(KEY_F2))
+{
+data=input_box("Song player", "Enter a folder containing songs");
+if(data!="")
+{
+list=find_files(data+"\\"+"*");
+count=list.length();
+cursor=0;
+play();
+}
+}
+if(player.active)
+{
+if(key_repeating(KEY_HOME))
+{
+if(control())
+pitch+=50;
+else if(alt())
+pitch*=2;
+else
+pitch+=10;
+if(pitch>200)
+pitch=200;
+player.pitch=pitch;
+}
+if(key_repeating(KEY_END))
+{
+if(control())
+pitch-=50;
+else if(alt())
+pitch*=0.5;
+else
+pitch-=10;
+if(pitch<50)
+pitch=50;
+player.pitch=pitch;
+}
+if(key_repeating(KEY_PAGEUP))
+{
+if(control())
+volume=0;
+else if(volume<0)
+volume+=0.1;
+player.volume=volume;
+}
+if(key_repeating(KEY_PAGEDOWN))
+{
+if(control())
+volume=-50;
+else if(volume>-50)
+volume-=0.1;
+player.volume=volume;
+}
+if(key_pressed(KEY_E))
+{
+pitch=100;
+volume=0;
+player.pitch=pitch;
+player.volume=volume;
+}
+if(key_pressed(KEY_R))
+{
+cursor=random(0, count-1);
+play();
+player.seek(random(0, player.length));
+}
+if(key_pressed(KEY_SPACE))
+{
+if(player.playing)
+player.pause();
+else
+player.play();
+}
+if(key_repeating(KEY_LEFT))
+{
+float seek;
+if(shift())
+seek=10000;
+else if(alt())
+seek=30000;
+else
+seek=1000;
+player.seek(player.position-seek);
+}
+if(key_repeating(KEY_RIGHT))
+{
+float seek;
+if(shift())
+seek=10000;
+else if(alt())
+seek=30000;
+else
+seek=1000;
+player.seek(player.position+seek);
+}
+}
+if(key_repeating(KEY_UP)&&cursor>0&&count>0)
+{
+cursor--;
+play();
+}
+if(key_repeating(KEY_DOWN)&&cursor<count&&count>0)
+{
+cursor++;
+play();
+}
+}
+
+void play()
+{
+if(count==0)
+return;
+display("Song player, "+list[cursor]);
+;player.stream(data+"\\"+list[cursor]);
+player.pitch=pitch;
+player.volume=volume;
+player.play();
+}
+

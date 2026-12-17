@@ -1,0 +1,2997 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Networking</title>
+</head>
+<body>
+<h1>Networking</h1>
+<p>This section contains the references for communicating over networks and the internet.</p>
+<p>Which part to use depends on what is being talked to:</p>
+<ul>
+<li>For multiplayer games, where NVGT programs talk to each other, the network class handles connections, peers, channels and reliable or unreliable messages.</li>
+<li>For web requests, such as checking for updates, downloading files or using a web API, the http class is the best choice for almost everything. It makes HTTP and HTTPS requests in the background, follows redirects and handles authentication, and url_get() and url_post() make simple requests in one line.</li>
+<li>For full control over HTTP, http_client and https_client send http_request objects and receive http_response objects over a connection that the script manages.</li>
+<li>For services that use WebSockets, such as many chat and real time web services, see web_socket.</li>
+<li>For other protocols over TCP, stream_socket sends and receives raw bytes.</li>
+<li>For sending email, see smtp_client and mail_message.</li>
+</ul>
+<p>spec::uri, spec::ip_address, socket_address and the DNS functions describe and look up addresses for all of these.</p>
+<h2>classes</h2>
+<h3>dns_host_entry</h3>
+<p>The result of looking up a host with DNS, its canonical name, aliases and addresses.</p>
+<ol>
+<li><p>dns_host_entry();</p>
+</li>
+<li><p>dns_host_entry(const dns_host_entry&amp;in other);</p>
+</li>
+</ol>
+<h4>Arguments:</h4>
+<ul>
+<li>const dns_host_entry&amp;in other (2): an entry to copy.</li>
+</ul>
+<h4>Remarks:</h4>
+<p>These are returned by dns_resolve() and system_dns_host_entry().</p>
+<h4>Example:</h4>
+<pre><code class="language-NVGT">void main() {
+	dns_host_entry entry = dns_resolve(&quot;nvgt.dev&quot;);
+	string info = &quot;name: &quot; + entry.name;
+	spec::ip_address[]@ addresses = entry.get_addresses();
+	for (uint i = 0; i &lt; addresses.length(); i++) info += &quot;\naddress: &quot; + addresses[i];
+	string[]@ aliases = entry.get_aliases();
+	for (uint i = 0; i &lt; aliases.length(); i++) info += &quot;\nalias: &quot; + aliases[i];
+	alert(&quot;DNS&quot;, info);
+}
+</code></pre>
+<h4>Methods</h4>
+<h5>get_addresses</h5>
+<p>Get the IP addresses of the host.</p>
+<p><code>array&lt;spec::ip_address&gt;@ dns_host_entry::get_addresses() const;</code></p>
+<h6>Returns:</h6>
+<p>array<a href="spec::ip_address">spec::ip_address</a>@: the addresses the host resolved to, IPv4 and IPv6.</p>
+<h5>get_aliases</h5>
+<p>Get the other names of the host.</p>
+<p><code>array&lt;string&gt;@ dns_host_entry::get_aliases() const;</code></p>
+<h6>Returns:</h6>
+<p>array<string>@: the aliases of the host, which is often empty.</p>
+<h4>Properties</h4>
+<h5>name</h5>
+<p>The canonical name of the host.</p>
+<p><code>const string dns_host_entry::name;</code></p>
+<h3>ftp_client</h3>
+<p>Connect to an FTP server to browse its directories and to download, upload and manage files.</p>
+<ol>
+<li><p>ftp_client(uint16 active_data_port = 0);</p>
+</li>
+<li><p>ftp_client(const string&amp;in host, uint16 port = 21, const string&amp;in username = &quot;&quot;, const string&amp;in password = &quot;&quot;, uint16 active_data_port = 0);</p>
+</li>
+</ol>
+<h4>Arguments (1):</h4>
+<ul>
+<li>uint16 active_data_port = 0: the local port that the server connects to for transfers when passive mode is turned off, where 0 lets the system choose a free one.</li>
+</ul>
+<h4>Arguments (2):</h4>
+<ul>
+<li><p>const string&amp;in host: the name or address of the server.</p>
+</li>
+<li><p>uint16 port = 21: the port of the server.</p>
+</li>
+<li><p>const string&amp;in username = &quot;&quot;: the user to log in as, which should be &quot;anonymous&quot; for servers that allow anyone to download. If it is empty, no login is attempted and login() must be called before most commands.</p>
+</li>
+<li><p>const string&amp;in password = &quot;&quot;: the password to log in with, which for anonymous access is conventionally an email address.</p>
+</li>
+<li><p>uint16 active_data_port = 0: as above.</p>
+</li>
+</ul>
+<h4>Remarks:</h4>
+<p>The first constructor creates a client that isn't connected yet, which is connected with open(). The second one connects immediately and logs in if a username is given.</p>
+<p>Every method blocks until the server responds and throws an exception if something goes wrong, such as a connection that is refused, a login that is rejected or a file that doesn't exist, and the exception contains the message of the server or the network error. Socket operations time out after 30 seconds, which can't be changed.</p>
+<p>File transfers use a second connection to the server. By default it is made in passive mode, where the client connects to the server, which works through firewalls and routers. Call set_passive(false) for servers that need active mode, in which the server connects to the client. Transfers are done with the begin_ methods, which return a datastream that is read from or written to, and the matching end_ method must be called afterwards, before another command is sent. Only one transfer can be in progress at a time.</p>
+<p>The connection is not encrypted, so passwords and files are sent as plain text, and <code>is_secure</code> is therefore always false.</p>
+<h4>Example:</h4>
+<pre><code class="language-NVGT">void main() {
+	ftp_client ftp;
+	try {
+		ftp.open(&quot;ftp.gnu.org&quot;, 21, &quot;anonymous&quot;, &quot;guest@example.com&quot;);
+		alert(&quot;Connected&quot;, ftp.welcome_message);
+		ftp.set_working_directory(&quot;gnu&quot;);
+		datastream@ listing = ftp.begin_list();
+		string names = listing.read();
+		ftp.end_list();
+		alert(&quot;Contents of &quot; + ftp.get_working_directory(), names);
+		ftp.close();
+	} catch {
+		alert(&quot;Error&quot;, get_exception_info());
+	}
+}
+</code></pre>
+<h4>Methods</h4>
+<h5>abort</h5>
+<p>Cancel the download or upload that is in progress.</p>
+<p><code>void ftp_client::abort();</code></p>
+<h6>Remarks:</h6>
+<p>It is not necessary to call end_download() or end_upload() after this.</p>
+<h5>begin_download</h5>
+<p>Start downloading a file from the server.</p>
+<p><code>datastream@ ftp_client::begin_download(const string&amp;in path, const string&amp;in encoding = &quot;&quot;, int byteorder = STREAM_BYTE_ORDER_NATIVE);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in path: the file to download.</li>
+<li>const string&amp;in encoding = &quot;&quot;: the text encoding of the returned datastream, see datastream.</li>
+<li>int byteorder = STREAM_BYTE_ORDER_NATIVE: the byte order of the returned datastream.</li>
+</ul>
+<h6>Returns:</h6>
+<p>datastream@: a stream that the contents of the file are read from.</p>
+<h6>Remarks:</h6>
+<p>Read the whole file from the stream, for example with <code>read()</code>, and then call end_download(). The stream is only valid until then and can't be closed by the script. An exception is thrown if the file doesn't exist or the data connection can't be made.</p>
+<h5>begin_list</h5>
+<p>Start downloading a listing of a directory.</p>
+<p><code>datastream@ ftp_client::begin_list(const string&amp;in path = &quot;&quot;, bool extended = false, const string&amp;in encoding = &quot;&quot;, int byteorder = STREAM_BYTE_ORDER_NATIVE);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in path = &quot;&quot;: the directory to list, or a file to get information about only that file. An empty path lists the current working directory.</li>
+<li>bool extended = false: false to get only the names, one per line, or true to get a full listing with sizes, dates and permissions.</li>
+<li>const string&amp;in encoding = &quot;&quot;: the text encoding of the returned datastream, see datastream.</li>
+<li>int byteorder = STREAM_BYTE_ORDER_NATIVE: the byte order of the returned datastream.</li>
+</ul>
+<h6>Returns:</h6>
+<p>datastream@: a stream that the text of the listing is read from.</p>
+<h6>Remarks:</h6>
+<p>Read all of the listing from the stream, and then call end_list(). The stream is only valid until then. The format of an extended listing depends on the server and isn't interpreted, so use the names only listing when the result needs to be processed by the game.</p>
+<h5>begin_upload</h5>
+<p>Start uploading a file to the server.</p>
+<p><code>datastream@ ftp_client::begin_upload(const string&amp;in path, const string&amp;in encoding = &quot;&quot;, int byteorder = STREAM_BYTE_ORDER_NATIVE);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in path: the path of the file to create on the server.</li>
+<li>const string&amp;in encoding = &quot;&quot;: the text encoding of the returned datastream, see datastream.</li>
+<li>int byteorder = STREAM_BYTE_ORDER_NATIVE: the byte order of the returned datastream.</li>
+</ul>
+<h6>Returns:</h6>
+<p>datastream@: a stream that the contents of the file are written to.</p>
+<h6>Remarks:</h6>
+<p>Write the whole file to the stream, and then call end_upload(). The stream is only valid until then and can't be closed by the script. An exception is thrown if the file can't be created or the data connection can't be made.</p>
+<h5>cdup</h5>
+<p>Go up one directory on the server.</p>
+<p><code>void ftp_client::cdup();</code></p>
+<h5>close</h5>
+<p>Tell the server goodbye and close the connection.</p>
+<p><code>void ftp_client::close();</code></p>
+<h6>Remarks:</h6>
+<p>After this, is_open is false and open() can be used to connect again.</p>
+<h5>create_directory</h5>
+<p>Create a directory on the server.</p>
+<p><code>void ftp_client::create_directory(const string&amp;in path);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in path: the directory to create.</li>
+</ul>
+<h5>end_download</h5>
+<p>Finish a download started with begin_download().</p>
+<p><code>void ftp_client::end_download();</code></p>
+<h6>Remarks:</h6>
+<p>Call this once all data has been read, before sending any other command. Use abort() to cancel a download that you don't want to finish.</p>
+<h5>end_list</h5>
+<p>Finish a listing started with begin_list().</p>
+<p><code>void ftp_client::end_list();</code></p>
+<h6>Remarks:</h6>
+<p>Call this once all of the listing has been read, before sending any other command.</p>
+<h5>end_upload</h5>
+<p>Finish an upload started with begin_upload().</p>
+<p><code>void ftp_client::end_upload();</code></p>
+<h6>Remarks:</h6>
+<p>Call this once all data has been written, before sending any other command. The upload isn't complete until this is called.</p>
+<h5>get_working_directory</h5>
+<p>Get the current directory on the server.</p>
+<p><code>string ftp_client::get_working_directory();</code></p>
+<h6>Returns:</h6>
+<p>string: the path of the directory the client is in, which is usually the home directory of the user right after logging in.</p>
+<h5>login</h5>
+<p>Log in to the server.</p>
+<p><code>void ftp_client::login(const string&amp;in username, const string&amp;in password);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in username: the user to log in as.</li>
+<li>const string&amp;in password: the password to log in with.</li>
+</ul>
+<h6>Remarks:</h6>
+<p>This has to be called after open() if no username was given to it, before any other commands except close(). An exception is thrown if the server rejects the login.</p>
+<h5>logout</h5>
+<p>Log out from the server without closing the connection.</p>
+<p><code>void ftp_client::logout();</code></p>
+<h6>Remarks:</h6>
+<p>Any transfer that is in progress is ended. Use close() instead when you are done with the server.</p>
+<h5>open</h5>
+<p>Connect to an FTP server, and log in if a username is given.</p>
+<p><code>void ftp_client::open(const string&amp;in host, uint16 port, const string&amp;in username = &quot;&quot;, const string&amp;in password = &quot;&quot;);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in host: the name or address of the server.</li>
+<li>uint16 port: the port of the server, which is 21 for most servers.</li>
+<li>const string&amp;in username = &quot;&quot;: the user to log in as, such as &quot;anonymous&quot;. If it is empty, call login() afterwards.</li>
+<li>const string&amp;in password = &quot;&quot;: the password to log in with.</li>
+</ul>
+<h6>Remarks:</h6>
+<p>An exception is thrown if the connection can't be made or the login is rejected. The welcome message of the server is available in welcome_message once connected.</p>
+<h5>remove</h5>
+<p>Delete a file on the server.</p>
+<p><code>void ftp_client::remove(const string&amp;in path);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in path: the file to delete.</li>
+</ul>
+<h6>Remarks:</h6>
+<p>Use remove_directory() to delete a directory.</p>
+<h5>remove_directory</h5>
+<p>Delete a directory on the server.</p>
+<p><code>void ftp_client::remove_directory(const string&amp;in path);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in path: the directory to delete.</li>
+</ul>
+<h6>Remarks:</h6>
+<p>Servers usually only delete directories that are empty.</p>
+<h5>rename</h5>
+<p>Rename or move a file or directory on the server.</p>
+<p><code>void ftp_client::rename(const string&amp;in source, const string&amp;in destination);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in source: the current path.</li>
+<li>const string&amp;in destination: the new path.</li>
+</ul>
+<h5>send_command</h5>
+<p>Send a command to the server exactly as it is given and wait for the response.</p>
+<ol>
+<li><code>int ftp_client::send_command(const string&amp;in command, string&amp; response);</code></li>
+<li><code>int ftp_client::send_command(const string&amp;in command, const string&amp;in argument, string&amp; response);</code></li>
+</ol>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in command: the FTP command, such as <code>NOOP</code>.</li>
+<li>const string&amp;in argument (2): the argument of the command.</li>
+<li>string&amp; response: receives the text of the response of the server.</li>
+</ul>
+<h6>Returns:</h6>
+<p>int: the status code of the response, such as 200 for success.</p>
+<h6>Remarks:</h6>
+<p>This is for commands that the other methods don't cover.</p>
+<h5>set_file_type</h5>
+<p>Choose how files are transferred.</p>
+<p><code>void ftp_client::set_file_type(ftp_file_type type);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>ftp_file_type type: FTP_FILE_TYPE_BINARY, which is the default, or FTP_FILE_TYPE_TEXT.</li>
+</ul>
+<h6>Remarks:</h6>
+<p>Binary mode transfers files exactly as they are. In text mode, the receiving side is expected to convert line endings itself, and this client does no conversion, so binary is almost always correct. The current type is available in the file_type property.</p>
+<h5>set_passive</h5>
+<p>Choose between passive and active mode for file transfers.</p>
+<p><code>void ftp_client::set_passive(bool passive, bool use_rfc1738 = true);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>bool passive: true for passive mode, in which the client connects to the server for transfers, or false for active mode, in which the server connects to the client.</li>
+<li>bool use_rfc1738 = true: whether to try the newer EPSV and EPRT commands, which also work with IPv6 and NAT, before falling back to the older PASV and PORT commands.</li>
+</ul>
+<h6>Remarks:</h6>
+<p>Passive mode is the default and is the one that works from behind routers and firewalls. Active mode needs the server to be able to reach the computer that is running your game, and can use the port given to the constructor. The current mode is available in the passive property.</p>
+<h5>set_working_directory</h5>
+<p>Change the current directory on the server.</p>
+<p><code>void ftp_client::set_working_directory(const string&amp;in path);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in path: the directory to go to, either absolute or relative to the current one.</li>
+</ul>
+<h6>Remarks:</h6>
+<p>An exception is thrown if the directory doesn't exist or can't be entered.</p>
+<h5>system_type</h5>
+<p>Ask the server what kind of system it runs on.</p>
+<p><code>string ftp_client::system_type();</code></p>
+<h6>Returns:</h6>
+<p>string: the answer of the server to the SYST command, such as <code>UNIX Type: L8</code>.</p>
+<h4>Properties</h4>
+<h5>file_type</h5>
+<p>How files are transferred.</p>
+<p><code>const ftp_file_type ftp_client::file_type;</code></p>
+<h6>Remarks:</h6>
+<p>This is FTP_FILE_TYPE_BINARY by default. Change it with set_file_type().</p>
+<h5>is_logged_in</h5>
+<p>Whether the client has logged in to the server.</p>
+<p><code>const bool ftp_client::is_logged_in;</code></p>
+<h5>is_open</h5>
+<p>Whether the connection to the server is open.</p>
+<p><code>const bool ftp_client::is_open;</code></p>
+<h5>is_secure</h5>
+<p>Whether the connection is encrypted.</p>
+<p><code>const bool ftp_client::is_secure;</code></p>
+<h6>Remarks:</h6>
+<p>This is always false, as only plain FTP is supported.</p>
+<h5>passive</h5>
+<p>Whether file transfers use passive mode.</p>
+<p><code>const bool ftp_client::passive;</code></p>
+<h6>Remarks:</h6>
+<p>This is true by default. Change it with set_passive().</p>
+<h5>welcome_message</h5>
+<p>The greeting that the server sent when the connection was made.</p>
+<p><code>const string ftp_client::welcome_message;</code></p>
+<h6>Remarks:</h6>
+<p>This is empty until the client has connected.</p>
+<h3>http</h3>
+<p>Make HTTP and HTTPS requests in the background through a simple interface.</p>
+<p>http();</p>
+<h4>Remarks:</h4>
+<p>This is the easiest way to make a web request in NVGT, and the best choice for almost every HTTP operation, from checking for updates to downloading files and talking to web APIs. Create an http object, start a request with a method such as get() or post(), and then either wait() for it or keep running the game while checking properties such as progress, status_code and response_body.</p>
+<p>Requests run on a thread of their own, so the game never stops while one is in progress. Redirects are followed automatically, and if the server asks for authentication, the credentials given to the request or found in the URL's user info are sent.</p>
+<p>The response body is collected as it downloads, and reading response_body returns what has arrived since it was last read, so a large download can be written to a file a piece at a time. Destroying the http object or calling reset() cancels the request.</p>
+<p>For a one line blocking request, see url_get() and url_post(), which use this class. For complete control over the requests and the connection, see http_client, http_request and http_response.</p>
+<h4>Example:</h4>
+<pre><code class="language-NVGT">#include &quot;size.nvgt&quot;
+#include &quot;speech.nvgt&quot;
+void main() {
+	// This script downloads the latest NVGT windows installer and saves it in the current working directory.
+	http h;
+	h.get(&quot;https://nvgt.zip/windows&quot;);
+	file f;
+	string filename = &quot;&quot;;
+	show_window(&quot;downloading...&quot;);
+	while (!h.complete) {
+		wait(5);
+		if (key_pressed(KEY_ESCAPE)) {
+			f.close();
+			file_delete(filename);
+			return; // Destruction of the http object will cancel any requests in progress.
+		}
+		if (!f.active and h.status_code == 200) { // The file is available.
+			string[]@ path = h.url.get_path_segments();
+			filename = path.length() &gt; 0? path[-1] : &quot;http.txt&quot;;
+			f.open(filename, &quot;wb&quot;);
+		}
+		if (f.active) f.write(h.response_body);
+		if (key_pressed(KEY_SPACE)) speak(round(h.progress * 100, 2) + &quot;%&quot;);
+	}
+	int keep = question(filename, size_to_string(f.size) + &quot; downloaded, keep file?&quot;);
+	f.close();
+	if (keep != 1) file_delete(filename);
+}
+</code></pre>
+<h4>Methods</h4>
+<h5>connect</h5>
+<p>Start an HTTP CONNECT request in the background. This asks a proxy server to open a tunnel to the URL's host.</p>
+<p><code>bool http::connect(const spec::uri&amp;in url, const string&amp;in body, const name_value_collection@ headers = null, const http_credentials@ creds = null);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const spec::uri&amp;in url: the URL to request, which must have a scheme of http or https. A string can be passed directly.</li>
+<li>const string&amp;in body: the body of the request, such as form data or JSON.</li>
+<li>const name_value_collection@ headers = null: extra headers to send with the request, such as <code>{{&quot;Accept&quot;, &quot;application/json&quot;}}</code>.</li>
+<li>const http_credentials@ creds = null: credentials to authenticate with if the server asks for them.</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true if the request was started, false if the URL's scheme isn't http or https or a request is already running.</p>
+<h6>Remarks:</h6>
+<p>Any previous request made with this object is reset first. While the request runs, its status_code, response_headers, progress and response_body can be checked, and complete becomes true when it has finished, whether or not it succeeded.</p>
+<h5>delete</h5>
+<p>Start an HTTP DELETE request in the background. This asks the server to delete what is at the URL.</p>
+<p><code>bool http::delete(const spec::uri&amp;in url, const string&amp;in body, const name_value_collection@ headers = null, const http_credentials@ creds = null);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const spec::uri&amp;in url: the URL to request, which must have a scheme of http or https. A string can be passed directly.</li>
+<li>const string&amp;in body: the body of the request, such as form data or JSON.</li>
+<li>const name_value_collection@ headers = null: extra headers to send with the request, such as <code>{{&quot;Accept&quot;, &quot;application/json&quot;}}</code>.</li>
+<li>const http_credentials@ creds = null: credentials to authenticate with if the server asks for them.</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true if the request was started, false if the URL's scheme isn't http or https or a request is already running.</p>
+<h6>Remarks:</h6>
+<p>Any previous request made with this object is reset first. While the request runs, its status_code, response_headers, progress and response_body can be checked, and complete becomes true when it has finished, whether or not it succeeded.</p>
+<h5>get</h5>
+<p>Start an HTTP GET request in the background. This downloads whatever the URL points to, such as a web page, a file or the result of an API call.</p>
+<p>bool http::get(const spec::uri&amp;in url, const name_value_collection@ headers = null, const http_credentials@ creds = null);</p>
+<h6>Arguments:</h6>
+<ul>
+<li><p>const spec::uri&amp;in url: the URL to request, which must have a scheme of http or https. A string can be passed directly.</p>
+</li>
+<li><p>const name_value_collection@ headers = null: extra headers to send with the request, such as <code>{{&quot;Accept&quot;, &quot;application/json&quot;}}</code>.</p>
+</li>
+<li><p>const http_credentials@ creds = null: credentials to authenticate with if the server asks for them.</p>
+</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true if the request was started, false if the URL's scheme isn't http or https or a request is already running.</p>
+<h6>Remarks:</h6>
+<p>Any previous request made with this object is reset first. While the request runs, its status_code, response_headers, progress and response_body can be checked, and complete becomes true when it has finished, whether or not it succeeded.</p>
+<h6>Example:</h6>
+<pre><code class="language-NVGT">void main() {
+	// Fetch the latest version of NVGT.
+	http h;
+	if (!h.get(&quot;http://nvgt.dev/downloads/latest_version&quot;)) {
+		alert(&quot;oops&quot;, &quot;request failed&quot;);
+		return;
+	}
+	h.wait(); // You can also use the h.running or h.complete properties in a loop to execute code in the background while the request progresses.
+	alert(&quot;nvgt latest version&quot;, h.response_body);
+}
+</code></pre>
+<h5>head</h5>
+<p>Start an HTTP HEAD request in the background. This is like get(), but the server only sends the response headers, which is useful for finding out the size or type of a file without downloading it.</p>
+<p><code>bool http::head(const spec::uri&amp;in url, const name_value_collection@ headers = null, const http_credentials@ creds = null);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const spec::uri&amp;in url: the URL to request, which must have a scheme of http or https. A string can be passed directly.</li>
+<li>const name_value_collection@ headers = null: extra headers to send with the request, such as <code>{{&quot;Accept&quot;, &quot;application/json&quot;}}</code>.</li>
+<li>const http_credentials@ creds = null: credentials to authenticate with if the server asks for them.</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true if the request was started, false if the URL's scheme isn't http or https or a request is already running.</p>
+<h6>Remarks:</h6>
+<p>Any previous request made with this object is reset first. While the request runs, its status_code, response_headers, progress and response_body can be checked, and complete becomes true when it has finished, whether or not it succeeded.</p>
+<h5>options</h5>
+<p>Start an HTTP OPTIONS request in the background. This asks the server which methods and features the URL supports.</p>
+<p><code>bool http::options(const spec::uri&amp;in url, const string&amp;in body, const name_value_collection@ headers = null, const http_credentials@ creds = null);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const spec::uri&amp;in url: the URL to request, which must have a scheme of http or https. A string can be passed directly.</li>
+<li>const string&amp;in body: the body of the request, such as form data or JSON.</li>
+<li>const name_value_collection@ headers = null: extra headers to send with the request, such as <code>{{&quot;Accept&quot;, &quot;application/json&quot;}}</code>.</li>
+<li>const http_credentials@ creds = null: credentials to authenticate with if the server asks for them.</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true if the request was started, false if the URL's scheme isn't http or https or a request is already running.</p>
+<h6>Remarks:</h6>
+<p>Any previous request made with this object is reset first. While the request runs, its status_code, response_headers, progress and response_body can be checked, and complete becomes true when it has finished, whether or not it succeeded.</p>
+<h5>patch</h5>
+<p>Start an HTTP PATCH request in the background. This sends a body describing changes to make to what is at the URL.</p>
+<p><code>bool http::patch(const spec::uri&amp;in url, const string&amp;in body, const name_value_collection@ headers = null, const http_credentials@ creds = null);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const spec::uri&amp;in url: the URL to request, which must have a scheme of http or https. A string can be passed directly.</li>
+<li>const string&amp;in body: the body of the request, such as form data or JSON.</li>
+<li>const name_value_collection@ headers = null: extra headers to send with the request, such as <code>{{&quot;Accept&quot;, &quot;application/json&quot;}}</code>.</li>
+<li>const http_credentials@ creds = null: credentials to authenticate with if the server asks for them.</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true if the request was started, false if the URL's scheme isn't http or https or a request is already running.</p>
+<h6>Remarks:</h6>
+<p>Any previous request made with this object is reset first. While the request runs, its status_code, response_headers, progress and response_body can be checked, and complete becomes true when it has finished, whether or not it succeeded.</p>
+<h5>post</h5>
+<p>Start an HTTP POST request in the background. This sends a body to the server, usually to submit a form or send data to an API.</p>
+<p>bool http::post(const spec::uri&amp;in url, const string&amp;in body, const name_value_collection@ headers = null, const http_credentials@ creds = null);</p>
+<h6>Arguments:</h6>
+<ul>
+<li><p>const spec::uri&amp;in url: the URL to request, which must have a scheme of http or https. A string can be passed directly.</p>
+</li>
+<li><p>const string&amp;in body: the body of the request, such as form data or JSON.</p>
+</li>
+<li><p>const name_value_collection@ headers = null: extra headers to send with the request, such as <code>{{&quot;Accept&quot;, &quot;application/json&quot;}}</code>.</p>
+</li>
+<li><p>const http_credentials@ creds = null: credentials to authenticate with if the server asks for them.</p>
+</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true if the request was started, false if the URL's scheme isn't http or https or a request is already running.</p>
+<h6>Remarks:</h6>
+<p>Any previous request made with this object is reset first. While the request runs, its status_code, response_headers, progress and response_body can be checked, and complete becomes true when it has finished, whether or not it succeeded.</p>
+<h6>Example:</h6>
+<pre><code class="language-NVGT">void main() {
+	http h;
+	name_value_collection headers = {{&quot;Content-Type&quot;, &quot;application/json&quot;}};
+	h.post(&quot;https://httpbin.org/post&quot;, &quot;{\&quot;player\&quot;: \&quot;Sam\&quot;, \&quot;score\&quot;: 1500}&quot;, headers);
+	h.wait();
+	alert(&quot;Status &quot; + h.status_code, h.response_body);
+}
+</code></pre>
+<h5>put</h5>
+<p>Start an HTTP PUT request in the background. This sends a body which the server should store at the URL, replacing anything there.</p>
+<p><code>bool http::put(const spec::uri&amp;in url, const string&amp;in body, const name_value_collection@ headers = null, const http_credentials@ creds = null);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const spec::uri&amp;in url: the URL to request, which must have a scheme of http or https. A string can be passed directly.</li>
+<li>const string&amp;in body: the body of the request, such as form data or JSON.</li>
+<li>const name_value_collection@ headers = null: extra headers to send with the request, such as <code>{{&quot;Accept&quot;, &quot;application/json&quot;}}</code>.</li>
+<li>const http_credentials@ creds = null: credentials to authenticate with if the server asks for them.</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true if the request was started, false if the URL's scheme isn't http or https or a request is already running.</p>
+<h6>Remarks:</h6>
+<p>Any previous request made with this object is reset first. While the request runs, its status_code, response_headers, progress and response_body can be checked, and complete becomes true when it has finished, whether or not it succeeded.</p>
+<h5>request</h5>
+<p>Get the part of the response body that has arrived since it was last read.</p>
+<p><code>string http::request();</code></p>
+<h6>Returns:</h6>
+<p>string: the newly arrived data, which is removed from the http object.</p>
+<h6>Remarks:</h6>
+<p>This is the same as reading response_body.</p>
+<h5>reset</h5>
+<p>Cancel the current request, if any, and clear the response.</p>
+<p>void http::reset(bool configuration = false);</p>
+<h6>Arguments:</h6>
+<ul>
+<li>bool configuration = false: whether to also restore the settings, max_retries, retry_delay, keepalive and the timeouts, to their defaults.</li>
+</ul>
+<h6>Remarks:</h6>
+<p>This waits for the current request to cancel, which is usually instant, though there can be a short delay while the request's thread reaches a point where it checks for cancellation.</p>
+<p>Starting a new request resets the previous one automatically, and destroying the http object resets it too, so this is only needed to cancel a request or free the memory of its response.</p>
+<h6>Example:</h6>
+<pre><code class="language-NVGT">void main() {
+	http h;
+	h.get(&quot;https://nvgt.dev&quot;);
+	wait(20);
+	h.reset();
+	h.get(&quot;https://samtupy.com/ip.php&quot;);
+	h.wait();
+	if (h.status_code != 200) alert(&quot;oops &quot; + h.status_code, h.response_body);
+	else alert(&quot;IP address displayed after http reset&quot;, h.response_body);
+}
+</code></pre>
+<h5>trace</h5>
+<p>Start an HTTP TRACE request in the background. This asks the server to send the request back as it received it, which is mostly useful for debugging.</p>
+<p><code>bool http::trace(const spec::uri&amp;in url, const string&amp;in body, const name_value_collection@ headers = null, const http_credentials@ creds = null);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const spec::uri&amp;in url: the URL to request, which must have a scheme of http or https. A string can be passed directly.</li>
+<li>const string&amp;in body: the body of the request, such as form data or JSON.</li>
+<li>const name_value_collection@ headers = null: extra headers to send with the request, such as <code>{{&quot;Accept&quot;, &quot;application/json&quot;}}</code>.</li>
+<li>const http_credentials@ creds = null: credentials to authenticate with if the server asks for them.</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true if the request was started, false if the URL's scheme isn't http or https or a request is already running.</p>
+<h6>Remarks:</h6>
+<p>Any previous request made with this object is reset first. While the request runs, its status_code, response_headers, progress and response_body can be checked, and complete becomes true when it has finished, whether or not it succeeded.</p>
+<h5>wait</h5>
+<p>Wait for the current request to finish.</p>
+<p><code>void http::wait();</code></p>
+<h6>Remarks:</h6>
+<p>This blocks the script until the request completes, which is simple but stops the game from doing anything else meanwhile. To keep the game running, check the complete property in the game loop instead.</p>
+<h4>Properties</h4>
+<h5>complete</h5>
+<p>Whether the request has finished, successfully or not.</p>
+<p><code>const bool http::complete;</code></p>
+<h6>Remarks:</h6>
+<p>This is also true when no request has been made.</p>
+<h5>connect_timeout</h5>
+<p>How many milliseconds to wait for a connection to the server before giving up.</p>
+<p><code>uint http::connect_timeout;</code></p>
+<h6>Remarks:</h6>
+<p>This defaults to 30000, 30 seconds.</p>
+<h5>keepalive</h5>
+<p>Whether the connection is kept open in case more requests are made to the same server.</p>
+<p><code>bool http::keepalive;</code></p>
+<h6>Remarks:</h6>
+<p>This defaults to false.</p>
+<h5>keepalive_timeout</h5>
+<p>How many milliseconds an idle connection is kept open when keepalive is enabled.</p>
+<p><code>uint http::keepalive_timeout;</code></p>
+<h6>Remarks:</h6>
+<p>This defaults to 10000, 10 seconds.</p>
+<h5>max_retries</h5>
+<p>The maximum number of times a request is sent, counting the requests made to follow redirects, to retry with credentials and to try again after a network error.</p>
+<p><code>uint http::max_retries;</code></p>
+<h6>Remarks:</h6>
+<p>This defaults to 10. When the connection fails or is interrupted, the request is sent again after retry_delay milliseconds, discarding any part of the response body that had already arrived, until it succeeds or the tries run out. A value of 1 means the request is never repeated, though it also means that redirects are not followed. Every redirect and authentication attempt uses up one try as well. It is kept between requests, and only restored to the default by reset(true).</p>
+<h5>progress</h5>
+<p>How much of the response has been downloaded, from 0.0 to 1.0.</p>
+<p><code>const float http::progress;</code></p>
+<h6>Remarks:</h6>
+<p>This is 0 until the response headers arrive, and -1 if the progress can't be known, such as when the server doesn't send a Content-Length header.</p>
+<h5>receive_timeout</h5>
+<p>How many milliseconds receiving from the server may block before the request fails.</p>
+<p><code>uint http::receive_timeout;</code></p>
+<h6>Remarks:</h6>
+<p>This defaults to 60000, a minute.</p>
+<h5>response_body</h5>
+<p>The part of the response body that has arrived since this property was last read.</p>
+<p><code>const string http::response_body;</code></p>
+<h6>Remarks:</h6>
+<p>Reading this property removes what it returns from the http object, so that a download can be processed or written to a file as it arrives without keeping all of it in memory. For example, <code>h.response_body.length()</code> throws the data away, and the next read returns only what arrived after it. Either append this property to a string or stream in a loop while the request runs, or read it once after the request completes to get the whole body.</p>
+<p>The request() method does the same.</p>
+<h5>response_headers</h5>
+<p>The headers of the response, along with its status and reason.</p>
+<p><code>const http_response@ http::response_headers;</code></p>
+<h6>Remarks:</h6>
+<p>This is a copy of the response as it is when read, so it should be read again after the request completes. Before the response arrives, it is empty. A single header can also be read by indexing the http object, such as <code>h[&quot;Content-Type&quot;]</code>.</p>
+<h5>retry_delay</h5>
+<p>How many milliseconds to wait before sending each request, including the first and every retry after a network error.</p>
+<p><code>uint http::retry_delay;</code></p>
+<h6>Remarks:</h6>
+<p>This defaults to 0. It is kept between requests, and only restored to the default by reset(true).</p>
+<h5>running</h5>
+<p>Whether a request is in progress.</p>
+<p><code>const bool http::running;</code></p>
+<h5>send_timeout</h5>
+<p>How many milliseconds sending to the server may block before the request fails.</p>
+<p><code>uint http::send_timeout;</code></p>
+<h6>Remarks:</h6>
+<p>This defaults to 60000, a minute.</p>
+<h5>status_code</h5>
+<p>The HTTP status code of the response, such as 200 for success or 404 if nothing was found.</p>
+<p><code>const int http::status_code;</code></p>
+<h6>Remarks:</h6>
+<p>This is 0 until the response headers arrive, and stays 0 if the request failed without a response, such as when the host can't be reached. See the http_status enum for the codes, and http_status_reason() to describe one.</p>
+<h5>url</h5>
+<p>The URL of the current request.</p>
+<p><code>const spec::uri http::url;</code></p>
+<h6>Remarks:</h6>
+<p>When a redirect is followed, this changes to the URL that was redirected to.</p>
+<h5>user_agent</h5>
+<p>The User-Agent header sent with requests, which identifies the program making them.</p>
+<p><code>string http::user_agent;</code></p>
+<h6>Remarks:</h6>
+<p>This defaults to <code>nvgt</code> followed by NVGT's version. Setting it to an empty string restores the default. It applies to requests started after it is set.</p>
+<h5>uuid</h5>
+<p>A unique identifier for this http object, generated when it is created.</p>
+<p><code>const uuid http::uuid;</code></p>
+<h6>Remarks:</h6>
+<p>This can be used to tell many http objects apart, such as when keeping them in a dictionary.</p>
+<h3>http_client</h3>
+<p>A connection to an HTTP server, which sends http_request objects and receives http_response objects.</p>
+<p>http_client(const string&amp;in host, uint16 port = 80);</p>
+<h4>Arguments:</h4>
+<ul>
+<li><p>const string&amp;in host: the host to connect to, such as <code>nvgt.dev</code>.</p>
+</li>
+<li><p>uint16 port = 80: the port to connect to.</p>
+</li>
+</ul>
+<h4>Remarks:</h4>
+<p>For most HTTP requests, the http class is far easier to use, as it runs the request in the background, follows redirects, handles authentication and works with both http and https URLs. This lower level class is for when more control over the request and the connection is needed.</p>
+<p>The client connects when the first request is sent, and with keep_alive can send further requests over the same connection. Every method blocks until it is done, and an exception is thrown if connecting, sending or receiving fails.</p>
+<p>http_client only speaks plain HTTP. For HTTPS use https_client, which has the same methods and converts to an http_client implicitly, so code can be written for both.</p>
+<h4>Example:</h4>
+<pre><code class="language-NVGT">void main() {
+	http_client client(&quot;httpbin.org&quot;);
+	http_request req(HTTP_GET, &quot;/get&quot;);
+	client.send_request(req);
+	http_response resp;
+	datastream@ body = client.receive_response(resp);
+	alert(&quot;Status &quot; + resp.status, body.read());
+}
+</code></pre>
+<h4>Methods</h4>
+<h5>abort</h5>
+<p>Close the connection straight away, abandoning any request in progress.</p>
+<p><code>void http_client::abort();</code></p>
+<h5>flush_request</h5>
+<p>Make sure everything written to the request's stream has been sent to the server.</p>
+<p><code>void http_client::flush_request();</code></p>
+<h6>Remarks:</h6>
+<p>receive_response() does this itself.</p>
+<h5>peek_response</h5>
+<p>Receive the response to a request sent with expect_continue, before sending its body.</p>
+<p><code>bool http_client::peek_response(http_response&amp;inout response);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>http_response&amp;inout response: receives the status and headers of the response.</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true if the server responded with 100 Continue, in which case the body should be sent and receive_response() called, or false if it sent a final response, which response then holds.</p>
+<h5>receive_response</h5>
+<p>Receive the response to the request that was sent.</p>
+<p><code>datastream@ http_client::receive_response(http_response&amp;inout response, const string&amp;in encoding = &quot;&quot;, int byteorder = STREAM_BYTE_ORDER_NATIVE);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>http_response&amp;inout response: receives the status and headers of the response.</li>
+<li>const string&amp;in encoding = &quot;&quot;: the text encoding of the returned stream.</li>
+<li>int byteorder = STREAM_BYTE_ORDER_NATIVE: the byte order of the returned stream.</li>
+</ul>
+<h6>Returns:</h6>
+<p>datastream@: a stream to read the body of the response from.</p>
+<h6>Remarks:</h6>
+<p>The stream belongs to the client and is only valid until the next request. An exception is thrown if receiving fails or times out.</p>
+<h5>reset</h5>
+<p>Close the connection, so that the next request opens a new one.</p>
+<p><code>void http_client::reset();</code></p>
+<h5>send_request</h5>
+<p>Send a request to the server, connecting first if needed.</p>
+<p><code>datastream@ http_client::send_request(http_request&amp;inout request, const string&amp;in encoding = &quot;&quot;, int byteorder = STREAM_BYTE_ORDER_NATIVE);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>http_request&amp;inout request: the request to send. Its Host header is set from the client if it has none.</li>
+<li>const string&amp;in encoding = &quot;&quot;: the text encoding of the returned stream.</li>
+<li>int byteorder = STREAM_BYTE_ORDER_NATIVE: the byte order of the returned stream.</li>
+</ul>
+<h6>Returns:</h6>
+<p>datastream@: a stream to write the body of the request to, if it has one.</p>
+<h6>Remarks:</h6>
+<p>After writing the body, if any, call receive_response(). An exception is thrown if the connection fails.</p>
+<h4>Properties</h4>
+<h5>connected</h5>
+<p>Whether the client is connected to the server.</p>
+<p><code>const bool http_client::connected;</code></p>
+<h5>host</h5>
+<p>The host the client connects to.</p>
+<p><code>string http_client::host;</code></p>
+<h6>Remarks:</h6>
+<p>This can only be changed while the client isn't connected.</p>
+<h5>keep_alive</h5>
+<p>Whether the connection is kept open after a request so the next one can reuse it.</p>
+<p><code>bool http_client::keep_alive;</code></p>
+<h6>Remarks:</h6>
+<p>This defaults to false, and is set on each request sent, unless the request sets its own keep_alive.</p>
+<h5>keep_alive_timeout</h5>
+<p>How long an idle kept alive connection is reused before a new one is made.</p>
+<p><code>timespan http_client::keep_alive_timeout;</code></p>
+<h6>Remarks:</h6>
+<p>This defaults to 8 seconds.</p>
+<h5>port</h5>
+<p>The port the client connects to.</p>
+<p><code>uint16 http_client::port;</code></p>
+<h6>Remarks:</h6>
+<p>This can only be changed while the client isn't connected.</p>
+<h5>receive_timeout</h5>
+<p>How long receiving may block before an exception is thrown.</p>
+<p><code>timespan http_client::receive_timeout;</code></p>
+<h6>Remarks:</h6>
+<p>This defaults to 60 seconds.</p>
+<h5>secure</h5>
+<p>Whether the client uses TLS, which is true for https_client.</p>
+<p><code>const bool http_client::secure;</code></p>
+<h5>send_timeout</h5>
+<p>How long sending may block before an exception is thrown.</p>
+<p><code>timespan http_client::send_timeout;</code></p>
+<h6>Remarks:</h6>
+<p>This defaults to 60 seconds.</p>
+<h3>http_credentials</h3>
+<p>A username and password for HTTP authentication, which can answer a server's request for authentication with Basic, Digest or NTLM credentials.</p>
+<ol>
+<li><p>http_credentials();</p>
+</li>
+<li><p>http_credentials(const string&amp;in username, const string&amp;in password);</p>
+</li>
+</ol>
+<h4>Arguments:</h4>
+<ul>
+<li><p>const string&amp;in username (2): the username to authenticate with.</p>
+</li>
+<li><p>const string&amp;in password (2): the password to authenticate with.</p>
+</li>
+</ul>
+<h4>Remarks:</h4>
+<p>The http class handles authentication itself when given an http_credentials object, so this class is mainly for use with http_client. When a server responds with HTTP_UNAUTHORIZED, pass the request and that response to authenticate(), which adds the right Authorization header for whichever scheme the server asked for, and send the request again.</p>
+<h4>Example:</h4>
+<pre><code class="language-NVGT">void main() {
+	http_credentials creds(&quot;user&quot;, &quot;passwd&quot;);
+	http h;
+	h.get(&quot;https://httpbin.org/basic-auth/user/passwd&quot;, null, creds);
+	h.wait();
+	alert(&quot;Status &quot; + h.status_code, h.response_body);
+}
+</code></pre>
+<h4>Methods</h4>
+<h5>authenticate</h5>
+<p>Add an Authorization header to a request in answer to a server's response asking for authentication.</p>
+<p><code>void http_credentials::authenticate(http_request&amp;inout request, const http_response&amp;in response);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>http_request&amp;inout request: the request to add the header to, which should then be sent again.</li>
+<li>const http_response&amp;in response: the HTTP_UNAUTHORIZED response, whose WWW-Authenticate header says which scheme to use.</li>
+</ul>
+<h6>Remarks:</h6>
+<p>An exception is thrown if the server asks for a scheme that isn't supported.</p>
+<h5>clear</h5>
+<p>Clear the username, password and host.</p>
+<p><code>void http_credentials::clear();</code></p>
+<h5>from_uri</h5>
+<p>Set the username and password from the user info of a URI, such as <code>https://user:password@example.com/</code>.</p>
+<p><code>void http_credentials::from_uri(const spec::uri&amp;in uri);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const spec::uri&amp;in uri: the URI to take the user info from.</li>
+</ul>
+<h5>from_user_info</h5>
+<p>Set the username and password from the user info part of a URL, such as <code>user:password</code>.</p>
+<p><code>void http_credentials::from_user_info(const string&amp;in user_info);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in user_info: the user info to parse.</li>
+</ul>
+<h5>proxy_authenticate</h5>
+<p>Add a Proxy-Authorization header to a request in answer to a proxy's response asking for authentication.</p>
+<p><code>void http_credentials::proxy_authenticate(http_request&amp;inout request, const http_response&amp;in response);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>http_request&amp;inout request: the request to add the header to.</li>
+<li>const http_response&amp;in response: the HTTP_PROXY_AUTHENTICATION_REQUIRED response.</li>
+</ul>
+<h5>update_auth_info</h5>
+<p>Update the Authorization header of a request that was already authenticated, before sending it again.</p>
+<p><code>void http_credentials::update_auth_info(http_request&amp;inout request);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>http_request&amp;inout request: the request to update.</li>
+</ul>
+<h6>Remarks:</h6>
+<p>Digest authentication requires this for each new request, as it includes a count of the requests made.</p>
+<h5>update_proxy_auth_info</h5>
+<p>Update the Proxy-Authorization header of a request that was already authenticated with a proxy.</p>
+<p><code>void http_credentials::update_proxy_auth_info(http_request&amp;inout request);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>http_request&amp;inout request: the request to update.</li>
+</ul>
+<h4>Properties</h4>
+<h5>empty</h5>
+<p>Whether no username has been set.</p>
+<p><code>const bool http_credentials::empty;</code></p>
+<h5>host</h5>
+<p>The host the credentials are for, which is needed by NTLM authentication.</p>
+<p><code>string http_credentials::host;</code></p>
+<h5>password</h5>
+<p>The password to authenticate with.</p>
+<p><code>string http_credentials::password;</code></p>
+<h5>username</h5>
+<p>The username to authenticate with.</p>
+<p><code>string http_credentials::username;</code></p>
+<h3>http_request</h3>
+<p>An HTTP request, with its method, URI, version and headers, for sending with http_client.</p>
+<ol>
+<li><p>http_request();</p>
+</li>
+<li><p>http_request(const http_request&amp;in other);</p>
+</li>
+<li><p>http_request(const string&amp;in method, const string&amp;in uri, const string&amp;in version = HTTP_1_1);</p>
+</li>
+<li><p>http_request({{string, string}, ...});</p>
+</li>
+</ol>
+<h4>Arguments:</h4>
+<ul>
+<li><p>const http_request&amp;in other (2): a request to copy.</p>
+</li>
+<li><p>const string&amp;in method (3): the method of the request, such as HTTP_GET or HTTP_POST.</p>
+</li>
+<li><p>const string&amp;in uri (3): what to request from the server, usually the path and query of a URL, such as <code>/docs/?search=sound</code>.</p>
+</li>
+<li><p>const string&amp;in version = HTTP_1_1 (3): the HTTP version of the request.</p>
+</li>
+<li><p>{{string, string}, ...} (4): the names and values of the request's headers, each pair in its own set of braces.</p>
+</li>
+</ul>
+<h4>Remarks:</h4>
+<p>For most HTTP requests, the http class is far easier to use, as it runs the request in the background, follows redirects, handles authentication and works with both http and https URLs. This lower level class is for when more control over the request and the connection is needed.</p>
+<p>An http_request is an internet_message_header holding the request's headers, so headers are set by indexing it, as in <code>req[&quot;Accept&quot;] = &quot;text/html&quot;;</code>, and it has every method of internet_message_header and name_value_collection as well as the ones listed here. It can be created from an initialization list of headers.</p>
+<p>The request doesn't include its body, which is written to the stream returned by http_client::send_request() after the content_length or chunked_transfer_encoding is set.</p>
+<h4>Example:</h4>
+<pre><code class="language-NVGT">void main() {
+	http_request req(HTTP_GET, &quot;/downloads/latest_version&quot;, HTTP_1_1);
+	req.host = &quot;nvgt.dev&quot;;
+	req[&quot;Accept&quot;] = &quot;text/plain&quot;;
+	req.set_credentials(&quot;Bearer&quot;, &quot;my_token&quot;);
+	string info = req.method + &quot; &quot; + req.uri + &quot; &quot; + req.version + &quot;\nhost: &quot; + req.host;
+	for (uint i = 0; i &lt; req.size(); i++) info += &quot;\n&quot; + req.name_at(i) + &quot;: &quot; + req.value_at(i);
+	alert(&quot;Request&quot;, info);
+}
+</code></pre>
+<h4>Methods</h4>
+<h5>get_cookies</h5>
+<p>Get the cookies sent in the request's Cookie header.</p>
+<p><code>void http_request::get_cookies(name_value_collection&amp;inout cookies) const;</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>name_value_collection&amp;inout cookies: the collection the cookies are added to.</li>
+</ul>
+<h5>get_credentials</h5>
+<p>Get the authentication scheme and information of the request's Authorization header.</p>
+<p><code>void http_request::get_credentials(string&amp;inout scheme, string&amp;inout auth_info) const;</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>string&amp;inout scheme: receives the scheme, such as <code>Basic</code> or <code>Bearer</code>.</li>
+<li>string&amp;inout auth_info: receives the information following the scheme, such as an encoded username and password or a token.</li>
+</ul>
+<h6>Remarks:</h6>
+<p>An exception is thrown if the request has no Authorization header.</p>
+<h5>get_proxy_credentials</h5>
+<p>Get the authentication scheme and information of the request's Proxy-Authorization header.</p>
+<p><code>void http_request::get_proxy_credentials(string&amp;inout scheme, string&amp;inout auth_info) const;</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>string&amp;inout scheme: receives the scheme.</li>
+<li>string&amp;inout auth_info: receives the information following the scheme.</li>
+</ul>
+<h6>Remarks:</h6>
+<p>An exception is thrown if the request has no Proxy-Authorization header.</p>
+<h5>remove_credentials</h5>
+<p>Remove the request's Authorization header.</p>
+<p><code>void http_request::remove_credentials();</code></p>
+<h5>remove_proxy_credentials</h5>
+<p>Remove the request's Proxy-Authorization header.</p>
+<p><code>void http_request::remove_proxy_credentials();</code></p>
+<h5>set_cookies</h5>
+<p>Add cookies to the request's Cookie header.</p>
+<p><code>void http_request::set_cookies(const name_value_collection&amp;inout cookies);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const name_value_collection&amp;inout cookies: the names and values of the cookies to send.</li>
+</ul>
+<h5>set_credentials</h5>
+<p>Set the request's Authorization header.</p>
+<p><code>void http_request::set_credentials(const string&amp;in scheme, const string&amp;in auth_info);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in scheme: the authentication scheme, such as <code>Bearer</code>.</li>
+<li>const string&amp;in auth_info: the information following the scheme, such as a token.</li>
+</ul>
+<h6>Remarks:</h6>
+<p>For username and password authentication, http_credentials can create this header for you.</p>
+<h5>set_proxy_credentials</h5>
+<p>Set the request's Proxy-Authorization header.</p>
+<p><code>void http_request::set_proxy_credentials(const string&amp;in scheme, const string&amp;in auth_info);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in scheme: the authentication scheme.</li>
+<li>const string&amp;in auth_info: the information following the scheme.</li>
+</ul>
+<h4>Properties</h4>
+<h5>chunked_transfer_encoding</h5>
+<p>Whether the message's body is sent with chunked transfer encoding.</p>
+<p><code>bool http_request::chunked_transfer_encoding;</code></p>
+<h6>Remarks:</h6>
+<p>Setting this to true sets the Transfer-Encoding header to chunked, which also removes any Content-Length header.</p>
+<h5>content_length</h5>
+<p>The length of the message's body in bytes, from its Content-Length header.</p>
+<p><code>int64 http_request::content_length;</code></p>
+<h6>Remarks:</h6>
+<p>This is HTTP_UNKNOWN_CONTENT_LENGTH, -1, if the header isn't set, and setting it to that removes the header.</p>
+<h5>content_type</h5>
+<p>The media type of the message's body, from its Content-Type header, such as <code>text/html</code> or <code>application/json</code>.</p>
+<p><code>string http_request::content_type;</code></p>
+<h6>Remarks:</h6>
+<p>This is HTTP_UNKNOWN_CONTENT_TYPE, an empty string, if the header isn't set.</p>
+<h5>expect_continue</h5>
+<p>Whether the request has an <code>Expect: 100-continue</code> header, which asks the server to confirm it will accept the request before its body is sent.</p>
+<p><code>bool http_request::expect_continue;</code></p>
+<h6>Remarks:</h6>
+<p>After sending such a request, use http_client::peek_response() to find out whether to send the body.</p>
+<h5>has_content_length</h5>
+<p>Whether the message has a Content-Length header.</p>
+<p><code>const bool http_request::has_content_length;</code></p>
+<h5>has_credentials</h5>
+<p>Whether the request has an Authorization header.</p>
+<p><code>const bool http_request::has_credentials;</code></p>
+<h5>has_proxy_credentials</h5>
+<p>Whether the request has a Proxy-Authorization header.</p>
+<p><code>const bool http_request::has_proxy_credentials;</code></p>
+<h5>host</h5>
+<p>The host the request is for, from its Host header.</p>
+<p><code>string http_request::host;</code></p>
+<h6>Remarks:</h6>
+<p>Calling <code>set_host(host, port)</code> sets the host and port together, leaving the port out of the header when it is 80.</p>
+<h5>keep_alive</h5>
+<p>Whether the connection should stay open after the message, from its Connection header.</p>
+<p><code>bool http_request::keep_alive;</code></p>
+<h6>Remarks:</h6>
+<p>Setting this sets the Connection header to Keep-Alive or Close. When the header isn't set, HTTP/1.1 messages keep the connection alive and HTTP/1.0 messages don't.</p>
+<h5>method</h5>
+<p>The method of the request, such as HTTP_GET, HTTP_POST or HTTP_PUT.</p>
+<p><code>string http_request::method;</code></p>
+<h5>transfer_encoding</h5>
+<p>The transfer encoding of the message, from its Transfer-Encoding header.</p>
+<p><code>string http_request::transfer_encoding;</code></p>
+<h6>Remarks:</h6>
+<p>This is usually HTTP_IDENTITY_TRANSFER_ENCODING, meaning the body is sent as is, or HTTP_CHUNKED_TRANSFER_ENCODING, meaning it is sent in chunks so its length doesn't have to be known in advance.</p>
+<h5>uri</h5>
+<p>What the request asks the server for, usually the path and query of a URL such as <code>/docs/?search=sound</code>.</p>
+<p><code>string http_request::uri;</code></p>
+<h6>Remarks:</h6>
+<p>When requesting through a proxy, this is the complete URL instead.</p>
+<h5>version</h5>
+<p>The HTTP version of the message, such as <code>HTTP/1.1</code>.</p>
+<p><code>string http_request::version;</code></p>
+<h6>Remarks:</h6>
+<p>The HTTP_1_0 and HTTP_1_1 constants hold the versions. New messages use HTTP/1.0 unless given a version, except that http_request's constructor taking a method defaults to HTTP/1.1.</p>
+<h3>http_response</h3>
+<p>An HTTP response, with its status, reason, version and headers.</p>
+<ol>
+<li><p>http_response();</p>
+</li>
+<li><p>http_response(const http_response&amp;in other);</p>
+</li>
+<li><p>http_response(http_status status);</p>
+</li>
+<li><p>http_response(http_status status, const string&amp;in reason);</p>
+</li>
+<li><p>http_response(const string&amp;in version, http_status status, const string&amp;in reason);</p>
+</li>
+<li><p>http_response(const string&amp;in version, http_status status);</p>
+</li>
+<li><p>http_response({{string, string}, ...});</p>
+</li>
+</ol>
+<h4>Arguments:</h4>
+<ul>
+<li><p>const http_response&amp;in other (2): a response to copy.</p>
+</li>
+<li><p>http_status status (3, 4, 5, 6): the status of the response, a value of the http_status enum.</p>
+</li>
+<li><p>const string&amp;in reason (4, 5): the reason phrase of the response. Without it, the standard phrase for the status is used.</p>
+</li>
+<li><p>const string&amp;in version (5, 6): the HTTP version of the response.</p>
+</li>
+<li><p>{{string, string}, ...} (7): the names and values of the response's headers, each pair in its own set of braces.</p>
+</li>
+</ul>
+<h4>Remarks:</h4>
+<p>http_response objects are filled in by http_client::receive_response(), returned by http::response_headers, and given to url_get() and its relatives.</p>
+<p>An http_response is an internet_message_header holding the response's headers, so a header is read by indexing it, as in <code>resp[&quot;Content-Type&quot;]</code>, and it has every method of internet_message_header and name_value_collection as well as the ones listed here. The response doesn't include its body, which is read from the stream returned by http_client::receive_response().</p>
+<h4>Example:</h4>
+<pre><code class="language-NVGT">void main() {
+	http_response resp;
+	string body = url_get(&quot;https://nvgt.dev&quot;, resp);
+	string info = resp.version + &quot; &quot; + resp.status + &quot; &quot; + resp.reason + &quot;\ntype: &quot; + resp.content_type + &quot;\nlength: &quot; + body.length();
+	for (uint i = 0; i &lt; resp.size(); i++) info += &quot;\n&quot; + resp.name_at(i) + &quot;: &quot; + resp.value_at(i);
+	alert(&quot;Response&quot;, info);
+}
+</code></pre>
+<h4>Methods</h4>
+<h5>set_status_and_reason</h5>
+<p>Set the status and reason phrase of the response together.</p>
+<ol>
+<li><code>void http_response::set_status_and_reason(http_status status, const string&amp;in reason);</code></li>
+<li><code>void http_response::set_status_and_reason(http_status status);</code></li>
+</ol>
+<h6>Arguments:</h6>
+<ul>
+<li>http_status status: the status, a value of the http_status enum.</li>
+<li>const string&amp;in reason (1): the reason phrase. Without it, the standard phrase for the status is used.</li>
+</ul>
+<h4>Properties</h4>
+<h5>chunked_transfer_encoding</h5>
+<p>Whether the message's body is sent with chunked transfer encoding.</p>
+<p><code>bool http_response::chunked_transfer_encoding;</code></p>
+<h6>Remarks:</h6>
+<p>Setting this to true sets the Transfer-Encoding header to chunked, which also removes any Content-Length header.</p>
+<h5>content_length</h5>
+<p>The length of the message's body in bytes, from its Content-Length header.</p>
+<p><code>int64 http_response::content_length;</code></p>
+<h6>Remarks:</h6>
+<p>This is HTTP_UNKNOWN_CONTENT_LENGTH, -1, if the header isn't set, and setting it to that removes the header.</p>
+<h5>content_type</h5>
+<p>The media type of the message's body, from its Content-Type header, such as <code>text/html</code> or <code>application/json</code>.</p>
+<p><code>string http_response::content_type;</code></p>
+<h6>Remarks:</h6>
+<p>This is HTTP_UNKNOWN_CONTENT_TYPE, an empty string, if the header isn't set.</p>
+<h5>has_content_length</h5>
+<p>Whether the message has a Content-Length header.</p>
+<p><code>const bool http_response::has_content_length;</code></p>
+<h5>keep_alive</h5>
+<p>Whether the connection should stay open after the message, from its Connection header.</p>
+<p><code>bool http_response::keep_alive;</code></p>
+<h6>Remarks:</h6>
+<p>Setting this sets the Connection header to Keep-Alive or Close. When the header isn't set, HTTP/1.1 messages keep the connection alive and HTTP/1.0 messages don't.</p>
+<h5>reason</h5>
+<p>The reason phrase of the response, such as <code>OK</code> or <code>Not Found</code>.</p>
+<p><code>string http_response::reason;</code></p>
+<h5>status</h5>
+<p>The status of the response, a value of the http_status enum, such as HTTP_OK (200) or HTTP_NOT_FOUND (404).</p>
+<p><code>http_status http_response::status;</code></p>
+<h6>Remarks:</h6>
+<p>Calling <code>set_status(string)</code> sets the status from a string such as <code>404</code>.</p>
+<h5>transfer_encoding</h5>
+<p>The transfer encoding of the message, from its Transfer-Encoding header.</p>
+<p><code>string http_response::transfer_encoding;</code></p>
+<h6>Remarks:</h6>
+<p>This is usually HTTP_IDENTITY_TRANSFER_ENCODING, meaning the body is sent as is, or HTTP_CHUNKED_TRANSFER_ENCODING, meaning it is sent in chunks so its length doesn't have to be known in advance.</p>
+<h5>version</h5>
+<p>The HTTP version of the message, such as <code>HTTP/1.1</code>.</p>
+<p><code>string http_response::version;</code></p>
+<h6>Remarks:</h6>
+<p>The HTTP_1_0 and HTTP_1_1 constants hold the versions. New messages use HTTP/1.0 unless given a version, except that http_request's constructor taking a method defaults to HTTP/1.1.</p>
+<h3>https_client</h3>
+<p>A connection to an HTTPS server, which sends http_request objects and receives http_response objects over TLS.</p>
+<p>https_client(const string&amp;in host, uint16 port = 443);</p>
+<h4>Arguments:</h4>
+<ul>
+<li><p>const string&amp;in host: the host to connect to, such as <code>nvgt.dev</code>.</p>
+</li>
+<li><p>uint16 port = 443: the port to connect to.</p>
+</li>
+</ul>
+<h4>Remarks:</h4>
+<p>For most HTTP requests, the http class is far easier to use, as it runs the request in the background, follows redirects, handles authentication and works with both http and https URLs. This lower level class is for when more control over the request and the connection is needed.</p>
+<p>https_client has exactly the same methods and properties as http_client, documented there, except that it connects with TLS and its secure property is true. It converts to an http_client implicitly, and an http_client that is really an https_client can be cast back with cast&lt;https_client@&gt;().</p>
+<h4>Example:</h4>
+<pre><code class="language-NVGT">void main() {
+	https_client client(&quot;nvgt.dev&quot;);
+	http_request req(HTTP_GET, &quot;/&quot;);
+	client.send_request(req);
+	http_response resp;
+	datastream@ body = client.receive_response(resp);
+	alert(&quot;Status &quot; + resp.status, body.read().length() + &quot; bytes received over &quot; + (client.secure? &quot;a secure&quot; : &quot;an insecure&quot;) + &quot; connection.&quot;);
+}
+</code></pre>
+<h3>internet_message_header</h3>
+<p>The headers of an internet message such as an HTTP request or an email, a name_value_collection that can also be read from and written to streams.</p>
+<ol>
+<li><code>internet_message_header();</code></li>
+<li><code>internet_message_header(const internet_message_header&amp;in other);</code></li>
+<li><code>internet_message_header({{string, string}, ...});</code></li>
+</ol>
+<h4>Arguments:</h4>
+<ul>
+<li>const internet_message_header&amp;in other (2): headers to copy.</li>
+<li>{{string, string}, ...} (3): the names and values of the headers, each pair in its own set of braces.</li>
+</ul>
+<h4>Remarks:</h4>
+<p>This is a name_value_collection with every one of its methods, plus the ones listed here, and is the base of http_request and http_response. It can be created from an initialization list of names and values like a name_value_collection.</p>
+<p>An internet_message_header can be cast to an http_request or http_response with cast&lt;http_request@&gt;() if that is what it really is, and converts to a name_value_collection implicitly.</p>
+<h4>Methods</h4>
+<h5>get_decoded</h5>
+<p>Get the value of a header, decoding any RFC 2047 encoded words in it, as used by email headers with characters outside ASCII.</p>
+<p><code>string internet_message_header::get_decoded(const string&amp;in name, const string&amp;in default_value = &quot;&quot;);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in name: the name of the header.</li>
+<li>const string&amp;in default_value = &quot;&quot;: the value to return if the header isn't there.</li>
+</ul>
+<h6>Returns:</h6>
+<p>string: the decoded value, or default_value.</p>
+<h5>has_token</h5>
+<p>Find out whether a header that holds a comma separated list of tokens contains a token.</p>
+<p><code>bool internet_message_header::has_token(const string&amp;in name, const string&amp;in token);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in name: the name of the header, such as <code>Connection</code>.</li>
+<li>const string&amp;in token: the token to look for, such as <code>Upgrade</code>, case insensitively.</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true if the header exists and contains the token, false otherwise.</p>
+<h5>read</h5>
+<p>Read headers from a stream in the format of an internet message, adding them to the collection.</p>
+<p><code>bool internet_message_header::read(datastream@ stream);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>datastream@ stream: the datastream to read from.</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true if the headers were read, false if the stream can't be read from or the headers were malformed or exceeded the limits.</p>
+<h6>Remarks:</h6>
+<p>Reading stops at the blank line that ends the headers, or the end of the stream.</p>
+<h5>write</h5>
+<p>Write the headers to a stream in the format of an internet message, one <code>Name: value</code> line for each, without the blank line that ends them.</p>
+<p><code>bool internet_message_header::write(datastream@ stream) const;</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>datastream@ stream: the datastream to write to.</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true if the headers were written, false if the stream can't be written to or writing failed.</p>
+<h4>Properties</h4>
+<h5>auto_decode</h5>
+<p>Whether header values encoded as described by RFC 2047, such as <code>=?UTF-8?B?...?=</code>, are decoded automatically as they are read.</p>
+<p><code>bool internet_message_header::auto_decode;</code></p>
+<h6>Remarks:</h6>
+<p>This defaults to false. get_decoded() decodes a single header either way.</p>
+<h5>field_limit</h5>
+<p>The maximum number of headers read() accepts.</p>
+<p><code>int internet_message_header::field_limit;</code></p>
+<h6>Remarks:</h6>
+<p>This defaults to 100, and protects against a peer sending endless headers. 0 means no limit.</p>
+<h5>name_length_limit</h5>
+<p>The maximum length of a header name read() accepts.</p>
+<p><code>int internet_message_header::name_length_limit;</code></p>
+<h6>Remarks:</h6>
+<p>This defaults to 256.</p>
+<h5>value_length_limit</h5>
+<p>The maximum length of a header value read() accepts.</p>
+<p><code>int internet_message_header::value_length_limit;</code></p>
+<h6>Remarks:</h6>
+<p>This defaults to 8192.</p>
+<h3>ip_address</h3>
+<p>An IPv4 or IPv6 address.</p>
+<ol>
+<li><p>ip_address();</p>
+</li>
+<li><p>ip_address(spec::ip_address_family family);</p>
+</li>
+<li><p>ip_address(const string&amp;in addr);</p>
+</li>
+<li><p>ip_address(const string&amp;in addr, spec::ip_address_family family);</p>
+</li>
+<li><p>ip_address(const spec::ip_address&amp;in other);</p>
+</li>
+</ol>
+<h4>Arguments:</h4>
+<ul>
+<li><p>spec::ip_address_family family (2, 4): the family of the address. Without an address, this creates the wildcard address of the family, <code>0.0.0.0</code> or <code>::</code>.</p>
+</li>
+<li><p>const string&amp;in addr (3, 4): the address to parse, such as <code>192.168.1.10</code> or <code>::1</code>.</p>
+</li>
+<li><p>const spec::ip_address&amp;in other (5): an address to copy.</p>
+</li>
+</ul>
+<h4>Remarks:</h4>
+<p>This class is in the spec namespace, so scripts write it as <code>spec::ip_address</code> unless they have a <code>using namespace spec;</code> statement.</p>
+<p>The default constructor creates the IPv4 wildcard address 0.0.0.0. Constructing an ip_address from a string parses it and throws an exception if it isn't a valid address. Host names aren't resolved, use dns_resolve() or dns_resolve_single() for those, or spec::parse_ip_address() to parse without an exception.</p>
+<p>An ip_address converts to its string form implicitly, though as it has no + operator of its own, it must follow a string when concatenated, as in <code>&quot;address: &quot; + addr</code>, or be converted with <code>string(addr)</code>. Addresses can be compared and sorted, and the &amp;, |, ^ and ~ operators work on their bits, which is useful with network masks.</p>
+<h4>Example:</h4>
+<pre><code class="language-NVGT">void main() {
+	spec::ip_address local(&quot;192.168.1.10&quot;);
+	spec::ip_address netmask(&quot;255.255.255.0&quot;);
+	spec::ip_address subnet = local &amp; netmask;
+	spec::ip_address loopback(&quot;::1&quot;);
+	alert(&quot;IP addresses&quot;, &quot;The address &quot; + local + &quot; is in network &quot; + subnet + &quot; with a prefix length of &quot; + netmask.prefix_length + &quot;.\n&quot; + loopback + &quot; is &quot; + (loopback.is_v6? &quot;IPv6&quot; : &quot;IPv4&quot;) + (loopback.is_loopback? &quot; loopback.&quot; : &quot;.&quot;));
+}
+</code></pre>
+<h4>Methods</h4>
+<h5>mask</h5>
+<p>Mask the address, keeping only the bits that are set in a mask.</p>
+<ol>
+<li><code>void ip_address::mask(const spec::ip_address&amp;in mask);</code></li>
+<li><code>void ip_address::mask(const spec::ip_address&amp;in mask, const spec::ip_address&amp;in set);</code></li>
+</ol>
+<h6>Arguments:</h6>
+<ul>
+<li>const spec::ip_address&amp;in mask: the mask to apply, such as 255.255.255.0.</li>
+<li>const spec::ip_address&amp;in set (2): an address whose bits replace the bits removed by the mask.</li>
+</ul>
+<h6>Remarks:</h6>
+<p>This only works with IPv4 addresses.</p>
+<h4>Properties</h4>
+<h5>family</h5>
+<p>The family of the address, a value of the spec::ip_address_family enum.</p>
+<p><code>const spec::ip_address_family ip_address::family;</code></p>
+<h5>is_broadcast</h5>
+<p>Whether this is the IPv4 broadcast address 255.255.255.255.</p>
+<p><code>const bool ip_address::is_broadcast;</code></p>
+<h6>Remarks:</h6>
+<p>Only the limited broadcast address counts, not the broadcast addresses of particular networks.</p>
+<h5>is_global_multicast</h5>
+<p>Whether this is a global multicast address, 224.0.1.0 to 238.255.255.255 for IPv4 or ff0f::/16 for IPv6.</p>
+<p><code>const bool ip_address::is_global_multicast;</code></p>
+<h5>is_IPV4_compatible</h5>
+<p>Whether this is an IPv4 compatible IPv6 address, an IPv4 address in the last 4 bytes of an IPv6 address whose other bytes are 0, or any IPv4 address.</p>
+<p><code>const bool ip_address::is_IPV4_compatible;</code></p>
+<h5>is_IPV4_mapped</h5>
+<p>Whether this is an IPv4 mapped IPv6 address, of the form ::ffff:a.b.c.d, or any IPv4 address.</p>
+<p><code>const bool ip_address::is_IPV4_mapped;</code></p>
+<h5>is_link_local</h5>
+<p>Whether this is a link local address, 169.254.0.0/16 for IPv4 or fe80::/10 for IPv6, which only works on the local network segment.</p>
+<p><code>const bool ip_address::is_link_local;</code></p>
+<h5>is_link_local_multicast</h5>
+<p>Whether this is a link local multicast address, 224.0.0.0/24 for IPv4 or ff02::/16 for IPv6.</p>
+<p><code>const bool ip_address::is_link_local_multicast;</code></p>
+<h5>is_loopback</h5>
+<p>Whether this is a loopback address, which always refers to the computer itself, such as 127.0.0.1 or ::1.</p>
+<p><code>const bool ip_address::is_loopback;</code></p>
+<h5>is_multicast</h5>
+<p>Whether this is a multicast address, 224.0.0.0 to 239.255.255.255 for IPv4 or ff00::/8 for IPv6.</p>
+<p><code>const bool ip_address::is_multicast;</code></p>
+<h5>is_node_local_multicast</h5>
+<p>Whether this is a node local multicast address, which is always false for IPv4 and ff01::/16 for IPv6.</p>
+<p><code>const bool ip_address::is_node_local_multicast;</code></p>
+<h5>is_org_local_multicast</h5>
+<p>Whether this is an organization local multicast address, 239.192.0.0/16 for IPv4 or ff08::/16 for IPv6.</p>
+<p><code>const bool ip_address::is_org_local_multicast;</code></p>
+<h5>is_site_local</h5>
+<p>Whether this is a site local address, meaning a private network address such as 10.0.0.0/8, 172.16.0.0/12 or 192.168.0.0/16 for IPv4, or fec0::/10 or a unique local fc00::/7 address for IPv6.</p>
+<p><code>const bool ip_address::is_site_local;</code></p>
+<h5>is_site_local_multicast</h5>
+<p>Whether this is a site local multicast address, 239.255.0.0/16 for IPv4 or ff05::/16 for IPv6.</p>
+<p><code>const bool ip_address::is_site_local_multicast;</code></p>
+<h5>is_unicast</h5>
+<p>Whether this is a unicast address, meaning one that is neither the wildcard, broadcast nor a multicast address.</p>
+<p><code>const bool ip_address::is_unicast;</code></p>
+<h5>is_v4</h5>
+<p>Whether this is an IPv4 address.</p>
+<p><code>const bool ip_address::is_v4;</code></p>
+<h5>is_v6</h5>
+<p>Whether this is an IPv6 address.</p>
+<p><code>const bool ip_address::is_v6;</code></p>
+<h5>is_well_known_multicast</h5>
+<p>Whether this is a well known multicast address, 224.0.0.0/8 for IPv4 or ff0x::/16 for IPv6.</p>
+<p><code>const bool ip_address::is_well_known_multicast;</code></p>
+<h5>is_wildcard</h5>
+<p>Whether this is the wildcard address, 0.0.0.0 or ::, which a server binds to in order to listen on every network interface.</p>
+<p><code>const bool ip_address::is_wildcard;</code></p>
+<h5>prefix_length</h5>
+<p>The number of leading bits that are set, which is the prefix length of a network mask such as 24 for 255.255.255.0.</p>
+<p><code>const uint ip_address::prefix_length;</code></p>
+<h5>scope</h5>
+<p>The scope identifier of an IPv6 address, which identifies the network interface a link local address belongs to, or 0 for IPv4 addresses.</p>
+<p><code>const uint ip_address::scope;</code></p>
+<h3>mail_message</h3>
+<p>An email message, with its sender, recipients, subject, content and attachments, for sending with smtp_client.</p>
+<p>mail_message();</p>
+<h4>Remarks:</h4>
+<p>Methods that can fail don't throw exceptions, instead the reason is stored in last_error.</p>
+<p>The content can be plain text set with set_content(), or HTML set with set_html_content() along with a plain text version for mail programs that can't show HTML. Files and strings can be attached, and images can be embedded in the HTML with add_inline_attachment_file(), which returns the content ID to refer to them by, as in <code>&lt;img src=&quot;cid:logo.png@nvgt.mail&quot;&gt;</code>.</p>
+<h4>Example:</h4>
+<pre><code class="language-NVGT">void main() {
+	mail_message msg;
+	msg.set_sender(&quot;Game Server &lt;server@example.com&gt;&quot;);
+	msg.add_recipient(&quot;player@example.com&quot;);
+	msg.add_recipient(&quot;admin@example.com&quot;, RECIPIENT_BCC);
+	msg.set_subject(&quot;Your weekly stats&quot;);
+	msg.set_html_content(&quot;&lt;h1&gt;Great week!&lt;/h1&gt;&lt;p&gt;You played 12 matches.&lt;/p&gt;&quot;, &quot;Great week! You played 12 matches.&quot;);
+	msg.add_attachment_string(&quot;stats.csv&quot;, &quot;matches,wins\n12,7\n&quot;, &quot;text/csv&quot;);
+	msg.set_priority(MAIL_PRIORITY_HIGH);
+	mail_recipient@[]@ recipients = msg.get_recipients();
+	alert(&quot;Message&quot;, msg.subject + &quot; from &quot; + msg.sender + &quot; to &quot; + recipients.length() + &quot; recipients.&quot;);
+}
+</code></pre>
+<h4>Methods</h4>
+<h5>add_attachment_file</h5>
+<p>Attach a file to the message.</p>
+<p><code>bool mail_message::add_attachment_file(const string&amp;in name, const string&amp;in path);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in name: the name the attachment is shown with.</li>
+<li>const string&amp;in path: the path of the file to attach.</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true if the file was attached, false if it couldn't be read, with the reason in last_error.</p>
+<h5>add_attachment_string</h5>
+<p>Attach data from a string to the message, as though it were a file.</p>
+<p><code>bool mail_message::add_attachment_string(const string&amp;in name, const string&amp;in content, const string&amp;in media_type = &quot;application/octet-stream&quot;);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in name: the name the attachment is shown with, such as <code>scores.csv</code>.</li>
+<li>const string&amp;in content: the data to attach.</li>
+<li>const string&amp;in media_type = &quot;application/octet-stream&quot;: the media type of the data, such as <code>text/csv</code>.</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true if the data was attached, false otherwise, with the reason in last_error.</p>
+<h5>add_header</h5>
+<p>Add a header to the message.</p>
+<p><code>void mail_message::add_header(const string&amp;in name, const string&amp;in value);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in name: the name of the header, such as <code>X-Game-Version</code>.</li>
+<li>const string&amp;in value: the value of the header.</li>
+</ul>
+<h5>add_inline_attachment_file</h5>
+<p>Attach a file to the message so it can be shown within its HTML content, such as an image.</p>
+<p><code>string mail_message::add_inline_attachment_file(const string&amp;in path, const string&amp;in content_id = &quot;&quot;);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in path: the path of the file to attach.</li>
+<li>const string&amp;in content_id = &quot;&quot;: the content ID to give the attachment. If empty, the filename followed by <code>@nvgt.mail</code> is used.</li>
+</ul>
+<h6>Returns:</h6>
+<p>string: the content ID, which the HTML refers to as <code>cid:</code> followed by the ID, or an empty string if the file couldn't be attached, with the reason in last_error.</p>
+<h5>add_inline_attachment_string</h5>
+<p>Attach data from a string to the message so it can be shown within its HTML content.</p>
+<p><code>string mail_message::add_inline_attachment_string(const string&amp;in content, const string&amp;in media_type, const string&amp;in content_id);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in content: the data to attach.</li>
+<li>const string&amp;in media_type: the media type of the data, such as <code>image/png</code>.</li>
+<li>const string&amp;in content_id: the content ID to give the attachment. If empty, <code>inline@nvgt.mail</code> is used, so give each attachment a unique ID.</li>
+</ul>
+<h6>Returns:</h6>
+<p>string: the content ID, or an empty string if the data couldn't be attached, with the reason in last_error.</p>
+<h5>add_recipient</h5>
+<p>Add a recipient to the message.</p>
+<ol>
+<li><code>void mail_message::add_recipient(const mail_recipient&amp;in recipient);</code></li>
+<li><code>void mail_message::add_recipient(const string&amp;in address, mail_recipient_type type = RECIPIENT_TO);</code></li>
+</ol>
+<h6>Arguments:</h6>
+<ul>
+<li>const mail_recipient&amp;in recipient (1): the recipient to add.</li>
+<li>const string&amp;in address (2): the address of the recipient.</li>
+<li>mail_recipient_type type = RECIPIENT_TO (2): whether the recipient is a primary recipient, a carbon copy or a blind carbon copy, a value of the mail_recipient_type enum.</li>
+</ul>
+<h5>get_header</h5>
+<p>Get a header of the message.</p>
+<p><code>string mail_message::get_header(const string&amp;in name) const;</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in name: the name of the header.</li>
+</ul>
+<h6>Returns:</h6>
+<p>string: the value of the header, or an empty string if the message doesn't have it.</p>
+<h5>get_recipients</h5>
+<p>Get the recipients of the message.</p>
+<p><code>array&lt;mail_recipient@&gt;@ mail_message::get_recipients() const;</code></p>
+<h6>Returns:</h6>
+<p>array&lt;mail_recipient@&gt;@: copies of the message's recipients.</p>
+<h5>set_content</h5>
+<p>Add text content to the message.</p>
+<p><code>void mail_message::set_content(const string&amp;in content, const string&amp;in content_type = &quot;text/plain&quot;);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in content: the content.</li>
+<li>const string&amp;in content_type = &quot;text/plain&quot;: the media type of the content, such as <code>text/plain</code> or <code>text/html</code>.</li>
+</ul>
+<h6>Remarks:</h6>
+<p>Each call adds another part to the message, so this should usually be called once. For HTML, set_html_content() also includes a plain text version.</p>
+<h5>set_html_content</h5>
+<p>Set the content of the message to HTML, with a plain text alternative for mail programs that can't display HTML.</p>
+<p><code>void mail_message::set_html_content(const string&amp;in html, const string&amp;in plain_alternative = &quot;&quot;);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in html: the HTML content.</li>
+<li>const string&amp;in plain_alternative = &quot;&quot;: the plain text version. If empty, a note that the message needs HTML support to view is used.</li>
+</ul>
+<h6>Remarks:</h6>
+<p>The parts are added to the message when it is sent.</p>
+<h5>set_priority</h5>
+<p>Set the priority of the message, which mail programs may show or sort by.</p>
+<p><code>void mail_message::set_priority(mail_priority priority);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>mail_priority priority: the priority, a value of the mail_priority enum.</li>
+</ul>
+<h6>Remarks:</h6>
+<p>This sets the X-Priority and Importance headers.</p>
+<h5>set_read_receipt</h5>
+<p>Ask the recipient's mail program to send a read receipt.</p>
+<p><code>void mail_message::set_read_receipt(const string&amp;in address);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in address: the address the receipt should be sent to.</li>
+</ul>
+<h6>Remarks:</h6>
+<p>This sets both the Disposition-Notification-To and Return-Receipt-To headers. Many mail programs ask the user first or ignore the request.</p>
+<h5>set_sender</h5>
+<p>Set who the message is from.</p>
+<p><code>void mail_message::set_sender(const string&amp;in address);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in address: the sender's address, optionally with a name, such as <code>Sam &lt;sam@example.com&gt;</code>.</li>
+</ul>
+<h5>set_subject</h5>
+<p>Set the subject of the message.</p>
+<p><code>void mail_message::set_subject(const string&amp;in subject);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in subject: the subject, which can contain any characters.</li>
+</ul>
+<h4>Properties</h4>
+<h5>content</h5>
+<p>The content of a message that consists of a single part, such as one returned by parse_email_message().</p>
+<p><code>const string mail_message::content;</code></p>
+<h5>disposition_notification_to</h5>
+<p>The address a read receipt should be sent to, from the Disposition-Notification-To header.</p>
+<p><code>string mail_message::disposition_notification_to;</code></p>
+<h5>in_reply_to</h5>
+<p>The message_id of the message this one replies to, from its In-Reply-To header.</p>
+<p><code>string mail_message::in_reply_to;</code></p>
+<h5>last_error</h5>
+<p>A description of why the last operation that can fail did, or an empty string if it succeeded.</p>
+<p><code>const string mail_message::last_error;</code></p>
+<h5>message_id</h5>
+<p>The unique identifier of the message, from its Message-ID header.</p>
+<p><code>string mail_message::message_id;</code></p>
+<h6>Remarks:</h6>
+<p>Replies refer to a message by this identifier, see in_reply_to and references.</p>
+<h5>priority</h5>
+<p>The priority of the message, from MAIL_PRIORITY_HIGHEST (1) to MAIL_PRIORITY_LOWEST (5), or MAIL_PRIORITY_NORMAL (3) if none was set.</p>
+<p><code>const int mail_message::priority;</code></p>
+<h6>Remarks:</h6>
+<p>Use set_priority() to change it.</p>
+<h5>references</h5>
+<p>The message IDs of the earlier messages in the conversation, separated by spaces, from the References header.</p>
+<p><code>string mail_message::references;</code></p>
+<h6>Remarks:</h6>
+<p>Mail programs use this and in_reply_to to group messages into threads.</p>
+<h5>reply_to</h5>
+<p>The address replies to the message should go to, if different from the sender, from the Reply-To header.</p>
+<p><code>string mail_message::reply_to;</code></p>
+<h5>return_receipt_to</h5>
+<p>The address a delivery receipt should be sent to, from the Return-Receipt-To header.</p>
+<p><code>string mail_message::return_receipt_to;</code></p>
+<h5>sender</h5>
+<p>Who the message is from.</p>
+<p><code>const string mail_message::sender;</code></p>
+<h6>Remarks:</h6>
+<p>Use set_sender() to change it.</p>
+<h5>subject</h5>
+<p>The subject of the message.</p>
+<p><code>const string mail_message::subject;</code></p>
+<h6>Remarks:</h6>
+<p>Use set_subject() to change it.</p>
+<h3>mail_recipient</h3>
+<p>A recipient of a mail_message, with their address, name and type.</p>
+<ol>
+<li><code>mail_recipient();</code></li>
+<li><code>mail_recipient(mail_recipient_type type, const string&amp;in address, const string&amp;in real_name = &quot;&quot;);</code></li>
+</ol>
+<h4>Arguments:</h4>
+<ul>
+<li>mail_recipient_type type (2): whether this is a primary recipient, a carbon copy or a blind carbon copy, a value of the mail_recipient_type enum.</li>
+<li>const string&amp;in address (2): the email address of the recipient.</li>
+<li>const string&amp;in real_name = &quot;&quot; (2): the name of the recipient, shown by mail programs alongside the address.</li>
+</ul>
+<h4>Remarks:</h4>
+<p>A recipient created without arguments is a primary recipient with no address.</p>
+<h4>Properties</h4>
+<h5>address</h5>
+<p>The email address of the recipient.</p>
+<p><code>string mail_recipient::address;</code></p>
+<h5>real_name</h5>
+<p>The name of the recipient, shown by mail programs alongside the address.</p>
+<p><code>string mail_recipient::real_name;</code></p>
+<h5>type</h5>
+<p>Whether this is a primary recipient, a carbon copy or a blind carbon copy, a value of the mail_recipient_type enum.</p>
+<p><code>mail_recipient_type mail_recipient::type;</code></p>
+<h3>name_value_collection</h3>
+<p>A list of names and values, such as the headers of an HTTP request or the cookies of a website.</p>
+<ol>
+<li><p>name_value_collection();</p>
+</li>
+<li><p>name_value_collection(const name_value_collection&amp;in other);</p>
+</li>
+<li><p>name_value_collection({{string, string}, ...});</p>
+</li>
+</ol>
+<h4>Arguments:</h4>
+<ul>
+<li><p>const name_value_collection&amp;in other (2): a collection to copy.</p>
+</li>
+<li><p>{{string, string}, ...} (3): the names and values to start with, each pair in its own set of braces.</p>
+</li>
+</ul>
+<h4>Remarks:</h4>
+<p>Names are case insensitive, so <code>c[&quot;content-type&quot;]</code> and <code>c[&quot;Content-Type&quot;]</code> are the same entry, and a name can appear more than once. A collection can be created from an initialization list of name and value pairs, as in <code>name_value_collection headers = {{&quot;Accept&quot;, &quot;text/html&quot;}, {&quot;Accept-Language&quot;, &quot;en&quot;}};</code>.</p>
+<p>Indexing the collection with a name gets or sets its value, but reading a name that isn't there throws an exception, use get() with a default value to avoid that. Entries keep their order, and name_at() and value_at() access them by position.</p>
+<p>internet_message_header, and through it http_request and http_response, are name_value_collections with more methods, so everything here works with them too. A name_value_collection that is really one of those can be cast to it with cast&lt;internet_message_header@&gt;().</p>
+<h4>Example:</h4>
+<pre><code class="language-NVGT">void main() {
+	name_value_collection c = {{&quot;Name&quot;, &quot;Sam&quot;}, {&quot;Game&quot;, &quot;NVGT&quot;}};
+	c[&quot;score&quot;] = &quot;1500&quot;;
+	c.add(&quot;game&quot;, &quot;BGT&quot;);
+	string info = &quot;name: &quot; + c[&quot;name&quot;] + &quot;\nlevel: &quot; + c.get(&quot;level&quot;, &quot;unknown&quot;) + &quot;\n&quot; + c.size() + &quot; entries:&quot;;
+	for (uint i = 0; i &lt; c.size(); i++) info += &quot;\n&quot; + c.name_at(i) + &quot; = &quot; + c.value_at(i);
+	alert(&quot;Collection&quot;, info);
+}
+</code></pre>
+<h4>Methods</h4>
+<h5>add</h5>
+<p>Add a name and value to the collection, even if the name is already in it.</p>
+<p><code>void name_value_collection::add(const string&amp;in name, const string&amp;in value);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in name: the name to add.</li>
+<li>const string&amp;in value: the value to add.</li>
+</ul>
+<h6>Remarks:</h6>
+<p>Some headers, such as Set-Cookie, may appear more than once, which this allows.</p>
+<h5>clear</h5>
+<p>Remove every entry from the collection.</p>
+<p><code>void name_value_collection::clear();</code></p>
+<h5>empty</h5>
+<p>Find out whether the collection is empty.</p>
+<p><code>bool name_value_collection::empty() const;</code></p>
+<h6>Returns:</h6>
+<p>bool: true if the collection has no entries, false otherwise.</p>
+<h5>erase</h5>
+<p>Remove every entry with a name.</p>
+<p><code>void name_value_collection::erase(const string&amp;in name);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in name: the name to remove, case insensitively.</li>
+</ul>
+<h5>exists</h5>
+<p>Find out whether a name is in the collection.</p>
+<p><code>bool name_value_collection::exists(const string&amp;in name) const;</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in name: the name to look for, case insensitively.</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true if the collection has an entry with the name, false otherwise.</p>
+<h5>get</h5>
+<p>Get the value of a name, or a default value if it isn't in the collection.</p>
+<p><code>string name_value_collection::get(const string&amp;in name, const string&amp;in default_value = &quot;&quot;) const;</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in name: the name to look up, case insensitively.</li>
+<li>const string&amp;in default_value = &quot;&quot;: the value to return if the name isn't in the collection.</li>
+</ul>
+<h6>Returns:</h6>
+<p>string: the value of the first entry with the name, or default_value.</p>
+<h6>Remarks:</h6>
+<p>Indexing the collection, as in <code>c[&quot;name&quot;]</code>, also returns the value of a name, but throws an exception if it isn't there.</p>
+<h5>name_at</h5>
+<p>Get the name of an entry by its position.</p>
+<p><code>const string&amp; name_value_collection::name_at(uint index) const;</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>uint index: the position of the entry, from 0 to size() - 1.</li>
+</ul>
+<h6>Returns:</h6>
+<p>const string&amp;: the name of the entry.</p>
+<h6>Remarks:</h6>
+<p>An exception is thrown if the index is out of range. Together with value_at() and size(), this lets every entry be listed.</p>
+<h5>secure_erase</h5>
+<p>Remove every entry with a name, overwriting their values in memory first.</p>
+<p><code>void name_value_collection::secure_erase(const string&amp;in name);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in name: the name to remove, case insensitively.</li>
+</ul>
+<h6>Remarks:</h6>
+<p>This is useful for values such as passwords and tokens, which shouldn't be left in memory after they are removed.</p>
+<h5>set</h5>
+<p>Set the value of a name, replacing the existing value if the name is already in the collection.</p>
+<p><code>void name_value_collection::set(const string&amp;in name, const string&amp;in value);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in name: the name to set. Names are case insensitive.</li>
+<li>const string&amp;in value: the value to set.</li>
+</ul>
+<h6>Remarks:</h6>
+<p>Assigning to an index, as in <code>c[&quot;name&quot;] = &quot;value&quot;;</code>, does the same.</p>
+<h5>size</h5>
+<p>Get the number of entries in the collection.</p>
+<p><code>uint64 name_value_collection::size() const;</code></p>
+<h6>Returns:</h6>
+<p>uint64: the number of names and values, counting names that appear more than once.</p>
+<h5>value_at</h5>
+<p>Get the value of an entry by its position.</p>
+<p><code>const string&amp; name_value_collection::value_at(uint index) const;</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>uint index: the position of the entry, from 0 to size() - 1.</li>
+</ul>
+<h6>Returns:</h6>
+<p>const string&amp;: the value of the entry.</p>
+<h6>Remarks:</h6>
+<p>An exception is thrown if the index is out of range.</p>
+<h3>network</h3>
+<h4>methods</h4>
+<h5>connect</h5>
+<p>Attempt to establish a connection with a server, only works when set up as a client.</p>
+<p><code>uint64 network::connect(const string&amp;in hostname, uint16 port);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in hostname: the hostname/IP address to connect to.</li>
+<li>uint16 port: the port to use.</li>
+</ul>
+<h6>Returns:</h6>
+<p>uint64: the peer ID of the connection, or 0 on error.</p>
+<h5>destroy</h5>
+<p>Destroys the network object, freeing all its resources, active connections, etc.</p>
+<p><code>void network::destroy();</code></p>
+<h5>disconnect_peer</h5>
+<p>Tell a peer to disconnect and completely disregard its message queue. This means that the peer will be told to disconnect without sending any of its queued packets (if any).</p>
+<p><code>bool network::disconnect_peer(uint peer_id);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>uint peer_id: the ID of the peer to disconnect.</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true on success, false otherwise.</p>
+<h5>disconnect_peer_forcefully</h5>
+<p>Forcefully disconnect a peer. Unlike <code>network::disconnect_peer()</code>, this function doesn't send any sort of notification of the disconnection to the remote peer, instead it closes the connection immediately.</p>
+<p><code>bool network::disconnect_peer_forcefully(uint peer_id);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>uint peer_id: the ID of the peer to disconnect.</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true on success, false otherwise.</p>
+<h5>disconnect_peer_softly</h5>
+<p>Send a disconnect packet for a peer after sending any remaining packets in the queue and notifying the peer.</p>
+<p><code>bool network::disconnect_peer_softly(uint peer_id);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>uint peer_id: the ID of the peer to disconnect.</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true on success, false otherwise.</p>
+<h5>get_peer_address</h5>
+<p>Returns the IP address of a particular peer.</p>
+<p><code>string network::get_peer_address(uint peer_id);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>uint peer_id: the ID of the peer to check.</li>
+</ul>
+<h6>Returns:</h6>
+<p>string: the IP address of the specified peer.</p>
+<h5>get_peer_list</h5>
+<p>Return a list of all peer ID's currently connected to the server.</p>
+<p><code>uint[]@ network::get_peer_list();</code></p>
+<h6>Returns:</h6>
+<p>uint[]@: a handle to an array containing the ID of every peer currently connected to the server.</p>
+<h5>request</h5>
+<p>This is the function you'll probably be calling the most when you're dealing with the network object in NVGT. It checks if an event has occurred since the last time it checked. If it has, it returns you a network_event handle with info about it.</p>
+<p><code>network_event@ network::request(uint timeout = 0);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>uint timeout = 0: an optional timeout on your packet receiving (see remarks for more information).</li>
+</ul>
+<h6>Returns:</h6>
+<p>network_event@: a handle to a <code>network_event</code> object containing info about the last received event.</p>
+<h6>Remarks:</h6>
+<p>The timeout parameter is in milliseconds, and it determines how long Enet will wait for new packets before returning control back to the calling application. However, if it receives a packet within the timeout period, it will return and you'll be handed the packet straight away.</p>
+<h5>send</h5>
+<p>Attempt to send a packet over the network.</p>
+<p><code>bool network::send(uint peer_id, const string&amp;in message, uint8 channel, bool reliable = true);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>uint peer_id: the ID of the peer to send to (specify 1 to send to the server from a client).</li>
+<li>const string&amp;in message: the message to send.</li>
+<li>uint8 channel: the channel to send the message on (see the main networking documentation for more details).</li>
+<li>bool reliable = true: whether or not the packet should be sent reliably or not (see the main networking documentation for more details).</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true if the packet was successfully sent, false otherwise.</p>
+<h5>send_reliable</h5>
+<p>Attempt to send a packet over the network reliably.</p>
+<p><code>bool network::send_reliable(uint peer_id, const string&amp;in message, uint8 channel);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>uint peer_id: the ID of the peer to send to (specify 1 to send to the server from a client).</li>
+<li>const string&amp;in message: the message to send.</li>
+<li>uint8 channel: the channel to send the message on (see the main networking documentation for more details).</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true if the packet was successfully sent, false otherwise.</p>
+<h5>send_unreliable</h5>
+<p>Attempt to send a packet over the network unreliably.</p>
+<p><code>bool network::send_unreliable(uint peer_id, const string&amp;in message, uint8 channel);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>uint peer_id: the ID of the peer to send to (specify 1 to send to the server from a client).</li>
+<li>const string&amp;in message: the message to send.</li>
+<li>uint8 channel: the channel to send the message on (see the main networking documentation for more details).</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true if the packet was successfully sent, false otherwise.</p>
+<h5>set_bandwidth_limits</h5>
+<p>Set the incoming and outgoing bandwidth limits of the server (in bytes-per-second).</p>
+<p><code>void network::set_bandwidth_limits(uint incoming, uint outgoing);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>uint incoming: the maximum number of allowed incoming bytes per second.</li>
+<li>uint outgoing: the maximum number of allowed outgoing bytes per second.</li>
+</ul>
+<h5>setup_client</h5>
+<p>Sets up the network object as a client.</p>
+<p><code>bool network::setup_client(uint8 max_channels, uint16 max_peers);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>uint8 max_channels: the maximum number of channels used on the connection (up to 255).</li>
+<li>uint16 max_peers: the maximum number of peers allowed by the connection (maximum is 65535).</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true if the client was successfully set up, false otherwise.</p>
+<h5>setup_local_server</h5>
+<p>Sets up the network object as a local server on localhost.</p>
+<p><code>bool network::setup_local_server(uint16 bind_port, uint8 max_channels, uint16 max_peers);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>uint16 bind_port: the port to bind the server to.</li>
+<li>uint8 max_channels: the maximum number of channels used on the connection (up to 255).</li>
+<li>uint16 max_peers: the maximum number of peers allowed by the connection (maximum is 65535).</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true if the server was successfully set up, false otherwise.</p>
+<h5>setup_server</h5>
+<p>Sets up the network object as a server.</p>
+<p><code>bool network::setup_server(uint16 bind_port, uint8 max_channels, uint16 max_peers);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>uint16 bind_port: the port to bind the server to.</li>
+<li>uint8 max_channels: the maximum number of channels used on the connection (up to 255).</li>
+<li>uint16 max_peers: the maximum number of peers allowed by the connection (maximum is 65535).</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true if the server was successfully set up, false otherwise.</p>
+<h4>properties</h4>
+<h5>active</h5>
+<p>Determine if the network object is active (e.g. a setup_* method has successfully been called on it).</p>
+<p><code>bool network::active;</code></p>
+<h5>bytes_received</h5>
+<p>The number of bytes this network object has received since being set up.</p>
+<p><code>uint network::bytes_received;</code></p>
+<h5>bytes_sent</h5>
+<p>The number of bytes this network object has sent since being set up.</p>
+<p><code>uint network::bytes_sent;</code></p>
+<h5>connected_peers</h5>
+<p>The number of peers currently connected to the server.</p>
+<p><code>uint network::connected_peers;</code></p>
+<h3>network_event</h3>
+<p>This class represents an event received with the network object's <code>request()</code> method. It contains information such as the the ID of the peer that sent the event, the message the event was sent on, and the actual packet data itself.</p>
+<h4>methods</h4>
+<h5>opAssign</h5>
+<p>This class implements the <code>opAssign()</code> operator overload, meaning it can be assigned with the &quot;=&quot; operator to another network_event.</p>
+<p><code>network_event@ opAssign(network_event@ e);</code></p>
+<h4>properties</h4>
+<h5>channel</h5>
+<p>The channel this event was sent on. See the main networking documentation for more information.</p>
+<p><code>uint network_event::channel;</code></p>
+<h5>message</h5>
+<p>The data associated with this event (AKA the packet).</p>
+<p><code>string network_event::message;</code></p>
+<h5>peer_id</h5>
+<p>The peer ID of the connection this event came from. See the main networking documentation for more information.</p>
+<p><code>uint network_event::peer_id;</code></p>
+<h5>type</h5>
+<p>The type of the network event (see event types for more information).</p>
+<p><code>int network_event::type;</code></p>
+<h3>smtp_client</h3>
+<p>Send email through an SMTP server.</p>
+<p>smtp_client();</p>
+<h4>Remarks:</h4>
+<p>Set the host, and if needed the port and use_ssl, then call connect(), log in if the server needs it with login(), and send mail_message objects with send_message() or send_messages(). Every method blocks until the server responds, and instead of throwing exceptions they return false on failure, with a description of the problem in last_error.</p>
+<p>use_ssl encrypts the connection, using TLS from the very first byte on port 465 and STARTTLS during connect() on other ports such as 587.</p>
+<p>Many email providers require an app password, or OAuth2 through login_oauth2(), rather than the account's normal password.</p>
+<h4>Example:</h4>
+<pre><code class="language-NVGT">void main() {
+	smtp_client smtp;
+	smtp.host = &quot;smtp.example.com&quot;;
+	smtp.port = 587;
+	smtp.use_ssl = true;
+	if (!smtp.connect() or !smtp.login(&quot;me@example.com&quot;, &quot;app password&quot;)) {
+		alert(&quot;Error&quot;, smtp.last_error);
+		return;
+	}
+	mail_message msg;
+	msg.set_sender(&quot;me@example.com&quot;);
+	msg.add_recipient(&quot;friend@example.com&quot;);
+	msg.set_subject(&quot;High score&quot;);
+	msg.set_content(&quot;I just scored 1500 points!&quot;);
+	if (!smtp.send_message(msg)) alert(&quot;Error&quot;, smtp.last_error);
+	smtp.close();
+}
+</code></pre>
+<h4>Methods</h4>
+<h5>close</h5>
+<p>Say goodbye to the server and close the connection.</p>
+<p><code>void smtp_client::close();</code></p>
+<h5>connect</h5>
+<p>Connect to the server and greet it.</p>
+<p><code>bool smtp_client::connect();</code></p>
+<h6>Returns:</h6>
+<p>bool: true if the connection was made, false otherwise, with the reason in last_error.</p>
+<h6>Remarks:</h6>
+<p>Any existing connection is closed first.</p>
+<h5>login</h5>
+<p>Log in to the server.</p>
+<p><code>bool smtp_client::login(const string&amp;in username, const string&amp;in password, smtp_auth_method method = SMTP_AUTH_LOGIN);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in username: the username, usually the email address.</li>
+<li>const string&amp;in password: the password, which for many providers must be an app password.</li>
+<li>smtp_auth_method method = SMTP_AUTH_LOGIN: how to authenticate, a value of the smtp_auth_method enum. The server must support the method chosen, which query_server_capabilities() can show.</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true if the server accepted the login, false otherwise, with the reason in last_error.</p>
+<h5>login_oauth2</h5>
+<p>Log in to the server with an OAuth2 access token, which providers such as Gmail and Outlook prefer.</p>
+<p><code>bool smtp_client::login_oauth2(const string&amp;in username, const string&amp;in access_token);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in username: the email address to log in as.</li>
+<li>const string&amp;in access_token: an OAuth2 access token for the account, obtained from the provider.</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true if the server accepted the login, false otherwise, with the reason in last_error.</p>
+<h5>query_server_capabilities</h5>
+<p>Ask the server which extensions and authentication methods it supports.</p>
+<p><code>string smtp_client::query_server_capabilities();</code></p>
+<h6>Returns:</h6>
+<p>string: the server's response to the EHLO command, with one capability on each line, such as <code>AUTH LOGIN PLAIN</code> and <code>STARTTLS</code>, or an empty string if it failed.</p>
+<h5>send_message</h5>
+<p>Send an email.</p>
+<p><code>bool smtp_client::send_message(mail_message@ message);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>mail_message@ message: the message to send, which needs a sender and at least one recipient.</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true if the server accepted the message, false otherwise, with the reason in last_error.</p>
+<h5>send_messages</h5>
+<p>Send several emails over the same connection.</p>
+<p><code>bool smtp_client::send_messages(array&lt;mail_message@&gt;@ messages);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>array&lt;mail_message@&gt;@ messages: the messages to send.</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true if the server accepted every message, false if one failed, with the reason in last_error. The messages before it were sent, and the ones after it weren't.</p>
+<h4>Properties</h4>
+<h5>host</h5>
+<p>The host name of the SMTP server, such as <code>smtp.example.com</code>.</p>
+<p><code>string smtp_client::host;</code></p>
+<h5>is_authenticated</h5>
+<p>Whether the client has logged in since it connected.</p>
+<p><code>const bool smtp_client::is_authenticated;</code></p>
+<h5>is_connected</h5>
+<p>Whether the client is connected to the server.</p>
+<p><code>const bool smtp_client::is_connected;</code></p>
+<h5>last_error</h5>
+<p>A description of why the last operation failed, or an empty string if it succeeded.</p>
+<p><code>const string smtp_client::last_error;</code></p>
+<h5>port</h5>
+<p>The port of the SMTP server.</p>
+<p><code>int smtp_client::port;</code></p>
+<h6>Remarks:</h6>
+<p>This defaults to 25. Most servers that accept mail from users listen on 587.</p>
+<h5>server_capabilities</h5>
+<p>The server's capabilities, as last returned by query_server_capabilities().</p>
+<p><code>const string smtp_client::server_capabilities;</code></p>
+<h5>timeout</h5>
+<p>How many milliseconds to wait for the server to respond before giving up.</p>
+<p><code>int smtp_client::timeout;</code></p>
+<h6>Remarks:</h6>
+<p>This defaults to 30000, 30 seconds, and takes effect on the next connect().</p>
+<h5>use_ssl</h5>
+<p>Whether to encrypt the connection with TLS.</p>
+<p><code>bool smtp_client::use_ssl;</code></p>
+<h6>Remarks:</h6>
+<p>This defaults to false. On port 465 the connection is encrypted from the very first byte, while on any other port, such as 587, it is upgraded with STARTTLS during connect(), which fails if the server doesn't support it. Set it before calling connect().</p>
+<h3>socket</h3>
+<p>The base of NVGT's sockets, with the properties and options every socket has.</p>
+<ol>
+<li><code>socket();</code></li>
+<li><code>socket(const socket&amp;in sock);</code></li>
+</ol>
+<h4>Arguments:</h4>
+<ul>
+<li>const socket&amp;in sock (2): a socket to share the underlying socket of.</li>
+</ul>
+<h4>Remarks:</h4>
+<p>For networking between the players of a game, the network class is usually a better fit, as it handles connections, reliable and unreliable messages and channels for you.</p>
+<p>A socket object on its own is a null socket. Sockets that are actually used are stream_socket and web_socket, which have every method and property of socket as well as their own, and can be made from a socket that really is one of them.</p>
+<p>Copying a socket, with the copy constructor or assignment, doesn't copy the connection. Both objects then refer to the same underlying socket, which closes when the last of them is destroyed or close() is called.</p>
+<h4>Methods</h4>
+<h5>close</h5>
+<p>Close the socket.</p>
+<p><code>void socket::close();</code></p>
+<h6>Remarks:</h6>
+<p>For a stream socket this ends the connection without the orderly shutdown that shutdown() performs.</p>
+<h5>get_linger</h5>
+<p>Get whether closing the socket waits for unsent data to be delivered.</p>
+<p><code>void socket::get_linger(bool&amp;out on, int&amp;out seconds);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>bool&amp;out on: receives whether the socket lingers when closed.</li>
+<li>int&amp;out seconds: receives the longest time it lingers for.</li>
+</ul>
+<h5>get_option</h5>
+<p>Get a socket option of the operating system's socket API.</p>
+<ol>
+<li><code>void socket::get_option(int level, int option, int&amp;out value) const;</code></li>
+<li><code>void socket::get_option(int level, int option, uint&amp;out value) const;</code></li>
+<li><code>void socket::get_option(int level, int option, uint8&amp;out value) const;</code></li>
+<li><code>void socket::get_option(int level, int option, timespan&amp;out value) const;</code></li>
+<li><code>void socket::get_option(int level, int option, spec::ip_address&amp;out value);</code></li>
+</ol>
+<h6>Arguments:</h6>
+<ul>
+<li>int level: the protocol level of the option.</li>
+<li>int option: the option to get, as defined by the operating system.</li>
+<li>int&amp;out value: receives the value of the option.</li>
+</ul>
+<h6>Remarks:</h6>
+<p>An exception is thrown if the option can't be read.</p>
+<h5>init</h5>
+<p>Create the underlying operating system socket for an address family, if it doesn't exist yet.</p>
+<p><code>void socket::init(int af);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>int af: the address family, such as spec::IP_FAMILY_IPV4 or spec::IP_FAMILY_IPV6.</li>
+</ul>
+<h6>Remarks:</h6>
+<p>This is only needed to set options on a socket before it is connected, as connecting creates the socket otherwise.</p>
+<h5>poll</h5>
+<p>Wait until the socket is ready for reading or writing, or has an error.</p>
+<p><code>bool socket::poll(const timespan&amp;inout timeout, int mode) const;</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const timespan&amp;inout timeout: the longest time to wait. timespan values are in microseconds, so <code>timespan(0)</code> checks without waiting.</li>
+<li>int mode: what to wait for, any combination of the socket_select_mode values combined with |.</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true if the socket became ready for any of the modes within the timeout, false otherwise.</p>
+<h6>Remarks:</h6>
+<p>Polling with SOCKET_SELECT_READ and a timeout of 0 is a simple way to check whether data has arrived without blocking the game.</p>
+<h5>set_linger</h5>
+<p>Set whether closing the socket waits for unsent data to be delivered.</p>
+<p><code>void socket::set_linger(bool on, int seconds);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>bool on: whether to linger when closing.</li>
+<li>int seconds: the longest time to linger for.</li>
+</ul>
+<h5>set_option</h5>
+<p>Set a socket option of the operating system's socket API.</p>
+<ol>
+<li><code>void socket::set_option(int level, int option, int value);</code></li>
+<li><code>void socket::set_option(int level, int option, uint value);</code></li>
+<li><code>void socket::set_option(int level, int option, uint8 value);</code></li>
+<li><code>void socket::set_option(int level, int option, const timespan&amp;in value);</code></li>
+<li><code>void socket::set_option(int level, int option, const spec::ip_address&amp;in value);</code></li>
+</ol>
+<h6>Arguments:</h6>
+<ul>
+<li>int level: the protocol level of the option, such as SOL_SOCKET (0xffff on Windows, 1 on Linux) or IPPROTO_TCP (6).</li>
+<li>int option: the option to set, as defined by the operating system.</li>
+<li>int value: the value of the option.</li>
+</ul>
+<h6>Remarks:</h6>
+<p>The common options have properties of their own, such as no_delay and keep_alive, which should be preferred as the numbers differ between operating systems. An exception is thrown if the option can't be set.</p>
+<h4>Properties</h4>
+<h5>address</h5>
+<p>The local address and port of the socket.</p>
+<p><code>const socket_address socket::address;</code></p>
+<h5>available</h5>
+<p>The number of bytes that can be read from the socket without blocking.</p>
+<p><code>const int socket::available;</code></p>
+<h5>blocking</h5>
+<p>Whether the socket blocks until operations complete, which is the default.</p>
+<p><code>bool socket::blocking;</code></p>
+<h6>Remarks:</h6>
+<p>A non-blocking socket returns straight away from sending and receiving even when nothing could be done, in which case an exception may be thrown or a negative value returned, so poll() should be used to find out when it is ready.</p>
+<h5>error</h5>
+<p>The pending error of the socket, as an operating system error code, or 0 if there isn't one.</p>
+<p><code>const int socket::error;</code></p>
+<h6>Remarks:</h6>
+<p>Reading this clears the error.</p>
+<h5>is_datagram</h5>
+<p>Whether this is a datagram socket, such as a UDP socket.</p>
+<p><code>const bool socket::is_datagram;</code></p>
+<h5>is_null</h5>
+<p>Whether the socket has no underlying operating system socket, such as before it is connected or after it has been assigned from a null socket.</p>
+<p><code>const bool socket::is_null;</code></p>
+<h5>is_raw</h5>
+<p>Whether this is a raw socket.</p>
+<p><code>const bool socket::is_raw;</code></p>
+<h5>is_stream</h5>
+<p>Whether this is a stream socket, such as a TCP connection.</p>
+<p><code>const bool socket::is_stream;</code></p>
+<h5>keep_alive</h5>
+<p>Whether the operating system periodically checks that an idle connection is still alive (SO_KEEPALIVE).</p>
+<p><code>bool socket::keep_alive;</code></p>
+<h5>no_delay</h5>
+<p>Whether Nagle's algorithm is disabled for the socket (TCP_NODELAY), so that small amounts of data are sent straight away rather than being collected into larger packets.</p>
+<p><code>bool socket::no_delay;</code></p>
+<h6>Remarks:</h6>
+<p>Enabling this lowers latency, which suits games that send many small messages.</p>
+<h5>oob_inline</h5>
+<p>Whether out of band data is received along with the normal data (SO_OOBINLINE).</p>
+<p><code>bool socket::oob_inline;</code></p>
+<h5>peer_address</h5>
+<p>The address and port of the other end of the socket's connection.</p>
+<p><code>const socket_address socket::peer_address;</code></p>
+<h6>Remarks:</h6>
+<p>An exception is thrown if the socket isn't connected.</p>
+<h5>receive_buffer_size</h5>
+<p>The size in bytes of the operating system's receive buffer for the socket.</p>
+<p><code>int socket::receive_buffer_size;</code></p>
+<h5>receive_timeout</h5>
+<p>How long receiving may block before an exception is thrown.</p>
+<p><code>timespan socket::receive_timeout;</code></p>
+<h6>Remarks:</h6>
+<p>A timespan of 0, the default, means receiving blocks until data arrives.</p>
+<h5>reuse_address</h5>
+<p>Whether the socket can bind to an address that is still in use by a recently closed connection (SO_REUSEADDR).</p>
+<p><code>bool socket::reuse_address;</code></p>
+<h5>reuse_port</h5>
+<p>Whether several sockets can bind to the same port (SO_REUSEPORT), on the systems that support it.</p>
+<p><code>bool socket::reuse_port;</code></p>
+<h5>secure</h5>
+<p>Whether the socket uses TLS.</p>
+<p><code>const bool socket::secure;</code></p>
+<h5>send_buffer_size</h5>
+<p>The size in bytes of the operating system's send buffer for the socket.</p>
+<p><code>int socket::send_buffer_size;</code></p>
+<h5>send_timeout</h5>
+<p>How long sending may block before an exception is thrown.</p>
+<p><code>timespan socket::send_timeout;</code></p>
+<h6>Remarks:</h6>
+<p>A timespan of 0, the default, means sending blocks for as long as it takes.</p>
+<h5>type</h5>
+<p>The type of the socket, a value of the socket_type enum.</p>
+<p><code>const socket_type socket::type;</code></p>
+<h3>socket_address</h3>
+<p>An IP address and a port, which identify one end of a connection.</p>
+<ol>
+<li><p>socket_address();</p>
+</li>
+<li><p>socket_address(spec::ip_address_family family);</p>
+</li>
+<li><p>socket_address(uint16 port);</p>
+</li>
+<li><p>socket_address(const spec::ip_address&amp;in addr, uint16 port);</p>
+</li>
+<li><p>socket_address(const string&amp;in host_and_port);</p>
+</li>
+<li><p>socket_address(const string&amp;in host, uint16 port);</p>
+</li>
+<li><p>socket_address(spec::ip_address_family family, uint16 port);</p>
+</li>
+<li><p>socket_address(spec::ip_address_family family, const string&amp;in addr);</p>
+</li>
+<li><p>socket_address(spec::ip_address_family family, const string&amp;in host, uint16 port);</p>
+</li>
+<li><p>socket_address(spec::ip_address_family family, const string&amp;in host, const string&amp;in port);</p>
+</li>
+<li><p>socket_address(const socket_address&amp;in other);</p>
+</li>
+</ol>
+<h4>Arguments:</h4>
+<ul>
+<li><p>spec::ip_address_family family (2, 7, 8, 9, 10): the family of the address, a value of the spec::ip_address_family enum.</p>
+</li>
+<li><p>uint16 port (3, 4, 6, 7, 9, 10): the port. As a string, this can also be the name of a service such as <code>http</code>.</p>
+</li>
+<li><p>const spec::ip_address&amp;in addr (4, 8): the IP address, either an ip_address or a string to parse.</p>
+</li>
+<li><p>const string&amp;in host_and_port (5): an address and port together, such as <code>192.168.1.10:8080</code>, <code>[::1]:8080</code> or <code>localhost:8080</code>.</p>
+</li>
+<li><p>const string&amp;in host (6, 9, 10): the host, either an IP address or a host name to resolve.</p>
+</li>
+<li><p>const socket_address&amp;in other (11): an address to copy.</p>
+</li>
+</ul>
+<h4>Remarks:</h4>
+<p>A socket_address is used to bind and connect sockets and is returned by them to say who they are connected to. Without an address it is the wildcard address of its family, and without a port it uses port 0, which lets the operating system pick one when binding.</p>
+<p>Host names given to the constructors are resolved through DNS, which blocks until the lookup is done and throws an exception if it fails. A socket_address converts to its string form, such as <code>192.168.1.10:8080</code>, implicitly, and addresses can be compared and sorted.</p>
+<h4>Example:</h4>
+<pre><code class="language-NVGT">void main() {
+	socket_address server(&quot;127.0.0.1&quot;, 8080);
+	socket_address any_port(spec::IP_FAMILY_IPV6, 0);
+	alert(&quot;Socket addresses&quot;, &quot;server: &quot; + server + &quot;, host &quot; + server.host + &quot;, port &quot; + server.port + &quot;\nIPv6 wildcard: &quot; + any_port);
+}
+</code></pre>
+<h4>Properties</h4>
+<h5>family</h5>
+<p>The family of the socket address, a value of the spec::ip_address_family enum.</p>
+<p><code>const spec::ip_address_family socket_address::family;</code></p>
+<h5>host</h5>
+<p>The IP address of the socket address.</p>
+<p><code>const spec::ip_address socket_address::host;</code></p>
+<h5>port</h5>
+<p>The port of the socket address.</p>
+<p><code>const uint16 socket_address::port;</code></p>
+<h3>stream_socket</h3>
+<p>A TCP connection to a server, through which data can be sent and received in order.</p>
+<ol>
+<li><p>stream_socket();</p>
+</li>
+<li><p>stream_socket(const socket&amp;in sock);</p>
+</li>
+<li><p>stream_socket(const stream_socket&amp;in sock);</p>
+</li>
+<li><p>stream_socket(const socket_address&amp;in address);</p>
+</li>
+<li><p>stream_socket(const spec::ip_address_family family);</p>
+</li>
+</ol>
+<h4>Arguments:</h4>
+<ul>
+<li><p>const socket&amp;in sock (2, 3): a socket to share the underlying socket of, which must be a stream socket.</p>
+</li>
+<li><p>const socket_address&amp;in address (4): an address and port to connect to straight away.</p>
+</li>
+<li><p>const spec::ip_address_family family (5): the address family of a socket created without connecting, so that options can be set before calling connect().</p>
+</li>
+</ul>
+<h4>Remarks:</h4>
+<p>For networking between the players of a game, the network class is usually a better fit, as it handles connections, reliable and unreliable messages and channels for you.</p>
+<p>A stream_socket has every method and property of socket, documented there, as well as the ones listed here. It connects to servers with connect(), or straight away when created with an address. NVGT doesn't provide server sockets that accept connections at this time.</p>
+<p>Every method blocks until it completes unless the blocking property is set to false, so receiving in the game loop should be done after checking that data is available with poll() or the available property. An exception is thrown when connecting, sending or receiving fails.</p>
+<h4>Example:</h4>
+<pre><code class="language-NVGT">void main() {
+	// Fetch a web page by speaking HTTP over a plain TCP connection.
+	stream_socket sock(socket_address(&quot;httpbin.org&quot;, 80));
+	sock.send_bytes(&quot;GET /get HTTP/1.1\r\nHost: httpbin.org\r\nConnection: close\r\n\r\n&quot;);
+	string response;
+	while (true) {
+		string data = sock.receive_bytes(4096, 0); // The flags must be given, as receive_bytes(4096) could also mean the other overload.
+		if (data.empty()) break; // The server closed the connection.
+		response += data;
+	}
+	sock.close();
+	alert(&quot;Response&quot;, response);
+}
+</code></pre>
+<h4>Methods</h4>
+<h5>bind</h5>
+<p>Bind the socket to a local address and port, before connecting from it.</p>
+<p><code>bool stream_socket::bind(const socket_address&amp;in address, bool reuse_address = false, bool IPv6_only = false);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const socket_address&amp;in address: the local address and port to bind to.</li>
+<li>bool reuse_address = false: whether to allow binding to an address still in use by a recently closed connection.</li>
+<li>bool IPv6_only = false: for an IPv6 address, whether to refuse IPv4 connections mapped to IPv6.</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true once the socket is bound. An exception is thrown if it can't be.</p>
+<h5>connect</h5>
+<p>Connect to a server, blocking until the connection is made.</p>
+<ol>
+<li><code>void stream_socket::connect(const socket_address&amp;in address);</code></li>
+<li><code>void stream_socket::connect(const socket_address&amp;in address, const timespan&amp;in timeout);</code></li>
+</ol>
+<h6>Arguments:</h6>
+<ul>
+<li>const socket_address&amp;in address: the address and port to connect to.</li>
+<li>const timespan&amp;in timeout (2): the longest time to wait for the connection to be made.</li>
+</ul>
+<h6>Remarks:</h6>
+<p>An exception is thrown if the connection can't be made, such as when nothing is listening at the address or the timeout passes.</p>
+<h5>connect_nonblocking</h5>
+<p>Start connecting to a server without waiting for the connection to be made, making the socket non-blocking.</p>
+<p><code>void stream_socket::connect_nonblocking(const socket_address&amp;in address);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const socket_address&amp;in address: the address and port to connect to.</li>
+</ul>
+<h6>Remarks:</h6>
+<p>Use poll() with SOCKET_SELECT_WRITE to find out when the connection is made, after which the error property tells whether it succeeded.</p>
+<h5>receive_bytes</h5>
+<p>Receive data from the socket.</p>
+<ol>
+<li><code>string stream_socket::receive_bytes(int length, int flags = 0);</code></li>
+<li><code>string stream_socket::receive_bytes(int flags = 0, const timespan&amp;in timeout = 100000);</code></li>
+</ol>
+<h6>Arguments:</h6>
+<ul>
+<li>int length (1): the most bytes to receive.</li>
+<li>int flags = 0: flags for the operating system's receive function, usually 0.</li>
+<li>const timespan&amp;in timeout = 100000 (2): the longest time to wait for data to arrive. timespan values are in microseconds, so the default is a tenth of a second.</li>
+</ul>
+<h6>Returns:</h6>
+<p>string: the data received, or an empty string if the other end has shut down the connection or, for the second overload, if nothing arrived within the timeout.</p>
+<h6>Remarks:</h6>
+<p>The first overload blocks until some data arrives, which may be less than length, unless the socket is non-blocking or has a receive_timeout, in which case an exception is thrown when nothing arrives in time. The second overload receives however much data is available, waiting at most timeout for some to arrive.</p>
+<p>Data sent through a stream socket arrives in order but isn't divided into messages, so a single send may arrive across several receives or several sends in one. Games usually prefix each message with its length.</p>
+<p>As both overloads can be called with a single int, <code>receive_bytes(4096)</code> is ambiguous and doesn't compile, so give the flags as well, as in <code>receive_bytes(4096, 0)</code>.</p>
+<h5>send_bytes</h5>
+<p>Send data through the socket.</p>
+<p><code>int stream_socket::send_bytes(const string&amp;in data, int flags = 0);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in data: the data to send.</li>
+<li>int flags = 0: flags for the operating system's send function, usually 0.</li>
+</ul>
+<h6>Returns:</h6>
+<p>int: the number of bytes sent, which may be less than the length of the data, in which case the rest should be sent again.</p>
+<h6>Remarks:</h6>
+<p>This blocks until the data can be handed to the operating system, unless the socket is non-blocking. An exception is thrown if sending fails, such as when the connection was lost.</p>
+<h5>shutdown</h5>
+<p>Stop both sending and receiving on the connection, the orderly way of ending it before close().</p>
+<p><code>int stream_socket::shutdown();</code></p>
+<h6>Returns:</h6>
+<p>int: 0, or for a non-blocking TLS connection, a negative value if the shutdown must be retried once the socket can be written to.</p>
+<h5>shutdown_receive</h5>
+<p>Stop receiving on the connection, while still being able to send.</p>
+<p><code>void stream_socket::shutdown_receive();</code></p>
+<h5>shutdown_send</h5>
+<p>Stop sending on the connection, telling the other end that no more data is coming, while still being able to receive.</p>
+<p><code>int stream_socket::shutdown_send();</code></p>
+<h6>Returns:</h6>
+<p>int: 0, or for a non-blocking TLS connection, a negative value if the shutdown must be retried once the socket can be written to.</p>
+<h3>uri</h3>
+<p>A uniform resource identifier such as a web address, which can be built from or split into its scheme, authority, path, query and fragment.</p>
+<ol>
+<li><p>uri();</p>
+</li>
+<li><p>uri(const string&amp;in uri);</p>
+</li>
+<li><p>uri(const string&amp;in scheme, const string&amp;in path_etc);</p>
+</li>
+<li><p>uri(const string&amp;in scheme, const string&amp;in authority, const string&amp;in path_etc);</p>
+</li>
+<li><p>uri(const string&amp;in scheme, const string&amp;in authority, const string&amp;in path, const string&amp;in query);</p>
+</li>
+<li><p>uri(const string&amp;in scheme, const string&amp;in authority, const string&amp;in path, const string&amp;in query, const string&amp;in fragment);</p>
+</li>
+<li><p>uri(const spec::uri&amp;in base_uri, const string&amp;in relative_uri);</p>
+</li>
+<li><p>uri(const spec::path&amp;in path);</p>
+</li>
+<li><p>uri(const spec::uri&amp;in other);</p>
+</li>
+</ol>
+<h4>Arguments:</h4>
+<ul>
+<li><p>const string&amp;in uri (2): a complete URI to parse, such as <code>https://nvgt.dev/docs/?search=sound#top</code>.</p>
+</li>
+<li><p>const string&amp;in scheme (3, 4, 5, 6): the scheme, such as <code>https</code> or <code>ftp</code>, which is converted to lowercase.</p>
+</li>
+<li><p>const string&amp;in path_etc (3, 4): the path, query and fragment, such as <code>/docs/?search=sound#top</code>.</p>
+</li>
+<li><p>const string&amp;in authority (4, 5, 6): the user info, host and port, such as <code>user@example.com:8080</code>.</p>
+</li>
+<li><p>const string&amp;in path (5, 6): the path.</p>
+</li>
+<li><p>const string&amp;in query (5, 6): the query, without the leading question mark.</p>
+</li>
+<li><p>const string&amp;in fragment (6): the fragment, without the leading hash.</p>
+</li>
+<li><p>const spec::uri&amp;in base_uri (7): an absolute URI to resolve relative_uri against.</p>
+</li>
+<li><p>const string&amp;in relative_uri (7): a URI relative to base_uri, such as <code>../images/logo.png</code>.</p>
+</li>
+<li><p>const spec::path&amp;in path (8): a path to create a <code>file://</code> URI from, which is made absolute first.</p>
+</li>
+<li><p>const spec::uri&amp;in other (9): a URI to copy.</p>
+</li>
+</ul>
+<h4>Remarks:</h4>
+<p>This class is in the spec namespace, so scripts write it as <code>spec::uri</code> unless they have a <code>using namespace spec;</code> statement.</p>
+<p>Constructing or assigning a uri from a string parses it, and an exception is thrown if the string isn't a valid URI. A uri converts to its string form implicitly, so it can be passed anywhere a string is expected, and a string can be passed to a function that takes a uri, such as <code>http::get()</code>, without writing spec::uri at all.</p>
+<p>The scheme is converted to lowercase, and percent encoded characters in every part but the query and fragment are decoded. The query and fragment are stored percent encoded, which is why they have both a decoded property and a raw one.</p>
+<p>Comparing two uris with == compares their scheme, authority, path, query and fragment, and a uri can also be compared with a string, which is parsed first.</p>
+<h4>Example:</h4>
+<pre><code class="language-NVGT">void main() {
+	spec::uri u(&quot;https://user@nvgt.dev:8080/docs/audio/?search=sound+pool&amp;page=2#top&quot;);
+	string info = &quot;scheme: &quot; + u.scheme + &quot;\nhost: &quot; + u.host + &quot;\nport: &quot; + u.port + &quot;\nuser info: &quot; + u.user_info + &quot;\npath: &quot; + u.path + &quot;\nquery: &quot; + u.query + &quot;\nfragment: &quot; + u.fragment;
+	string[][]@ params = u.get_query_parameters();
+	for (uint i = 0; i &lt; params.length(); i++) info += &quot;\nparameter &quot; + params[i][0] + &quot; = &quot; + params[i][1];
+	u.resolve(&quot;../manual/&quot;);
+	info += &quot;\nresolved against ../manual/: &quot; + u;
+	alert(&quot;URI&quot;, info);
+}
+</code></pre>
+<h4>Methods</h4>
+<h5>add_query_parameter</h5>
+<p>Add a parameter to the query of the URI, percent encoding its name and value.</p>
+<p><code>void uri::add_query_parameter(const string&amp;in param, const string&amp;in value = &quot;&quot;);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in param: the name of the parameter, which must not be empty.</li>
+<li>const string&amp;in value = &quot;&quot;: the value of the parameter. If empty, the parameter is added as <code>name=</code>.</li>
+</ul>
+<h6>Remarks:</h6>
+<p>Unlike setting the query property, this also encodes any &amp; and = characters in the name and value, so they can contain anything.</p>
+<h5>clear</h5>
+<p>Clear every part of the URI.</p>
+<p><code>void uri::clear();</code></p>
+<h5>get_path_segments</h5>
+<p>Get the parts of the path between its slashes.</p>
+<p><code>array&lt;string&gt;@ uri::get_path_segments() const;</code></p>
+<h6>Returns:</h6>
+<p>array<string>@: the segments of the path, so <code>/docs/audio/sound.html</code> gives docs, audio and sound.html.</p>
+<h5>get_query_parameters</h5>
+<p>Get the parameters of the query as names and values.</p>
+<p><code>array&lt;array&lt;string&gt;&gt;@ uri::get_query_parameters(bool plus_as_space = true) const;</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>bool plus_as_space = true: whether plus signs are decoded as spaces, as they are in the queries web forms submit.</li>
+</ul>
+<h6>Returns:</h6>
+<p>array&lt;array<string>&gt;@: a list of parameters in the order they appear, each an array holding the name and then the value, both decoded.</p>
+<h5>normalize</h5>
+<p>Remove the <code>.</code> and <code>..</code> segments from the path, other than leading ones.</p>
+<p><code>void uri::normalize();</code></p>
+<h6>Remarks:</h6>
+<p>If the first segment of a relative path contains a colon, such as a Windows drive letter, <code>./</code> is put in front of it as RFC 3986 requires.</p>
+<h5>resolve</h5>
+<p>Resolve a relative URI against this one, which should be absolute, replacing this URI with the result.</p>
+<ol>
+<li><code>void uri::resolve(const string&amp;in relative_uri);</code></li>
+<li><code>void uri::resolve(const spec::uri&amp;in relative_uri);</code></li>
+</ol>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in relative_uri: the URI to resolve, such as <code>../manual/</code> or <code>/downloads</code>. An absolute URI simply replaces this one.</li>
+</ul>
+<h6>Remarks:</h6>
+<p>This follows the algorithm in section 5.2 of RFC 3986, the same one a web browser uses for the links on a page.</p>
+<h4>Properties</h4>
+<h5>authority</h5>
+<p>The authority of the URI, its user info, host and port, such as <code>user@nvgt.dev:8080</code>.</p>
+<p><code>string uri::authority;</code></p>
+<h6>Remarks:</h6>
+<p>When the port is the well known port of the scheme it is left out. Setting the authority parses it and sets user_info, host and port.</p>
+<h5>fragment</h5>
+<p>The decoded fragment of the URI, the part after the hash without it.</p>
+<p><code>string uri::fragment;</code></p>
+<h5>host</h5>
+<p>The host of the URI, such as <code>nvgt.dev</code> or an IP address.</p>
+<p><code>string uri::host;</code></p>
+<h5>is_empty</h5>
+<p>Whether the URI is empty.</p>
+<p><code>const bool uri::is_empty;</code></p>
+<h5>is_relative</h5>
+<p>Whether the URI is a relative reference, which has no scheme.</p>
+<p><code>const bool uri::is_relative;</code></p>
+<h6>Remarks:</h6>
+<p>Relative references such as <code>../images/logo.png</code> are usually resolved against an absolute URI with resolve().</p>
+<h5>path</h5>
+<p>The decoded path of the URI, such as <code>/docs/index.html</code>.</p>
+<p><code>string uri::path;</code></p>
+<h5>path_and_query</h5>
+<p>The encoded path and query of the URI together, such as <code>/docs/?search=sound</code>, which is what an http request asks a server for.</p>
+<p><code>const string uri::path_and_query;</code></p>
+<h5>path_etc</h5>
+<p>The encoded path, query and fragment of the URI together, such as <code>/docs/?search=sound#top</code>.</p>
+<p><code>string uri::path_etc;</code></p>
+<h6>Remarks:</h6>
+<p>This is everything after the authority, and setting it parses it and sets path, query and fragment.</p>
+<h5>port</h5>
+<p>The port of the URI.</p>
+<p><code>uint16 uri::port;</code></p>
+<h6>Remarks:</h6>
+<p>If no port was specified, this is the well known port of the scheme if there is one, such as 80 for http and 443 for https, or 0 otherwise. Use specified_port to find out whether a port was given.</p>
+<h5>query</h5>
+<p>The decoded query of the URI, the part after the question mark without it.</p>
+<p><code>string uri::query;</code></p>
+<h6>Remarks:</h6>
+<p>Decoding turns %26 back into &amp;, so a parameter whose name or value contains an encoded ampersand becomes ambiguous. Use raw_query or get_query_parameters() in that case.</p>
+<p>Setting the query percent encodes it, but leaves ampersands alone so that they still separate parameters, and encodes any percent encoding it already contains a second time. To set a query that is already encoded use raw_query, and to build one from names and values use add_query_parameter(), which encodes them properly.</p>
+<h5>raw_fragment</h5>
+<p>The fragment of the URI as written, which is usually percent encoded.</p>
+<p><code>string uri::raw_fragment;</code></p>
+<h6>Remarks:</h6>
+<p>A raw fragment that is set must already be properly percent encoded.</p>
+<h5>raw_query</h5>
+<p>The query of the URI as written, which is usually percent encoded.</p>
+<p><code>string uri::raw_query;</code></p>
+<h6>Remarks:</h6>
+<p>A raw query that is set must already be properly percent encoded.</p>
+<h5>scheme</h5>
+<p>The scheme of the URI, such as <code>http</code>, <code>https</code> or <code>file</code>.</p>
+<p><code>string uri::scheme;</code></p>
+<h6>Remarks:</h6>
+<p>Setting the scheme converts it to lowercase.</p>
+<h5>specified_port</h5>
+<p>The port written in the URI, or 0 if there isn't one.</p>
+<p><code>const uint16 uri::specified_port;</code></p>
+<h6>Remarks:</h6>
+<p>Unlike port, this doesn't fall back to the well known port of the scheme.</p>
+<h5>user_info</h5>
+<p>The user information of the URI, the part before an @ in the authority, such as <code>user:password</code>.</p>
+<p><code>string uri::user_info;</code></p>
+<h3>web_socket</h3>
+<p>A WebSocket connection, which exchanges whole messages called frames with a server over HTTP or HTTPS.</p>
+<ol>
+<li><p>web_socket(const socket&amp;in sock);</p>
+</li>
+<li><p>web_socket(const web_socket&amp;in sock);</p>
+</li>
+<li><p>web_socket(http_client&amp;inout cs, http_request&amp;inout request, http_response&amp;inout response);</p>
+</li>
+<li><p>web_socket(http_client&amp;inout cs, http_request&amp;inout request, http_response&amp;inout response, http_credentials&amp;inout credentials);</p>
+</li>
+</ol>
+<h4>Arguments:</h4>
+<ul>
+<li><p>const socket&amp;in sock (1, 2): a socket to share the underlying socket of, which must be a web socket.</p>
+</li>
+<li><p>http_client&amp;inout cs (3, 4): an http_client or https_client connected to the server's host.</p>
+</li>
+<li><p>http_request&amp;inout request (3, 4): the request starting the connection, whose uri is the path of the WebSocket endpoint, such as <code>/chat</code>. The headers WebSocket needs are added to it.</p>
+</li>
+<li><p>http_response&amp;inout response (3, 4): receives the server's response to the request.</p>
+</li>
+<li><p>http_credentials&amp;inout credentials (4): credentials to authenticate with if the server asks for them.</p>
+</li>
+</ul>
+<h4>Remarks:</h4>
+<p>WebSockets are used by many web services for real time communication, such as chat servers and game lobbies. Unlike a stream_socket, data is sent and received as frames that each arrive whole, and text and binary frames can be told apart.</p>
+<p>A web_socket is created by giving it an http_client or https_client for the server, an http_request whose uri is the path of the endpoint, and an http_response to fill in. The connection is made straight away, and an exception is thrown if the server refuses it, in which case the response holds the server's answer. After that, the client is no longer needed.</p>
+<p>A web_socket has every method and property of socket and the shutdown, shutdown_send, shutdown_receive, send_bytes and receive_bytes methods of stream_socket, but frames should be sent with send_frame() and received with receive_frame(). Pings from the server arrive as frames too, and should be answered with a pong containing the same data.</p>
+<h4>Example:</h4>
+<pre><code class="language-NVGT">void main() {
+	https_client client(&quot;echo.websocket.org&quot;);
+	http_request req(HTTP_GET, &quot;/&quot;, HTTP_1_1);
+	http_response resp;
+	web_socket ws(client, req, resp);
+	int flags;
+	string greeting = ws.receive_frame(flags); // This server greets every connection.
+	ws.send_frame(&quot;Hello from NVGT!&quot;);
+	string echo = ws.receive_frame(flags);
+	ws.shutdown(WS_NORMAL_CLOSE);
+	alert(&quot;Web socket&quot;, &quot;The server said &quot; + greeting + &quot; and echoed &quot; + echo);
+}
+</code></pre>
+<h4>Methods</h4>
+<h5>receive_frame</h5>
+<p>Receive a frame.</p>
+<p><code>string web_socket::receive_frame(int&amp;out flags);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>int&amp;out flags: receives the flags and opcode of the frame. <code>flags &amp; WS_FRAME_OP_BITMASK</code> is the opcode, one of the web_socket_frame_opcodes values.</li>
+</ul>
+<h6>Returns:</h6>
+<p>string: the payload of the frame. An empty payload with flags of 0 means the other end has closed the connection.</p>
+<h6>Remarks:</h6>
+<p>This blocks until a whole frame has arrived, unless the socket is non-blocking. An exception is thrown if a frame is malformed or larger than max_payload_size, after which the connection must be closed, or if the receive_timeout passes.</p>
+<h5>send_frame</h5>
+<p>Send data as a single frame.</p>
+<p><code>int web_socket::send_frame(const string&amp;in data, int flags = WS_FRAME_TEXT);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in data: the payload of the frame.</li>
+<li>int flags = WS_FRAME_TEXT: the kind of frame to send, usually WS_FRAME_TEXT or WS_FRAME_BINARY. Control frames are sent by combining WS_FRAME_FLAG_FIN with an opcode, such as <code>WS_FRAME_FLAG_FIN | WS_FRAME_OP_PONG</code>.</li>
+</ul>
+<h6>Returns:</h6>
+<p>int: the number of bytes sent, or for a non-blocking socket, -1 if the frame couldn't be sent in full, in which case it must be sent again with the same arguments once the socket can be written to.</p>
+<h5>shutdown</h5>
+<p>Close the connection in an orderly way by sending a close frame to the other end.</p>
+<ol>
+<li><code>int web_socket::shutdown();</code></li>
+<li><code>int web_socket::shutdown(uint16 status_code, const string&amp;in status_message = &quot;&quot;);</code></li>
+</ol>
+<h6>Arguments:</h6>
+<ul>
+<li>uint16 status_code (2): the reason for closing, a value of the web_socket_status_codes enum.</li>
+<li>const string&amp;in status_message = &quot;&quot; (2): a short explanation of the reason.</li>
+</ul>
+<h6>Returns:</h6>
+<p>int: the number of bytes sent, or for a non-blocking socket, a negative value if the shutdown must be retried once the socket can be written to.</p>
+<h6>Remarks:</h6>
+<p>Without arguments, the status is WS_NORMAL_CLOSE. The other end answers with a close frame of its own, which receive_frame() returns.</p>
+<h4>Properties</h4>
+<h5>max_payload_size</h5>
+<p>The largest frame payload in bytes that receive_frame() accepts.</p>
+<p><code>int web_socket::max_payload_size;</code></p>
+<h6>Remarks:</h6>
+<p>A larger frame throws an exception. This defaults to the largest value an int can hold, so setting it protects against a server sending enormous frames.</p>
+<h5>mode</h5>
+<p>Whether this end of the connection is the client or the server, a value of the web_socket_mode enum.</p>
+<p><code>const web_socket_mode web_socket::mode;</code></p>
+<h2>Constants</h2>
+<h3>Event Types</h3>
+<p>This is a list of all the constants supported as event types by NVGT's networking layer.</p>
+<ul>
+<li>event_none: no event.</li>
+<li>event_connect: a new user wants to connect.</li>
+<li>event_disconnect: a user wants to disconnect.</li>
+<li>event_receive: a user sent a packet.</li>
+</ul>
+<h3>HTTP</h3>
+<p>These string constants hold standard values used when building HTTP requests and responses with classes such as http_request and http_response.</p>
+<h4>Protocol versions</h4>
+<ul>
+<li>HTTP_1_0: <code>HTTP/1.0</code>.</li>
+<li>HTTP_1_1: <code>HTTP/1.1</code>. This is the default version of an http_request created with a method and URI.</li>
+</ul>
+<h4>Request methods</h4>
+<ul>
+<li>HTTP_GET: <code>GET</code>.</li>
+<li>HTTP_POST: <code>POST</code>.</li>
+<li>HTTP_PUT: <code>PUT</code>.</li>
+<li>HTTP_DELETE: <code>DELETE</code>.</li>
+<li>HTTP_HEAD: <code>HEAD</code>.</li>
+<li>HTTP_OPTIONS: <code>OPTIONS</code>.</li>
+<li>HTTP_PATCH: <code>PATCH</code>.</li>
+</ul>
+<h4>Message bodies</h4>
+<ul>
+<li>HTTP_CHUNKED_TRANSFER_ENCODING: <code>chunked</code>, the transfer encoding in which the body is sent in a series of chunks, so its length doesn't need to be known in advance.</li>
+<li>HTTP_IDENTITY_TRANSFER_ENCODING: <code>identity</code>, the transfer encoding in which the body is sent as is.</li>
+<li>HTTP_UNKNOWN_CONTENT_LENGTH: -1. This is an int rather than a string, and is the value of a message's <code>content_length</code> property when no length has been set.</li>
+<li>HTTP_UNKNOWN_CONTENT_TYPE: an empty string, the value of a message's <code>content_type</code> property when no content type has been set.</li>
+</ul>
+<h4>Example</h4>
+<pre><code class="language-NVGT">void main() {
+	http_request request(HTTP_POST, &quot;/scores&quot;, HTTP_1_1);
+	alert(&quot;Method&quot;, request.method);
+	alert(&quot;Version&quot;, request.version);
+	alert(&quot;Content length is unknown&quot;, request.content_length == HTTP_UNKNOWN_CONTENT_LENGTH ? &quot;yes&quot; : &quot;no&quot;);
+}
+</code></pre>
+<h2>Enums</h2>
+<h3>ftp_file_type</h3>
+<p>The ways ftp_client transfers files.</p>
+<ul>
+<li>FTP_FILE_TYPE_TEXT: text, in which line endings may be converted between systems.</li>
+<li>FTP_FILE_TYPE_BINARY: binary, in which files are transferred exactly as they are. This is the default and what should be used for anything but plain text.</li>
+</ul>
+<h3>http_status</h3>
+<p>The status codes of HTTP responses, as returned by http::status_code and http_response::status. Codes in the 200s mean success, the 300s redirection, the 400s an error on the client's side and the 500s an error on the server's side.</p>
+<ul>
+<li>HTTP_ACCEPTED: 202, the request was accepted but hasn't been acted on yet.</li>
+<li>HTTP_ALREADY_REPORTED: 208, the members of a collection were already reported.</li>
+<li>HTTP_BAD_GATEWAY: 502, a server the request was passed on to responded badly.</li>
+<li>HTTP_BAD_REQUEST: 400, the request was malformed.</li>
+<li>HTTP_CONFLICT: 409, the request conflicts with the current state of the resource.</li>
+<li>HTTP_CONTINUE: 100, the client should continue sending the request.</li>
+<li>HTTP_CREATED: 201, the request succeeded and created something.</li>
+<li>HTTP_ENCHANCE_YOUR_CALM: 420, the client is being rate limited, from Twitter's old API.</li>
+<li>HTTP_EXPECTATION_FAILED: 417, the server can't meet the request's Expect header.</li>
+<li>HTTP_FAILED_DEPENDENCY: 424, the request failed because another one it depended on failed.</li>
+<li>HTTP_FORBIDDEN: 403, the server refuses the request.</li>
+<li>HTTP_FOUND: 302, the resource is temporarily at the URL in the Location header.</li>
+<li>HTTP_GATEWAY_TIMEOUT: 504, a server the request was passed on to didn't respond in time.</li>
+<li>HTTP_GONE: 410, the resource is gone for good.</li>
+<li>HTTP_IM_A_TEAPOT: 418, the server refuses to brew coffee because it is a teapot.</li>
+<li>HTTP_IM_USED: 226, the response is the result of manipulations applied to the resource.</li>
+<li>HTTP_INSUFFICIENT_STORAGE: 507, the server can't store what is needed to complete the request.</li>
+<li>HTTP_INTERNAL_SERVER_ERROR: 500, the server failed while handling the request.</li>
+<li>HTTP_LENGTH_REQUIRED: 411, the request needs a Content-Length header.</li>
+<li>HTTP_LOCKED: 423, the resource is locked.</li>
+<li>HTTP_LOOP_DETECTED: 508, the server found an infinite loop while processing the request.</li>
+<li>HTTP_METHOD_NOT_ALLOWED: 405, the method isn't allowed for the resource.</li>
+<li>HTTP_MISDIRECTED_REQUEST: 421, the request went to a server that can't respond to it.</li>
+<li>HTTP_MOVED_PERMANENTLY: 301, the resource has moved to the URL in the Location header for good.</li>
+<li>HTTP_MULTIPLE_CHOICES: 300, there are several resources the client could choose from.</li>
+<li>HTTP_MULTI_STATUS: 207, the body holds the statuses of several operations.</li>
+<li>HTTP_NETWORK_AUTHENTICATION_REQUIRED: 511, the client must authenticate to gain network access, such as on a hotel's wifi.</li>
+<li>HTTP_NONAUTHORITATIVE: 203, the response comes from a proxy rather than the server itself.</li>
+<li>HTTP_NOT_ACCEPTABLE: 406, the resource can't be provided in any of the forms the request accepts.</li>
+<li>HTTP_NOT_EXTENDED: 510, the request needs further extensions.</li>
+<li>HTTP_NOT_FOUND: 404, nothing was found at the URL.</li>
+<li>HTTP_NOT_IMPLEMENTED: 501, the server doesn't support what the request needs.</li>
+<li>HTTP_NOT_MODIFIED: 304, the resource hasn't changed since the version the client has.</li>
+<li>HTTP_NO_CONTENT: 204, the request succeeded and there is no body.</li>
+<li>HTTP_OK: 200, the request succeeded.</li>
+<li>HTTP_PARTIAL_CONTENT: 206, the body is the part of the resource asked for with a Range header.</li>
+<li>HTTP_PAYMENT_REQUIRED: 402, reserved for payment being required.</li>
+<li>HTTP_PERMANENT_REDIRECT: 308, the resource has moved to the URL in the Location header for good, and the same method should be used there.</li>
+<li>HTTP_PRECONDITION_FAILED: 412, a precondition in the request's headers wasn't met.</li>
+<li>HTTP_PRECONDITION_REQUIRED: 428, the request must be conditional.</li>
+<li>HTTP_PROCESSING: 102, the server is still working on the request.</li>
+<li>HTTP_PROXY_AUTHENTICATION_REQUIRED: 407, the request needs authentication with the proxy.</li>
+<li>HTTP_REQUESTED_RANGE_NOT_SATISFIABLE: 416, the range asked for can't be provided.</li>
+<li>HTTP_REQUEST_ENTITY_TOO_LARGE: 413, the body of the request is too large.</li>
+<li>HTTP_REQUEST_HEADER_FIELDS_TOO_LARGE: 431, the request's headers are too large.</li>
+<li>HTTP_REQUEST_TIMEOUT: 408, the server gave up waiting for the request.</li>
+<li>HTTP_REQUEST_URI_TOO_LONG: 414, the URI of the request is too long.</li>
+<li>HTTP_RESET_CONTENT: 205, the request succeeded and the client should reset its form.</li>
+<li>HTTP_SEE_OTHER: 303, the response can be found at the URL in the Location header with a GET request.</li>
+<li>HTTP_SERVICE_UNAVAILABLE: 503, the server is temporarily unable to handle the request, such as when overloaded or down for maintenance.</li>
+<li>HTTP_SWITCHING_PROTOCOLS: 101, the server is switching to the protocol the client asked for, such as when starting a web socket.</li>
+<li>HTTP_TEMPORARY_REDIRECT: 307, the resource is temporarily at the URL in the Location header, and the same method should be used there.</li>
+<li>HTTP_TOO_EARLY: 425, the server won't process a request that might be replayed.</li>
+<li>HTTP_TOO_MANY_REQUESTS: 429, the client has sent too many requests and is being rate limited.</li>
+<li>HTTP_UNAUTHORIZED: 401, the request needs authentication.</li>
+<li>HTTP_UNAVAILABLE_FOR_LEGAL_REASONS: 451, the resource is unavailable for legal reasons.</li>
+<li>HTTP_UNPROCESSABLE_ENTITY: 422, the request was well formed but its content was invalid.</li>
+<li>HTTP_UNSUPPORTED_MEDIA_TYPE: 415, the server doesn't support the type of the request's body.</li>
+<li>HTTP_UPGRADE_REQUIRED: 426, the client must switch to another protocol.</li>
+<li>HTTP_USE_PROXY: 305, the resource must be accessed through a proxy.</li>
+<li>HTTP_VARIANT_ALSO_NEGOTIATES: 506, the server is misconfigured.</li>
+<li>HTTP_VERSION_NOT_SUPPORTED: 505, the server doesn't support the HTTP version of the request.</li>
+</ul>
+<p>http_status_reason() gives the standard reason phrase for any of these.</p>
+<h3>ip_address_family</h3>
+<p>The families of IP addresses, in the spec namespace, so written as <code>spec::IP_FAMILY_IPV4</code> and so on.</p>
+<ul>
+<li>IP_FAMILY_UNKNOWN: the family isn't known.</li>
+<li>IP_FAMILY_unix_local: a Unix domain socket address, a path on the local computer rather than an IP address. On platforms without Unix domain sockets this is the same as IP_FAMILY_UNKNOWN.</li>
+<li>IP_FAMILY_IPV4: an IPv4 address such as 192.168.1.10.</li>
+<li>IP_FAMILY_IPV6: an IPv6 address such as ::1.</li>
+</ul>
+<h3>mail_priority</h3>
+<p>The priorities of a mail_message, set with mail_message::set_priority().</p>
+<ul>
+<li>MAIL_PRIORITY_HIGHEST: 1, the highest priority.</li>
+<li>MAIL_PRIORITY_HIGH: 2, high priority.</li>
+<li>MAIL_PRIORITY_NORMAL: 3, normal priority, which messages have if none is set.</li>
+<li>MAIL_PRIORITY_LOW: 4, low priority.</li>
+<li>MAIL_PRIORITY_LOWEST: 5, the lowest priority.</li>
+</ul>
+<h3>mail_recipient_type</h3>
+<p>The kinds of recipients of a mail_message.</p>
+<ul>
+<li>RECIPIENT_TO: a primary recipient, listed in the To header.</li>
+<li>RECIPIENT_CC: a carbon copy recipient, listed in the Cc header.</li>
+<li>RECIPIENT_BCC: a blind carbon copy recipient, who receives the message without being listed to the others.</li>
+</ul>
+<h3>smtp_auth_method</h3>
+<p>The ways smtp_client::login() can authenticate with a server.</p>
+<ul>
+<li>SMTP_AUTH_NONE: don't authenticate.</li>
+<li>SMTP_AUTH_LOGIN: the LOGIN method, which sends the username and password base64 encoded. This is the default and is widely supported, but should only be used over an encrypted connection.</li>
+<li>SMTP_AUTH_PLAIN: the PLAIN method, which also sends the username and password, and should only be used over an encrypted connection.</li>
+<li>SMTP_AUTH_CRAM_MD5: the CRAM-MD5 challenge response method, which doesn't send the password itself.</li>
+<li>SMTP_AUTH_CRAM_SHA1: the CRAM-SHA1 challenge response method.</li>
+<li>SMTP_AUTH_XOAUTH2: OAuth2, with an access token in place of the password. smtp_client::login_oauth2() uses this.</li>
+<li>SMTP_AUTH_NTLM: NTLM, used by some Microsoft servers.</li>
+</ul>
+<h3>socket_select_mode</h3>
+<p>What socket::poll() waits for, which can be combined with |.</p>
+<ul>
+<li>SOCKET_SELECT_READ: data can be read, or the connection was closed.</li>
+<li>SOCKET_SELECT_WRITE: data can be written, or a non-blocking connection has been made.</li>
+<li>SOCKET_SELECT_ERROR: an error occurred.</li>
+</ul>
+<h3>socket_type</h3>
+<p>The types of sockets, returned by socket::type.</p>
+<ul>
+<li>SOCKET_TYPE_STREAM: a stream socket, such as a TCP connection.</li>
+<li>SOCKET_TYPE_DATAGRAM: a datagram socket, such as a UDP socket.</li>
+<li>SOCKET_TYPE_RAW: a raw socket.</li>
+</ul>
+<h3>web_socket_error_codes</h3>
+<p>The reasons a web socket connection can fail, as reported in the messages of the exceptions thrown.</p>
+<ul>
+<li>WS_ERR_NO_HANDSHAKE: the server didn't respond with a WebSocket handshake.</li>
+<li>WS_ERR_HANDSHAKE_NO_VERSION: the handshake had no WebSocket version.</li>
+<li>WS_ERR_HANDSHAKE_UNSUPPORTED_VERSION: the handshake had an unsupported WebSocket version.</li>
+<li>WS_ERR_HANDSHAKE_NO_KEY: the handshake had no key.</li>
+<li>WS_ERR_HANDSHAKE_ACCEPT: the server's handshake didn't accept the key.</li>
+<li>WS_ERR_UNAUTHORIZED: the server needs authentication.</li>
+<li>WS_ERR_PAYLOAD_TOO_BIG: a frame was larger than max_payload_size.</li>
+<li>WS_ERR_INCOMPLETE_FRAME: a frame was cut short.</li>
+</ul>
+<h3>web_socket_frame_flags</h3>
+<p>Flags of a web socket frame, combined with an opcode in the flags of web_socket::send_frame() and web_socket::receive_frame().</p>
+<ul>
+<li>WS_FRAME_FLAG_FIN: the frame is the final fragment of a message. Frames sent by send_frame() always are.</li>
+</ul>
+<h3>web_socket_frame_opcodes</h3>
+<p>The kinds of web socket frames, found in the flags returned by web_socket::receive_frame() with <code>flags &amp; WS_FRAME_OP_BITMASK</code>.</p>
+<ul>
+<li>WS_FRAME_OP_CONT: a continuation of a fragmented message.</li>
+<li>WS_FRAME_OP_TEXT: a text frame, holding UTF-8 text.</li>
+<li>WS_FRAME_OP_BINARY: a binary frame.</li>
+<li>WS_FRAME_OP_CLOSE: a close frame, after which the connection ends.</li>
+<li>WS_FRAME_OP_PING: a ping, which should be answered with a pong holding the same data.</li>
+<li>WS_FRAME_OP_PONG: a pong, the answer to a ping.</li>
+<li>WS_FRAME_OP_BITMASK: the bits of the flags holding the opcode.</li>
+<li>WS_FRAME_OP_SETRAW: send the flags as given, for advanced uses such as fragmenting messages.</li>
+</ul>
+<h3>web_socket_mode</h3>
+<p>Which end of a connection a web_socket is, returned by web_socket::mode.</p>
+<ul>
+<li>WS_SERVER: the server end.</li>
+<li>WS_CLIENT: the client end.</li>
+</ul>
+<h3>web_socket_send_flags</h3>
+<p>The usual flags for web_socket::send_frame().</p>
+<ul>
+<li>WS_FRAME_TEXT: send a complete text frame, the default.</li>
+<li>WS_FRAME_BINARY: send a complete binary frame.</li>
+</ul>
+<h3>web_socket_status_codes</h3>
+<p>The reasons for closing a web socket connection, passed to web_socket::shutdown().</p>
+<ul>
+<li>WS_NORMAL_CLOSE: 1000, the connection is done with.</li>
+<li>WS_ENDPOINT_GOING_AWAY: 1001, this end is going away, such as a server shutting down.</li>
+<li>WS_PROTOCOL_ERROR: 1002, the other end broke the WebSocket protocol.</li>
+<li>WS_PAYLOAD_NOT_ACCEPTABLE: 1003, a frame held a kind of data that can't be accepted.</li>
+<li>WS_RESERVED: 1004, reserved.</li>
+<li>WS_RESERVED_NO_STATUS_CODE: 1005, reserved to report that no status was given, never sent.</li>
+<li>WS_RESERVED_ABNORMAL_CLOSE: 1006, reserved to report that the connection closed without a close frame, never sent.</li>
+<li>WS_MALFORMED_PAYLOAD: 1007, a frame held data inconsistent with its type, such as invalid UTF-8 in a text frame.</li>
+<li>WS_POLICY_VIOLATION: 1008, a frame broke this end's policy.</li>
+<li>WS_PAYLOAD_TOO_BIG: 1009, a frame was too large to process.</li>
+<li>WS_EXTENSION_REQUIRED: 1010, the server didn't agree to an extension the client needs.</li>
+<li>WS_UNEXPECTED_CONDITION: 1011, the server hit an unexpected problem.</li>
+<li>WS_RESERVED_TLS_FAILURE: 1015, reserved to report a failed TLS handshake, never sent.</li>
+</ul>
+<h2>Functions</h2>
+<h3>broadcast_ip_address</h3>
+<p>Get the IPv4 broadcast address.</p>
+<p><code>ip_address spec::broadcast_ip_address();</code></p>
+<h4>Returns:</h4>
+<p>ip_address: 255.255.255.255.</p>
+<h3>dns_resolve</h3>
+<p>Look up the name, aliases and addresses of a host.</p>
+<p><code>dns_host_entry dns_resolve(const string&amp;in address);</code></p>
+<h4>Arguments:</h4>
+<ul>
+<li>const string&amp;in address: a host name such as <code>nvgt.dev</code>, or an IP address to look up the name of.</li>
+</ul>
+<h4>Returns:</h4>
+<p>dns_host_entry: the host's entry.</p>
+<h4>Remarks:</h4>
+<p>This blocks until the lookup completes and throws an exception if the host isn't found. See dns_host_entry for an example.</p>
+<h3>dns_resolve_single</h3>
+<p>Look up the first address of a host.</p>
+<p><code>spec::ip_address dns_resolve_single(const string&amp;in address);</code></p>
+<h4>Arguments:</h4>
+<ul>
+<li>const string&amp;in address: a host name such as <code>nvgt.dev</code>, or an IP address.</li>
+</ul>
+<h4>Returns:</h4>
+<p>spec::ip_address: the first address the host resolved to.</p>
+<h4>Remarks:</h4>
+<p>This blocks until the lookup completes and throws an exception if the host isn't found.</p>
+<h3>html_entities_decode</h3>
+<p>Replace the HTML entities in a string, such as <code>&amp;amp;</code>, <code>&amp;lt;</code> or <code>&amp;#233;</code>, with the characters they stand for.</p>
+<p><code>string html_entities_decode(const string&amp;in input);</code></p>
+<h4>Arguments:</h4>
+<ul>
+<li>const string&amp;in input: the text to decode, such as text taken from a web page.</li>
+</ul>
+<h4>Returns:</h4>
+<p>string: the decoded text, in UTF-8.</p>
+<h3>http_credentials_extract</h3>
+<p>Split the user info of a URL into a username and password.</p>
+<ol>
+<li><code>void http_credentials_extract(const string&amp;in user_info, string&amp;out username, string&amp;out password);</code></li>
+<li><code>void http_credentials_extract(const spec::uri&amp;in uri, string&amp;out username, string&amp;out password);</code></li>
+</ol>
+<h4>Arguments:</h4>
+<ul>
+<li>const string&amp;in user_info (1): user info such as <code>user:password</code>.</li>
+<li>string&amp;out username: receives the username.</li>
+<li>string&amp;out password: receives the password, or an empty string if there is none.</li>
+<li>const spec::uri&amp;in uri (2): a URI whose user info to split.</li>
+</ul>
+<h3>http_credentials_is_basic</h3>
+<p>Find out whether an authentication header, or the Authorization header of a request, holds Basic credentials.</p>
+<ol>
+<li><code>bool http_credentials_is_basic(const string&amp;in header);</code></li>
+<li><code>bool http_credentials_is_basic(const http_request&amp;in request);</code></li>
+</ol>
+<h4>Arguments:</h4>
+<ul>
+<li>const string&amp;in header (1): the value of a WWW-Authenticate or Authorization header.</li>
+<li>const http_request&amp;in request (2): a request whose Authorization header to check.</li>
+</ul>
+<h4>Returns:</h4>
+<p>bool: true if the credentials use the Basic scheme.</p>
+<h3>http_credentials_is_digest</h3>
+<p>Find out whether an authentication header, or the Authorization header of a request, holds Digest credentials.</p>
+<ol>
+<li><code>bool http_credentials_is_digest(const string&amp;in header);</code></li>
+<li><code>bool http_credentials_is_digest(const http_request&amp;in request);</code></li>
+</ol>
+<h4>Arguments:</h4>
+<ul>
+<li>const string&amp;in header (1): the value of a WWW-Authenticate or Authorization header.</li>
+<li>const http_request&amp;in request (2): a request whose Authorization header to check.</li>
+</ul>
+<h4>Returns:</h4>
+<p>bool: true if the credentials use the Digest scheme.</p>
+<h3>http_credentials_is_ntlm</h3>
+<p>Find out whether an authentication header, or the Authorization header of a request, holds NTLM credentials.</p>
+<ol>
+<li><code>bool http_credentials_is_ntlm(const string&amp;in header);</code></li>
+<li><code>bool http_credentials_is_ntlm(const http_request&amp;in request);</code></li>
+</ol>
+<h4>Arguments:</h4>
+<ul>
+<li>const string&amp;in header (1): the value of a WWW-Authenticate or Authorization header.</li>
+<li>const http_request&amp;in request (2): a request whose Authorization header to check.</li>
+</ul>
+<h4>Returns:</h4>
+<p>bool: true if the credentials use the NTLM scheme.</p>
+<h3>http_credentials_is_proxy_basic</h3>
+<p>Find out whether a request's Proxy-Authorization header holds Basic credentials.</p>
+<p><code>bool http_credentials_is_proxy_basic(const http_request&amp;in request);</code></p>
+<h4>Arguments:</h4>
+<ul>
+<li>const http_request&amp;in request: the request to check.</li>
+</ul>
+<h4>Returns:</h4>
+<p>bool: true if the proxy credentials use the Basic scheme.</p>
+<h3>http_credentials_is_proxy_digest</h3>
+<p>Find out whether a request's Proxy-Authorization header holds Digest credentials.</p>
+<p><code>bool http_credentials_is_proxy_digest(const http_request&amp;in request);</code></p>
+<h4>Arguments:</h4>
+<ul>
+<li>const http_request&amp;in request: the request to check.</li>
+</ul>
+<h4>Returns:</h4>
+<p>bool: true if the proxy credentials use the Digest scheme.</p>
+<h3>http_credentials_is_proxy_ntlm</h3>
+<p>Find out whether a request's Proxy-Authorization header holds NTLM credentials.</p>
+<p><code>bool http_credentials_is_proxy_ntlm(const http_request&amp;in request);</code></p>
+<h4>Arguments:</h4>
+<ul>
+<li>const http_request&amp;in request: the request to check.</li>
+</ul>
+<h4>Returns:</h4>
+<p>bool: true if the proxy credentials use the NTLM scheme.</p>
+<h3>http_status_reason</h3>
+<p>Get the standard reason phrase of an HTTP status, such as <code>Not Found</code> for HTTP_NOT_FOUND.</p>
+<p><code>string http_status_reason(http_status status);</code></p>
+<h4>Arguments:</h4>
+<ul>
+<li>http_status status: the status, a value of the http_status enum.</li>
+</ul>
+<h4>Returns:</h4>
+<p>string: the reason phrase.</p>
+<h3>parse_email_message</h3>
+<p>Parse an email from its raw text, as stored in a .eml file.</p>
+<p><code>mail_message@ parse_email_message(const string&amp;in data);</code></p>
+<h4>Arguments:</h4>
+<ul>
+<li>const string&amp;in data: the raw text of the message, its headers followed by its content.</li>
+</ul>
+<h4>Returns:</h4>
+<p>mail_message@: a new mail_message with the sender, recipients, subject, content and threading headers of the email. If the email can't be parsed, the message is empty.</p>
+<h4>Remarks:</h4>
+<p>Only single part messages are fully supported at this time, attachments and alternative content aren't extracted.</p>
+<h3>parse_ip_address</h3>
+<p>Parse an IP address from a string without throwing an exception if it isn't valid.</p>
+<p>bool spec::parse_ip_address(const string&amp;in addr_in, ip_address&amp;out addr_out);</p>
+<h4>Arguments:</h4>
+<ul>
+<li><p>const string&amp;in addr_in: the address to parse, such as <code>192.168.1.10</code> or <code>::1</code>.</p>
+</li>
+<li><p>ip_address&amp;out addr_out: the parsed address, if successful.</p>
+</li>
+</ul>
+<h4>Returns:</h4>
+<p>bool: true if the string was a valid IP address, false otherwise.</p>
+<h4>Example:</h4>
+<pre><code class="language-NVGT">void main() {
+	spec::ip_address addr;
+	string input = input_box(&quot;IP address&quot;, &quot;Enter an IP address&quot;);
+	if (spec::parse_ip_address(input, addr)) alert(&quot;Valid&quot;, &quot;The address &quot; + addr + &quot; is an IPv&quot; + (addr.is_v4? &quot;4&quot; : &quot;6&quot;) + &quot; address.&quot;);
+	else alert(&quot;Invalid&quot;, input + &quot; isn't an IP address.&quot;);
+}
+</code></pre>
+<h3>system_dns_host_entry</h3>
+<p>Get the name and addresses of the computer NVGT is running on.</p>
+<p><code>dns_host_entry system_dns_host_entry();</code></p>
+<h4>Returns:</h4>
+<p>dns_host_entry: the entry of this computer.</p>
+<h3>url_decode</h3>
+<p>Decode a percent encoded string from a URL.</p>
+<p><code>string url_decode(const string&amp;in url, bool plus_as_space = true);</code></p>
+<h4>Arguments:</h4>
+<ul>
+<li>const string&amp;in url: the string to decode.</li>
+<li>bool plus_as_space = true: whether to decode plus signs as spaces, as web forms encode spaces in queries.</li>
+</ul>
+<h4>Returns:</h4>
+<p>string: the decoded string.</p>
+<h3>url_encode</h3>
+<p>Percent encode a string so it can be used in a URL, such as in a query parameter.</p>
+<p><code>string url_encode(const string&amp;in url, const string&amp;in reserved = &quot;&quot;);</code></p>
+<h4>Arguments:</h4>
+<ul>
+<li>const string&amp;in url: the string to encode.</li>
+<li>const string&amp;in reserved = &quot;&quot;: extra characters to encode, on top of the characters that are never allowed in a URL and those outside of ASCII.</li>
+</ul>
+<h4>Returns:</h4>
+<p>string: the encoded string.</p>
+<h4>Remarks:</h4>
+<p>Characters such as &amp; and = are allowed in URLs, so to encode a value for a query, pass them as reserved, as in <code>url_encode(value, &quot;&amp;=+#&quot;)</code>. spec::uri::add_query_parameter() does this for you.</p>
+<h3>url_get</h3>
+<p>Make an HTTP GET request and wait for the response.</p>
+<p>string url_get(const string&amp;in url, http_response&amp;out response = void);</p>
+<h4>Arguments:</h4>
+<ul>
+<li><p>const string&amp;in url: the URL to request, with a scheme of http or https.</p>
+</li>
+<li><p>http_response&amp;out response = void: if given, receives the status and headers of the response, or a status of 0 if no response arrived.</p>
+</li>
+</ul>
+<h4>Returns:</h4>
+<p>string: the body of the response, or an empty string if the request failed.</p>
+<h4>Remarks:</h4>
+<p>This blocks the script until the request finishes, so it is best for small requests where waiting is acceptable. To keep the game running during a request, use the http class, which this function uses.</p>
+<h4>Example:</h4>
+<pre><code class="language-NVGT">void main() {
+	http_response resp;
+	string version = url_get(&quot;https://nvgt.dev/downloads/latest_version&quot;, resp);
+	if (resp.status != HTTP_OK) alert(&quot;Error&quot;, &quot;The request failed with status &quot; + resp.status + &quot;.&quot;);
+	else alert(&quot;Latest NVGT version&quot;, version);
+}
+</code></pre>
+<h3>url_post</h3>
+<p>Make an HTTP POST request and wait for the response.</p>
+<p><code>string url_post(const string&amp;in url, const string&amp;in data, http_response&amp;out response = void);</code></p>
+<h4>Arguments:</h4>
+<ul>
+<li>const string&amp;in url: the URL to post to, with a scheme of http or https.</li>
+<li>const string&amp;in data: the body of the request. Unless the request says otherwise, servers take it to be form data, such as <code>name=Sam&amp;score=1500</code>.</li>
+<li>http_response&amp;out response = void: if given, receives the status and headers of the response, or a status of 0 if no response arrived.</li>
+</ul>
+<h4>Returns:</h4>
+<p>string: the body of the response, or an empty string if the request failed.</p>
+<h4>Remarks:</h4>
+<p>This blocks the script until the request finishes. To keep the game running during a request, use the http class, which this function uses. The request is sent with a Content-Type of application/x-www-form-urlencoded, url_encode() can encode the values in it.</p>
+<h3>url_request</h3>
+<p>Make an HTTP request with any method and wait for the response.</p>
+<p><code>string url_request(const string&amp;in method, const string&amp;in url, const string&amp;in data = &quot;&quot;, http_response&amp;out response = void);</code></p>
+<h4>Arguments:</h4>
+<ul>
+<li>const string&amp;in method: the method of the request, such as HTTP_PUT or HTTP_DELETE.</li>
+<li>const string&amp;in url: the URL to request, with a scheme of http or https.</li>
+<li>const string&amp;in data = &quot;&quot;: the body of the request, if any.</li>
+<li>http_response&amp;out response = void: if given, receives the status and headers of the response, or a status of 0 if no response arrived.</li>
+</ul>
+<h4>Returns:</h4>
+<p>string: the body of the response, or an empty string if the request failed.</p>
+<h4>Remarks:</h4>
+<p>This blocks the script until the request finishes. To keep the game running during a request, use the http class, which this function uses.</p>
+<h3>validate_email_address</h3>
+<p>Check whether a string looks like a valid email address.</p>
+<p><code>bool validate_email_address(const string&amp;in address);</code></p>
+<h4>Arguments:</h4>
+<ul>
+<li>const string&amp;in address: the address to check, such as <code>sam@example.com</code>.</li>
+</ul>
+<h4>Returns:</h4>
+<p>bool: true if the address has a valid form, false otherwise.</p>
+<h4>Remarks:</h4>
+<p>This only checks the form of the address with a regular expression that accepts the common forms, it doesn't find out whether the address exists. Addresses with a name, such as <code>Sam &lt;sam@example.com&gt;</code>, aren't accepted.</p>
+<h3>wildcard_ip_address</h3>
+<p>Get the wildcard address of an address family, which a server binds to in order to listen on every network interface.</p>
+<p><code>ip_address spec::wildcard_ip_address(ip_address_family family);</code></p>
+<h4>Arguments:</h4>
+<ul>
+<li>ip_address_family family: the family of the address, a value of the spec::ip_address_family enum.</li>
+</ul>
+<h4>Returns:</h4>
+<p>ip_address: 0.0.0.0 for IPv4 or :: for IPv6.</p>
+
+</body>
+</html>

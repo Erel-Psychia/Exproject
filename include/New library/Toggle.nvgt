@@ -1,0 +1,23 @@
+//Boolean translating functions
+
+bool word_to_bool(string data)
+{
+return data=="1"||data=="On" ? true : false;
+}
+
+bool digit_to_bool(uint8 data)
+{
+return data=="1" ? true : false;
+}
+
+string bool_to_word(bool data)
+{
+return data==true ? "On" : "Off";
+}
+
+uint8 bool_to_digit(bool data)
+{
+return data==true ? 1 : 0;
+}
+
+//End

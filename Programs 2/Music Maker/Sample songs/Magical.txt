@@ -1,0 +1,17 @@
+Untitled; 0; 69
+6; 3; r3[+Edcc           cdegg +a -g e d   -g+edca           -g+cdee f e c d   gedce           defgg c +a -g d      cba         f edc+a   -g fed    ]2
+16; 4; [--C               A       -G       F               E       G       ]4
+16; 4; [-C               A       -G       F               E       G       ]4
+16; 4; [-G               E       D       C               C       D       +]4
+16; 4; [E               C       B       A               -G       +B       +]4
+4; 3; [Edcc           cdegg +a -g e d   -g+edca           -g+cdee f e c d   gedce           defgg c +a -g d      cba         f edc+a   -g fed    ]2
+22; 3; [++Edcc           cdegg +a -g e d   -g+edca           -g+cdee f e c d   gedce           defgg c +a -g d      cba         f edc+a   -g fed    ]2
+0; 0; 
+0; 0; 
+0; 0; 
+0; 0; 
+0; 0; 
+0; 0; 
+0; 0; 
+0; 0; 
+0; 0; 

@@ -1,0 +1,355 @@
+//Character voice manager
+
+#include "Library\Audio.nvgt"
+#include "records.nvgt"
+
+//Enumerations
+enum voice_clips
+{
+call_ask,
+call_answer,
+easy_attack,
+hard_attack,
+easy_block,
+hard_block,
+easy_cast,
+hard_cast,
+easy_dodge,
+hard_dodge,
+easy_pain,
+hard_pain,
+sacrificial_pain,
+last_pain,
+easy_posture,
+hard_posture,
+easy_weapon,
+hard_weapon,
+easy_yell,
+hard_yell,
+unknown_clip
+}
+
+//Classes
+class character_voice
+{
+//Character voice class
+//Voice current sound
+private aud@ current_voice;
+//Is voice magical
+protected bool magic=false;
+//Voice location
+private float x=0;
+private float y=0;
+private float z=0;
+//Voice future name
+protected string future_voice;
+
+//Is the voice playing
+bool playing()
+{
+return @current_voice !is null&&current_voice.playing();
+}
+
+//Voice loop
+void act()
+{
+//If a future voice is set to play
+if(future_voice!="")
+{
+//Weaken the present voice first
+if(@current_voice !is null)
+{
+current_voice.v-=(0.5*random(1, 2));
+//Once weak enough, reset it
+if(current_voice.v<=50)
+@current_voice=unload(current_voice);
+}
+//Then, load and reset the future voice
+else
+{
+play(future_voice);
+future_voice="";
+}
+}
+//If there is a voice playing, make it realistic by modulating it randomly
+if(@current_voice !is null)
+{
+current_voice.p=clamp(current_voice.p+random(-2, 2), 90, 110);
+current_voice.set_reverb_volume(current_voice.get_reverb_volume()*1.0025);
+current_voice.set(x, y, z, current_voice.v);
+}
+}
+
+//Play a voice clip
+void play(const voice_clips clip, const bool important=false, const bool magical=false)
+{
+}
+
+//Play voice name
+void play(const string name)
+{
+if(name=="")
+return;
+@current_voice=sa.sls(name, random(90, 110), x, y, z, random(-5, 0));
+if(@current_voice is null||magic==false)
+return;
+current_voice.add_delay_reverb(1, 0, 3, 0, 0.1, 1, 0.3, 0.5);
+magic=false;
+}
+
+//Update voice location
+void update(const float new_x, const float new_y, const float new_z)
+{
+x=new_x;
+y=new_y;
+z=new_z;
+}
+
+//End
+}
+
+//Define character voices
+class practice_voice : character_voice
+{
+//Target practice voice
+
+//Play voice clips
+void play(const voice_clips clip, const bool important=false, const bool magic=false)
+{
+if(clip==easy_pain)
+play("c0ep"+random(1, 12));
+if(clip==hard_pain)
+play("c0hp"+random(1, 12));
+if(clip==sacrificial_pain)
+play("c0sp"+random(1, 12));
+if(clip==last_pain)
+play("c0lp"+random(1, 2));
+}
+
+//End
+}
+
+class general_voice : character_voice
+{
+//Common character voice
+
+//Play voice clips
+void play(const voice_clips clip, const bool important=false, const bool magical=false)
+{
+string name;
+if(clip==easy_attack)
+name="c2ea"+random(1, 6);
+if(clip==hard_attack)
+name="c2ha"+random(1, 6);
+if(clip==easy_block)
+name="c2eb"+random(1, 6);
+if(clip==hard_block)
+name="c2hb"+random(1, 6);
+if(clip==easy_cast)
+name="c2ec"+random(1, 6);
+if(clip==hard_cast)
+name="c2hc"+random(1, 6);
+if(clip==easy_dodge)
+name="c2ed"+random(1, 6);
+if(clip==easy_pain)
+name="c2ep"+random(1, 6);
+if(clip==hard_pain)
+name="c2hp"+random(1, 6);
+if(clip==sacrificial_pain)
+name="c2sp"+random(1, 10);
+if(clip==last_pain)
+name="c2lp"+random(1, 2);
+if(clip==easy_posture)
+name="c2et"+random(1, 2);
+if(clip==easy_weapon)
+name="c2ew"+random(1, 6);
+if(clip==easy_yell)
+name="c2yl"+random(1, 11);
+magic=magical;
+if(important==true)
+play(name);
+else
+future_voice=name;
+}
+
+//End
+}
+
+class cookie_voice : character_voice
+{
+//Voice for character Cookie
+
+//Play voice clips
+void play(const voice_clips clip, const bool important=false, const bool magical=false)
+{
+string name;
+if(clip==call_ask)
+name="c3ah"+random(1, 3);
+if(clip==easy_attack)
+name="c3ea"+random(1, 5);
+if(clip==hard_attack)
+name="c3ha"+random(1, 4);
+if(clip==easy_block)
+name="c3eb"+random(1, 2);
+if(clip==hard_block)
+name="c3hb"+random(1, 7);
+if(clip==easy_cast)
+name="c3ec"+random(1, 7);
+//Hard cast not available
+if(clip==easy_dodge)
+name="c3ed"+random(1, 3);
+if(clip==easy_pain)
+name="c3ep"+random(1, 6);
+if(clip==hard_pain)
+name="c3hp"+random(1, 6);
+//Sacrificial pain not available
+//Last pain not available
+if(clip==easy_posture)
+name="c3et"+random(1, 4);
+if(clip==easy_weapon)
+name="c3ew"+random(1, 6);
+//Easy yell not available
+magic=magical;
+if(important==true)
+play(name);
+else
+future_voice=name;
+}
+
+//End
+}
+
+class flower_voice : character_voice
+{
+//Flower voice
+
+//Play voice clips
+void play(const voice_clips clip, const bool important=false, const bool magical=false)
+{
+string name;
+if(clip==easy_attack)
+name="c6ea"+random(1, 5);
+if(clip==hard_attack)
+name="c6ha"+random(1, 8);
+if(clip==easy_pain)
+name="c6ep"+random(1, 8);
+if(clip==hard_pain)
+name="c6hp"+random(1, 6);
+if(clip==sacrificial_pain)
+name="c6sp"+random(1, 11);
+if(clip==last_pain)
+name="c6lp"+random(1, 2);
+magic=magical;
+if(important==true)
+play(name);
+else
+future_voice=name;
+}
+
+//End
+}
+
+class mediator_voice : character_voice
+{
+//Voice for character mediator
+
+//Play voice clips
+void play(const voice_clips clip, const bool important=false, const bool magical=false)
+{
+string name;
+if(clip==easy_attack)
+name="c11ea"+random(1, 6);
+if(clip==hard_attack)
+name="c11ha"+random(1, 6);
+if(clip==easy_pain)
+name="c11ep"+random(1, 5);
+if(clip==hard_pain)
+name="c11hp1";
+if(clip==sacrificial_pain)
+name="c11sp"+random(1, 1);
+if(clip==last_pain)
+name="c11lp1";
+magic=magical;
+if(important==true)
+play(name);
+else
+future_voice=name;
+}
+
+//End
+}
+
+class dragonshade_voice : character_voice
+{
+//Voice for character dragonshade
+
+//Play voice clips
+void play(const voice_clips clip, const bool important=false, const bool magical=false)
+{
+string name;
+if(clip==easy_attack)
+name="c24ea"+random(1, 12);
+if(clip==hard_attack)
+name="c24ha"+random(1, 12);
+if(clip==easy_cast)
+name="c24ec"+random(1, 12);
+if(clip==hard_cast)
+name="c24hc"+random(1, 12);
+if(clip==easy_pain)
+name="c24ep"+random(1, 12);
+if(clip==hard_pain)
+name="c24hp"+random(1, 12);
+if(clip==sacrificial_pain)
+name="c24sp"+random(1, 12);
+if(clip==last_pain)
+name="c24lp"+random(1, 12);
+magic=magical;
+if(important==true)
+play(name);
+else
+future_voice=name;
+}
+
+//End
+}
+
+//Create character voice
+character_voice@ create_voice(int new_voice)
+{
+//Character voice handle
+character_voice@ result;
+//Define voices and return the result
+if(new_voice==practice)
+{
+practice_voice p;
+@result=p;
+}
+if(new_voice==cheer)
+{
+general_voice g;
+@result=g;
+}
+if(new_voice==cookie)
+{
+cookie_voice c;
+@result=c;
+}
+if(new_voice==flower)
+{
+flower_voice f;
+@result=f;
+}
+if(new_voice==mediator)
+{
+mediator_voice m;
+@result=m;
+}
+if(new_voice==dragonshade)
+{
+dragonshade_voice d;
+@result=d;
+}
+return result;
+}
+
+//End

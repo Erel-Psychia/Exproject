@@ -1,0 +1,114 @@
+//Wonderscape pre-made areas
+//For adding doors, includes system
+#include "Gate.nvgt"
+//For adding containers, includes system
+#include "Hold.nvgt"
+//Create a pre-made area
+void csa(uint8 k)
+{
+if(k==0)
+return;
+if(k==1)
+{
+//Starting city, dirt floor
+ca(250, 250, 0);
+//Streat zone, dirt floor
+as("c1", "", 0, 250, 0, 250, 0, zone, 0, "City streat");
+//Building walls with space for building gate, concrete wall
+//South wall, acts as south wall for guest room
+ab("c1", 50, 100, 50, 50, 0, wall, 1);
+//East wall 1
+ab("c1", 100, 100, 51, 73, 0, wall, 1);
+//East wall 2
+ab("c1", 100, 100, 77, 149, 0, wall, 1);
+//North wall, acts as north wall for living room and kitchen
+ab("c1", 50, 100, 150, 150, 0, wall, 1);
+//West wall
+ab("c1", 50, 50, 51, 149, 0, wall, 1);
+//Building zone, concrete floor
+as("b1", "c1", 50, 100, 50, 150, 0, zone, 1, "A building with 2 houses");
+//Guest room walls with space for guest room door, concrete wall
+//West wall
+ab("c1.b1", 60, 60, 51, 80, 0, wall, 1);
+//North wall 1
+ab("c1.b1", 61, 74, 80, 80, 0, wall, 1);
+//North wall 2
+ab("c1.b1", 76, 89, 80, 80, 0, wall, 1);
+//East wall
+ab("c1.b1", 90, 90, 51, 80, 0, wall, 1);
+//Guest room zone, cement floor
+as("h1", "c1.b1", 60, 90, 50, 80, 0, zone, 2, "A small room");
+//Guest room door
+cd(1, "c1.b1.h1", "c1.b1", 75, 80, 0);
+//Bed walls and surface, bed
+//South wall
+ab("c1.b1.h1", 61, 65, 51, 51, 0, 2, 4);
+//East wall
+ab("c1.b1.h1", 65, 65, 52, 56, 0, 2, 4);
+//North wall
+ab("c1.b1.h1", 61, 65, 57, 57, 0, 2, 4);
+//Bed zone, bed, 2 feet above ground
+as("bd", "c1.b1.h1", 60, 65, 50, 57, 2, zone, 4, "A soft bed");
+//Start at the bed
+asp("c1.b1.h1.bd", 61, 52, 2);
+//Bathroom walls with space for bathroom door, cement wall
+//South wall
+ab("c1.b1.h1", 61, 70, 65, 65, 0, wall, 2);
+//East wall 1
+ab("c1.b1.h1", 70, 70, 66, 69, 0, wall, 2);
+//East wall 2
+ab("c1.b1.h1", 70, 70, 71, 74, 0, wall, 2);
+//North wall
+ab("c1.b1.h1", 61, 70, 75, 75, 0, wall, 2);
+//Bathroom zone, ceramic floor
+as("br", "c1.b1.h1", 60, 70, 65, 75, 0, zone, 3, "Bathroom");
+//Bathroom door
+cd(1, "c1.b1.h1.br", "c1.b1.h1", 70, 70, 0, -1);
+//Living room walls with space for living room door, concrete wall
+//West wall, acting as west wall for kitchen
+ab("c1.b1", 50, 50, 100, 150, 0, wall, 1);
+//South wall 1
+ab("c1.b1", 51, 69, 100, 100, 0, wall, 1);
+//South wall 2
+ab("c1.b1", 71, 89, 100, 100, 0, wall, 1);
+//East wall, acting as east wall for kitchen
+ab("c1.b1", 90, 90, 100, 150, 0, wall, 1);
+//Living room zone, cement floor
+as("h2", "c1.b1", 50, 90, 100, 150, 0, zone, 2, "Living room");
+//Living room door
+cd(1, "c1.b1.h2", "c1.b1", 70, 100);
+//Living room secondary walls with spaces for main room, shower room, and kitchen doors, concrete
+//Secondary west wall 1
+ab("c1.b1.h2", 60, 60, 101, 114, 0, wall, 1);
+//Secondary west wall 2
+ab("c1.b1.h2", 60, 60, 116, 129, 0, wall, 1);
+//Secondary east wall 1
+ab("c1.b1.h2", 80, 80, 101, 109, 0, wall, 1);
+//Secondary east wall 2
+ab("c1.b1.h2", 80, 80, 111, 129, 0, wall, 1);
+//Secondary north wall 1, acting as north wall for main room and south wall 1 for kitchen
+ab("c1.b1.h2", 51, 68, 130, 130, 0, wall, 1);
+//Secondary north wall 2, acting as north wall for shower room and south wall 2 for kitchen
+ab("c1.b1.h2", 72, 89, 130, 130, 0, wall, 1);
+//Kitchen zone, concrete
+as("k", "c1.b1.h2", 50, 90, 130, 150, 0, zone, 1, "Kitchen");
+//Kitchen table legs, wood
+//Bottom left leg
+ab("c1.b1.h2.k", 76, 76, 136, 136, 0, 2, 5);
+//Bottom right leg
+ab("c1.b1.h2.k", 80, 80, 136, 136, 0, 2, 5);
+//Top left leg
+ab("c1.b1.h2.k", 76, 76, 140, 140, 0, 2, 5);
+//Top right leg
+ab("c1.b1.h2.k", 80, 80, 140, 140, 0, 2, 5);
+//Kitchen table surface
+ab("c1.b1.h2", 76, 80, 136, 140, 3, 3, 5);
+//Under the kitchen table zone, concrete
+as("ut", "c1.b1.h2.k", 76, 80, 136, 140, 0, 2, 1, "Under the kitchen table");
+//Kitchen table zone, wood
+as("t", "c1.b1.h2.k", 75, 80, 136, 140, 3, zone, 5, "Kitchen table");
+}
+//Ambience
+sa.slc("am", 20, 0, true);
+}
+//End

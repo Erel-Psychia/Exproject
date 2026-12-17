@@ -1,0 +1,45 @@
+//Wonderscape container class
+#include "System.nvgt"
+class con : ext
+{
+//Container class with propperties and methods from object class: Variables will be explained below
+//Existence array
+ext@[] item;
+//Container kind
+uint8 k;
+//Container surface
+uint8 s;
+
+//Container name
+string n()
+{
+if(k==1)
+return "Table";
+if(k==2)
+return "Plate";
+return "Unknown container "+gid();
+}
+
+//Container hit
+void hit()
+{
+sls("w"+s, random(49, 51));
+}
+
+//End
+}
+
+//Create a container with the specified kind, surface and size, then put it in the specified section and location
+void cc(uint8 k, uint8 s, string p, uint16 x, uint16 y, int16 z=0, uint8 xl=0, uint8 yl=0, uint8 zl=0)
+{
+con c;
+c.k=k;
+c.s=s;
+c.x=x;
+c.xl=xl;
+c.y=y;
+c.yl=yl;
+c.z=z;
+c.zl=zl;
+ax(c, p);
+}

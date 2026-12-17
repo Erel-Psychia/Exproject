@@ -1,0 +1,12 @@
+//The tornado chicken objects
+enum objects
+{
+disk,
+kid,
+car,
+slide,
+motorbird,
+feather,
+unknown_object
+}
+

@@ -1,0 +1,16 @@
+void main()
+{
+show_window("Hex");
+file f;
+f.open(open_file_dialog(), "rb");
+if(f.active==false)
+{
+alert("Error", "The file cannot be opened");
+return;
+}
+string value=f.read_string();
+f.close();
+alert("Result 1", value);
+alert("Result 2", string_to_hex(value));
+}
+

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Statistic Management (stat_set.nvgt)</title>
+</head>
+<body>
+<h1>Statistic Management (stat_set.nvgt)</h1>
+<h2>Statistic Management</h2>
+<p>The stat_set include keeps track of named game statistics, such as kills, play time or a player's name, and makes them easy to update, display and save.</p>
+<p>A <code>stat_set</code> holds any number of <code>stat</code> objects, each identified by a name. Every stat stores a value of any type in a <code>var</code>, plus a text template or callback that controls how the stat is displayed. Converting a stat to a string gives its display text, and converting a whole stat_set to a <code>string[]</code> gives the display text of every stat in the order they were added, ready to be shown in a menu or spoken.</p>
+<p>Stats can be saved with <code>serialize()</code> and loaded with <code>deserialize()</code>, or written as simple <code>name=value</code> lines with <code>serialize_linear()</code>.</p>
+<h3>Example</h3>
+<pre><code class="language-NVGT">#include &quot;stat_set.nvgt&quot;
+
+void main() {
+	stat_set stats;
+	stats.add(&quot;kills&quot;, 0, &quot;Enemies defeated: %0&quot;);
+	stats.add(&quot;deaths&quot;, 0, &quot;Deaths: %0&quot;);
+	stats.add(&quot;name&quot;, &quot;Alex&quot;, &quot;Player: %0&quot;);
+	// Simulate a short game.
+	for (int i = 0; i &lt; 5; i++) stats[&quot;kills&quot;]++;
+	stats[&quot;deaths&quot;]++;
+	string[] lines = stats;
+	alert(&quot;Statistics&quot;, join(lines, &quot;\r\n&quot;));
+}
+</code></pre>
+<h2>Classes</h2>
+<h3>stat</h3>
+<p>A single named statistic in a <code>stat_set</code>.</p>
+<p>stat(const string&amp;in name, var@ val, string text = &quot;&quot;, stat_callback@ callback = default_stat_callback, dictionary@ user = null);</p>
+<h4>Arguments:</h4>
+<ul>
+<li><p>const string&amp;in name: the name of the stat.</p>
+</li>
+<li><p>var@ val: the starting value of the stat.</p>
+</li>
+<li><p>string text = &quot;&quot;: the text template used to display the stat, where <code>%0</code> is replaced with the value. If empty, it becomes <code>&quot;%0&quot;</code>.</p>
+</li>
+<li><p>stat_callback@ callback = default_stat_callback: the function that produces the stat's display text. If null, <code>default_stat_callback</code> is used.</p>
+</li>
+<li><p>dictionary@ user = null: optional data to attach to the stat, copied into its <code>user</code> property.</p>
+</li>
+</ul>
+<h4>Properties:</h4>
+<ul>
+<li><p>string name: the name the stat is stored under in its set.</p>
+</li>
+<li><p>var val: the current value of the stat. It can hold any type a <code>var</code> supports, usually a number or a string.</p>
+</li>
+<li><p>string text: the template used to display the stat, where <code>%0</code> is replaced with the value. If empty when the stat is created, it becomes <code>&quot;%0&quot;</code>.</p>
+</li>
+<li><p>stat_callback@ callback: the function that produces the stat's display text. It defaults to <code>default_stat_callback</code>, which fills <code>%0</code> in <code>text</code> with the value.</p>
+</li>
+<li><p>dictionary user: free storage for any extra data you want to attach to the stat, such as a sound to play or a category for display. The stat_set never reads it, and it is not saved by <code>serialize()</code>.</p>
+</li>
+</ul>
+<h4>Remarks:</h4>
+<p>You normally don't create stats directly; use <code>stat_set::add()</code>, which creates the stat and returns a handle to it.</p>
+<p>Converting a stat to a string gives its display text, from the callback. Converting it to a double gives its numeric value.</p>
+<p>Stats support arithmetic with numbers, so you can write <code>stats[&quot;score&quot;] += 10</code> or <code>stats[&quot;lives&quot;]--</code> directly. The <code>+=</code> operator also works with strings, appending to a string stat. <code>++</code> and <code>--</code> keep whole number stats as whole numbers.</p>
+<p>Comparisons and arithmetic on the stat itself, such as <code>stats[&quot;score&quot;] * 2</code>, produce a plain number and don't change the stat.</p>
+<h4>Example:</h4>
+<pre><code class="language-NVGT">#include &quot;stat_set.nvgt&quot;
+void main() {
+	stat_set stats;
+	stat@ score = stats.add(&quot;score&quot;, 0, &quot;Score: %0&quot;);
+	score += 150;
+	score++;
+	alert(&quot;Example&quot;, string(score) + &quot;, doubled would be &quot; + (score * 2));
+}
+</code></pre>
+<h3>stat_set</h3>
+<p>A collection of named statistics.</p>
+<ol>
+<li><p>stat_set();</p>
+</li>
+<li><p>stat_set(const stat_set&amp;in other);</p>
+</li>
+</ol>
+<h4>Arguments (2):</h4>
+<ul>
+<li>const stat_set&amp;in other: a set to copy.</li>
+</ul>
+<h4>Remarks:</h4>
+<p>The second constructor, and assigning one stat_set to another with <code>=</code>, create independent copies of every stat, so changing one set afterwards doesn't affect the other. The copies keep their original add order.</p>
+<p>Stats are looked up by name with the <code>[]</code> operator, which returns a <code>stat@</code> or null if there is no stat with that name.</p>
+<h4>Example:</h4>
+<pre><code class="language-NVGT">#include &quot;stat_set.nvgt&quot;
+void main() {
+	stat_set current;
+	current.add(&quot;coins&quot;, 10, &quot;Coins: %0&quot;);
+	stat_set saved = current; // Take a snapshot.
+	current[&quot;coins&quot;] += 5;
+	alert(&quot;Example&quot;, &quot;Now &quot; + string(current[&quot;coins&quot;]) + &quot;, snapshot &quot; + string(saved[&quot;coins&quot;]));
+}
+</code></pre>
+<h4>Methods</h4>
+<h5>add</h5>
+<p>Adds a stat to the set.</p>
+<p><code>stat@ stat_set::add(const string&amp;in name, var@ value, const string&amp;in text = &quot;&quot;, stat_callback@ callback = null, dictionary@ user = null);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in name: the name of the stat to add.</li>
+<li>var@ value: the starting value for this stat.</li>
+<li>const string&amp;in text = &quot;&quot;: an optional text template used when displaying the stat, where <code>%0</code> is replaced with the stat's value. If empty, the stat displays just its value.</li>
+<li>stat_callback@ callback = null: an optional function that produces the stat's display text, for when a template isn't flexible enough. If null, <code>default_stat_callback</code> is used.</li>
+<li>dictionary@ user = null: optional data to attach to the stat. The set never reads it, and it isn't saved by <code>serialize()</code>.</li>
+</ul>
+<h6>Returns:</h6>
+<p>stat@: a handle to the newly added stat, or null if the set already contains a stat with that name.</p>
+<h5>delete</h5>
+<p>Deletes a stat from the set.</p>
+<p><code>bool stat_set::delete(const string&amp;in name);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in name: the name of the stat to be deleted.</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true if the stat was successfully located and deleted, false otherwise.</p>
+<h5>deserialize</h5>
+<p>Loads stat values that were saved with <code>serialize()</code>.</p>
+<ol>
+<li><p>bool stat_set::deserialize(const string&amp;in data);</p>
+</li>
+<li><p>bool stat_set::deserialize(datastream@ ds);</p>
+</li>
+</ol>
+<h6>Arguments (1):</h6>
+<ul>
+<li>const string&amp;in data: the string returned by <code>serialize()</code>.</li>
+</ul>
+<h6>Arguments (2):</h6>
+<ul>
+<li>datastream@ ds: a stream to read the serialized data from, starting at its current position.</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true if the data was read completely, false if it was missing, damaged or cut short.</p>
+<h6>Remarks:</h6>
+<p>Loading only updates stats that already exist in the set. Values for names that aren't in the set are skipped, so add every stat, with its text template or callback, before calling this. This also means that stats added in a newer version of your game simply keep their starting values when an older save is loaded.</p>
+<p>Reading from a datastream lets you store the stats alongside other data in the same file.</p>
+<h6>Example:</h6>
+<pre><code class="language-NVGT">#include &quot;stat_set.nvgt&quot;
+stat_set@ create_stats() {
+	stat_set s;
+	s.add(&quot;level&quot;, 1, &quot;Level %0&quot;);
+	s.add(&quot;gold&quot;, 0, &quot;%0 gold&quot;);
+	return s;
+}
+void main() {
+	stat_set@ game = create_stats();
+	game[&quot;level&quot;] = 4;
+	game[&quot;gold&quot;] = 1200;
+	string save = game.serialize();
+	stat_set@ loaded = create_stats();
+	if (!loaded.deserialize(save)) {
+		alert(&quot;Error&quot;, &quot;The save is damaged.&quot;);
+		return;
+	}
+	string[] lines = loaded;
+	alert(&quot;Loaded&quot;, join(lines, &quot;, &quot;));
+}
+</code></pre>
+<h5>deserialize_linear</h5>
+<p>Loads stat values from <code>name=value</code> text lines, as written by <code>serialize_linear()</code>.</p>
+<p>bool stat_set::deserialize_linear(const string&amp;in data);</p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in data: the text to read.</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true if at least one <code>name=value</code> line was found, false otherwise.</p>
+<h6>Remarks:</h6>
+<p>As with <code>deserialize()</code>, only stats that already exist in the set are updated.</p>
+<p>Everything after the first <code>=</code> on a line is the value, so values may contain <code>=</code> themselves. Values that look like numbers, such as <code>42</code>, <code>-7</code> or <code>3.5</code>, are loaded as numbers, and anything else is loaded as a string. Lines without an <code>=</code> are ignored, and both Unix and Windows line endings are accepted.</p>
+<h6>Example:</h6>
+<pre><code class="language-NVGT">#include &quot;stat_set.nvgt&quot;
+void main() {
+	stat_set settings;
+	settings.add(&quot;difficulty&quot;, &quot;normal&quot;);
+	settings.add(&quot;volume&quot;, 0);
+	settings.deserialize_linear(&quot;difficulty=hard\nvolume=-10\n&quot;);
+	alert(&quot;Example&quot;, &quot;Difficulty &quot; + string(settings[&quot;difficulty&quot;].val) + &quot;, volume &quot; + string(settings[&quot;volume&quot;].val));
+}
+</code></pre>
+<h5>exists</h5>
+<p>Determine if a stat with the given name exists in the set.</p>
+<p><code>bool stat_set::exists(const string&amp;in stat_name) const;</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in stat_name: the name of the stat to check for.</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true if a stat with the specified name exists in the <code>stat_set</code>, false otherwise.</p>
+<h5>get_stats</h5>
+<p>Gets handles to every stat in the set.</p>
+<p>stat@[]@ stat_set::get_stats() const;</p>
+<h6>Returns:</h6>
+<p>stat@[]@: an array containing a handle to each stat in the set, in no particular order.</p>
+<h6>Remarks:</h6>
+<p>The handles refer to the stats themselves, so changing them changes the set. Use <code>list()</code> if you need the stats in a particular order.</p>
+<h6>Example:</h6>
+<pre><code class="language-NVGT">#include &quot;stat_set.nvgt&quot;
+void main() {
+	stat_set stats;
+	stats.add(&quot;wood&quot;, 4);
+	stats.add(&quot;stone&quot;, 9);
+	stat@[]@ all = stats.get_stats();
+	for (uint i = 0; i &lt; all.length(); i++) all[i] += 1; // Give one of everything.
+	alert(&quot;Example&quot;, &quot;wood &quot; + string(stats[&quot;wood&quot;].val) + &quot;, stone &quot; + string(stats[&quot;stone&quot;].val));
+}
+</code></pre>
+<h5>list</h5>
+<p>Gets the names of the stats in the set, optionally sorted.</p>
+<p>string[]@ stat_set::list(stat_sort_mode sort_mode = STAT_SORT_MODE_NONE, const string[]@ sort_in_front = {}, const string[]@ sort_behind = {}) const;</p>
+<h6>Arguments:</h6>
+<ul>
+<li><p>stat_sort_mode sort_mode = STAT_SORT_MODE_NONE: how to order the names (see <code>stat_sort_mode</code>).</p>
+</li>
+<li><p>const string[]@ sort_in_front = {}: names to move to the start of the list, in the given order, after sorting.</p>
+</li>
+<li><p>const string[]@ sort_behind = {}: names to move to the end of the list, in the given order, after sorting.</p>
+</li>
+</ul>
+<h6>Returns:</h6>
+<p>string[]@: the names of the stats.</p>
+<h6>Remarks:</h6>
+<p>Names in sort_in_front or sort_behind that aren't in the set are ignored. This makes it easy to keep a few important stats, such as a player's name, at the top of a display no matter how the rest are sorted.</p>
+<h6>Example:</h6>
+<pre><code class="language-NVGT">#include &quot;stat_set.nvgt&quot;
+void main() {
+	stat_set stats;
+	stats.add(&quot;kills&quot;, 12);
+	stats.add(&quot;deaths&quot;, 3);
+	stats.add(&quot;assists&quot;, 7);
+	stats.add(&quot;name&quot;, &quot;Alex&quot;);
+	string[]@ names = stats.list(STAT_SORT_MODE_ADD_ORDER, {&quot;name&quot;});
+	alert(&quot;Example&quot;, join(names, &quot;, &quot;));
+}
+</code></pre>
+<h5>mod</h5>
+<p>Adds an amount to a stat's value.</p>
+<ol>
+<li><p>void stat_set::mod(const string&amp;in name, int64 value);</p>
+</li>
+<li><p>void stat_set::mod(const string&amp;in name, double value);</p>
+</li>
+</ol>
+<h6>Arguments:</h6>
+<ul>
+<li><p>const string&amp;in name: the name of the stat to change.</p>
+</li>
+<li><p>int64/double value: the amount to add. Use a negative number to subtract.</p>
+</li>
+</ul>
+<h6>Remarks:</h6>
+<p>Nothing happens if there is no stat with the given name.</p>
+<p>This is the same as <code>stats[name] += value</code>, except that it doesn't fail when the stat doesn't exist.</p>
+<h6>Example:</h6>
+<pre><code class="language-NVGT">#include &quot;stat_set.nvgt&quot;
+void main() {
+	stat_set stats;
+	stats.add(&quot;health&quot;, 100, &quot;Health: %0&quot;);
+	stats.mod(&quot;health&quot;, -25);
+	stats.mod(&quot;mana&quot;, 10); // Ignored, there is no mana stat.
+	alert(&quot;Example&quot;, string(stats[&quot;health&quot;]));
+}
+</code></pre>
+<h5>reset</h5>
+<p>Clears all stats from the set.</p>
+<p><code>void stat_set::reset();</code></p>
+<h5>serialize</h5>
+<p>Saves the values of every stat in the set to a compact binary string.</p>
+<p>string stat_set::serialize();</p>
+<h6>Returns:</h6>
+<p>string: the serialized stat values, to be loaded with <code>deserialize()</code>.</p>
+<h6>Remarks:</h6>
+<p>Only the names and values of the stats are saved. Text templates, callbacks and user data are not, because they belong to your code rather than to the player's progress.</p>
+<p>String, whole number and decimal values are saved. Values of any other type are skipped.</p>
+<h6>Example:</h6>
+<pre><code class="language-NVGT">#include &quot;stat_set.nvgt&quot;
+void main() {
+	stat_set stats;
+	stats.add(&quot;level&quot;, 3);
+	stats.add(&quot;gold&quot;, 250);
+	string data = stats.serialize();
+	alert(&quot;Example&quot;, &quot;Saved &quot; + data.length() + &quot; bytes&quot;);
+}
+</code></pre>
+<h5>serialize_linear</h5>
+<p>Saves the values of every stat in the set as readable text, one <code>name=value</code> line per stat.</p>
+<p>string stat_set::serialize_linear();</p>
+<h6>Returns:</h6>
+<p>string: the stats as text lines, to be loaded with <code>deserialize_linear()</code>.</p>
+<h6>Remarks:</h6>
+<p>This format is easy to read and edit by hand, which is useful for settings files or debugging, but it is larger than <code>serialize()</code> and can't store values that contain line breaks.</p>
+<p>As with <code>serialize()</code>, only names and values are saved.</p>
+<h6>Example:</h6>
+<pre><code class="language-NVGT">#include &quot;stat_set.nvgt&quot;
+void main() {
+	stat_set stats;
+	stats.add(&quot;difficulty&quot;, &quot;hard&quot;);
+	stats.add(&quot;volume&quot;, -10);
+	alert(&quot;Example&quot;, stats.serialize_linear());
+}
+</code></pre>
+<h5>update</h5>
+<p>Updates a particular stat with a new value.</p>
+<p><code>void stat_set::update(const string&amp;in name, var@ value);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in name: the name of the stat to be updated.</li>
+<li>var@ value: the new value of the stat.</li>
+</ul>
+<h6>Remarks:</h6>
+<p>Nothing happens if there is no stat with the given name. Use <code>add()</code> to create a stat.</p>
+<h4>Operators</h4>
+<h5>opAddAssign</h5>
+<p>Merges another stat set into this one with <code>+=</code>.</p>
+<p>stat_set@ stat_set::opAddAssign(const stat_set&amp;in other);</p>
+<h6>Arguments:</h6>
+<ul>
+<li>const stat_set&amp;in other: the set to add.</li>
+</ul>
+<h6>Returns:</h6>
+<p>stat_set@: this set.</p>
+<h6>Remarks:</h6>
+<p>For each stat in the other set, a stat with the same name in this set has the other value added to it, and a stat that doesn't exist yet is copied over along with its text template, callback and user data.</p>
+<p>This is handy for adding the statistics of one round to a player's totals.</p>
+<h6>Example:</h6>
+<pre><code class="language-NVGT">#include &quot;stat_set.nvgt&quot;
+void main() {
+	stat_set totals, round;
+	totals.add(&quot;kills&quot;, 10, &quot;Total kills: %0&quot;);
+	round.add(&quot;kills&quot;, 3);
+	round.add(&quot;headshots&quot;, 1, &quot;Headshots: %0&quot;);
+	totals += round;
+	string[] lines = totals;
+	alert(&quot;Example&quot;, join(lines, &quot;, &quot;));
+}
+</code></pre>
+<h5>opImplConv</h5>
+<p>Converts the set to a list of display strings.</p>
+<p>string[]@ stat_set::opImplConv() const;</p>
+<h6>Returns:</h6>
+<p>string[]@: the display text of every stat, in the order the stats were added.</p>
+<h6>Remarks:</h6>
+<p>Each entry is what you get by converting that stat to a string, so it uses the stat's text template or callback. This makes it simple to show all statistics in a menu, a list box or a single alert.</p>
+<h6>Example:</h6>
+<pre><code class="language-NVGT">#include &quot;stat_set.nvgt&quot;
+void main() {
+	stat_set stats;
+	stats.add(&quot;level&quot;, 5, &quot;Level: %0&quot;);
+	stats.add(&quot;class&quot;, &quot;ranger&quot;, &quot;Class: %0&quot;);
+	string[] lines = stats;
+	alert(&quot;Character&quot;, join(lines, &quot;\r\n&quot;));
+}
+</code></pre>
+<h5>opIndex</h5>
+<p>Allows for the easy access of stats with <code>[...]</code> syntax.</p>
+<p><code>stat@ stat_set::opIndex(const string&amp;in stat_name) const;</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in stat_name: the name of the stat you want to access.</li>
+</ul>
+<h6>Returns:</h6>
+<p>stat@: a handle to a stat with the given name, or null if no stat could be found.</p>
+<h4>Properties</h4>
+<h5>size</h5>
+<p>Returns the number of stats in the set.</p>
+<p><code>int stat_set::size;</code></p>
+<h2>Enums</h2>
+<h3>stat_sort_mode</h3>
+<p>The orders that <code>stat_set::list()</code> can return stat names in.</p>
+<ul>
+<li>STAT_SORT_MODE_NONE: no particular order. This is the fastest, but the order can change as stats are added and removed.</li>
+<li>STAT_SORT_MODE_ADD_ORDER: the order in which the stats were added.</li>
+<li>STAT_SORT_MODE_VALUE: from the lowest value to the highest. Use this only when every stat in the set holds a number.</li>
+</ul>
+<h2>Funcdefs</h2>
+<h3>stat_callback</h3>
+<p>The signature of a function that produces a stat's display text.</p>
+<p>funcdef string stat_callback(stat@ stat);</p>
+<h4>Arguments:</h4>
+<ul>
+<li>stat@ stat: the stat being displayed.</li>
+</ul>
+<h4>Returns:</h4>
+<p>string: the text to show for the stat.</p>
+<h4>Remarks:</h4>
+<p>Pass a stat_callback to <code>stat_set::add()</code> when a text template isn't flexible enough, for example to format a number of seconds as minutes and seconds, or to choose singular or plural wording.</p>
+<p>The callback is called every time the stat is converted to a string, including when the whole set is converted to a <code>string[]</code>.</p>
+<h4>Example:</h4>
+<pre><code class="language-NVGT">#include &quot;stat_set.nvgt&quot;
+string format_time(stat@ s) {
+	int seconds = int(s.val);
+	return &quot;Time played: &quot; + (seconds / 60) + &quot; minutes, &quot; + (seconds % 60) + &quot; seconds&quot;;
+}
+void main() {
+	stat_set stats;
+	stats.add(&quot;time&quot;, 754, &quot;&quot;, format_time);
+	alert(&quot;Example&quot;, string(stats[&quot;time&quot;]));
+}
+</code></pre>
+<h2>Global Properties</h2>
+<h3>default_stat_callback</h3>
+<p>The display callback given to stats that are added without one.</p>
+<p>stat_callback@ default_stat_callback;</p>
+<h4>Remarks:</h4>
+<p>By default this is a function that replaces <code>%0</code> in the stat's text template with its value.</p>
+<p>You can assign your own function to change how every stat added afterwards is displayed when no callback is passed to <code>stat_set::add()</code>. Stats that were already added keep the callback they were created with.</p>
+<h4>Example:</h4>
+<pre><code class="language-NVGT">#include &quot;stat_set.nvgt&quot;
+string shout(stat@ s) {
+	return s.text.format(string(s.val)).upper();
+}
+void main() {
+	@default_stat_callback = shout;
+	stat_set stats;
+	stats.add(&quot;greeting&quot;, &quot;hello&quot;, &quot;Message: %0&quot;);
+	alert(&quot;Example&quot;, string(stats[&quot;greeting&quot;]));
+}
+</code></pre>
+
+</body>
+</html>

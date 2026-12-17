@@ -1,0 +1,1104 @@
+//Wonderscape game projectiles, weapons and protections
+//This code has a compilation error that will be fixed when included with the main game
+#include "System.bgt"
+
+class ptl : ext
+{
+//Projectile class: Variables will be explained below
+//Audio handle
+aud@ a;
+//Is attack reflected
+bool rf=false;
+//Location
+int16 ax;
+int16 ay;
+int16 az;
+//Bend
+int16 b;
+//Timer
+timer t;
+//Kind
+uint8 k;
+//Magical energy amount
+uint16 e;
+ptl()
+{
+ips=pan/4;
+ivs=vol/8;
+}
+//Projectile defense
+float d(bool t=true)
+{
+return p();
+}
+//Projectile momentum
+float mt()
+{
+//Bullet
+if(k==1||k==6)
+return 7;
+//Small magical projectiles
+if(k==2||k==3||k==4||k==5||k==10||k==14||k==15)
+return 1+(e/5);
+//Large magical projectiles
+if(k==9||k==11||k==16)
+return 1+(e/10);
+//Eye laser and wind blast
+if(k==7||k==13)
+return 25;
+//Arrow and stone
+if(k==8||k==15)
+return 3;
+//Lightning ball
+if(k==12)
+return 15;
+return 1;
+}
+//Projectile power
+float p()
+{
+//Large bullets
+if(k==1)
+{
+if(sfg(54))
+return 3+e;
+return 3;
+}
+//Energy ball, energy wave, wind blast and water wave
+if(k==2||k==9||k==13||k==16)
+return e*2;
+//Energy blast, lethal air, laser, fire ball, ice wave, lightning ball and water ball
+if(k==3||k==5||k==7||k==10||k==11||k==12||k==14)
+return e;
+//Air slash
+if(k==4)
+return e/4;
+//Small bullets
+if(k==6)
+{
+if(sfg(54))
+return 1+e;
+return 1;
+}
+//Arrow
+if(k==8)
+{
+if(sfg(54))
+return 5+e;
+return 5;
+}
+//Stone
+if(k==15)
+{
+if(sfg(54))
+return 7+e;
+return 7;
+}
+return 0;
+}
+//Projectile sharpness
+float s()
+{
+//Large bullets
+if(k==1)
+return 3;
+//Energy ball, energy blast, energy wave, ice wave and water wave
+if(k==2||k==3||k==9||k==11||k==16)
+return e/4;
+//Air slash, lethal air, laser, fire ball, lightning ball, wind blast and water ball
+if(k==4||k==5||k==7||k==10||k==12||k==13||k==14)
+return e/2;
+//Small bullets
+if(k==6)
+return 3;
+//Arrow
+if(k==8)
+return 4;
+//Stone
+if(k==15)
+return 2;
+return 0;
+}
+//Projectile name identifier
+string n()
+{
+if(k==1)
+return "Large bullet";
+if(k==2)
+return "Energy ball";
+if(k==3)
+return "Energy blast";
+if(k==4)
+return "Wind blade";
+if(k==5)
+return "Lethal air";
+if(k==6)
+return "Small bullet";
+if(k==7)
+return "Laser";
+if(k==8)
+return "Arrow";
+if(k==9)
+return "Energy wave";
+if(k==10)
+return "Fire ball";
+if(k==11)
+return "Ice wave";
+if(k==12)
+return "Lightning ball";
+if(k==13)
+return "Wind";
+if(k==14)
+return "Water ball";
+if(k==15)
+return "Stone";
+if(k==16)
+return "Water wave";
+return "Unknown projectile";
+}
+//Projectile height
+uint8 zl()
+{
+//Waves are taller than spheres, while spheres are taller than normal projectiles
+if(k==9||k==11)
+return 3;
+if(k==2||k==10||k==12)
+return 1;
+return 0;
+}
+//Projectile loop
+void act()
+{
+if(sfp(3))
+return;
+if(@a !is null)
+{
+if(a.v<0)
+a.v++;
+fa(a);
+}
+if(b!=0)
+{
+if(ax<0&&b>ax)
+{
+pm(b, 0, 0);
+ax=0;
+b=0;
+return;
+}
+if(ax>0&&b<ax)
+{
+pm(b, 0, 0);
+ax=0;
+b=0;
+return;
+}
+else
+{
+pm(ax, 0, 0);
+if(ax<0&&b<=ax)
+{
+b+=absolute(ax);
+if(b>0)
+b=0;
+}
+if(ax>0&&b>=ax)
+{
+b-=ax;
+if(b<0)
+b=0;
+}
+return;
+}
+}
+if(r==-1||r==1)
+pm(cv(ay), 0, 0);
+else
+pm(0, cv(ay), 0);
+}
+//Projectile hit
+void hit(itm@ i)
+{
+if(@i is null)
+return;
+if(i.sfg(42)||i.sfg(49))
+{
+if(i.d()*35>=p()+s())
+{
+r=fr(r, -2);
+le(i.id, true);
+if(i.r==-2||i.r==0)
+ay=-ay;
+else
+ax=-ax;
+return;
+}
+}
+ohit(i);
+if(sfg(54))
+{
+sls("Exp"+random(1, 2), random(45, 55), random(-5, 0), false, true);
+sls("Exp"+random(3, 4), random(45, 55), random(-5, 0), false, true);
+rgt(54);
+}
+}
+//Projectile is hit by force
+void hits(float ad, float ap, float as, float tr, int8 r, uint16 az)
+{
+if(k==1||k==6||k==8)
+sls("ph"+random(1, 2), random(45, 55), random(-5, 0));
+if(k==2)
+{
+if(ad>=p())
+sls("Hf"+random(3, 4), random(40, 60), random(-10, 0), false, true);
+else
+sls("Hf"+random(1, 2), random(40, 60), random(-10, 0), false, true);
+}
+if(k==3)
+{
+if(ad>=p())
+sls("Hf"+random(3, 4), random(90, 110), random(-10, -5), false, true);
+else
+sls("Hf"+random(1, 2), random(90, 110), random(-10, -5), false, true);
+}
+if(k==4||k==5)
+sls("Wbh"+random(1, 2), random(40, 60), random(-10, 0));
+if(k==7)
+sls("Lh"+random(1, 2), random(45, 55), random(-5, 0));
+if(k==9)
+sls("Ewh"+random(1, 2), random(40, 60), random(-10, 0));
+if(k==10)
+sls("Frh"+random(1, 2), random(40, 60), random(-10, 0), false, true);
+if(k==11)
+{
+if(ad>=p())
+sls("Iht"+random(5, 8), random(45, 55), random(-5, 0));
+else
+sls("Iht"+random(1, 4), random(45, 55), random(-5, 0));
+}
+if(k==12)
+sls("Lth"+random(1, 2), random(45, 55), random(-5, 0));
+if(k==14)
+{
+sls("Wlh"+random(1, 2), random(65, 85), random(-5, 0));
+sls("Wlh"+random(3, 4), random(40, 60), random(-5, 0), false, true);
+}
+if(k==16)
+{
+sls("Wlh"+random(1, 2), random(40, 60), random(-5, 0));
+sls("Wlh"+random(3, 4), random(27, 47), random(-5, 0), false, true);
+}
+if(k==15)
+{
+if(ad>=p())
+sls("Sht"+random(3, 4), random(45, 55), random(-5, 0));
+else
+sls("Sht"+random(1, 2), random(45, 55), random(-5, 0));
+}
+if(@a !is null)
+{
+a.res();
+@a=null;
+}
+es();
+}
+//Projectile launch sound
+void le(uint id, bool rd=false)
+{
+if(rd==true)
+{
+if(rf==true)
+hits(0, 0, 0, 0, 0, 0);
+else
+rf=true;
+}
+else
+{
+if(k==1||k==6)
+{
+if(k==1)
+sls("G1f"+random(1, 2), random(45, 55), 0, false, true);
+if(k==6)
+sls("Mg1f"+random(1, 2), 50, 0, false, true);
+@a=sls("Bl", random(90, 110), -15, true, true, true);
+}
+if(k==2||k==3)
+@a=sls("Ebl", random(40, 60), -15, true, true, true);
+if(k==7||k==13)
+{
+if(k==7)
+sls("Lf", random(45, 55), random(-5, 0), false, true);
+if(k==13)
+sls("Ast"+random(1, 2), random(45, 55), random(-5, 0), false, true);
+@a=sls("Ll", random(45, 55), -15, true, true, true);
+}
+if(k==9)
+@a=sls("Ewl", random(45, 55), -15, true, true, true);
+if(k==10)
+@a=sls("Fbl", random(45, 55), -15, true, true, true);
+if(k==11)
+@a=sls("Ilp", random(45, 55), -15, true, true, true);
+if(k==12)
+@a=sls("Ltm", random(45, 55), -15, true, true, true);
+if(k==14)
+@a=sls("Wlm", random(45, 55), -15, true, true, true);
+if(k==16)
+@a=sls("Wlm", random(25, 30), -15, true, true, true);
+if(@a is null)
+@a=sls("Sm", random(45, 55), -15, true, true, true);
+}
+ce(2, p()+s(), x, y, z, 0, 0, 0, id);
+}
+//Set direction
+void sd(int8 nr, int16 nb)
+{
+r=nr;
+b=nb;
+if(b<0)
+ax=-mt();
+if(b>0)
+ax=mt();
+ay=ro(0, mt(), r, true);
+}
+//End
+}
+class wpn : itm
+{
+//Weapon class: Audio handle, energy power, last bend, timer, strength, projectile amount, kind, scattering projectiles amount
+aud@ a;
+float e;
+float l=0;
+timer t;
+uint8 f=0;
+uint8 k;
+uint8 m=0;
+uint oi;
+wpn()
+{
+ips=pan/2;
+ivs=vol/4;
+}
+//Weapons are always takeable
+bool tbl()
+{
+return true;
+}
+//Use weapon
+bool use(uint8 o)
+{
+return false;
+}
+//Weapon defense
+float d(bool t=false)
+{
+return p()*3;
+}
+//Weapon power
+float p()
+{
+//Sword
+if(k==2)
+return 4;
+//Energy or wind sword
+if(k==8||k==9)
+return e/2;
+//Racket
+if(k==13)
+return 5;
+//Dagger
+if(k==17)
+return 2;
+return 0;
+}
+//Weapon sharpness
+float s()
+{
+//Sword
+if(k==2)
+return 4;
+//Energy or wind sword
+if(k==8||k==9)
+return e/2;
+//Racket
+if(k==13)
+return 1;
+//Dagger
+if(k==17)
+return 2;
+return 0;
+}
+//Weapon name identifier
+string n()
+{
+if(k==1)
+return "Gun";
+if(k==2)
+return "Sword";
+if(k==3||k==4||k==11)
+return "Energy";
+if(k==5||k==6)
+return "Wind";
+if(k==7)
+return "Machine gun";
+if(k==8)
+return "Energy sword";
+if(k==9)
+return "Wind sword";
+if(k==10)
+return "Glorious bow";
+if(k==12)
+return "Fire";
+if(k==13)
+return "Racket";
+if(k==14)
+return "Ice";
+if(k==15)
+return "Lightning";
+if(k==16||k==19)
+return "Water";
+if(k==17)
+return "Dagger";
+if(k==18)
+return "Earth";
+return "Unknown weapon";
+}
+//Weapon loop
+void act()
+{
+if(k==5||m>0)
+{
+if(k==5&&f==mp())
+return;
+if(tp(t)>random(50, 250))
+{
+fir(z, l, true);
+if(f==0)
+{
+if(m>0)
+{
+m--;
+f=m;
+}
+else
+l=0;
+}
+}
+}
+if(@a !is null)
+{
+if(a.v<0)
+a.v+=0.5;
+fa(a);
+}
+}
+//Weapon is moved
+void md()
+{
+if(k==1||k==7)
+sls("Gd", random(45, 55), random(-10, 0));
+if(k==2||k==17)
+sls("Sl"+random(1, 3), 50, random(-5, 0));
+if(k==8)
+sls("Sl"+random(1, 3), 25, random(-5, 0));
+t.restart();
+}
+//Weapon pause
+void pause()
+{
+if(@a !is null)
+a.pause();
+t.pause();
+ip();
+}
+//Weapon is placed down
+void pd(bool c=false)
+{
+if(c==false)
+{
+if(k==1||k==7)
+sls("Gh", random(20, 30), random(-20, 10));
+if(k==2||k==17)
+sls("Sld", 50, random(-5, 0));
+if(k==10||ds())
+{
+if(k==12)
+sls("Fre", random(45, 55), random(-5, 0));
+if(k==15)
+sls("Lte"+random(1, 2), random(45, 55), random(-5, 0));
+if(k==16||k==19)
+sls("Wld"+random(1, 2), random(45, 55), random(-5, 0));
+sls("Dsp"+random(1, 2), random(45, 55), random(-5, 0));
+}
+}
+if(@a !is null)
+{
+a.res();
+@a=null;
+}
+md();
+}
+//Weapon is picked up
+void pu(bool c=false)
+{
+if(k==1||k==7)
+sls("Gs", random(20, 30), random(-20, -10));
+if(k==2||k==17)
+sls("Slu", 50, random(-5, 0));
+if(k==3||k==4||k==8||k==11)
+{
+if(k==3||k==11)
+sls("Ecs"+random(1, 2), random(45, 55), random(-5, 0));
+if(k==4)
+sls("Ecs"+random(1, 2), random(90, 110), random(-5, 0));
+@a=sls("Ecl", random(20, 30), -25, true, false, true);
+}
+if(k==5||k==6||k==9)
+sls("Wsmn"+random(1, 4), random(45, 55), random(-5, 0));
+if(k==12)
+{
+sls("Frs", random(45, 55), random(-5, 0));
+@a=sls("Fal", random(45, 55), -25, true, false, true);
+}
+if(k==14)
+sls("Ism"+random(1, 2), random(45, 55), random(-5, 0));
+if(k==15)
+{
+sls("Lts"+random(1, 2), random(45, 55), random(-5, 0));
+@a=sls("Ltl", random(45, 55), -25, true, false, true);
+}
+if(k==16||k==19)
+{
+sls("Wls"+random(1, 2), random(45, 55), random(-5, 0));
+@a=sls("Wll", random(45, 55), -25, true, false, true);
+}
+if(ds())
+f=mp();
+md();
+}
+//Weapon resume
+void resume()
+{
+if(@a !is null)
+a.resume();
+t.resume();
+ir();
+}
+//Is weapon a continuous type, machine guns are an example of a continuous weapon
+bool cs()
+{
+if(k==4||k==7)
+return true;
+return false;
+}
+//Is weapon blessable, most projectile type weapons are blessable
+bool bs()
+{
+if(k==1||k==2||k==7||k==10||k==13)
+return true;
+return false;
+}
+//Is weapon dismissable, most magical weapons are dismissable
+bool ds()
+{
+if(k==3||k==4||k==5||k==6||k==8||k==9||k==11||k==12||k==14||k==15||k==16||k==18||k==19)
+return true;
+return false;
+}
+//Is weapon out of projectiles or fewel
+bool op()
+{
+if(pt()==false)
+return false;
+if(pt()&&f>0)
+return false;
+return true;
+}
+//Is weapon a projectile type
+bool pt()
+{
+if(k==1||k==3||k==4||k==5||k==6||k==7||k==10||k==11||k==12||k==14||k==15||k==16||k==18||k==19)
+return true;
+return false;
+}
+//Weapon hit sound name
+string hs()
+{
+if(pt())
+return "";
+if(k==2||k==8||k==9)
+return "Sh";
+if(k==13)
+return "Rh"+random(1, 3);
+return "";
+}
+//Weapon maximum projectile
+uint8 mp()
+{
+if(pt()==false)
+return 0;
+if(k==1)
+return 15;
+if(k==3||k==6||k==10||k==11||k==12||k==14||k==15||k==16||k==18||k==19)
+return 1;
+if(k==4||k==5)
+return e;
+if(k==7)
+return 75;
+return 0;
+}
+//Weapon range
+uint16 rg(bool h=false)
+{
+if(k==1||k==3||k==4||k==5||k==6||k==7||k==10||k==11||k==12||k==14||k==15||k==16||k==18)
+{
+if(h==true)
+return 100;
+return 200;
+}
+if(k==2||k==8||k==9)
+{
+if(h==true)
+return 0;
+return 2;
+}
+if(k==13)
+{
+if(h==true)
+return 0;
+return 3;
+}
+if(k==17)
+{
+if(h==true)
+return 0;
+return 1;
+}
+return 0;
+}
+//Weapon cool down period
+uint16 cd()
+{
+if(pt()==false)
+return 0;
+if(k==4)
+return 150;
+if(k==7)
+{
+if(f==0||f==mp())
+return 600;
+return 60;
+}
+if(k==10)
+return 1500;
+if(f==0||f==mp())
+return 900;
+return 300;
+}
+//Bless weapon with scattering projectiles
+void bsp(uint8 a)
+{
+if(op())
+return;
+sls("Ptm"+random(1, 2), random(45, 55), random(-5, 0));
+m=f;
+f=a;
+}
+//Fire weapon if it is projectile type, aiming at the specified height and angle
+void fir(uint16 h, int16 d, bool g=false)
+{
+if(pt()==false)
+return;
+if(g==false)
+{
+if(m>0||tp(t)<cd())
+return;
+}
+mc();
+if(op())
+return;
+f--;
+if(l==0&&d!=0)
+l=d;
+else if(d==0&&l!=0)
+d=l;
+ptl p;
+p.e=e;
+if(k==11||k==14)
+p.set(x, y, z);
+else
+p.set(x, y, z+h);
+if(k==1)
+{
+if(g==false)
+sls("Gf"+random(1, 2), random(45, 55), 0, false, true);
+p.k=1;
+}
+if(k==3)
+{
+if(g==false)
+{
+sls("Eb"+random(1, 4), random(40, 60), random(-5, 0));
+sls("Eb5", random(20, 30), random(-5, 0));
+}
+else
+sls("Eb5", random(25, 50), random(-10, 0));
+p.k=2;
+}
+if(k==4)
+{
+if(g==false)
+{
+sls("Eb"+random(1, 4), random(90, 110), random(-10, 0));
+sls("Eb5", random(40, 60), random(-5, 0));
+}
+else
+sls("Eb5", random(50, 100), random(-10, 0));
+p.k=3;
+}
+if(k==5||k==6)
+{
+if(k==5)
+sls("Wbf"+random(1, 6), random(40, 60), random(-10, 0), false, true);
+if(k==6)
+sls("Wbf"+random(1, 6), random(20, 30), random(-5, 0), false, true);
+p.k=5;
+}
+if(k==7)
+{
+if(g==false)
+sls("Mgf", 25, 0, false, true);
+p.k=6;
+}
+if(k==10)
+{
+if(g==true)
+sls("Bf"+random(1, 2), random(90, 110), random(-10, 0));
+else
+{
+sls("Bf"+random(1, 2), random(45, 55), random(-5, 0));
+sls("Bf"+random(3, 4), random(45, 55));
+}
+p.k=8;
+}
+if(k==11)
+{
+if(g==false)
+{
+sls("Ewf"+random(1, 2), random(45, 55), random(-5, 0));
+sls("Ewf"+random(3, 4), random(45, 55), random(-5, 0));
+}
+else
+sls("Ewf"+random(3, 4), random(50, 100), random(-25, 0));
+p.k=9;
+}
+if(k==12)
+{
+if(g==false)
+sls("Frb1", random(45, 55), random(-5, 0));
+sls("Frb2", random(20, 30), random(-5, 0));
+p.k=10;
+p.tr=e;
+}
+if(k==14)
+{
+if(g==false)
+sls("Iwv"+random(1, 2), random(45, 55), random(-5, 0));
+p.k=11;
+p.tr=-e;
+}
+if(k==15)
+{
+if(g==false)
+sls("Ltb"+random(1, 2), random(45, 55), random(-5, 0));
+p.k=12;
+}
+if(k==16)
+{
+if(g==false)
+sls("Wlf"+random(1, 2), random(45, 55), random(-5, 0));
+else
+sls("Wlf"+random(1, 2), random(90, 110), random(-10, 0));
+p.k=14;
+}
+if(k==18)
+{
+if(g==false)
+sls("Str"+random(1, 2), random(45, 55), random(-5, 0));
+else
+sls("Str"+random(1, 2), random(90, 110), random(-10, 0));
+p.k=15;
+}
+if(k==19)
+{
+if(g==false)
+sls("Wlf"+random(1, 2), random(20, 30), random(-5, 0));
+else
+sls("Wlf"+random(1, 2), random(45, 55), random(-10, 0));
+p.k=16;
+}
+if(@a !is null)
+{
+a.res();
+@a=null;
+}
+if(bs())
+{
+if(sfg(51))
+{
+rgt(51);
+p.tr+=e;
+sls("Fbe"+random(1, 4), random(45, 55), random(-5, 0));
+}
+if(sfg(54))
+{
+if(f==0)
+rgt(54);
+p.e+=e;
+p.agt(54);
+}
+}
+p.le(oi);
+if(cfl(p.x, p.y, p.z))
+{
+p.hitt(x, y, z);
+return;
+}
+p.sd(r, d);
+exis.insert_last(p);
+}
+//Weapon is used for blocking
+void hb(float s, float h)
+{
+float p;
+string n;
+string sn;
+if(k==2||k==8)
+{
+if(k==8)
+p=25;
+else if(k==17)
+p=75;
+else
+p=50;
+if(s>d())
+sn="Sbs"+random(1, 2);
+n="Sbk"+random(1, 12);
+}
+if(k==9)
+{
+p=random(45, 55);
+n="Wbk"+random(1, 2);
+}
+if(k==13)
+{
+p=50;
+n="Rbk"+random(1, 2);
+}
+if(n!="")
+{
+if(sn!="")
+{
+if(@a !is null)
+a.res();
+@a=sa.sls(sn, p, x, y, h);
+}
+sa.sls(n, p, x, y, h);
+}
+}
+//Weapon blocking is over
+void hbe()
+{
+if(k==2)
+sls("Sl"+random(1, 3), 50);
+if(k==8||k==9)
+sls("Sl"+random(1, 3), 25);
+}
+//Weapon mechanism sound player and timer restarter
+void mc()
+{
+if(k==1||k==7)
+sls("Gm"+random(1, 3), random(40, 60), random(-10, 0));
+t.restart();
+}
+//Reload weapon if weapon is projectile type
+void rel()
+{
+if(tp(t)<cd()||op()==false||pt()==false)
+return;
+mc();
+if(k==1||k==7)
+{
+sls("G1r1", random(45, 55), random(-10, 0));
+sls("G1r2", random(45, 55), random(-10, 0));
+}
+if(k==10)
+sls("Br", random(45, 55), random(-5, 0));
+f=mp();
+}
+//Weapon swing sound
+void sg(bool b)
+{
+if(k==2||k==8||k==9||k==17)
+{
+if(b==true)
+sa.sls("Wsb"+random(1, 5), random(90, 110), x, y, z, random(-5, 0));
+else
+sa.sls("Wsb"+random(1, 5), random(40, 60), x, y, z, random(-5, 0));
+}
+if(k==13)
+{
+if(b==true)
+sa.sls("Wsr", random(90, 110), x, y, z, random(-5, 0));
+else
+sa.sls("Wsr", random(40, 60), x, y, z, random(-5, 0));
+}
+}
+//End
+}
+//Create a weapon with the specified kind, location, rotation, owner ID and energy projectile strength
+wpn@ cw(uint8 k, uint16 x, uint16 y, uint16 z, int8 r, uint i, uint8 e=0)
+{
+wpn h;
+h.r=r;
+h.k=k;
+h.e=e;
+h.oi=i;
+h.set(x, y, z);
+return h;
+}
+class ptn : itm
+{
+//Protection class: Audio handle, natural defense, kind
+aud@ a;
+float nd=0;
+uint8 k;
+//Is protection destroyed
+bool idt()
+{
+if(@a is null&&nd<=0)
+return true;
+return false;
+}
+//Protection defense
+float d(bool t=false)
+{
+return nd;
+}
+//Protection name
+string n()
+{
+if(k==1)
+return "Force field";
+if(k==2)
+return "Enhancement aura";
+if(k==3)
+return "Energy platform";
+if(k==4)
+return "Phase mode";
+return "Unknown protection";
+}
+//Protection loop
+void act()
+{
+if(k==4)
+nd-=gs;
+if(@a is null)
+return;
+fa(a);
+if(nd<=0)
+{
+if(a.v>-25)
+a.v-=0.5;
+else
+{
+a.res();
+@a=null;
+}
+return;
+}
+if(a.v<0)
+a.v+=0.5;
+}
+//Protection hit
+void hits(float ad, float ap, float as, float at, int8 ar, uint16 az)
+{
+if(@a !is null)
+a.v=-15;
+if(ap+as<nd)
+{
+sls("Fdh", random(45, 55), random(-5, 0));
+return;
+}
+nd-=(ap+as)-nd;
+if(nd<0)
+sls("Fdhd", random(40, 50), random(-5, 0));
+else
+sls("Fdhs", random(40, 50), random(-5, 0));
+}
+//Protection is moved
+void md()
+{
+if(k==1||k==3||k==4)
+sls("Fdm"+random(1, 2), random(45, 55), random(-5, 0));
+if(k==2)
+sls("En"+random(1, 2), random(40, 60), random(-5, 0));
+}
+//Protection pause
+void pause()
+{
+if(@a !is null)
+a.pause();
+}
+//Protection is placed down or removed
+void pd(bool c=false)
+{
+if(k==1)
+sls("Fde"+random(1, 2), random(45, 55), random(-5, 0));
+if(k==3)
+sls("Flse"+random(1, 2), random(45, 55), random(-5, 0));
+if(k==4)
+sls("Mps2", random(45, 55), random(-5, 0));
+md();
+k=0;
+}
+//Protection is picked up or equiped
+void pu(bool c=false)
+{
+if(k==1)
+{
+sls("Fds"+random(1, 2), random(45, 55), random(-5, 0));
+@a=sls("Fdl", 12.5, -30, true, false, true);
+}
+if(k==2)
+{
+sls("Es"+random(1, 2), random(45, 55), random(-5, 0));
+@a=sls("El", 25, -25, true, false, true);
+}
+if(k==3)
+{
+sls("Flss"+random(1, 2), random(45, 55), random(-5, 0));
+@a=sls("Fld", 12.5, -25, true, false, true);
+}
+if(k==4)
+sls("Mps1", random(45, 55), random(-5, 0));
+md();
+}
+//Protection resume
+void resume()
+{
+if(@a !is null)
+a.resume();
+}
+//End
+}
+//Create protection with the specified kind, location and strength
+ptn@ co(uint8 k, uint16 x, uint16 y, uint16 z, uint8 e)
+{
+ptn p;
+p.nd=e;
+p.k=k;
+p.set(x, y, z);
+p.pu();
+return p;
+}
+//End

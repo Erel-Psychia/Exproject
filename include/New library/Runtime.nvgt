@@ -1,0 +1,44 @@
+//Program running and error reporting
+
+#include "Instance.nvgt"
+
+void error(string message="", bool close=false, bool clear=false)
+{
+string title;
+if(close==true)
+title="Program error!";
+else
+title="Error!";
+if(message=="")
+message="The error is unknown";
+if(clear==true)
+alert(title, message);
+else
+info_box(title, message, get_call_stack());
+if(close==true)
+exit();
+}
+
+void run(string title)
+{
+if(OS!=OS_ANDROID)
+{
+instance i(title);
+if(i.is_already_running)
+error("An instance of "+title+" is already running", true, true);
+}
+show_window(title);
+}
+
+funcdef void common_signiture();
+
+common_signiture@ window_loop_handle;
+
+void window_loop()
+{
+if(@window_loop_handle !is null)
+window_loop_handle();
+wait(5);
+}
+
+//End

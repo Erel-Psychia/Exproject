@@ -1,0 +1,178 @@
+timer t;
+void main()
+{
+show_window("Naming...");
+string r=
+"//Name player
+#include \"Library\\Handle.nvgt\"
+
+//Name history
+string[] hist;
+//Names list
+string[] list;
+//Create voice object
+tts_voice v;
+//Name history cursor
+uint8 h=0;
+//Amount of names to randomly choose
+uint8 s=1;
+//Names list length
+uint l;
+//Names history length
+uint n=0;
+
+//Main function
+void main()
+{
+//Display window
+display(\"Name speaker\");
+//Create name series holder
+string r;
+//Begin name insertion
+";
+file f;
+f.open("Namedirs.txt", "r");
+string[] data=f.read().split("\n");
+f.close();
+uint l=data.length();
+if(l==0)
+{
+alert("", "No directories");
+return;
+}
+string[] edge={".html", ".txt"};
+uint p=edge.length();
+for(uint c=0; c<l; c++)
+{
+string[] fils=find_files(data[c]+"*.*");
+uint n=fils.length();
+for(uint e=0; e<n; e++)
+{
+string[] part=fils[e].split(". ");
+if(part.length()>1)
+part.remove_at(0);
+for(uint g=0; g<p; g++)
+part[0]=part[0].replace(edge[g], "");
+r+="list.insert_last(\""+part[0]+"\");\n";
+}
+}
+r+=
+"//Name insertion over
+//Specify the length of the list
+l=list.length();
+//Notify that the program is ready
+v.speak_interrupt(\"Ready\");
+//Run a loop
+while(true)
+{
+//Exit the program
+if(key_pressed(KEY_ESCAPE))
+exit();
+//Export names
+if(key_pressed(KEY_E))
+{
+file f;
+f.open(\"Names.txt\", \"w\");
+for(uint c=0; c<l; c++)
+f.write(list[c]+\"\\n\");
+f.close();
+v.speak_interrupt(\"Exported\");
+}
+//Reset clipboard copier, name history list and name history cursor
+if(key_pressed(KEY_R))
+{
+v.speak_interrupt(\"Story reset\");
+r=\"\";
+hist.resize(0);
+h=0;
+n=0;
+}
+//Copy the current item in the name history to the clipboard
+if(key_pressed(KEY_C))
+{
+if(n==0)
+v.speak_interrupt(\"No recorded names\");
+else
+{
+v.speak_interrupt(\"Copied to clipboard\");
+clipboard_set_text(hist[h]);
+}
+}
+//Generate name series
+if(key_pressed(KEY_RETURN))
+{
+//Run a loop
+for(uint c=0; c<s; c++)
+//Generate name series
+r+=ran();
+//Replace symbols with spaces
+r=r.replace(\".\", \" \");
+r=r.replace(\"!\", \"! \");
+//Speak the generated name series and add it to the name history
+sa(r);
+r=\"\";
+}
+//Scroll to previous name history item
+if(key_pressed(KEY_LEFT))
+{
+if(n==0)
+v.speak_interrupt(\"No recorded names\");
+else if(h>0)
+{
+h--;
+v.speak_interrupt(hist[h]);
+}
+}
+//Increase steps
+if(key_pressed(KEY_UP))
+{
+s++;
+v.speak_interrupt(s+\" steps\");
+}
+//Move to the next item in the names history
+if(key_pressed(KEY_RIGHT))
+{
+if(n==0)
+v.speak_interrupt(\"No recorded names\");
+else if(h<n-1)
+{
+h++;
+v.speak_interrupt(hist[h]);
+}
+}
+//Decrease steps
+if(key_pressed(KEY_DOWN))
+{
+s--;
+v.speak_interrupt(s+\" steps\");
+}
+//Generate a single name
+if(key_pressed(KEY_SPACE))
+sa(ran());
+//Default wait
+dw();
+}
+}
+
+//Generate a random name
+string ran()
+{
+return list[random(0, l-1)];
+}
+
+//Add a given name to the name history
+void sa(string t)
+{
+hist.insert_last(t);
+v.speak_interrupt(t);
+n++;
+}
+
+//End
+";
+f.open("Names.nvgt", "w");
+f.write(r);
+f.close();
+alert("", "Naming completed after "+t.elapsed+" milliseconds!");
+}
+//End

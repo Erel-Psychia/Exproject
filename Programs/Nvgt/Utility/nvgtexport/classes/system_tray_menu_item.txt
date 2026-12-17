@@ -1,0 +1,11 @@
+system_tray_menu_item::bool get_valid() const property
+system_tray_menu_item::system_tray_menu_item_type get_type() const property
+system_tray_menu_item::void set_label(const string&in label) property
+system_tray_menu_item::string get_label() const property
+system_tray_menu_item::void set_checked(bool checked) property
+system_tray_menu_item::bool get_checked() const property
+system_tray_menu_item::void set_enabled(bool enabled) property
+system_tray_menu_item::bool get_enabled() const property
+system_tray_menu_item::void click()
+system_tray_menu_item::void set_callback(system_tray_callback@ func)
+system_tray_menu_item::system_tray_menu@ get_submenu() property

@@ -1,0 +1,287 @@
+#include "Net.bgt"
+#include "T.dat"
+void main()
+{
+sg();
+show_game_window(g);
+rm(0);
+while(true)
+{
+if(key_pressed(KEY_F2))
+{
+if(char.length()==0)
+spe("Please make a character first by pressing f7");
+else
+{
+if(con(false)==false)
+open();
+}
+}
+if(key_pressed(KEY_F4))
+{
+if(at())
+close();
+else
+rm(1);
+}
+if(key_pressed(KEY_F5))
+{
+if(con(false, true))
+{
+if(char.length()>0)
+{
+s.m=true;
+ann(char[co].n+"\n"+ib("Type a message"), true);
+}
+else
+spe("You need at least 1 character to chat", 1);
+}
+}
+if(key_pressed(KEY_F7))
+{
+if(n.active==false&&char.length()>0)
+spe("You can only make 1 character while offline", 1);
+else
+{
+ci="";
+cn="";
+rm(3);
+}
+}
+if(key_pressed(KEY_F8))
+{
+if(n.active==false)
+rm(2);
+else
+rm(5);
+}
+if(key_pressed(KEY_F9))
+{
+if(con(false, true))
+rm(4);
+}
+if(key_pressed(KEY_TAB))
+{
+if(ct())
+{
+if(sf())
+cm(false);
+else
+cm(true);
+}
+else
+{
+if(char.length()>0)
+{
+if(sf())
+spe(char[co].i, 1);
+else
+spe(char[co].n, 1);
+}
+else
+spe("No characters", 1);
+}
+}
+if(key_pressed(KEY_LBRACKET))
+{
+if(sf())
+read(false, true);
+else if(ct())
+read(false, false, true);
+else
+read(false);
+}
+if(key_pressed(KEY_RBRACKET))
+{
+if(sf())
+read(true, true);
+else if(ct())
+read(true, false, true);
+else
+read(true);
+}
+if(ak(1))
+{
+if(ct())
+mv(false);
+}
+if(ak(3))
+{
+if(ct())
+mv(true);
+}
+mta();
+dwc();
+}
+}
+void sg()
+{
+screen_reader_set_library_path(4, "Data\\nvdaControllerClient32.dll");
+set_sound_storage("*");
+file f;
+f.open("Data\\Settings.cfg", "r");
+if(f.active==false)
+{
+f.close();
+return;
+}
+string[] sets=string_split(string_decrypt(f.read(), "z//z=11="), " ", true);
+if(sets.length()==8)
+{
+so=string_to_number(sets[0]);
+wp=stb(sets[1]);
+sr=stb(sets[2]);
+cf(string_to_number(sets[3]), string_to_number(sets[4]), string_to_number(sets[5]), string_to_number(sets[6]));
+st.mv=string_to_number(sets[7]);
+}
+else
+{
+mg("The settings file is invalid. It will now be removed.");
+file_delete("Data\\Settings.cfg");
+}
+f.close();
+open_sound_device(so);
+}
+void close()
+{
+denote();
+if(n.active==true)
+n.destroy();
+garbage_collect();
+exit();
+}
+void open()
+{
+if(n.setup_client(2, 25)==false)
+{
+mg("The client cannot be set up");
+rm(0);
+return;
+}
+string[] list=string_split(ib("Enter a host or IP address, followed by space and a port number"), " ", true);
+if(list[0]=="")
+{
+rm(0);
+n.destroy();
+return;
+}
+if(list.length!=2)
+{
+mg("Invalid information");
+rm(0);
+n.destroy();
+return;
+}
+n.connect(list[0], string_to_number(list[1]));
+timer t;
+t.force(5000);
+while(true)
+{
+if(key_pressed(KEY_ESCAPE))
+{
+spe("Canceled", 1);
+n.destroy();
+break;
+}
+if(t.elapsed>5000)
+{
+spe("Connecting. Press escape to cancel.", 1);
+t.restart();
+}
+e=n.request();
+if(e.type==1)
+{
+c=e.peer_id;
+s.m=true;
+sen("i\n"+char[co].n+"\n"+char[co].i);
+break;
+}
+if(e.type==3)
+{
+mg("Failed to connect");
+n.destroy();
+break;
+}
+dwc();
+}
+}
+void cm(bool g, bool y=false)
+{
+if(char.length()==0)
+{
+spe("No characters", 1);
+return;
+}
+if(g==false)
+{
+if(co==0)
+co=char.length()-1;
+else
+co--;
+}
+if(g==true)
+{
+if(co==char.length()-1)
+co=0;
+else
+co++;
+}
+spe(char[co].n, 1);
+}
+void mv(bool f)
+{
+if(f==true)
+set_sound_master_volume(get_sound_master_volume()+5);
+else
+set_sound_master_volume(get_sound_master_volume()-5);
+spe("Master volume, "+(get_sound_master_volume()+100), 1);
+}
+void read(bool f, bool l=false, bool m=false)
+{
+if(@note is null)
+{
+spe("Empty log", 1);
+return;
+}
+if(m==true)
+{
+if(f==true)
+{
+if(loc<note.logs.length()-1)
+{
+loc++;
+loe=0;
+}
+}
+else
+{
+if(loc>0)
+{
+loc--;
+loe=0;
+}
+}
+spe(note.head[loc], 1);
+return;
+}
+if(note.logs[loc].length()==0)
+{
+spe("No logs", 1);
+return;
+}
+if(f==true&&loe<note.logs[loc].length()-1)
+{
+if(l==true)
+loe=note.logs[loc].length()-1;
+else
+loe++;
+}
+if(f==false&&loe>0)
+{
+if(l==true)
+loe=0;
+else
+loe--;
+}
+spe(note.logs[loc][loe], 1);
+}

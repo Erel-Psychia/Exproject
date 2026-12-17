@@ -1,0 +1,134 @@
+//Sound position calculater
+
+#include "Rotation.nvgt"
+//Global variables
+//Tone step
+float dec=1;
+//Pan step
+float pan=1;
+//Volume step
+float vol=1;
+//Player rotation, -2 is south, -1 is west, 0 is north, 1 is east, other numbers has no meaning
+int8 player_rotation=0;
+
+//Enumerations
+enum positioning_types
+{
+negative_down,
+negative,
+centered,
+positive,
+positive_up
+}
+
+//Calculate sound position using the specified pitch, location, volume, pan step, volume step, and tone step
+void cal(sound@ s, const float pitch, const float x, const float y, const float z, const float volume=0, const float pitch_step=dec)
+{
+//If the sound is empty, do nothing
+if(@s is null)
+return;
+//If the sound is not active, do nothing
+if(s.active==false)
+return;
+//Sound positioning type
+positioning_types type=centered;
+//Get listener position
+vector listener=sound_get_listener_position();
+//Specify the calculation differences and type based on the listener's rotation
+if(x<listener.x)
+{
+//If the listener is facing west, the sound is ahead of the listener
+if(player_rotation==-1)
+type=positive;
+//If the listener is facing east, the sound is behind the listener
+else if(player_rotation==1)
+type=negative;
+}
+else if(x>listener.x)
+{
+//If the listener is facing west, the sound is behind the listener
+if(player_rotation==-1)
+type=negative;
+//If the listener is facing east, the sound is ahead of the listener
+else if(player_rotation==1)
+type=positive;
+}
+if(y<listener.y)
+{
+//If the listener is facing south, the sound is ahead of the listener
+if(player_rotation==-2)
+type=positive_up;
+//If the listener is facing north, the sound is behind the listener
+else if(player_rotation==0)
+type=negative_down;
+}
+else if(y>listener.y)
+{
+//If the listener is facing south, the sound is behind the listener
+if(player_rotation==-2)
+type=negative_down;
+//If the listener is facing north, the sound is ahead of the listener
+else if(player_rotation==0)
+type=positive_up;
+}
+//If there is no calculation type or tone step specified, set the pitch to the given amount
+if(type==centered&&pitch_step==0)
+s.pitch=pitch;
+//Otherwise, change the pitch accordingly
+else
+{
+//Used for when the sound is behind the listener in the y or x line
+if(type==negative_down)
+s.pitch=cal_tone(pitch, listener.y-y, pitch_step);
+else if(type==negative)
+s.pitch=cal_tone(pitch, listener.x-x, pitch_step);
+//Used for when the sound is ahead of the listener in the x or y line
+else if(type==positive)
+s.pitch=cal_tone(pitch, listener.x-x, pitch_step, true);
+else if(type==positive_up)
+s.pitch=cal_tone(pitch, listener.y-y, pitch_step, true);
+}
+//Calculate location differences
+float difference_x=ro(x-listener.x, y-listener.y, player_rotation);
+float difference_y=ro(x-listener.x, y-listener.y, player_rotation, true);
+//Position the sound accordingly
+if(player_rotation==-1||player_rotation==1)
+s.set_position_3d(listener.x-difference_x, listener.y-difference_y, z);
+else if(player_rotation==-2||player_rotation==0)
+s.set_position_3d(listener.x+difference_x, listener.y+difference_y, z);
+//Set the volume to a custom amount if one is specified
+s.volume=volume;
+}
+
+//Calculate behind pitch decrease based on the given default sound pitch, distance between listener and sound, and decrease multiplier, optionally specifying if the pitch should increase instead
+float cal_tone(const float pitch, const float distance, const float pitch_step=dec, const bool ahead=false)
+{
+//Range of motion
+float motion_range=(pitch/5);
+//Result
+float result=pitch;
+//Absolute distance
+float sure_distance=abs(distance);
+//The sound is ahead
+if(ahead==true)
+{
+result-=(sure_distance*pitch_step);
+if(result<pitch-motion_range)
+result=pitch-motion_range;
+}
+//The sound is behind
+else if(ahead==false)
+{
+result+=(sure_distance*pitch_step);
+if(result>pitch+motion_range)
+result=pitch+motion_range;
+}
+//Make sure that the pitch does not go out of absolute range
+if(result<5)
+result=5;
+else if(result>5000)
+result=5000;
+return result;
+}
+
+//End

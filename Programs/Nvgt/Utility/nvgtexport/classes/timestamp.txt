@@ -1,0 +1,19 @@
+timestamp::timestamp& opAssign(const timestamp&in other)
+timestamp::timestamp& opAssign(int64 microseconds)
+timestamp::void update()
+timestamp::bool opEquals(const timestamp&in other) const
+timestamp::int opCmp(const timestamp&in other) const
+timestamp::timestamp opAdd(int64 microseconds) const
+timestamp::timestamp opAdd(const timespan&in value) const
+timestamp::timestamp opSub(int64 microseconds) const
+timestamp::timestamp opSub(const timespan&in value) const
+timestamp::int64 opSub(const timestamp&in other) const
+timestamp::timestamp& opAddAssign(int64 microseconds)
+timestamp::timestamp& opAddAssign(const timespan&in value)
+timestamp::timestamp& opSubAssign(int64 microseconds)
+timestamp::timestamp& opSubAssign(const timespan&in value)
+timestamp::int64 get_UTC_time() const property
+timestamp::int64 get_elapsed() const property
+timestamp::bool has_elapsed(int64 microseconds) const
+timestamp::int64 opImplConv() const
+timestamp::string format(const string&in fmt, int tzd = 0xffff)

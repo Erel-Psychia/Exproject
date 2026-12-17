@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little Composer</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; max-width: 800px; margin: auto; line-height: 1.6; }
+        section { margin-bottom: 30px; padding: 15px; border: 1px solid #ccc; border-radius: 5px; }
+        h1, h2, h3 { margin-top: 0; }
+        ul { list-style: none; padding: 0; }
+        li { border: 1px solid #eee; padding: 15px; margin-bottom: 15px; border-radius: 5px; }
+        .track-info { margin-bottom: 10px; }
+        button { margin-right: 10px; margin-top: 10px; padding: 8px 15px; cursor: pointer; font-size: 1rem; }
+        .control-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input[type="range"], input[type="number"], select { width: 100%; max-width: 300px; padding: 5px; font-size: 1rem; }
+        .warning-text { color: #d9534f; font-weight: bold; }
+        .success-text { color: #5cb85c; }
+        /* Screen reader only class for hidden announcements */
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
+    </style>
+</head>
+<body>
+
+    <!-- Screen Reader Status Announcer -->
+    <div id="sr-announcer" class="sr-only" aria-live="polite"></div>
+
+    <main>
+        <!-- Main Section -->
+        <section id="main-section" aria-labelledby="main-heading">
+            <h1 id="main-heading">Little Composer</h1>
+            <div class="main-buttons">
+                <input type="file" id="file-import" multiple accept=".mid,.midi" style="display:none" aria-hidden="true">
+                <button id="btn-import">Import File</button>
+                <button id="btn-import-base32">Import Base32</button>
+                <button id="btn-global-edit">Edit</button>
+                <button id="btn-export">Export</button>
+            </div>
+        </section>
+
+        <!-- Control Section -->
+        <section id="control-section" aria-labelledby="control-heading">
+            <h2 id="control-heading" tabindex="-1">Track Controls</h2>
+            
+            <!-- View: Track Controls -->
+            <div id="view-track-controls">
+                <ul id="track-list"></ul>
+                <p id="empty-state">No files imported yet.</p>
+            </div>
+
+            <!-- View: Global Edit Controls -->
+            <div id="view-global-edit" style="display:none">
+                <div class="control-group">
+                    <label for="global-bpm">BPM (60 to 300): <span id="bpm-val">120</span></label>
+                    <input type="range" id="global-bpm" min="60" max="300" value="120">
+                </div>
+                <div class="control-group">
+                    <label for="global-transpose">Transpose (-12 to 12 semitones): <span id="transpose-val">0</span></label>
+                    <input type="range" id="global-transpose" min="-12" max="12" value="0">
+                </div>
+                <div class="action-buttons">
+                    <button id="btn-global-save">Save</button>
+                    <button id="btn-global-cancel">Cancel</button>
+                </div>
+            </div>
+
+            <!-- View: Local Edit Controls -->
+            <div id="view-local-edit" style="display:none">
+                <div class="control-group">
+                    <label for="local-channel">Channel (1 to 16):</label>
+                    <input type="number" id="local-channel" min="1" max="16" value="1">
+                </div>
+                <div class="control-group">
+                    <label for="local-instrument">Chosen Instrument:</label>
+                    <select id="local-instrument"></select>
+                </div>
+                <div class="action-buttons">
+                    <button id="btn-local-save">Save</button>
+                    <button id="btn-local-cancel">Cancel</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // State Management
+        let midiFiles = [];
+        let globalSettings = { bpm: 120, transpose: 0 };
+        let currentEditIndex = -1;
+
+        // Instrument Definitions
+        const gmInstruments = [
+            "Acoustic Grand Piano", "Bright Acoustic Piano", "Electric Grand Piano", "Honky-tonk Piano", "Electric Piano 1", "Electric Piano 2", "Harpsichord", "Clavi",
+            "Celesta", "Glockenspiel", "Music Box", "Vibraphone", "Marimba", "Xylophone", "Tubular Bells", "Dulcimer",
+            "Drawbar Organ", "Percussive Organ", "Rock Organ", "Church Organ", "Reed Organ", "Accordion", "Harmonica", "Tango Accordion",
+            "Acoustic Guitar nylon", "Acoustic Guitar steel", "Electric Guitar jazz", "Electric Guitar clean", "Electric Guitar muted", "Overdriven Guitar", "Distortion Guitar", "Guitar harmonics",
+            "Acoustic Bass", "Electric Bass finger", "Electric Bass pick", "Fretless Bass", "Slap Bass 1", "Slap Bass 2", "Synth Bass 1", "Synth Bass 2",
+            "Violin", "Viola", "Cello", "Contrabass", "Tremolo Strings", "Pizzicato Strings", "Orchestral Harp", "Timpani",
+            "String Ensemble 1", "String Ensemble 2", "SynthStrings 1", "SynthStrings 2", "Choir Aahs", "Voice Oohs", "Synth Voice", "Orchestra Hit",
+            "Trumpet", "Trombone", "Tuba", "Muted Trumpet", "French Horn", "Brass Section", "SynthBrass 1", "SynthBrass 2",
+            "Soprano Sax", "Alto Sax", "Tenor Sax", "Baritone Sax", "Oboe", "English Horn", "Bassoon", "Clarinet",
+            "Piccolo", "Flute", "Recorder", "Pan Flute", "Blown Bottle", "Shakuhachi", "Whistle", "Ocarina",
+            "Lead 1 square", "Lead 2 sawtooth", "Lead 3 calliope", "Lead 4 chiff", "Lead 5 charang", "Lead 6 voice", "Lead 7 fifths", "Lead 8 bass and lead",
+            "Pad 1 new age", "Pad 2 warm", "Pad 3 polysynth", "Pad 4 choir", "Pad 5 bowed", "Pad 6 metallic", "Pad 7 halo", "Pad 8 sweep",
+            "FX 1 rain", "FX 2 soundtrack", "FX 3 crystal", "FX 4 atmosphere", "FX 5 brightness", "FX 6 goblins", "FX 7 echoes", "FX 8 sci-fi",
+            "Sitar", "Banjo", "Shamisen", "Koto", "Kalimba", "Bag pipe", "Fiddle", "Shanai",
+            "Tinkle Bell", "Agogo", "Steel Drums", "Woodblock", "Taiko Drum", "Melodic Tom", "Synth Drum", "Reverse Cymbal",
+            "Guitar Fret Noise", "Breath Noise", "Seashore", "Bird Tweet", "Telephone Ring", "Helicopter", "Applause", "Gunshot"
+        ];
+
+        const drumKits = [
+            "Standard Kit", "Room Kit", "Power Kit", "Electronic Kit", "TR-808 Kit", "Jazz Kit", "Brush Kit", "Orchestra Kit", "SFX Kit"
+        ];
+
+        // UI Elements
+        const fileImport = document.getElementById('file-import');
+        const trackList = document.getElementById('track-list');
+        const emptyState = document.getElementById('empty-state');
+        const controlHeading = document.getElementById('control-heading');
+        const srAnnouncer = document.getElementById('sr-announcer');
+        
+        const views = {
+            track: document.getElementById('view-track-controls'),
+            global: document.getElementById('view-global-edit'),
+            local: document.getElementById('view-local-edit')
+        };
+
+        // Utility: Announce to Screen Reader
+        function announce(message) {
+            srAnnouncer.innerText = message;
+            setTimeout(() => { srAnnouncer.innerText = ''; }, 3000);
+        }
+
+        // Utility: Switch Views & Manage Focus
+        function switchView(viewName, headingText) {
+            Object.values(views).forEach(v => v.style.display = 'none');
+            views[viewName].style.display = 'block';
+            controlHeading.innerText = headingText;
+            controlHeading.focus(); 
+        }
+
+        // Base32 Decoder
+        function base32ToArrayBuffer(base32) {
+            const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+            let bits = 0;
+            let value = 0;
+            let index = 0;
+            // Clean string of spaces and padding
+            base32 = base32.replace(/=+$/, '').replace(/\s+/g, '').toUpperCase();
+            const output = new Uint8Array(Math.ceil(base32.length * 5 / 8));
+            for (let i = 0; i < base32.length; i++) {
+                const char = base32[i];
+                const val = alphabet.indexOf(char);
+                if (val === -1) continue;
+                value = (value << 5) | val;
+                bits += 5;
+                if (bits >= 8) {
+                    output[index++] = (value >>> (bits - 8)) & 255;
+                    bits -= 8;
+                }
+            }
+            return output.buffer.slice(0, index);
+        }
+
+        // Binary Analysis & Import Function
+        function analyzeMidiForLostNotes(parsedMidi) {
+            let hasNoteOnEvents = false;
+            let detectedChannel = null;
+            let detectedInstrument = null;
+
+            for (const track of parsedMidi.tracks) {
+                for (const ev of track) {
+                    if (ev.type === 'channel') {
+                        const statusType = ev.status >> 4;
+                        const ch = ev.status & 0x0F;
+                        if (statusType === 0x9 && ev.data[1] > 0) { // Note On Event
+                            hasNoteOnEvents = true;
+                            if (detectedChannel === null) detectedChannel = ch + 1; // Convert 0-indexed to 1-16
+                        }
+                        if (statusType === 0xC) { // Program Change Event
+                            detectedInstrument = ev.data[0];
+                            if (detectedChannel === null) detectedChannel = ch + 1;
+                        }
+                    }
+                }
+            }
+
+            let isLostNotes = false;
+            // Flag as lost notes if there are notes but missing assignment data, or entirely empty
+            if (!hasNoteOnEvents || detectedChannel === null || detectedInstrument === null) {
+                isLostNotes = true; 
+            }
+
+            return { hasNoteOnEvents, detectedChannel, detectedInstrument, isLostNotes };
+        }
+
+        function importArrayBuffer(buffer, fileName) {
+            if (midiFiles.length >= 10) {
+                alert("You can only import up to 10 MIDI files.");
+                announce("Import failed. Maximum of 10 files allowed.");
+                return false;
+            }
+
+            try {
+                const parsedMidi = parseMidiFile(buffer);
+                const analysis = analyzeMidiForLostNotes(parsedMidi);
+
+                // Safe fallback to UI defaults if metadata is lost
+                const finalChannel = analysis.detectedChannel !== null ? analysis.detectedChannel : (midiFiles.length === 9 ? 10 : (midiFiles.length + 1));
+                const finalInstrument = analysis.detectedInstrument !== null ? analysis.detectedInstrument : 0;
+
+                midiFiles.push({
+                    arrayBuffer: buffer,
+                    name: fileName,
+                    channel: finalChannel,
+                    instrument: finalInstrument,
+                    isLostNotes: analysis.isLostNotes,
+                    hasNoteOnEvents: analysis.hasNoteOnEvents
+                });
+
+                return true;
+            } catch (err) {
+                console.error(err);
+                alert(`Failed to parse MIDI file: ${fileName}`);
+                return false;
+            }
+        }
+
+        // Main Section Buttons
+        document.getElementById('btn-import').addEventListener('click', () => fileImport.click());
+        document.getElementById('btn-global-edit').addEventListener('click', openGlobalEdit);
+        document.getElementById('btn-export').addEventListener('click', exportMidi);
+
+        document.getElementById('btn-import-base32').addEventListener('click', () => {
+            const b32String = prompt("Paste your Base32 encoded MIDI stem here:");
+            if (b32String) {
+                try {
+                    const buffer = base32ToArrayBuffer(b32String);
+                    const success = importArrayBuffer(buffer, `Base32_Stem_${midiFiles.length + 1}.mid`);
+                    if (success) {
+                        renderTrackList();
+                        announce("Base32 stem imported and parsed successfully.");
+                    }
+                } catch (e) {
+                    alert("Invalid Base32 string.");
+                    announce("Base32 import failed due to invalid string.");
+                }
+            }
+        });
+
+        fileImport.addEventListener('change', async (e) => {
+            const newFiles = Array.from(e.target.files);
+            let importedCount = 0;
+            
+            for (let file of newFiles) {
+                if (midiFiles.length >= 10) break;
+                const buffer = await file.arrayBuffer();
+                if (importArrayBuffer(buffer, file.name)) {
+                    importedCount++;
+                }
+            }
+            
+            renderTrackList();
+            if (importedCount > 0) announce(`${importedCount} files imported successfully.`);
+            fileImport.value = ""; 
+        });
+
+        // Render Tracks (Track Controls View)
+        function renderTrackList() {
+            trackList.innerHTML = '';
+            if (midiFiles.length === 0) {
+                emptyState.style.display = 'block';
+                return;
+            }
+            emptyState.style.display = 'none';
+
+            midiFiles.forEach((fileObj, index) => {
+                const li = document.createElement('li');
+                
+                const title = document.createElement('div');
+                title.className = "track-info";
+                const instrumentName = fileObj.channel === 10 ? (drumKits[fileObj.instrument] || "Drum Kit") : gmInstruments[fileObj.instrument];
+                
+                // Construct accessible status text regarding lost notes
+                const statusMessage = fileObj.isLostNotes 
+                    ? `<span class="warning-text">Warning: Lost Notes Detected! Please edit this track to assign and recover.</span>`
+                    : `<span class="success-text">Valid</span>`;
+
+                title.innerHTML = `<strong>${index + 1}. ${fileObj.name}</strong><br> Channel: ${fileObj.channel}, Instrument: ${instrumentName} <br> Status: ${statusMessage}`;
+                li.appendChild(title);
+
+                const btnContainer = document.createElement('div');
+                btnContainer.className = "action-buttons";
+                
+                if (index > 0) {
+                    const btnUp = document.createElement('button');
+                    btnUp.innerText = 'Up';
+                    btnUp.onclick = () => {
+                        [midiFiles[index - 1], midiFiles[index]] = [midiFiles[index], midiFiles[index - 1]];
+                        renderTrackList();
+                        announce(`Track moved up.`);
+                    };
+                    btnContainer.appendChild(btnUp);
+                }
+
+                const btnEdit = document.createElement('button');
+                btnEdit.innerText = 'Edit';
+                btnEdit.onclick = () => openLocalEdit(index);
+                btnContainer.appendChild(btnEdit);
+
+                if (index < midiFiles.length - 1) {
+                    const btnDown = document.createElement('button');
+                    btnDown.innerText = 'Down';
+                    btnDown.onclick = () => {
+                        [midiFiles[index + 1], midiFiles[index]] = [midiFiles[index], midiFiles[index + 1]];
+                        renderTrackList();
+                        announce(`Track moved down.`);
+                    };
+                    btnContainer.appendChild(btnDown);
+                }
+
+                const btnDelete = document.createElement('button');
+                btnDelete.innerText = 'Delete';
+                btnDelete.onclick = () => {
+                    if(confirm("Are you sure you want to delete this track?")) {
+                        midiFiles.splice(index, 1);
+                        renderTrackList();
+                        announce("Track deleted.");
+                    }
+                };
+                btnContainer.appendChild(btnDelete);
+
+                li.appendChild(btnContainer);
+                trackList.appendChild(li);
+            });
+        }
+
+        // Global Edit Logic
+        const bpmInput = document.getElementById('global-bpm');
+        const bpmVal = document.getElementById('bpm-val');
+        const transposeInput = document.getElementById('global-transpose');
+        const transposeVal = document.getElementById('transpose-val');
+
+        bpmInput.oninput = () => bpmVal.innerText = bpmInput.value;
+        transposeInput.oninput = () => transposeVal.innerText = transposeInput.value;
+
+        function openGlobalEdit() {
+            bpmInput.value = globalSettings.bpm;
+            bpmVal.innerText = globalSettings.bpm;
+            transposeInput.value = globalSettings.transpose;
+            transposeVal.innerText = globalSettings.transpose;
+            switchView('global', 'Global Edit Controls');
+        }
+
+        document.getElementById('btn-global-save').addEventListener('click', () => {
+            globalSettings.bpm = parseInt(bpmInput.value);
+            globalSettings.transpose = parseInt(transposeInput.value);
+            switchView('track', 'Track Controls');
+            announce("Global settings saved.");
+        });
+
+        document.getElementById('btn-global-cancel').addEventListener('click', () => {
+            switchView('track', 'Track Controls');
+            announce("Global edit cancelled.");
+        });
+
+        // Local Edit Logic
+        const channelInput = document.getElementById('local-channel');
+        const instrumentSelect = document.getElementById('local-instrument');
+
+        function populateInstruments(isDrum) {
+            instrumentSelect.innerHTML = '';
+            const list = isDrum ? drumKits : gmInstruments;
+            list.forEach((inst, idx) => {
+                const opt = document.createElement('option');
+                opt.value = idx;
+                opt.innerText = `${idx + 1}: ${inst}`;
+                instrumentSelect.appendChild(opt);
+            });
+        }
+
+        channelInput.addEventListener('change', (e) => {
+            populateInstruments(parseInt(e.target.value) === 10);
+        });
+
+        function openLocalEdit(index) {
+            currentEditIndex = index;
+            const track = midiFiles[index];
+            channelInput.value = track.channel;
+            populateInstruments(track.channel === 10);
+            instrumentSelect.value = track.instrument;
+            switchView('local', `Editing Track: ${track.name}`);
+        }
+
+        document.getElementById('btn-local-save').addEventListener('click', () => {
+            const track = midiFiles[currentEditIndex];
+            track.channel = parseInt(channelInput.value);
+            track.instrument = parseInt(instrumentSelect.value);
+            
+            // Clear the warning once explicit assignments are saved
+            if (track.isLostNotes) {
+                track.isLostNotes = false;
+                announce("Track settings saved. Lost notes have been recovered.");
+            } else {
+                announce("Track settings saved.");
+            }
+
+            renderTrackList();
+            switchView('track', 'Track Controls');
+        });
+
+        document.getElementById('btn-local-cancel').addEventListener('click', () => {
+            switchView('track', 'Track Controls');
+            announce("Track edit cancelled.");
+        });
+
+        // --- MIDI Binary Engine ---
+        
+        function readVLQ(data, offset) {
+            let value = 0;
+            let bytesRead = 0;
+            while (true) {
+                let byte = data[offset + bytesRead];
+                value = (value << 7) | (byte & 0x7F);
+                bytesRead++;
+                if ((byte & 0x80) === 0) break;
+            }
+            return { value, bytesRead };
+        }
+
+        function writeVLQ(value) {
+            let buffer = [value & 0x7F];
+            while ((value >>= 7) > 0) {
+                buffer.unshift((value & 0x7F) | 0x80);
+            }
+            return buffer;
+        }
+
+        function parseMidiFile(buffer) {
+            const data = new Uint8Array(buffer);
+            let offset = 0;
+            
+            if (String.fromCharCode(...data.slice(0, 4)) !== 'MThd') throw new Error("Invalid MIDI format");
+            offset += 4;
+            const headerLen = new DataView(buffer, offset, 4).getUint32(0);
+            offset += 4;
+            const format = new DataView(buffer, offset, 2).getUint16(0);
+            const numTracks = new DataView(buffer, offset+2, 2).getUint16(0);
+            const tickDiv = new DataView(buffer, offset+4, 2).getUint16(0);
+            offset += headerLen;
+
+            const tracks = [];
+            for (let i = 0; i < numTracks; i++) {
+                if (String.fromCharCode(...data.slice(offset, offset+4)) !== 'MTrk') {
+                    const chunkLen = new DataView(buffer, offset+4, 4).getUint32(0);
+                    offset += 8 + chunkLen;
+                    continue;
+                }
+                const trackLen = new DataView(buffer, offset+4, 4).getUint32(0);
+                offset += 8;
+                const trackEnd = offset + trackLen;
+                const events = [];
+                let runningStatus = 0;
+                
+                while (offset < trackEnd) {
+                    const vlq = readVLQ(data, offset);
+                    const delta = vlq.value;
+                    offset += vlq.bytesRead;
+                    
+                    let statusByte = data[offset];
+                    if (statusByte >= 0x80) {
+                        runningStatus = statusByte;
+                        offset++;
+                    } else {
+                        statusByte = runningStatus;
+                    }
+                    
+                    if (statusByte === 0xFF) { 
+                        const type = data[offset++];
+                        const lenVlq = readVLQ(data, offset);
+                        const len = lenVlq.value;
+                        offset += lenVlq.bytesRead;
+                        events.push({ delta, type: 'meta', subtype: type, data: Array.from(data.slice(offset, offset+len)) });
+                        offset += len;
+                    } else if (statusByte === 0xF0 || statusByte === 0xF7) { 
+                        const lenVlq = readVLQ(data, offset);
+                        const len = lenVlq.value;
+                        offset += lenVlq.bytesRead;
+                        events.push({ delta, type: 'sysex', data: Array.from(data.slice(offset, offset+len)) });
+                        offset += len;
+                    } else { 
+                        const eventType = statusByte >> 4;
+                        let paramLength = (eventType === 0xC || eventType === 0xD) ? 1 : 2;
+                        events.push({ delta, type: 'channel', status: statusByte, data: Array.from(data.slice(offset, offset+paramLength)) });
+                        offset += paramLength;
+                    }
+                }
+                tracks.push(events);
+            }
+            return { format, numTracks, tickDiv, tracks };
+        }
+
+        function modifyTrackEvents(events, fileRecord, transposeAmount) {
+            const newEvents = [];
+            const targetChannel = fileRecord.channel - 1;
+            const isDrum = targetChannel === 9; 
+            
+            // Immediately insert chosen instrument to force recovery on the binary level
+            newEvents.push({
+                delta: 0,
+                type: 'channel',
+                status: 0xC0 | targetChannel,
+                data: [fileRecord.instrument]
+            });
+            
+            for (let ev of events) {
+                if (ev.type === 'channel' && (ev.status >> 4) === 0xC) continue;
+                if (ev.type === 'meta' && ev.subtype === 0x51) continue;
+                
+                if (ev.type === 'channel') {
+                    const eventType = ev.status >> 4;
+                    ev.status = (eventType << 4) | targetChannel;
+                    
+                    if (!isDrum && (eventType === 0x8 || eventType === 0x9)) {
+                        let note = ev.data[0] + transposeAmount;
+                        note = Math.max(0, Math.min(127, note));
+                        ev.data[0] = note;
+                    }
+                }
+                newEvents.push(ev);
+            }
+            return newEvents;
+        }
+
+        function encodeMidiFile(format, tracks, tickDiv) {
+            const chunks = [];
+            
+            const header = new Uint8Array(14);
+            header.set([0x4D, 0x54, 0x68, 0x64, 0, 0, 0, 6]);
+            const dv = new DataView(header.buffer);
+            dv.setUint16(8, format); 
+            dv.setUint16(10, tracks.length);
+            dv.setUint16(12, tickDiv);
+            chunks.push(header);
+            
+            for (const track of tracks) {
+                const trackData = [];
+                for (const ev of track) {
+                    trackData.push(...writeVLQ(ev.delta));
+                    if (ev.type === 'meta') {
+                        trackData.push(0xFF, ev.subtype, ...writeVLQ(ev.data.length), ...ev.data);
+                    } else if (ev.type === 'sysex') {
+                        trackData.push(0xF0, ...writeVLQ(ev.data.length), ...ev.data);
+                    } else if (ev.type === 'channel') {
+                        trackData.push(ev.status, ...ev.data);
+                    }
+                }
+                
+                const trackChunk = new Uint8Array(8 + trackData.length);
+                trackChunk.set([0x4D, 0x54, 0x72, 0x6B]);
+                new DataView(trackChunk.buffer).setUint32(4, trackData.length);
+                trackChunk.set(trackData, 8);
+                chunks.push(trackChunk);
+            }
+            
+            const totalLen = chunks.reduce((sum, chunk) => sum + chunk.length, 0);
+            const result = new Uint8Array(totalLen);
+            let offset = 0;
+            for (const chunk of chunks) {
+                result.set(chunk, offset);
+                offset += chunk.length;
+            }
+            return result;
+        }
+
+        function exportMidi() {
+            if (midiFiles.length === 0) {
+                alert("Please import at least one MIDI file to export.");
+                announce("Export failed. No files imported.");
+                return;
+            }
+
+            const allTracks = [];
+            let tickDiv = 480; 
+
+            const mpqn = Math.floor(60000000 / globalSettings.bpm);
+            const tempoTrack = [
+                { delta: 0, type: 'meta', subtype: 0x58, data: [4, 2, 24, 8] }, 
+                { delta: 0, type: 'meta', subtype: 0x51, data: [(mpqn >> 16) & 0xFF, (mpqn >> 8) & 0xFF, mpqn & 0xFF] }
+            ];
+            allTracks.push(tempoTrack);
+
+            // Process directly from stored ArrayBuffers to cover both File APIs and Base32 texts
+            for (let i = 0; i < midiFiles.length; i++) {
+                const fileRecord = midiFiles[i];
+                const parsedMidi = parseMidiFile(fileRecord.arrayBuffer);
+                
+                if (i === 0) tickDiv = parsedMidi.tickDiv; 
+
+                parsedMidi.tracks.forEach(trackEvents => {
+                    const modifiedTrack = modifyTrackEvents(trackEvents, fileRecord, globalSettings.transpose);
+                    allTracks.push(modifiedTrack);
+                });
+            }
+
+            let allEventsAbsolute = [];
+            for (let track of allTracks) {
+                let absoluteTime = 0;
+                for (let ev of track) {
+                    absoluteTime += ev.delta;
+                    if (ev.type === 'meta' && ev.subtype === 0x2F) continue; 
+                    allEventsAbsolute.push({ ...ev, absTime: absoluteTime });
+                }
+            }
+
+            allEventsAbsolute.sort((a, b) => a.absTime - b.absTime);
+
+            let format0Track = [];
+            let currentAbsoluteCursor = 0;
+
+            for (let ev of allEventsAbsolute) {
+                let newDelta = ev.absTime - currentAbsoluteCursor;
+                let finalEvent = { ...ev, delta: newDelta };
+                delete finalEvent.absTime;
+                format0Track.push(finalEvent);
+                currentAbsoluteCursor = ev.absTime;
+            }
+            
+            format0Track.push({ delta: 0, type: 'meta', subtype: 0x2F, data: [] });
+
+            const outBuffer = encodeMidiFile(0, [format0Track], tickDiv);
+            const blob = new Blob([outBuffer], { type: "audio/midi" });
+            const url = URL.createObjectURL(blob);
+            
+            const downloadLink = document.createElement('a');
+            downloadLink.href = url;
+            downloadLink.download = "Composed.mid";
+            document.body.appendChild(downloadLink);
+            downloadLink.click();
+            
+            document.body.removeChild(downloadLink);
+            URL.revokeObjectURL(url);
+            
+            announce("Export complete. File downloaded as Composed.mid.");
+        }
+    </script>
+</body>
+</html>

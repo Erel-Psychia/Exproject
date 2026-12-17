@@ -1,0 +1,8 @@
+combination::void reset()
+combination::bool generate_all_combinations(int items, int size)
+combination::bool generate_all_combinations(int items, int min_size, int max_size)
+combination::bool generate_unique_combinations(int items, int size)
+combination::bool generate_unique_combinations(int items, int min_size, int max_size)
+combination::bool generate_permutations(int items)
+combination::bool next(array<int>@ list)
+combination::bool get_active() property

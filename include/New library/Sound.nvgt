@@ -1,0 +1,185 @@
+//Sound and music management
+
+#include "Keyboard.nvgt"
+#include "Runtime.nvgt"
+
+sound@ load(string name)
+{
+sound s;
+s.load(name);
+if(s.active)
+return s;
+return null;
+}
+
+sound@ play_mono(string name, float pitch=100, float volume=0, bool loop=false)
+{
+return play_mono_extended(name, pitch, 0, 0, volume, loop);
+}
+
+sound@ play_mono_extended(string name, float pitch=100, float seek=0, float pan=0, float volume=0, bool loop=false)
+{
+sound@ s=load(name);
+if(@s !is null)
+{
+s.pitch=pitch;
+s.pan=pan;
+s.volume=volume;
+if(seek<0)
+s.seek(random(0, s.length));
+else if(seek>0)
+s.seek(seek);
+if(loop==true)
+s.play_looped();
+else
+s.play();
+}
+return s;
+}
+
+void play_wait(string name, float pitch=100, float volume=0, bool interruptable=false)
+{
+sound@ s=play_mono(name, pitch, volume);
+if(@s is null)
+return;
+while(s.playing)
+{
+if(proceed()||cancel())
+{
+if(interruptable==true)
+unload_sound(s);
+else
+fade_sound(s);
+break;
+}
+window_loop();
+}
+}
+
+void unload_sound(sound@&out s)
+{
+if(@s !is null)
+s.close();
+@s=null;
+}
+
+void fade_sound(sound@ s, float end_volume=-50, float duration=1000)
+{
+if(@s is null)
+return;
+if(s.active==false||s.playing==false)
+return;
+s.slide_volume(end_volume, duration);
+timer t;
+while(t.elapsed<duration)
+{
+if(s.playing==false)
+break;
+window_loop();
+}
+}
+
+class music
+{
+private float real_pitch=100;
+private float real_volume=-15;
+private sound@ current_sound;
+private sound@ old_sound;
+
+float get_volume()
+{
+return real_volume;
+}
+
+float get_volume_percent()
+{
+return real_volume+100;
+}
+
+void fade()
+{
+fade_sound(current_sound);
+unload_sound(current_sound);
+}
+
+void loop()
+{
+if(@old_sound !is null&&old_sound.volume==-50)
+unload_sound(old_sound);
+}
+
+void play(string name, bool keep_old=false, float seek=0)
+{
+if(@current_sound !is null)
+{
+if(current_sound.loaded_filename==name)
+return;
+if(keep_old==true)
+{
+@old_sound=current_sound;
+old_sound.slide_volume(-50, 1000);
+}
+else
+fade();
+}
+@current_sound=play_mono_extended(name, real_pitch, seek, 0, real_volume, true);
+}
+
+void pause()
+{
+if(@current_sound !is null)
+current_sound.pause();
+if(@old_sound !is null)
+old_sound.pause();
+}
+
+void reset()
+{
+unload_sound(current_sound);
+unload_sound(old_sound);
+}
+
+void resume()
+{
+if(@current_sound !is null)
+current_sound.play_looped();
+if(@old_sound !is null)
+old_sound.play_looped();
+}
+
+void set_pitch(float new_pitch)
+{
+if(new_pitch<5)
+new_pitch=5;
+else if(new_pitch>500)
+new_pitch=500;
+real_pitch=new_pitch;
+if(@current_sound !is null)
+current_sound.pitch=real_pitch;
+if(@old_sound !is null)
+old_sound.pitch=real_pitch;
+}
+
+void set_volume(float new_volume)
+{
+if(new_volume<-50)
+new_volume=-50;
+else if(new_volume>0)
+new_volume=0;
+real_volume=new_volume;
+if(@current_sound !is null)
+current_sound.slide_volume(real_volume, 100);
+}
+
+void set_volume_percent(float new_volume)
+{
+set_volume(new_volume-100);
+}
+
+//End
+}
+
+//Global object
+music song;
+
+//End

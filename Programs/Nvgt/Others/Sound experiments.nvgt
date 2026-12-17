@@ -1,0 +1,195 @@
+//Sound experiment area
+#include "Library\Speech.nvgt"
+
+//Variables
+const float max_speed=500;
+const float max_volume=0;
+const float min_speed=50;
+const float min_volume=-30;
+const float nudge_value=5;
+
+//Classes
+class balancer
+{
+//Balancer class
+
+//Base sound volume
+float base;
+//Base volume direction
+float base_nudge;
+//Sound oscilation change probability
+float change_rarity;
+//Peak sound volume
+float peak;
+//Peak volume direction
+float peak_nudge;
+//Sound oscilation speed
+float speed;
+float speed_nudge;
+//Sound handle
+sound@ audio;
+//Balancer timer
+timer balancer_time;
+
+//Constructor
+balancer()
+{
+reset();
+}
+
+//Is balancer active
+bool active()
+{
+return @audio !is null&&audio.active==true;
+}
+
+//Slightly nudge a given number
+float nudge(const float value, const bool positive=false)
+{
+float max=5;
+float min=5;
+if(positive==true)
+max=10;
+else
+min=10;
+return value+(random(-min, max)*(change_rarity*0.01));
+}
+
+//Balancer loop
+void act()
+{
+if(@audio is null||balancer_time.elapsed<(speed+(speed/100)))
+return;
+balancer_time.restart();
+float transfer=base;
+base=peak;
+peak=transfer;
+audio.set_fade_in_milliseconds(base-peak, peak-base, speed);
+if(random_bool(change_rarity))
+{
+base=clamp(base+=base_nudge, min_volume, max_volume);
+base_nudge=clamp(nudge(base_nudge), -nudge_value, nudge_value);
+}
+if(random_bool(change_rarity))
+{
+peak=clamp(peak+peak_nudge, min_volume, max_volume);
+peak_nudge=clamp(nudge(peak_nudge, true), -nudge_value, nudge_value);
+}
+if(random_bool(change_rarity))
+{
+speed=clamp(speed+speed_nudge, min_speed, max_speed);
+speed_nudge=clamp(nudge(speed_nudge), -nudge_value, nudge_value);
+}
+}
+
+//Load a synthesized sound into the oscilator
+void load(tone_synth@ wave)
+{
+if(@wave is null)
+return;
+@audio=wave.write_wave_sound();
+audio.volume=base;
+audio_fdn_reverb_node reverb;
+reverb.wet=1;
+reverb.dry=0;
+reverb.width=1;
+reverb.input_lowpass=10000;
+reverb.input_highpass=0;
+reverb.mean_free_path=0.1;
+reverb.t60=10;
+reverb.lf_rolloff=1;
+reverb.hf_rolloff=2;
+reverb.diffusion=0;
+reverb.modulation_depth=0.1;
+reverb.modulation_frequency=1;
+reverb.late_reflections_delay=0;
+audio.effects_chain.add_node(reverb);
+audio.play_looped();
+}
+
+//Reset balancer
+void reset()
+{
+base=-50;
+base_nudge=0;
+change_rarity=1;
+peak=-25;
+peak_nudge=0;
+speed=375;
+speed_nudge=0;
+if(@audio !is null)
+{
+audio.close();
+@audio=null;
+}
+}
+
+//End
+}
+
+//Objects
+balancer oscilator;
+
+//Main function
+void main()
+{
+show_window("Sound experiment");
+speech.using_screen_reader=false;
+on_key_press+=process_keys;
+on_key_repeat+=process_keys;
+say("Ready");
+while(true)
+{
+if(is_window_hidden())
+exit();
+oscilator.act();
+wait(5);
+}
+}
+
+//React to key presses
+void process_keys(int keycode)
+{
+if(keycode==KEY_ESCAPE)
+{
+oscilator.reset();
+say("Exitting", true, true);
+hide_window();
+}
+if(keycode==KEY_SPACE)
+make_sound();
+if(oscilator.active()==false)
+return;
+if(keycode==KEY_LEFT)
+{
+if(oscilator.change_rarity>0)
+oscilator.change_rarity--;
+say(oscilator.change_rarity);
+}
+if(keycode==KEY_UP)
+say(oscilator.base+", "+oscilator.peak+", "+oscilator.speed+", "+oscilator.change_rarity);
+if(keycode==KEY_RIGHT)
+{
+if(oscilator.change_rarity<50)
+oscilator.change_rarity++;
+say(oscilator.change_rarity);
+}
+if(keycode==KEY_DOWN)
+oscilator.reset();
+}
+
+//Make sound
+void make_sound()
+{
+tone_synth wave;
+wave.set_edge_fades(0, 0);
+float frequency=50;
+uint total=random(4, 20);
+for(uint count=0; count<total; count++)
+{
+wave.freq_ms(frequency, 1000);
+frequency+=random(100, 200);
+}
+oscilator.load(wave);
+}
+

@@ -1,0 +1,104 @@
+//Gun
+//For audio playback
+#include "Library\Audio.nvgt"
+//For game system
+#include "Library\Game.nvgt"
+//For pack file
+#pragma embed "G.dat"
+
+//Global variables
+//Character ID counter
+uint ic=0;
+
+//Classes
+class ctr
+{
+//Character class
+//Coordinates
+float x=0;
+float y=0;
+float z=0;
+//Walk timer
+timer t;
+//ID
+uint id;
+//Constructor, assign an ID and increase the counter
+ctr()
+{
+id=ic;
+ic++;
+}
+//Play a character sound
+aud@ sls(string n, float p=100, float v=0, bool l=false)
+{
+return sa.sls(n, p, x, y, z, v, l);
+}
+//Compare this character to another
+bool eq(ctr@ c)
+{
+if(@c !is null&&c.id==id)
+return true;
+return false;
+}
+//Character move
+void mv(int8 ax, int8 ay)
+{
+if(t.elapsed<300)
+return;
+t.restart();
+x+=ax;
+y+=ay;
+if(eq(mp))
+{
+px=x;
+py=y;
+pz=z;
+}
+sls("step", random(95, 105), random(-5, 0));
+}
+//Character loop
+void act()
+{
+}
+//End
+}
+//Global objects
+//Character handle array
+ctr@[] char;
+//Main player handle
+ctr@ mp;
+//Create a character, with the option to specify of this character will be the main player
+void nc(bool m=false)
+{
+ctr c;
+char.insert_last(c);
+if(m==true)
+{
+if(@mp !is null)
+dev("A main player cannot be created twice");
+@mp=c;
+}
+}
+
+//Main function
+void main()
+{
+window("Gun");
+lst();
+sa.slc("wind", 100, 0, true);
+nc(true);
+while(true)
+{
+if(key_down(KEY_A))
+mp.mv(-1, 0);
+else if(key_down(KEY_W))
+mp.mv(0, 1);
+else if(key_down(KEY_D))
+mp.mv(1, 0);
+else if(key_down(KEY_S))
+mp.mv(0, -1);
+for(uint8 c=0; c<char.length(); c++)
+char[c].act();
+dwc();
+}
+}

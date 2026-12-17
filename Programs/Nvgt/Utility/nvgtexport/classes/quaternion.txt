@@ -1,0 +1,25 @@
+quaternion::quaternion& opAssign(const quaternion&in)
+quaternion::float get_x() const property
+quaternion::float get_y() const property
+quaternion::float get_z() const property
+quaternion::float get_w() const property
+quaternion::void set_x(float) property
+quaternion::void set_y(float) property
+quaternion::void set_z(float) property
+quaternion::void set_w(float) property
+quaternion::quaternion@ opMul(const quaternion&in) const
+quaternion::vector@ opMul(const vector&in) const
+quaternion::bool opEquals(const quaternion&in) const
+quaternion::float length() const
+quaternion::quaternion@ normalized() const
+quaternion::quaternion@ conjugated() const
+quaternion::quaternion@ inversed() const
+quaternion::bool is_normalized(float tolerance = 1.0e-5f) const
+quaternion::float dot(const quaternion&in) const
+quaternion::float get_rotation_angle(const vector&in axis) const
+quaternion::vector@ rotate_axis_x() const
+quaternion::vector@ rotate_axis_y() const
+quaternion::vector@ rotate_axis_z() const
+quaternion::quaternion@ slerp(const quaternion&in dest, float t) const
+quaternion::quaternion@ lerp(const quaternion&in dest, float t) const
+quaternion::string opImplConv() const

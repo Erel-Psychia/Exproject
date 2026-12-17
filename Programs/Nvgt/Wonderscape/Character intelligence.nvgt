@@ -1,0 +1,26 @@
+//Character intelligence
+
+//Enumeration
+enum action_plans
+{
+idle,
+follow,
+alternative_follow,
+offense,
+full_offense,
+retreat,
+full_retreat
+}
+
+//Classes
+class character_intelligence
+{
+//Character intelligence class
+
+//Current plan
+action_plans plan=idle;
+
+//End
+}
+
+//End

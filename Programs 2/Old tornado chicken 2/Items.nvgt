@@ -1,0 +1,62 @@
+//The tornado chicken items
+#include "System.nvgt"
+
+//Enumeration of item names
+enum items
+{
+speed_up,
+speed_down,
+heal,
+poison,
+shield,
+pit,
+wall,
+mine,
+chess,
+iron,
+water,
+circle,
+unknown_item
+}
+
+//Global object: Item handle array
+stationary_item@[] item;
+
+//Create an item with the specified type to spawn at the specified coordinate, with an option to cancel if an item is encountered at the coordinate
+void create_item(const items kind, int x, const bool cancel=false)
+{
+//Make sure that the item will not spawn at the very edges of the map
+if(x<0)
+x=0;
+if(x>xl)
+x=xl;
+//Obtain the number of items
+uint l=item.length();
+//Run a loop
+for(uint c=0; c<l; c++)
+{
+//If an item is found on the specified coordinate
+if(@item[c] !is null&&item[c].x==x)
+{
+//If cancel is set to true, do nothing
+if(cancel==true)
+return;
+//Otherwise, erase the item and exit the loop
+@item[c].a=ra(item[c].a);
+@item[c]=null;
+item.remove_at(c);
+break;
+}
+}
+//Item handle
+stationary_item@ i;
+//Create different items based on the specified kind
+//If an item is created, add it into the items array
+if(@i !is null)
+{
+i.x=x;
+item.insert_last(i);
+}
+}
+
+//End

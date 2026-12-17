@@ -1,0 +1,303 @@
+//The tornado chicken game
+
+#include "Library\Clock.nvgt"
+#include "Characters.nvgt"
+#include "System.nvgt"
+#pragma embed "T.pcv"
+
+//Main function
+void main()
+{
+tap.add_section(0.2, 0.8, 0.2, 0.8);
+tap.add_command_scroll(false, true);
+tap.add_command(1, KEY_H);
+tap.add_section(0.0, 0.2, 0.2, 0.8, false);
+tap.add_command(1, KEY_F);
+tap.add_section(0.0, 1.0, 0.8, 1.0, false);
+tap.add_command(1, KEY_RCTRL);
+tap.add_section(0.8, 1.0, 0.2, 0.8, false);
+tap.add_command(1, KEY_J);
+tap.add_section(0.0, 1.0, 0.0, 0.2, false);
+tap.add_command(1, KEY_SPACE);
+tap.add_screen("Game screen");
+game.compose_game_actions(load_game, save_game, game_loop, game_pause, game_resume, game_reset, game_finished);
+game.compose_menu_actions(open_game, play_game, learn_sounds, configure_game, help_menu, credits_menu, game_over);
+game.run("The tornado chicken", "V5.2");
+}
+
+//Menu actions
+void open_game()
+{
+st.play("et1");
+}
+
+bool play_game()
+{
+st.play("et2");
+map.start();
+create_character();
+tap.set(1);
+return true;
+}
+
+void learn_sounds()
+{
+learn_sounds_act(0);
+}
+
+void learn_sounds_act(uint8 d)
+{
+menu s;
+string name;
+s.add("A normal plant");
+s.add("A toxic plant");
+s.add("A healing plant");
+s.add("The Prawn Shield");
+s.add("A pit that you must jump over");
+s.add("A wooden wall");
+s.add("Flying frisbee");
+s.add("Laughing kid");
+s.add("Small cars");
+s.add("Moving slides");
+s.add("The Motorbird");
+s.add("Landmine");
+s.add("Lightning about to strike");
+s.add("Return to main menu");
+uint8 l=s.items();
+uint8 o=s.run("Game sounds list. Press enter to play a sound.", d, d>0, true);
+if(o==1)
+name="pln";
+if(o==2)
+name="pls";
+if(o==3)
+name="hr";
+if(o==4)
+name="sl";
+if(o==5)
+name="pl";
+if(o==6)
+name="wl";
+if(o==7)
+name="flb";
+if(o==8)
+name="kd";
+if(o==9)
+name="cl";
+if(o==10)
+name="ml"+random(1, 2);
+if(o==11)
+name="bl";
+if(o==12)
+name="la";
+if(o==13)
+name="lw";
+if(o>0&&o<l)
+{
+@user_events=play_mono(name);
+learn_sounds_act(o);
+}
+}
+
+void configure_game()
+{
+configure_game_act(0);
+}
+
+void configure_game_act(uint8 d)
+{
+menu s;
+s.add("View game stats");
+s.add("Difficulty level, "+score.difficulty_level);
+s.add("Adjust game items");
+s.add("Adjust game objects");
+s.add("Reset game");
+s.add("Return to main menu");
+uint8 l=s.items();
+uint8 o=s.run("Game options menu", d);
+if(o==1)
+{
+s.reset();
+for(uint c=0; c<unknown_item; c++)
+s.add(c+", "+score.items[c]);
+s.run("Unlocked items");
+}
+if(o==2)
+{
+uint8 choice=s.slider("Change difficulty level to", 1, 10, score.difficulty_level);
+if(choice>0)
+score.difficulty_level=choice;
+}
+if(o==l-1)
+{
+s.reset();
+s.add("Yes");
+s.add("No");
+if(s.run("Are you sure you want to reset?")==1)
+score.reset_game();
+}
+score.save_game();
+if(o>0&&o<l)
+configure_game_act(o);
+}
+
+void help_menu()
+{
+menu s;
+s.add("The tornado chicken. Documentation");
+s.add("This read me file is mostly written by Andy, with some editting done by Erel.");
+s.add("1: Story and Development");
+s.add("The tornado chicken was a complete random Idea, and this readme simply explains the simple yet chaotic game. The beginning of the idea was because of someone's nickname, the tornado chicken. This gave me (Andy) the idea of this game, tornado chicken.");
+s.add("2: Gameplay");
+s.add("2.1: Objects and Obstacles");
+s.add("The game has many things you need to avoid, pits and cars that you need to jump over, wooden walls that you need to peck through, kids you have to escape from, frisbees that try to hit you, landmines that explode on contact... ETC.");
+s.add("2.1.1: plants");
+s.add("There are three types of plants you will encounter. Normal plants, those give you speed when picked up, toxic plants, which will slow you down and reduce your health, and healing plants, which will simply give you health.");
+s.add("There are also speed decreasing plants, and more types can be unlocked with treasures.");
+s.add("2.1.2: shields");
+s.add("These are things you pick up on the field. They turn frisbees into healing or normal plants when they hit you. They last for around 20 seconds.");
+s.add("2.1.3: slides and motorbirds");
+s.add("Slides and motorbirds are things you ride and they'll make you float and move in forward in the direction you're facing. To ride them, you need to jump onto them, since not doing so will make them crash into you and it's instant death for you!");
+s.add("3: notes");
+s.add("Use left and right arrows to turn, and up arrow to jump. Turning in this game simply means that you constantly face the direction you turned to, and to pick up something from another direction you have to turn to it so that the chicken constantly moves in said direction.");
+s.add("To block frisbees, use F to block frisbees coming from the left and j to block them from the right.");
+s.add("To check your health, press h. To pause the game and open the pause menu, press escape.");
+s.add("to peck through walls, press space a bunch of times untill the chicken starts moving again.");
+s.add("To escape kids, use left and right ctrl keys.");
+s.add("Whenever you hear a high beep, a lightning is about to strike. This lightning will destroy the items and objects around you. It will create a pit where it lands. If it hits you, the lightning will stun you for a few seconds, and you will take some damage.");
+s.add("3.1: treasures.");
+s.add("Since older versions of the game, there has been secret treasures designed for those players who enjoy experimenting. Starting from version 2.8, most of these treasures has become public.");
+s.add("If you managed to pick them up, they will unlock certain items and objects, such as a feather that can make you fly, an iron plant that can absorb lightning strikes and modify your wings, and an aquatic plant that can slow you down.");
+s.add("These treasures has downsides, like how a feather can only last for 30 seconds and will lose effect when you encounter a pit, or how an iron plant can protect you against vehicles and kids by turning them into toxic plants, or how an aquatic plant can amplify the damage taken from a lightning strike.");
+s.add("There is also a more powerful version of the prawn shield called the prawn circle. This will have an effect on both the chicken and the environment. For the environment, it brings back the old walls and cars, which does not change how they work. For the chicken, it gains the ability to increase it's speed by constantly spinning around.");
+s.add("To spin around, press the down arrow key. This will only work when a prawn circle is picked up, and you must face the direction you were facing before picking up the prawn circle. If you picked one up while facing right, spinning will not work while facing left.");
+s.add("Finally, we hope you enjoy this simple yet chaotic game!");
+s.add("Best regards,");
+s.add("Andy and Erel");
+s.run("Help menu");
+}
+
+void credits_menu()
+{
+menu s;
+s.add("Thank you everyone for making this game the way it is.");
+s.add("Game designer, beta tester and supporter Andy");
+s.add("Motorbird voice and supporter Dylan McCarthy");
+s.add("Beta tester and supporter Amirreza Rezaii");
+s.add("Beta tester and supporter Christopher Wright");
+s.add("Beta tester and supporter Sadra Daraby");
+s.add("Supporter Billy Stoltz");
+s.add("Supporter Richmond Borcena");
+s.add("Programmer, music composer and sound editor Erel Psychia");
+s.run("Credits for The Tornado Chicken");
+}
+
+void game_over()
+{
+sa.slc("go", random(90, 110));
+st.reset();
+sa.sls("go", random(100, 200));
+tap.set(0);
+timer t;
+while(t.elapsed<random(5000, 10000))
+{
+if(proceed()||cancel())
+break;
+game_loop();
+dw();
+}
+sa.reset();
+st.play("et3");
+menu s;
+s.run("Gameplay stats and scores");
+}
+
+//Game actions
+void load_game()
+{
+score.load_game();
+}
+
+void save_game()
+{
+score.save_game();
+}
+
+void game_loop()
+{
+if(@mp !is null)
+{
+mp.act();
+if(key_pressed(KEY_F))
+mp.block(false);
+if(key_pressed(KEY_H))
+say(round(mp.health, 0));
+if(key_pressed(KEY_J))
+mp.block(true);
+if(key_pressed(KEY_C))
+say(mp.z);
+if(key_pressed(KEY_SPACE))
+mp.peck();
+if(key_pressed(KEY_LCTRL)||key_pressed(KEY_RCTRL))
+mp.flap();
+if(key_pressed(KEY_LEFT))
+mp.turn(false);
+if(key_down(KEY_UP))
+mp.jump();
+if(key_pressed(KEY_RIGHT))
+mp.turn(true);
+}
+map.act();
+uint l=objects.length();
+for(uint c=0; c<l; c++)
+{
+objects[c].act();
+if(objects[c].health<=0)
+{
+@objects[c]=null;
+objects.remove_at(c);
+break;
+}
+}
+sa.act();
+}
+
+void game_pause()
+{
+if(@mp !is null)
+mp.pause();
+uint l=objects.length();
+for(uint c=0; c<l; c++)
+objects[c].pause();
+sa.pause();
+}
+
+void game_resume()
+{
+if(@mp !is null)
+mp.resume();
+uint l=objects.length();
+for(uint c=0; c<l; c++)
+objects[c].resume();
+sa.resume();
+}
+
+void game_reset()
+{
+uint l=items.length();
+for(uint c=0; c<l; c++)
+@items[c]=null;
+items.resize(0);
+l=objects.length();
+for(uint c=0; c<l; c++)
+@objects[c]=null;
+objects.resize(0);
+@mp=null;
+sa.reset();
+}
+
+bool game_finished()
+{
+return @mp !is null&&mp.health<=0;
+}
+
+//End

@@ -1,0 +1,24 @@
+physics_convex_shape::uint8 get_type() const property
+physics_convex_shape::uint8 get_sub_type() const property
+physics_convex_shape::aabb@ get_local_bounds() const property
+physics_convex_shape::float get_volume() const property
+physics_convex_shape::float get_mass() const property
+physics_convex_shape::bool get_must_be_static() const property
+physics_convex_shape::vector@ get_center_of_mass() const property
+physics_convex_shape::float get_inner_radius() const property
+physics_convex_shape::bool contains_point(const vector&in point) const
+physics_convex_shape::vector@ closest_point(const vector&in point) const
+physics_convex_shape::bool cast_ray(const vector&in origin, const vector&in direction, float&out hit_fraction) const
+physics_convex_shape::bool is_valid_scale(const vector&in scale) const
+physics_convex_shape::vector@ make_scale_valid(const vector&in scale) const
+physics_convex_shape::physics_shape@ scaled(const vector&in scale) const
+physics_convex_shape::physics_shape@ opImplCast()
+physics_convex_shape::float get_density() const property
+physics_convex_shape::void set_density(float) property
+physics_convex_shape::physics_material@ get_material() const property
+physics_convex_shape::physics_sphere_shape@ opCast()
+physics_convex_shape::physics_box_shape@ opCast()
+physics_convex_shape::physics_capsule_shape@ opCast()
+physics_convex_shape::physics_cylinder_shape@ opCast()
+physics_convex_shape::physics_tapered_capsule_shape@ opCast()
+physics_convex_shape::physics_tapered_cylinder_shape@ opCast()

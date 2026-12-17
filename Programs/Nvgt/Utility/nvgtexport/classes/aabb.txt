@@ -1,0 +1,20 @@
+aabb::vector@ get_min() const property
+aabb::vector@ get_max() const property
+aabb::void set_min(const vector&in) property
+aabb::void set_max(const vector&in) property
+aabb::vector@ get_center() const property
+aabb::vector@ get_extent() const property
+aabb::vector@ get_size() const property
+aabb::float get_volume() const property
+aabb::bool get_is_valid() const property
+aabb::bool contains(const vector&in point) const
+aabb::bool contains(const aabb&in box) const
+aabb::bool overlaps(const aabb&in other) const
+aabb::void encapsulate(const vector&in point)
+aabb::void encapsulate(const aabb&in box)
+aabb::bool opEquals(const aabb&in) const
+aabb::void inflate(float x, float y, float z)
+aabb::void inflate_with_point(const vector&in point)
+aabb::bool test_collision(const aabb&in other) const
+aabb::aabb@ intersect(const aabb&in other) const
+aabb::aabb& opAssign(const aabb&in)

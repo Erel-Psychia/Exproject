@@ -1,0 +1,13 @@
+#include "Keyboard.nvgt"
+#include "Runtime.nvgt"
+#include "Voice.nvgt"
+
+void window_monitor()
+{
+if(control())
+cancel_say();
+if(closing())
+exit();
+}
+
+//End

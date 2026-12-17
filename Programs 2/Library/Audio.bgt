@@ -1,0 +1,477 @@
+/*
+This contains the following:
+Includes: Stereo Sound.bgt.
+Audio manipulation functions.
+An audio class for easy sound management.
+A sampler class that manages multiple audio classes.
+*/
+#include "Stereo Sound.bgt"
+//Global variable: Maximum sound distance
+const uint8 msd=100;
+//Classes
+class aud
+{
+//Audio class: Variables will be explained below
+//Is position calculated
+bool c;
+//Is sound looping
+bool l;
+//Seek amount
+float k;
+//Sound pitch
+float p;
+//Pan step
+float ps;
+//Tone step
+float ts;
+//Sound volume
+float v;
+//Volume step
+float vs;
+//Location
+float x;
+float y;
+float z;
+//Size
+float xl;
+float yl;
+float zl;
+//Sound handle
+sound@ s;
+//Sound name
+string n;
+//Automatically set default values
+aud()
+{
+res();
+}
+//Reset audio
+void res()
+{
+c=false;
+l=false;
+k=0;
+p=100;
+ps=pan;
+ts=dec;
+v=0;
+vs=vol;
+x=0;
+y=0;
+z=0;
+xl=0;
+yl=0;
+zl=0;
+@s=u(s);
+n="";
+}
+//Load mono sound
+void clc(string nn, float np=100, float nv=0, bool nl=false)
+{
+@s=lc(nn, np, nv, nl);
+if(@s is null)
+return;
+n=nn;
+p=np;
+v=nv;
+l=nl;
+c=false;
+}
+//Load mono sound with extra options
+void clce(string nn, float np=100, float nk=0, float nv=0, bool nl=false)
+{
+@s=lce(nn, np, nk, nv, nl);
+if(@s is null)
+return;
+n=nn;
+p=np;
+k=nk;
+v=nv;
+l=nl;
+c=false;
+}
+//Load stereo sound
+void cls(string nn, float np=100, float nx=0, float ny=0, float nz=0, float nv=0, bool nl=false)
+{
+@s=ls(nn, np, nx, ny, nz, nv, nl);
+if(@s is null)
+return;
+n=nn;
+p=np;
+x=nx;
+y=ny;
+z=nz;
+v=nv;
+l=nl;
+c=true;
+}
+//Load stereo sound with more options
+void clse(string nn, float np=100, float nk=0, float nx=0, float ny=0, float nz=0, float nv=0, float nps=pan, float nvs=vol, float nts=dec, bool nl=false)
+{
+@s=lse(nn, np, nk, nx, ny, nz, nv, nps, nvs, nl);
+if(@s is null)
+return;
+n=nn;
+p=np;
+k=nk;
+x=nx;
+y=ny;
+z=nz;
+v=nv;
+ps=nps;
+vs=nvs;
+ts=nts;
+l=nl;
+c=true;
+}
+//Load large sound
+void clz(string nn, float np=100, float nx=0, float nxl=0, float ny=0, float nyl=0, float nz=0, float nzl=0, float nv=0, bool nl=false)
+{
+@s=lo(nn);
+if(@s is null)
+return;
+n=nn;
+p=np;
+x=nx;
+xl=nxl;
+y=ny;
+yl=nyl;
+z=nz;
+zl=nzl;
+v=nv;
+l=nl;
+c=true;
+play();
+}
+//Load large sound with extra options
+void clze(string nn, float np=100, float nk=0, float nx=0, float nxl=0, float ny=0, float nyl=0, float nz=0, float nzl=0, float nv=0, float nps=pan, float nvs=vol, float nts=dec, bool nl=false)
+{
+@s=lo(nn);
+if(@s is null)
+return;
+n=nn;
+p=np;
+k=nk;
+x=nx;
+xl=nxl;
+y=ny;
+yl=nyl;
+z=nz;
+zl=nzl;
+v=nv;
+ps=nps;
+vs=nvs;
+ts=nts;
+l=nl;
+c=true;
+play();
+}
+//Pause sound
+void pause()
+{
+if(@s is null)
+return;
+if(s.active==false)
+return;
+k=s.position;
+s.close();
+}
+//Play sound
+void play()
+{
+if(@s is null)
+return;
+if(k>0)
+{
+s.seek(k);
+k=0;
+}
+qal();
+if(l==true)
+s.play_looped();
+else
+s.play();
+}
+//Resume sound
+void resume()
+{
+if(@s is null)
+return;
+if(s.active==true)
+return;
+s.load(n);
+play();
+}
+//Calculate sound position quickly
+void qal()
+{
+if(c==true)
+{
+//The calculation is influenced by both position and size
+float ax=x;
+float ay=y;
+float az=z;
+if(xl>0)
+{
+if(px>=ax&&px<=ax+xl)
+ax=px;
+else if(px>ax+xl)
+ax+=xl;
+}
+if(yl>0)
+{
+if(py>=ay&&py<=ay+yl)
+ay=py;
+else if(py>ay+yl)
+ay+=yl;
+}
+if(zl>0)
+{
+if(pz>=az&&pz<=az+zl)
+az=pz;
+else if(pz>az+zl)
+az+=zl;
+}
+cal(s, p, ax, ay, az, v, ps, vs, ts);
+}
+else
+{
+s.pitch=p;
+s.volume=v;
+}
+}
+//Set position and volume
+void set(float nx, float ny, float nz=0, float nv=0)
+{
+x=nx;
+y=ny;
+z=nz;
+v=nv;
+}
+//Set position, size and volume
+void zet(float nx, float nxl, float ny, float nyl, float nz=0, float nzl=0, float nv=0)
+{
+x=nx;
+xl=nxl;
+y=ny;
+yl=nyl;
+z=nz;
+zl=nzl;
+v=nv;
+}
+//Set steps
+void sp(float nps=pan, float nvs=vol, float nts=dec)
+{
+ps=nps;
+vs=nvs;
+ts=nts;
+}
+//Update sound
+void upd()
+{
+if(@s is null)
+return;
+if(s.active==true&&s.playing==false)
+{
+res();
+return;
+}
+float d=gd();
+if(d>msd)
+{
+pause();
+return;
+}
+if(d<=msd)
+{
+resume();
+return;
+}
+qal();
+}
+//Calculate the distance between sound and listener
+float gd()
+{
+if(c==false)
+return 0;
+float d=0;
+if(x<px)
+d+=px-x;
+if(x>px)
+d+=x-px;
+if(y<py)
+d+=py-y;
+if(y>py)
+d+=y-py;
+if(z<pz)
+d+=pz-z;
+if(z>pz)
+d+=z-pz;
+return d;
+}
+//End
+}
+//Check if an audio is blank by reading a handle
+bool ba(aud@ a)
+{
+if(@a is null)
+return true;
+if(@a.s is null)
+return true;
+return false;
+}
+class sam
+{
+//Sampler class: Audio handle array
+aud@[] s;
+sam(uint8 a=255)
+{
+s.reserve(a);
+s.resize(a);
+}
+//Load mono sound and add to array, the audio may be returned
+aud@ slc(string n, float p=100, float v=0, bool l=false)
+{
+for(uint8 c=0; c<s.length(); c++)
+{
+if(@s[c] !is null)
+continue;
+aud a;
+a.clc(n, p, v, l);
+@s[c]=a;
+return s[c];
+}
+return null;
+}
+//Load mono sound with more options and add to array, the audio may be returned
+aud@ slce(string n, float p=100, float k=0, float v=0, bool l=false)
+{
+for(uint8 c=0; c<s.length(); c++)
+{
+if(@s[c] !is null)
+continue;
+aud a;
+a.clce(n, p, k, v, l);
+@s[c]=a;
+return s[c];
+}
+return null;
+}
+//Load stereo sound and add to array, the audio may be returned
+aud@ sls(string n, float p=100, float x=0, float y=0, float z=0, float v=0, bool l=false)
+{
+for(uint8 c=0; c<s.length(); c++)
+{
+if(@s[c] !is null)
+continue;
+aud a;
+a.cls(n, p, x, y, z, v, l);
+@s[c]=a;
+return s[c];
+}
+return null;
+}
+//Load stereo sound with more options and add to array, the audio may be returned
+aud@ slse(string n, float p=100, float k=0, float x=0, float y=0, float z=0, float v=0, float ps=pan, float vs=vol, float ts=dec, bool l=false)
+{
+for(uint8 c=0; c<s.length(); c++)
+{
+if(@s[c] !is null)
+continue;
+aud a;
+a.clse(n, p, k, x, y, z, v, ps, vs, dec, l);
+@s[c]=a;
+return s[c];
+}
+return null;
+}
+//Load large audio and add to array, the audio may be returned
+aud@ slz(string n, float p=100, float x=0, float xl=0, float y=0, float yl=0, float z=0, float zl=0, float v=0, bool l=false)
+{
+for(uint8 c=0; c<s.length(); c++)
+{
+if(@s[c] !is null)
+continue;
+aud a;
+a.clz(n, p, x, xl, y, yl, z, zl, v, l);
+@s[c]=a;
+return s[c];
+}
+return null;
+}
+//Load large sound with more options and add to array, the audio may be returned
+aud@ slze(string n, float p=100, float k=0, float x=0, float xl=0, float y=0, float yl=0, float z=0, float zl=0, float v=0, float ps=pan, float vs=vol, float ts=dec, bool l=false)
+{
+for(uint8 c=0; c<s.length(); c++)
+{
+if(@s[c] !is null)
+continue;
+aud a;
+a.clze(n, p, k, x, xl, y, yl, z, zl, v, ps, vs, ts, l);
+@s[c]=a;
+return s[c];
+}
+return null;
+}
+//Count playing sounds
+uint8 cps()
+{
+uint8 r=0;
+for(uint8 c=0; c<s.length(); c++)
+{
+if(ba(s[c]))
+continue;
+r++;
+}
+return r;
+}
+//Update all sounds
+void upd()
+{
+for(uint8 c=0; c<s.length(); c++)
+{
+if(@s[c] is null)
+continue;
+s[c].upd();
+if(@s[c].s is null)
+@s[c]=null;
+}
+}
+//Pause all sound
+void ps()
+{
+for(uint8 c=0; c<s.length(); c++)
+{
+if(ba(s[c]))
+continue;
+s[c].pause();
+}
+}
+//Resume all sounds
+void rs()
+{
+for(uint8 c=0; c<s.length(); c++)
+{
+if(ba(s[c]))
+continue;
+s[c].resume();
+}
+}
+//Reset all sounds with the option to only reset looping sounds
+void res(bool l=false)
+{
+for(uint8 c=0; c<s.length(); c++)
+{
+if(@s[c] is null)
+continue;
+if(l==true&&s[c].l==false)
+continue;
+s[c].res();
+@s[c]=null;
+}
+}
+//End
+}
+//Global object: Sampler
+sam sa;
+//End

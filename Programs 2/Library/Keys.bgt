@@ -1,0 +1,46 @@
+//Keyboard event management functions
+#include "Error.bgt"
+//Shortcut for checking if a key is held down or press
+bool dop(int c, bool p=false)
+{
+if(p==true)
+return key_pressed(c);
+return key_down(c);
+}
+//Shortcut for checking alt keys
+bool at(bool p=false)
+{
+return dop(KEY_LMENU, p)||dop(KEY_RMENU, p);
+}
+//Shortcut for checking shift keys
+bool sf(bool p=false)
+{
+return dop(KEY_LSHIFT, p)||dop(KEY_RSHIFT, p);
+}
+//Shortcut for checking control keys
+bool ct(bool p=false)
+{
+return dop(KEY_LCONTROL, p)||dop(KEY_RCONTROL, p);
+}
+//These continue keys are commonly used to continue, and this function will check if they are pressed, with an option to include space
+bool ck(bool s=false)
+{
+if(s==true)
+return key_pressed(KEY_RETURN)||key_pressed(KEY_SPACE)||key_pressed(KEY_NUMPADENTER);
+return key_pressed(KEY_RETURN)||key_pressed(KEY_NUMPADENTER);
+}
+//Shortcut for checking if an arrow key is held down or pressed, 1 is left, 2 is up, 3 is right, 4 is down
+bool ak(uint8 n, bool p=true)
+{
+if(n==1)
+return dop(KEY_LEFT, p);
+if(n==2)
+return dop(KEY_UP, p);
+if(n==3)
+return dop(KEY_RIGHT, p);
+if(n==4)
+return dop(KEY_DOWN, p);
+dev("There are only 4 arrow keys");
+return false;
+}
+//End

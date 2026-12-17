@@ -1,0 +1,59 @@
+English
+
+
+system.true
+On
+
+system.false
+Off
+
+`main.title
+Main menu
+
+main.play
+Play
+
+main.test
+Test speakers
+
+main.learn
+Learn game sounds
+
+main.game
+Game options
+
+main.option
+Settings
+
+main.gesture
+Learn touch screen gestures
+
+main.help
+Help
+
+main.update
+Check for updates
+
+main.credit
+Credits
+
+main.exit
+Exit
+
+`option.title
+Settings menu
+
+%option.language
+Language, %1
+
+%option.play_logo
+Play logo on startup, %1
+
+option.return
+Return to the main menu
+
+`language.title
+Choose a language
+
+language.return
+Return to settings menu

@@ -1,0 +1,7 @@
+any::any& opAssign(any&in other)
+any::void store(?&in value)
+any::void store(const int64&in value)
+any::void store(const double&in value)
+any::bool retrieve(?&out value) const
+any::bool retrieve(int64&out value) const
+any::bool retrieve(double&out value) const

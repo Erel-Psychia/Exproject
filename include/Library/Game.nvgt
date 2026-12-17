@@ -1,0 +1,898 @@
+//Code for my own game system
+
+#include "Window.nvgt"
+
+//Translate a string into a boolean
+bool string_to_bool(const string text)
+{
+return text=="true";
+}
+
+//Translate a boolean into a string
+string bool_to_string(const bool toggle)
+{
+return toggle==true ? "On" : toggle==false ? "Off" : "Unknown";
+}
+
+//Classes
+class game_info
+{
+//Game info class for loading and saving configurations
+
+///Configuration
+//Check for updates on startup
+private bool auto_check=true;
+//No learn game sounds option
+private bool no_learn_game_sounds=false;
+//Play logo on startup
+private bool play_logo=true;
+//Common signitures for game actions
+private common_signiture@ configure_callback;
+private common_signiture@ credits_callback;
+private common_signiture@ finished_callback;
+private common_signiture@ help_callback;
+private common_signiture@ learn_callback;
+private common_signiture@ load_callback;
+private common_signiture@ loop_callback;
+private common_signiture@ open_callback;
+private common_condition@ play_callback;
+private common_signiture@ pause_callback;
+private common_signiture@ reset_callback;
+private common_signiture@ resume_callback;
+private common_signiture@ save_callback;
+private common_condition@ winning_callback;
+//Game version
+private string version;
+
+///Information control
+//Check if a game information is valid
+private string[]@ check_info(const string data)
+{
+string[]@ list=data.split("; ");
+if(list.length()<3)
+message(lang.get_context("check.invalid", data));
+return list;
+}
+
+//Obtain a unique encryption key for a specific game
+private string key()
+{
+return string_to_hex(name()).reverse_bytes();
+}
+
+//Protect a string using the unique encryption key
+string lock(const string text)
+{
+return string_aes_encrypt(text, key());
+}
+
+//Obtain game name
+private string name()
+{
+string result=get_window_text();
+//If the game has no name, display an error and exit
+if(result=="")
+dev(lang.get("system.no_window"), true);
+//Otherwise, return the game's name
+return result;
+}
+
+//Obtain a directory where settings can be saved, depends on the operating system and the game name
+string path()
+{
+return DIRECTORY_APPDATA+name()+" ";
+}
+
+//Read a protected string using the unique encryption key
+string unlock(const string text)
+{
+return string_aes_decrypt(text, key());
+}
+
+///Important functions
+//Pause menu
+private bool pause_menu(const uint8 d=0)
+{
+menu s;
+s.add("pause.resume");
+s.add("pause.option");
+s.add("pause.return");
+uint8 o=s.run(lang.get_expression("pause.title"), d);
+if(o==2)
+{
+settings_menu();
+return pause_menu(o);
+}
+return o==3;
+}
+
+//Main menu for most games
+private void main_menu(const int8 default_option=0)
+{
+if(@open_callback !is null)
+open_callback();
+menu s;
+s.add("main.play");
+s.add("main.test");
+if(no_learn_game_sounds==false)
+s.add("main.learn");
+s.add("main.game");
+s.add("main.option");
+s.add("main.help");
+if(SCRIPT_COMPILED==false||OS==OS_ANDROID)
+s.add("main.gesture");
+s.add("main.check");
+s.add("main.credit");
+s.add("main.exit");
+uint8 count=s.items();
+uint8 option=s.run(lang.get_expression("main.title"), default_option);
+if(option>0&&option<count)
+{
+string name=s.get_item(option);
+if(name=="main.play")
+play_game();
+else if(name=="main.test")
+{
+st.fade_out();
+play_wait("tst", random(50, 150));
+}
+else if(name=="main.learn")
+{
+if(@learn_callback is null)
+message(lang.get("main.no_learning"));
+else
+learn_callback();
+}
+else if(name=="main.game")
+{
+if(@configure_callback is null)
+message(lang.get("main.no_game"));
+else
+configure_callback();
+if(@save_callback !is null)
+save_callback();
+}
+else if(name=="main.option")
+settings_menu();
+else if(name=="main.help")
+{
+if(@help_callback is null)
+message(lang.get("main.no_help"));
+else
+help_callback();
+}
+else if(name=="main.gesture")
+screen_gestures();
+else if(name=="main.check")
+update_check();
+else if(name=="main.credit")
+{
+if(@credits_callback is null)
+message(lang.get("main.no_credit"));
+else
+credits_callback();
+}
+main_menu(option);
+}
+else
+game_close();
+}
+
+//Run the game and store it's version
+void run(const string new_name, const string new_version="")
+{
+//Attempt to load a pack file
+load_package();
+//Attempt to load all languages
+if(lang.load_all()==false)
+dev("The language file cannot be found!");
+//Attempt to load an english language
+else if(lang.set("English")==false)
+dev("The default language cannot be found!");
+//Display the window, making sure that only one instance is running
+display(new_name);
+//Set the screen properly and save the game version
+tap.set(0);
+version=new_version;
+//Set interface sounds and load the game configuration
+@interaction=interaction_manager;
+load_settings();
+if(@load_callback !is null)
+load_callback();
+//If the configuration allows, check for updates and play logo sound
+if(auto_check==true&&version!="")
+update_check(true);
+if(play_logo==true)
+play_wait("log");
+//Display main menu
+main_menu(-1);
+}
+
+//Set no learn game sounds to true
+void no_learn_sounds()
+{
+no_learn_game_sounds=true;
+}
+
+//Obtain all the gestures from the global screen object and their keyboard equivalents
+private void screen_gestures(const uint8 kind=0)
+{
+//Create menu
+menu s;
+//Obtain the list of screen names
+string[]@ data=tap.info();
+//Turn the list of screen names into a menu
+s.add_list(data);
+//Add an option to return to the main menu
+s.add("gesture.return");
+//And display the menu
+uint8 o=s.run(lang.get_expression("gesture.title"), kind);
+//If an option is chosen
+if(o>0&&o<=data.length())
+{
+//Obtain the list of gestures in the specified screen interface
+s.add_list(tap.info(o));
+//Then display it in the menu
+s.run(lang.get_context("gesture.read", data[o-1]));
+//Rerun the menu
+screen_gestures(o);
+}
+}
+
+//Check for updates
+private void update_check(const bool quietly=false)
+{
+//If not quiet, announce the action
+if(quietly==false)
+say(lang.get_expression("check.title"));
+//Obtain online versions
+http check;
+check.user_agent="Psyra game";
+check.get("https://raw.githubusercontent.com/Erel-Psychia/Last-Change-Info/refs/heads/main/Log.txt");
+//Wait until the information is downloaded
+while(check.running)
+{
+//Cancel
+if(cancel())
+return;
+//Wait
+dw();
+}
+//Obtain status code and response
+int code=check.status_code;
+string text=check.response_body;
+//If the check fails, display the status code and response
+if(code!=200)
+{
+message(lang.get_context("check.error", code+": "+text));
+return;
+}
+//Otherwise, compare existing version against the online version
+update_compare(text, quietly);
+}
+
+//Compare existing version against online version
+private void update_compare(const string text, const bool quietly=false)
+{
+//Obtain game name
+string call=name();
+//Separate information for different games
+string[]@ data=text.split("&\n");
+//Obtain the number of information gathered
+uint8 l=data.length();
+//Run a loop
+for(uint8 c=0; c<l; c++)
+{
+//Separate information for each line
+string[]@ list=data[c].split("\n");
+//Separate game information
+string[]@ head=check_info(list[0]);
+//If the info is incorrect, do nothing
+if(head.length()<3)
+return;
+//If the game is not yet found, continue
+if(head[0].lower()!=call.lower())
+continue;
+//If the version is not updated, display the update menu
+if(head[1].lower()!=version.lower())
+update_menu(list);
+//Otherwise, the game is up to date
+else if(quietly==false)
+message(lang.get_context("check.latest", call));
+return;
+}
+//The game was not found
+message(lang.get_context("check.not_found", call));
+}
+
+//Show the update menu
+private void update_menu(const string[]@ list)
+{
+//If the list is empty, do nothing
+if(@list is null)
+return;
+//Store list length and check if the list is empty
+uint8 l=list.length();
+if(l==0)
+return;
+//Get update information
+string[]@ head=list[0].split("; ");
+//If info is incorrect, do nothing
+if(head.length()<3)
+return;
+//Otherwise, create the menu as normal
+menu s;
+s.add("update.read");
+s.add("update.get");
+s.add("update.skip");
+uint8 o=s.run(lang.get_expression("update.title"));
+if(o==1)
+{
+//Reset the menu
+s.reset();
+s.add_contextual("update_list.old", version);
+s.add_contextual("update_list.new", head[1]);
+//Add the list of changes to the menu
+for(uint8 c=1; c<l; c++)
+s.add(list[c]);
+//Run the menu
+s.run(lang.get_expression("update_list.title"));
+//Return to the previous menu
+update_menu(list);
+}
+//Open the update link and exit the game
+if(o==2)
+{
+urlopen(head[2]);
+game_close();
+}
+}
+
+///Configuration functions
+//Close the game and save configuration
+private void game_close()
+{
+st.fade_out();
+save_settings();
+if(@save_callback !is null)
+save_callback();
+close();
+}
+
+//Load game settings
+private void load_settings()
+{
+//Create file object
+file f;
+//If there is a configuration file
+if(f.open(path()+"Settings.cfg", "r"))
+{
+//Obtain the configuration data and close the file object
+dictionary@ sets=deserialize(unlock(f.read()));
+if(@sets is null)
+{
+reset_settings();
+return;
+}
+if(sets.exists("con")==false)
+{
+reset_settings();
+return;
+}
+string result;
+sets.get("language", result);
+lang.set(result);
+sets.get("logo", play_logo);
+sets.get("check", auto_check);
+sets.get("wrap", window_manager.menu_wrap);
+sets.get("menu", window_manager.menu_scroll);
+sets.get("output", sound_output_device);
+float value;
+sets.get("music", value);
+st.set_volume(value);
+sets.get("event", value);
+window_manager.set_volume(value);
+sets.get("master", value);
+sound_master_volume=value;
+sets.get("pan", window_manager.pan_scroll);
+sets.get("reader", speech.using_screen_reader);
+sets.get("read", speech.reading_mode);
+sets.get("voice", value);
+speech.speaker.set_voice(value);
+sets.get("rate", value);
+speech.speaker.set_rate(value);
+sets.get("spell", value);
+speech.set_spell_rate(value);
+sets.get("pitch", value);
+speech.speaker.set_pitch(value);
+sets.get("volume", value);
+speech.speaker.set_volume(value);
+sets.get("letter", window_manager.word_navigation);
+sets.get("time", value);
+keyboard.set_repeat_time(value);
+sets.get("speed", value);
+keyboard.set_repeat_speed(value);
+sets.get("acceleration", value);
+keyboard.set_repeat_speed_acceleration(value);
+sets.get("orientation", value);
+tap.set_orientation(value);
+sets.get("distance", value);
+tap.set_swipe_distance(value);
+sets.get("tap", value);
+tap.set_tap_time(value);
+sets.get("hold", value);
+tap.set_hold_time(value);
+}
+//Otherwise, make a new configuration
+else
+save_settings();
+}
+
+//Reset game settings
+private void reset_settings()
+{
+lang.set("English");
+play_logo=true;
+auto_check=true;
+window_manager.menu_wrap=false;
+window_manager.menu_scroll=0;
+sound_output_device=first_output_device;
+st.reset(true);
+window_manager.set_volume(0);
+sound_master_volume=0;
+window_manager.pan_scroll=true;
+window_manager.word_navigation=true;
+speech.reset();
+keyboard.reset();
+tap.reset_configuration();
+}
+
+//Save game settings
+private void save_settings()
+{
+dictionary sets;
+sets.set("language", lang.get_name());
+sets.set("logo", play_logo);
+sets.set("check", auto_check);
+sets.set("wrap", window_manager.menu_wrap);
+sets.set("menu", window_manager.menu_scroll);
+sets.set("output", sound_output_device);
+sets.set("music", st.get_volume());
+sets.set("event", window_manager.get_volume());
+sets.set("master", sound_master_volume);
+sets.set("pan", window_manager.pan_scroll);
+sets.set("reader", speech.using_screen_reader);
+sets.set("read", speech.reading_mode);
+sets.set("voice", speech.speaker.get_voice());
+sets.set("rate", speech.speaker.get_rate());
+sets.set("spell", speech.get_spell_rate());
+sets.set("pitch", speech.speaker.get_pitch());
+sets.set("volume", speech.speaker.get_volume());
+sets.set("letter", window_manager.word_navigation);
+sets.set("time", keyboard.get_repeat_time());
+sets.set("speed", keyboard.get_repeat_speed());
+sets.set("acceleration", keyboard.get_repeat_speed_acceleration());
+sets.set("orientation", tap.get_orientation());
+sets.set("distance", tap.get_swipe_distance());
+sets.set("tap", tap.get_tap_time());
+sets.set("hold", tap.get_hold_time());
+sets.set("con", 0);
+file f;
+f.open(path()+"Settings.cfg", "w");
+f.write(lock(sets.serialize()));
+f.close();
+}
+
+//Settings menu
+private void settings_menu(const uint8 kind=0)
+{
+menu s;
+s.add("option.general");
+s.add("option.sound");
+s.add("option.speech");
+s.add("option.keyboard");
+if(SCRIPT_COMPILED==false||OS==OS_ANDROID)
+s.add("option.screen");
+s.add("option.reset");
+s.add("main.return");
+uint8 l=s.items();
+uint8 o=s.run(lang.get_expression("option.title"), kind);
+if(o==l-1)
+{
+s.reset();
+s.add("reset.yes");
+s.add("reset.no");
+if(s.run(lang.get_expression("reset.title"))==1)
+reset_settings();
+}
+if(o>0)
+{
+if(o<l-1)
+settings_category_menu(o);
+if(o<l)
+settings_menu(o);
+}
+}
+
+//Settings category menu
+private void settings_category_menu(const uint8 kind, const uint8 option=0)
+{
+menu s(kind!=2);
+string title;
+if(kind==1)
+{
+title="general.title";
+s.add_contextual("general.language", lang.get_name());
+s.add_contextual("general.logo", play_logo);
+s.add_contextual("general.check", auto_check);
+s.add_contextual("general.wrap", window_manager.menu_wrap);
+s.add_contextual("general.menu", "menu."+window_manager.menu_scroll);
+}
+if(kind==2)
+{
+title="sound.title";
+s.add_contextual("sound.output", sound_output_devices[sound_output_device]);
+s.add_contextual("sound.music", st.get_volume(true));
+s.add_contextual("sound.event", window_manager.get_volume(true));
+s.add_contextual("sound.master", sound_master_volume+100);
+s.add_contextual("sound.pan", window_manager.pan_scroll);
+}
+if(kind==3)
+{
+title="speech.title";
+s.add_contextual("speech.reader", speech.using_screen_reader);
+s.add_contextual("speech.read", "read."+speech.reading_mode);
+s.add_contextual("speech.voice", speech.voice_name());
+s.add_contextual("speech.rate", (speech.rate()+10));
+s.add_contextual("speech.spell", (speech.get_spell_rate()+10));
+s.add_contextual("speech.pitch", (speech.pitch()+10));
+s.add_contextual("speech.volume", +speech.volume());
+}
+if(kind==4)
+{
+title="keyboard.title";
+s.add_contextual("keyboard.letter", window_manager.word_navigation);
+s.add_contextual("keyboard.custom", keyboard.get_custom_repeat());
+s.add_contextual("keyboard.time", keyboard.get_repeat_time());
+s.add_contextual("keyboard.speed", keyboard.get_repeat_speed());
+s.add_contextual("keyboard.acceleration", keyboard.get_repeat_speed_acceleration());
+}
+if(kind==5)
+{
+title="screen.title";
+s.add_contextual("screen.orientation", "orientation."+tap.get_orientation());
+s.add_contextual("screen.distance", tap.get_swipe_distance());
+s.add_contextual("screen.tap", tap.get_tap_time());
+s.add_contextual("screen.hold", tap.get_hold_time());
+}
+s.add("option.return");
+//Record menu item count
+uint8 l=s.items();
+//Record chosen option
+uint8 o=s.run(lang.get_expression(title), option);
+//Handle changes for each category
+if(kind==1)
+{
+//Change game language
+if(o==1)
+{
+s.add_list(lang.list_languages(), text_item);
+s.add("language.return");
+uint l2=s.items();
+uint o2=s.run(lang.get_expression("language.title"), s.search_item(lang.get_name()));
+if(o2>0&&o2<l)
+{
+string result=s.get_item(o2);
+lang.set(result);
+}
+}
+//Set logo playing
+if(o==2)
+play_logo=!play_logo;
+//Set update checking
+if(o==3)
+auto_check=!auto_check;
+//Set menu wrapping
+if(o==4)
+window_manager.menu_wrap=!window_manager.menu_wrap;
+//Set menu scrolling configuration
+if(o==5)
+{
+s.reset();
+for(uint8 c=0; c<=combo_scroll; c++)
+s.add("menu."+c);
+s.add("menu.return");
+uint8 l2=s.items();
+uint8 o2=s.run(lang.get_expression("menu.title"), window_manager.menu_scroll+1);
+if(o2>0&&o2<l2)
+window_manager.menu_scroll=o2-1;
+}
+}
+if(kind==2)
+{
+//Set sound output
+if(o==1)
+{
+s.add_list(sound_output_devices);
+s.add("output.return");
+uint8 l2=s.items();
+uint8 o2=s.run(lang.get_expression("output.title"), sound_output_device+1);
+if(o2>0&&o2<l2)
+sound_output_device=o2-1;
+}
+//Set music volume
+if(o==2)
+st.set_volume(s.slider(lang.get_expression("music.title"), 50, 100, st.get_volume(true), 5)-100);
+//Set menu sound volume
+if(o==3)
+window_manager.set_volume(s.slider(lang.get_expression("event.title"), 0, 100, window_manager.get_volume(true), 5)-100);
+//Set master volume
+if(o==4)
+sound_master_volume=s.slider(lang.get_expression("master.title"), 50, 100, sound_master_volume+100, 5)-100;
+//Set scroll sound panning
+if(o==5)
+window_manager.pan_scroll=!window_manager.pan_scroll;
+}
+if(kind==3)
+{
+//Set screen reader usage
+if(o==1)
+speech.using_screen_reader=!speech.using_screen_reader;
+//Set reading mode
+if(o==2)
+{
+s.reset();
+for(uint8 c=0; c<=read_text; c++)
+s.add("read."+c);
+s.add("read.return");
+uint8 l2=s.items();
+uint8 o2=s.run(lang.get_expression("read.title"), speech.reading_mode+1);
+if(o2>0&&o2<=read_text)
+speech.reading_mode=o2-1;
+}
+//Set computer voice
+if(o==3)
+{
+uint16 old_voice=speech.voice();
+s.add_list(speech.speaker.list_voices());
+s.add("voice.return");
+uint16 l2=s.items();
+uint16 new_voice=s.run(lang.get_expression("voice.title"), old_voice+1);
+if(new_voice>0&&new_voice<l2)
+{
+if(speech.speaker.set_voice(new_voice-1)==false)
+{
+speech.speaker.set_voice(old_voice);
+message(lang.get("voice.error"));
+}
+}
+}
+//Set voice rate
+if(o==4)
+speech.speaker.rate=s.slider(lang.get_expression("rate.title"), 0, 20, speech.rate()+10)-10;
+//Set voice spelling rate
+if(o==5)
+speech.set_spell_rate(s.slider(lang.get_expression("spell.title"), 0, 20, speech.get_spell_rate()+10)-10);
+//Set voice pitch
+if(o==6)
+speech.speaker.pitch=s.slider(lang.get_expression("pitch.title"), 0, 20, speech.pitch()+10)-10;
+//Set voice volume
+if(o==7)
+speech.speaker.volume=s.slider(lang.get_expression("volume.title"), 0, 100, speech.volume()+100, 5)-100;
+}
+if(kind==4)
+{
+//Toggle word navigation
+if(o==1)
+window_manager.word_navigation=!window_manager.word_navigation;
+//Toggle custom repeat
+if(o==2)
+{
+if(keyboard.get_custom_repeat()&&KEYBOARD_AVAILABLE==false)
+message(lang.get("keyboard.error"));
+else
+keyboard.set_custom_repeat(!keyboard.get_custom_repeat());
+}
+//Adjust repeat time
+if(o==3)
+keyboard.set_repeat_time(s.slider(lang.get_expression("time.title"), min_repeat_time, max_repeat_time, keyboard.get_repeat_time(), 100));
+if(o==4)
+keyboard.set_repeat_speed(s.slider(lang.get_expression("speed.title"), min_repeat_speed, max_repeat_speed, keyboard.get_repeat_speed(), 5));
+if(o==5)
+keyboard.set_repeat_speed_acceleration(s.slider(lang.get_expression("acceleration.title"), min_repeat_speed_acceleration, max_repeat_speed_acceleration, keyboard.get_repeat_speed_acceleration()));
+}
+if(kind==5)
+{
+//Set screen orientation
+if(o==1)
+{
+s.reset();
+for(int8 c=1; c<=4; c++)
+s.add("orientation."+c);
+s.add("orientation.return");
+int8 o2=s.run(lang.get_expression("orientation.title"), tap.get_orientation());
+if(o2>0&&o2<=4)
+tap.set_orientation(o2);
+}
+//Set swipe distance
+if(o==2)
+tap.set_swipe_distance(s.slider(lang.get_expression("distance.title"), min_swipe_distance, max_swipe_distance, tap.get_swipe_distance()));
+//Set tap time
+if(o==3)
+tap.set_tap_time(s.slider(lang.get_expression("tap.title"), min_tap_time, max_tap_time, tap.get_tap_time(), 10));
+//Set hold time
+if(o==4)
+tap.set_hold_time(s.slider(lang.get_expression("hold.title"), min_hold_time, max_hold_time, tap.get_hold_time(), 100));
+}
+//Save setting changes
+save_settings();
+//If not exitted, reopen the menu
+if(o>0&&o<l)
+settings_category_menu(kind, o);
+}
+
+///Game functions
+void compose_game_actions(common_signiture@ load, common_signiture@ save, common_signiture@ loop, common_signiture@ pause, common_signiture@ resume, common_signiture@ reset, common_condition@ winning)
+{
+if(@load_callback is null)
+@load_callback=load;
+if(@save_callback is null)
+@save_callback=save;
+if(@loop_callback is null)
+@loop_callback=loop;
+if(@pause_callback is null)
+@pause_callback=pause;
+if(@resume_callback is null)
+@resume_callback=resume;
+if(@reset_callback is null)
+@reset_callback=reset;
+if(@winning_callback is null)
+@winning_callback=winning;
+}
+
+void compose_menu_actions(common_signiture@ open, common_condition@ play, common_signiture@ learn, common_signiture@ settings, common_signiture@ help, common_signiture@ credits, common_signiture@ finished)
+{
+if(@open_callback is null)
+@open_callback=open;
+if(@play_callback is null)
+@play_callback=play;
+if(@learn_callback is null)
+@learn_callback=learn;
+if(@configure_callback is null)
+@configure_callback=settings;
+if(@help_callback is null)
+@help_callback=help;
+if(@credits_callback is null)
+@credits_callback=credits;
+if(@finished_callback is null)
+@finished_callback=finished;
+}
+
+private void play_game()
+{
+if(@play_callback is null)
+return;
+if(play_callback()==false)
+{
+reset_game();
+return;
+}
+tap.set(1);
+while(true)
+{
+if(cancel())
+{
+if(@pause_callback !is null)
+{
+pause_callback();
+tap.set(0);
+bool result=pause_menu();
+if(result==true)
+{
+reset_game();
+return;
+}
+else
+{
+if(@resume_callback !is null)
+resume_callback();
+tap.set(1);
+}
+}
+}
+if(@winning_callback !is null)
+{
+if(winning_callback()==true)
+break;
+}
+if(@loop_callback !is null)
+loop_callback();
+dw();
+}
+tap.set(0);
+if(@finished_callback !is null)
+finished_callback();
+if(@save_callback !is null)
+save_callback;
+reset_game();
+}
+
+//Reset the game
+private void reset_game()
+{
+if(@reset_callback !is null)
+reset_callback();
+}
+
+//End
+}
+
+//Global object: Game info
+game_info game;
+
+//Play interface sounds
+void interaction_manager(const interaction_events data, const interaction_types type=user_interaction, const float position=0, const float pitch=0)
+{
+float real_pitch=random(99, 101);
+float volume=window_manager.get_volume();
+string name;
+if(data==clipboard)
+name="cbs";
+if(data==clipboard_all)
+name="cbl";
+if(data==info_close)
+name="ics";
+if(data==info_open)
+name="ion";
+if(data==list_close)
+name="lcs";
+if(data==list_open)
+name="lon";
+if(data==match)
+name="mt";
+if(data==match_empty)
+name="mp";
+if(data==progress_bar)
+name="prg";
+if(data==repeat)
+name="rpt";
+if(data==scroll_back)
+name="scb";
+if(data==scroll_edge)
+name="sce";
+if(data==scroll_first)
+name="scf";
+if(data==scroll_last)
+name="scl";
+if(data==scroll_next)
+name="scn";
+if(data==type_letter)
+name="tpl";
+if(data==type_number)
+name="tpn";
+if(data==type_space)
+name="tps";
+if(data==type_letter||data==type_number||data==type_space)
+{
+real_pitch=random(90, 110);
+volume+=random(-10, 0);
+}
+if(data==volume_down)
+name="vld";
+if(data==volume_up)
+name="vlp";
+if(data==wrap_backward)
+name="wrb";
+if(data==wrap_forward)
+name="wrf";
+if(name=="")
+return;
+if(type==window_interaction)
+@window_events=play_custom(name, pitch+real_pitch, 0, position, volume);
+else if(type==system_interaction)
+@system_events=play_custom(name, pitch+real_pitch, 0, position, volume);
+else
+@user_events=play_custom(name, real_pitch+pitch, 0, position, volume);
+}
+
+//End

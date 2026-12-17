@@ -1,0 +1,593 @@
+//The tornado chicken system
+
+#include "Library\Game.nvgt"
+#include "Library\Item.nvgt"
+#include "Library\Join.nvgt"
+#include "Items.nvgt"
+#include "Objects.nvgt"
+
+//Constants
+const uint8 long_radius=50;
+const uint8 short_radius=25;
+const uint16 disk_time=10000;
+const uint16 item_time=30000;
+const uint16 object_time=50000;
+const uint lightning_time=250000;
+
+//Enumerations
+enum achievement_list
+{
+unknown_achievement
+}
+
+enum condition_list
+{
+held_shield,
+held_circle,
+held_wall,
+held_iron,
+held_aquatic,
+held_kid,
+held_bird,
+unknown_condition
+}
+
+enum item_list
+{
+treasure_chess,
+treasure_steal,
+speed_up,
+speed_down,
+health_up,
+health_down,
+prawn_shield,
+prawn_circle,
+wall_tile,
+hole_tile,
+iron_plant,
+aquatic_plant,
+land_mine,
+unknown_item
+}
+
+string item_to_words(const uint8 kind)
+{
+if(kind==treasure_chess)
+return "Treasure chess";
+if(kind==treasure_steal)
+return "Treasure lock";
+if(kind==speed_up)
+return "Speed boost plant";
+if(kind==speed_down)
+return "Speed reducing plant";
+if(kind==health_up)
+return "Healing plant";
+if(kind==health_down)
+return "Toxic plant";
+if(kind==prawn_shield)
+return "Prawn shield";
+if(kind==prawn_circle)
+return "Prawn circle";
+if(kind==wall_tile)
+return "Wall";
+if(kind==hole_tile)
+return "Pit";
+if(kind==iron_plant)
+return "Iron plant";
+if(kind==aquatic_plant)
+return "Aquatic plant";
+if(kind==land_mine)
+return "Landmine";
+return "Unknown item value "+kind;
+}
+
+enum kill_methods
+{
+no_kill,
+last_disk,
+last_poison,
+last_pist,
+last_kid,
+last_slide,
+last_car,
+last_bird,
+last_strike,
+last_mine,
+unknown_kill
+}
+
+enum object_list
+{
+flying_disks,
+laughing_kids,
+moving_slides,
+running_cars,
+motor_birds,
+unknown_object
+}
+
+string object_to_words(const uint8 kind)
+{
+if(kind==flying_disks)
+return "Flying disk";
+if(kind==laughing_kids)
+return "Laughing kid";
+if(kind==moving_slides)
+return "Moving slide";
+if(kind==running_cars)
+return "Running car";
+if(kind==motor_birds)
+return "Motorbird";
+return "Unknown object value "+kind;
+}
+
+//Classes
+class scores
+{
+//Score class
+
+///Game configuration
+
+bool notify_achievements;
+bool notify_items;
+bool notify_items_appearance;
+bool notify_objects;
+bool notify_objects_appearance;
+uint8 difficulty_level;
+
+bool[] achievements(unknown_achievement);
+bool[] items(unknown_item);
+bool[] objects(unknown_object);
+uint[] achievement_count(unknown_achievement);
+uint[] item_count(unknown_item);
+uint[] object_count(unknown_object);
+
+//Load information
+void load_game()
+{
+file f;
+f.open(game.path()+" save.dat", "r");
+if(f.active==false)
+{
+reset_game();
+return;
+}
+string[] list=game.unlock(f.read()).split("\n", false, true);
+uint list_count=list.length();
+f.close();
+if(list_count!=7)
+{
+reset_game();
+return;
+}
+for(uint list_counter=0; list_counter<list_count; list_counter++)
+{
+string[] data=list[list_counter].split(" ");
+uint data_count=data.length();
+if(list_counter==0&&data_count==6)
+{
+notify_achievements=string_to_bool(data[0]);
+notify_items=string_to_bool(data[1]);
+notify_items_appearance=string_to_bool(data[2]);
+notify_objects=string_to_bool(data[3]);
+notify_objects_appearance=string_to_bool(data[4]);
+difficulty_level=parse_int(data[5]);
+}
+else if(list_counter>0)
+{
+for(uint data_counter=0; data_counter<data_count; data_counter++)
+{
+if(list_counter==1)
+achievements[data_counter]=string_to_bool(data[data_counter]);
+else if(list_counter==2)
+items[data_counter]=string_to_bool(data[data_counter]);
+else if(list_counter==3)
+objects[data_counter]=string_to_bool(data[data_counter]);
+else if(list_counter==4)
+achievement_count[data_counter]=parse_int(data[data_counter]);
+else if(list_counter==5)
+item_count[data_counter]=parse_int(data[data_counter]);
+else if(list_count==6)
+object_count[data_counter]=parse_int(data[data_counter]);
+}
+}
+}
+}
+
+//Reset game
+void reset_game()
+{
+notify_achievements=false;
+notify_items=false;
+notify_items_appearance=false;
+notify_objects=false;
+notify_objects_appearance=false;
+difficulty_level=1;
+uint l=unknown_achievement;
+for(uint c=0; c<l; c++)
+{
+achievements[c]=false;
+achievement_count[c]=0;
+}
+l=unknown_item;
+for(uint c=0; c<l; c++)
+{
+items[c]=(c==0);
+item_count[c]=0;
+}
+l=unknown_object;
+for(uint c=0; c<l; c++)
+{
+objects[c]=(c==0);
+object_count[c]=0;
+}
+}
+
+//Save game
+void save_game()
+{
+file f;
+f.open(game.path()+" save.dat", "w");
+f.write(game.lock(notify_achievements+" "+notify_items+" "+notify_items_appearance+" "+notify_objects+" "+notify_objects_appearance+" "+difficulty_level+"\n"+join(achievements, " ")+"\n"+join(items, " ")+"\n"+join(objects, " ")+"\n"+join(achievement_count, " ")+"\n"+join(item_count, " ")+"\n"+join(object_count, " ")));
+f.close();
+}
+
+///Game information
+uint8 kill_method;
+uint hits_blocked;
+uint hits_protected;
+uint hits_taken;
+uint strikes_avoided;
+uint strikes_taken;
+
+void reset()
+{
+kill_method=no_kill;
+hits_blocked=0;
+hits_protected=0;
+hits_taken=0;
+strikes_avoided=0;
+strikes_taken=0;
+}
+
+//End
+}
+
+//Global object: Scores
+scores score;
+
+class area
+{
+//Area class
+//Lightning about to strike
+private bool lightning_strike=false;
+//Size
+int xl;
+//Game timers
+private timer disk_timer;
+private timer item_timer;
+private timer lightning_timer;
+private timer object_timer;
+timer playing_timer;
+
+//Constructor, automatic reset
+area()
+{
+reset();
+}
+
+//Choose spawning location
+int spawn_point()
+{
+if(@mp is null||xl==0)
+return 0;
+int x=mp.x;
+if(random_bool(50))
+x+=random(short_radius, long_radius);
+else
+x-=random(short_radius, long_radius);
+x=clamp(x, 0, xl);
+return x;
+}
+
+//Area loop
+void act()
+{
+if(@mp is null)
+return;
+if(disk_timer.elapsed>random(disk_time/score.difficulty_level, disk_time))
+{
+disk_timer.restart();
+create_object(flying_disks, spawn_point());
+}
+if(item_timer.elapsed>random(item_time/score.difficulty_level, item_time))
+{
+item_timer.restart();
+uint8 kind=treasure_chess;
+while(kind<unknown_item)
+{
+kind++;
+if(score.items[kind]==false||kind==unknown_item-1)
+{
+create_item(random(0, kind), spawn_point());
+break;
+}
+}
+}
+if(lightning_strike==true&&lightning_timer.elapsed>1000)
+{
+lightning_timer.restart();
+int x=spawn_point();
+sa.sls("ls"+random(1, 2), random(90, 110), x);
+sa.sls("lh"+random(1, 2), random(50, 150), x);
+uint l=items.length();
+for(uint c=l; c>0; c--)
+{
+@items[c-1].a=unload(items[c-1].a);
+@items[c-1]=null;
+items.remove_at(c-1);
+}
+l=objects.length();
+for(uint c=l; c>0; c--)
+objects[c-1].hit(null, true);
+if(mp.x==x&&mp.z==0)
+mp.paralize();
+else
+create_item(hole_tile, x);
+lightning_strike=false;
+}
+else if(lightning_timer.elapsed>random(lightning_time/score.difficulty_level, lightning_time))
+{
+lightning_timer.restart();
+sa.slc("lw");
+lightning_strike=true;
+}
+if(object_timer.elapsed>random(object_time/score.difficulty_level, object_time))
+{
+object_timer.restart();
+create_object(random(flying_disks+1, unknown_object-1), spawn_point());
+}
+}
+
+//Pause area
+void pause()
+{
+disk_timer.pause();
+item_timer.pause();
+lightning_timer.pause();
+object_timer.pause();
+playing_timer.pause();
+}
+
+//Reset area
+void reset()
+{
+lightning_strike=false;
+xl=0;
+}
+
+//Resume area
+void resume()
+{
+disk_timer.resume();
+item_timer.resume();
+lightning_timer.resume();
+object_timer.resume();
+playing_timer.resume();
+}
+
+//Create area
+void start()
+{
+xl=random(object_time/score.difficulty_level, object_time);
+disk_timer.restart();
+item_timer.restart();
+lightning_timer.restart();
+object_timer.restart();
+playing_timer.restart();
+}
+
+//End
+}
+
+//Global object: Area
+area map;
+
+class orderly_item : game_item_2
+{
+//An item that does not move
+
+//Item sound
+aud@ a;
+//Is item erased
+bool erased=false;
+//Item direction
+bool forward=true;
+//Item connections
+orderly_item@ carried;
+orderly_item@ owner;
+//Status conditions
+bool[] conditions(unknown_condition);
+
+//Play sound
+aud@ sls(const string name, const float pitch=100, const float volume=0, const bool loop=false)
+{
+if(@carried !is null)
+return sa.sls(name, pitch, carried.x, 0, carried.z, volume, loop);
+return sa.sls(name, pitch, x, 0, z, volume, loop);
+}
+
+//Obtain full health
+float full_health()
+{
+return 100;
+}
+
+//Connect items
+void connect(orderly_item@ chosen)
+{
+if(@carried is null&&@owner is null&&@chosen !is null&&@chosen.carried is null&&@chosen.owner is null)
+{
+@chosen.owner=this;
+@carried=chosen;
+}
+}
+
+//Define sound name and location
+void define(const string name, const int position)
+{
+if(name=="")
+return;
+x=position;
+@a=slse(name, random(50, 150), -1, 0, pan, vol, dec, true);
+}
+
+//Item hit
+void hit(orderly_item@ chosen, const bool deadly=false)
+{
+}
+
+//Interact with another item
+void interact(chaotic_item@ chosen)
+{
+}
+
+//Destroy the item
+void kill()
+{
+}
+
+//Programmable movement action
+void move_act()
+{
+}
+
+//End
+}
+
+//Global object: Orderly item handle array
+orderly_item@[] items;
+
+class chaotic_item : orderly_item
+{
+//An item that moves
+//Movement speed
+float speed=0;
+//Movement timer
+protected timer t;
+
+//Item loop
+void act()
+{
+if(@a !is null)
+{
+if(erased==true)
+{
+if(a.p>5)
+a.p-=(a.p/100);
+else if(a.v>-50)
+a.v--;
+else
+{
+@a=unload(a);
+health=0;
+if(@owner !is null)
+@owner=null;
+if(@carried !is null)
+@carried=null;
+}
+}
+else if(carried !is null)
+{
+a.p=clamp(a.p+random(-1, 1), 50, 150);
+a.v=clamp(a.v+random(-1, 1), -10, -5);
+}
+else
+{
+a.p=clamp(a.p+random(-5, 5), 50, 150);
+a.v=clamp(a.v+random(-1, 1), -5, 0);
+}
+}
+if(@mp !is null&&@mp !is this&&@mp !is carried&&mp.x==x&&mp.z>=0)
+hit(mp);
+custom_act();
+if(@owner is null&&t.elapsed>speed)
+move();
+}
+
+//Programmable item loop
+void custom_act()
+{
+}
+
+//Move one step
+void move()
+{
+t.restart();
+if(conditions[held_wall]==true||conditions[held_kid]==true||conditions[held_bird]==true)
+return;
+if(forward==true)
+{
+if(x<map.xl)
+x++;
+else
+x=0;
+}
+else if(forward==false)
+{
+if(x>0)
+x--;
+else
+x=map.xl;
+}
+if(@a !is null)
+{
+if(@carried !is null)
+{
+a.set(carried.x, 0, carried.z, a.v);
+carried.x=x;
+carried.move_act();
+}
+else
+a.set(x, 0, z, a.v);
+}
+move_act();
+}
+
+//Pause item
+void pause()
+{
+t.pause();
+}
+
+//Resume item
+void resume()
+{
+t.resume();
+}
+
+//Set item stats
+void set(const float new_health, const float new_speed)
+{
+float full=full_health();
+health=new_health;
+if(health>full)
+health=full;
+speed=new_speed;
+if(speed<0)
+speed=0;
+set_act();
+}
+
+//Programmable stats setting
+void set_act()
+{
+}
+
+//End
+}
+
+//Global object: Chaotic item handle array
+chaotic_item@[] objects;
+
+//End

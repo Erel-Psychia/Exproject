@@ -1,0 +1,173 @@
+//Keyboard management
+
+//Constants
+const uint8 max_repeat_speed=200;
+const uint8 max_repeat_speed_acceleration=10;
+const uint16 max_repeat_time=1500;
+const uint8 min_repeat_speed=20;
+const uint8 min_repeat_speed_acceleration=1;
+const uint16 min_repeat_time=300;
+const uint8 orig_repeat_speed=50;
+const uint8 orig_repeat_speed_acceleration=10;
+const uint16 orig_repeat_time=500;
+
+//Classes
+class keyboard_manager
+{
+private bool custom_repeat;
+private float adjustable_repeat_speed;
+private float repeat_speed_acceleration;
+private float repeat_speed;
+private float repeat_time;
+private key_code last_key;
+private timer repeat_timer;
+
+//Reset after construction
+keyboard_manager()
+{
+reset();
+}
+
+//Check if a key is active
+bool active(const key_code key)
+{
+bool press_check=key_pressed(key);
+bool repeat_check=false;
+if(press_check==true)
+{
+adjustable_repeat_speed=0;
+last_key=key;
+repeat_timer.restart();
+}
+if(custom_repeat==true&&last_key==key&&key_down(key)&&repeat_timer.elapsed>repeat_time)
+{
+float repeat_time_difference=repeat_time-repeat_speed;
+if(adjustable_repeat_speed<repeat_time_difference)
+adjustable_repeat_speed+=(repeat_time_difference-adjustable_repeat_speed)*(repeat_speed_acceleration/max_repeat_speed_acceleration);
+else if(adjustable_repeat_speed>repeat_time_difference)
+adjustable_repeat_speed=repeat_time_difference;
+repeat_timer.force(adjustable_repeat_speed);
+repeat_check=true;
+}
+else if(custom_repeat==false)
+repeat_check=key_repeating(key);
+return press_check||repeat_check;
+}
+
+//Get and set configurations
+bool get_custom_repeat()
+{
+return custom_repeat;
+}
+
+uint8 get_repeat_speed_acceleration()
+{
+return repeat_speed_acceleration;
+}
+
+uint16 get_repeat_speed()
+{
+return repeat_speed;
+}
+
+uint16 get_repeat_time()
+{
+return repeat_time;
+}
+
+void configure(const bool new_custom_repeat, const float new_repeat_time, const float new_repeat_speed, const float new_repeat_speed_acceleration)
+{
+set_custom_repeat(new_custom_repeat);
+set_repeat_time(new_repeat_time);
+set_repeat_speed(new_repeat_speed);
+set_repeat_speed_acceleration(new_repeat_speed_acceleration);
+}
+
+void reset()
+{
+configure(OS==OS_ANDROID, orig_repeat_time, orig_repeat_speed, orig_repeat_speed_acceleration);
+adjustable_repeat_speed=0;
+last_key=KEY_UNKNOWN;
+}
+
+void set_custom_repeat(const bool new_custom_repeat)
+{
+if(OS==OS_ANDROID&&new_custom_repeat==false)
+return;
+custom_repeat=new_custom_repeat;
+}
+
+void set_repeat_speed(const uint16 new_repeat_speed)
+{
+repeat_speed=clamp(new_repeat_speed, min_repeat_speed, max_repeat_speed);
+}
+
+void set_repeat_speed_acceleration(const uint8 new_repeat_speed_acceleration)
+{
+repeat_speed_acceleration=clamp(new_repeat_speed_acceleration, min_repeat_speed_acceleration, max_repeat_speed_acceleration);
+}
+
+void set_repeat_time(const uint16 new_repeat_time)
+{
+repeat_time=clamp(new_repeat_time, min_repeat_time, max_repeat_time);
+}
+
+//End
+}
+
+//Global object and helper functions
+keyboard_manager keyboard;
+
+bool active(const key_code key)
+{
+return keyboard.active(key);
+}
+
+bool action(const key_code key, const bool pressed=false)
+{
+if(pressed==true)
+return key_pressed(key);
+return key_down(key);
+}
+
+bool alt(const bool pressed=false)
+{
+return action(KEY_LALT, pressed)||action(KEY_RALT, pressed);
+}
+
+bool control(const bool pressed=false)
+{
+return action(KEY_LCTRL, pressed)||action(KEY_RCTRL, pressed);
+}
+
+bool gui(const bool pressed=false)
+{
+return action(KEY_LGUI, pressed)||action(KEY_RGUI, pressed);
+}
+
+bool shift(const bool pressed=false)
+{
+return action(KEY_LSHIFT, pressed)||action(KEY_RSHIFT, pressed);
+}
+
+bool proceed(const bool include_space=false, bool pressed=true)
+{
+return action(KEY_RETURN, pressed)||(include_space==true&&action(KEY_SPACE, pressed))||action(KEY_NUMPAD_ENTER, pressed);
+}
+
+bool cancel(const bool include_backspace=false, bool pressed=true)
+{
+return action(KEY_ESCAPE, pressed)||(include_backspace==true&&action(KEY_BACK, pressed))||action(KEY_AC_BACK, pressed);
+}
+
+bool context_menu()
+{
+return key_pressed(KEY_APPLICATION)||(shift()&&key_pressed(KEY_F10));
+}
+
+bool closing()
+{
+return alt()&&key_down(KEY_F4);
+}
+
+//End

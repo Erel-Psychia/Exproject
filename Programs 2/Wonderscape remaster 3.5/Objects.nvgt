@@ -1,0 +1,214 @@
+//Wonderscape objects database
+//Part of system.nvgt
+#include "System.nvgt"
+
+//Classes
+class way : obj
+{
+//Door class with propperties and methods from object class: Variables are explained below
+//Is open
+bool on=false;
+//Is currently swinging
+bool sg=false;
+//Is swinging left
+bool sl=false;
+//Linked section handle
+stn@ ls;
+//Door timer
+timer t;
+//Door kind
+uint8 k=0;
+
+//Door hit
+float hit(float as=0)
+{
+sls("dh", random(49, 51));
+return 0;
+}
+
+//Door interaction, 1 is open or close
+bool it(uint8 a)
+{
+//Open or close the door if not locked
+if(a==1&&t.elapsed>500)
+{
+//Restart the door timer
+t.restart();
+//Create swing directions based on the current rotation and the is swing left variable
+int8 ax=ro(0, 1, r);
+int8 ay=ro(0, 1, r, true);
+int8 bx=ro(1, 0, r);
+int8 by=ro(1, 0, r, true);
+//If swing left is true, adjust the swing directions accordingly
+if(sl==true)
+{
+bx=-bx;
+by=-by;
+}
+//Open the door if closed
+if(on==false)
+{
+//Swing the door if not swinging
+if(sg==false)
+{
+//The door clicks and updates
+cc();
+//Do not swing when there are obstacles
+if(cfo(s, ax, ay, 0)>0)
+return false;
+if(cfo(ls, ax, ay, 0)>0)
+return false;
+//Successfully open
+op();
+x+=ax;
+y+=ay;
+sg=true;
+return true;
+}
+//Fully open the door if swinging
+if(sg==true)
+{
+sg=false;
+sw();
+//Do not fully open if there are osbtacles
+cc(true);
+if(cfo(s, bx, by, 0)>0)
+{
+x-=ax;
+y-=ay;
+return false;
+}
+if(cfo(ls, bx, by, 0)>0)
+{
+x-=ax;
+y-=ay;
+return false;
+}
+//Successfully swing and finish to open
+on=true;
+x+=bx;
+y+=by;
+return true;
+}
+}
+//Swing and close the door if open
+if(sg==false)
+{
+//The door quietly updates and checks for existences
+cc(true);
+//Do not swing if there are obstacles
+if(cfo(s, -bx, -by, 0)>0)
+return false;
+if(cfo(ls, -bx, -by, 0)>0)
+return false;
+//Successfully swing and begin to close
+sw();
+x-=bx;
+y-=by;
+sg=true;
+return true;
+}
+//Fully close the door if swinging
+if(sg==true)
+{
+sg=false;
+//Do not close if there are obstacles
+cc();
+if(cfo(s, -ax, -ay, 0)>0)
+{
+x+=bx;
+y+=by;
+sw();
+return false;
+}
+if(cfo(ls, -ax, -ay, 0)>0)
+{
+x+=bx;
+y+=by;
+sw();
+return false;
+}
+//Successfully close
+on=false;
+x-=ax;
+y-=ay;
+oc();
+return true;
+}
+}
+return false;
+}
+
+//Door name
+string n(uint8 ik=0)
+{
+//If the door is swinging, change the name
+if(sg==true)
+return "Swinging door";
+//If the door is open, change the name
+if(on==true)
+return "Open door";
+//Otherwise, do not change the name
+return "Closed door";
+}
+
+//Door click and check for existences, optionally be quiet instead
+void cc(bool q=false)
+{
+if(q==false)
+sls("do"+random(1, 2)+(sl==true ? "l" : "r"), random(45, 55), random(-5, 0));
+@s=gp(s.p);
+@ls=gp(ls.p);
+}
+
+//Door close
+void oc()
+{
+sls("d"+k+"c"+(sl==true ? "l" : "r"), random(45, 55));
+}
+
+//Door open
+void op()
+{
+//Sound random value
+uint8 r;
+//Specify a value depending on the door kind
+if(k==1)
+r=random(1, 2);
+sls("d"+k+"o"+r, random(45, 55));
+}
+
+//Door swing
+void sw()
+{
+//Sound random value
+uint8 r;
+//Specify a value depending on the door kind
+if(k==1)
+r=random(1, 2);
+sls("d"+k+"s"+r, random(45, 55));
+}
+
+//End
+}
+
+//Create a door with the specified kind, size and swing directions, then put it in the specified section, linked section and location
+void cd(uint8 k, string fp, string sp, uint16 x, uint16 y, int16 z=0, int8 r=0, bool sl=false, uint8 xl=0, uint8 yl=0, uint8 zl=wall)
+{
+way w;
+w.sl=sl;
+w.r=r;
+w.k=k;
+w.x=x;
+w.xl=xl;
+w.y=y;
+w.yl=yl;
+w.z=z;
+w.zl=zl;
+if(am(w, fp))
+@w.s=gp(fp);
+if(am(w, sp))
+@w.ls=gp(sp);
+}
+
+//End

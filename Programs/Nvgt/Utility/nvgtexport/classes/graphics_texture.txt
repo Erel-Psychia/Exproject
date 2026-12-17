@@ -1,0 +1,9 @@
+graphics_texture::int get_width() const property
+graphics_texture::int get_height() const property
+graphics_texture::bool get_is_valid() const property
+graphics_texture::bool set_color_mod(uint r, uint g, uint b)
+graphics_texture::bool get_color_mod(uint&out r, uint&out g, uint&out b) const
+graphics_texture::bool set_alpha_mod(uint alpha)
+graphics_texture::uint get_alpha_mod() const
+graphics_texture::bool set_blend_mode(blend_mode mode)
+graphics_texture::blend_mode get_blend_mode() const

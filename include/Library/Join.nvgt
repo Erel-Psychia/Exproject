@@ -1,0 +1,117 @@
+//Join other primitive types
+
+string join(bool[] toggles, string separator)
+{
+string[] list;
+int count=toggles.length();
+for(int counter=0; counter<count; counter++)
+list.insert_last(toggles[counter]);
+return join(list, separator);
+}
+
+string join(double[] numbers, string separator)
+{
+string[] list;
+int count=numbers.length();
+for(int counter=0; counter<count; counter++)
+list.insert_last(numbers[counter]);
+return join(list, separator);
+}
+
+string join(int8[] numbers, string separator)
+{
+string[] list;
+int count=numbers.length();
+for(int counter=0; counter<count; counter++)
+{
+string text=numbers[counter];
+list.insert_last(text);
+}
+return join(list, separator);
+}
+
+string join(int16[] numbers, string separator)
+{
+string[] list;
+int count=numbers.length();
+for(int counter=0; counter<count; counter++)
+{
+string text=numbers[counter];
+list.insert_last(text);
+}
+return join(list, separator);
+}
+
+string join(int32[] numbers, string separator)
+{
+string[] list;
+int count=numbers.length();
+for(int counter=0; counter<count; counter++)
+{
+string text=numbers[counter];
+list.insert_last(text);
+}
+return join(list, separator);
+}
+
+string join(int64[] numbers, string separator)
+{
+string[] list;
+int count=numbers.length();
+for(int counter=0; counter<count; counter++)
+{
+string text=numbers[counter];
+list.insert_last(text);
+}
+return join(list, separator);
+}
+
+string join(uint8[] numbers, string separator)
+{
+string[] list;
+uint count=numbers.length();
+for(uint counter=0; counter<count; counter++)
+{
+string text=numbers[counter];
+list.insert_last(text);
+}
+return join(list, separator);
+}
+
+string join(uint16[] numbers, string separator)
+{
+string[] list;
+uint count=numbers.length();
+for(uint counter=0; counter<count; counter++)
+{
+string text=numbers[counter];
+list.insert_last(text);
+}
+return join(list, separator);
+}
+
+string join(uint32[] numbers, string separator)
+{
+string[] list;
+uint count=numbers.length();
+for(uint counter=0; counter<count; counter++)
+{
+string text=numbers[counter];
+list.insert_last(text);
+}
+return join(list, separator);
+}
+
+string join(uint64[] numbers, string separator)
+{
+string[] list;
+uint count=numbers.length();
+for(uint counter=0; counter<count; counter++)
+{
+string text=numbers[counter];
+list.insert_last(text);
+}
+return join(list, separator);
+}
+
+//End

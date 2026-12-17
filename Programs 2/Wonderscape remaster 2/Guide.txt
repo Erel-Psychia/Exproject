@@ -1,0 +1,2 @@
+Back in programs 2, there is a library folder, and it is used to compile this project on the developer's local machine.
+This files folder and the library folder from programs 2 are only used when updating the logic of the game.

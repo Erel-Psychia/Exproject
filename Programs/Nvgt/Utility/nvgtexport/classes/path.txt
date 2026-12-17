@@ -1,0 +1,44 @@
+path::spec::path& opAssign(const spec::path&in other)
+path::spec::path& opAssign(const string&in path)
+path::spec::path& assign(const string&in path)
+path::spec::path& assign(const string&in path, spec::path_style style)
+path::spec::path& assign(const spec::path&in other)
+path::spec::path& assign_directory(const string&in directory)
+path::spec::path& assign_directory(const string&in directory, spec::path_style style)
+path::bool parse(const string&in path)
+path::bool parse(const string&in path, spec::path_style style)
+path::spec::path opDiv(const spec::path&in append) const
+path::spec::path opDiv(const string&in append) const
+path::string opImplConv() const
+path::string to_string(spec::path_style style = spec::PATH_STYLE_NATIVE) const
+path::spec::path& make_directory()
+path::spec::path& make_file()
+path::spec::path& make_parent()
+path::spec::path& make_absolute()
+path::spec::path& make_absolute(const spec::path&in base)
+path::spec::path& append(const spec::path&in path)
+path::spec::path& resolve(const spec::path&in path)
+path::bool get_is_absolute() const property
+path::bool get_is_relative() const property
+path::bool get_is_directory() const property
+path::bool get_is_file() const property
+path::spec::path& set_node(const string&in node)
+path::const string& get_node() const property
+path::spec::path& set_device(const string&in device)
+path::const string& get_device() const property
+path::int get_depth() const property
+path::const string& get_opIndex(int directory_level) const property
+path::spec::path& push_directory(const string&in directory_name)
+path::spec::path& pop_directory()
+path::spec::path& pop_front_directory()
+path::spec::path& set_filename(const string&in filename)
+path::const string& get_filename() const property
+path::spec::path& set_basename(const string&in basename)
+path::string get_basename() const property
+path::spec::path& set_extension(const string&in extension)
+path::string get_extension() const property
+path::const string& get_vms_version() const property
+path::spec::path& clear()
+path::spec::path get_parent() const property
+path::spec::path absolute() const
+path::spec::path absolute(const spec::path&in base) const

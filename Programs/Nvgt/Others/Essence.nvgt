@@ -1,0 +1,25 @@
+#include "Library\Window.nvgt"
+
+const float base=100;
+const float factor=0.23;
+
+void main()
+{
+show_window("Essence");
+int level=1;
+int experience=base;
+menu s;
+while(true)
+{
+s.add(level+", "+experience);
+if(level<100)
+{
+level++;
+experience+=base*(level*factor);
+}
+else if(level==100)
+break;
+}
+s.run("Essence calculator");
+}
+

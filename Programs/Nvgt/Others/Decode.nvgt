@@ -1,0 +1,14 @@
+void main()
+{
+string name=open_file_dialog();
+if(name=="")
+return;
+file f;
+f.open(name, "r");
+string text=string_base32_decode(f.read());
+f.close();
+f.open(cwdir()+"Result.txt", "w");
+f.write(text);
+f.close();
+}
+

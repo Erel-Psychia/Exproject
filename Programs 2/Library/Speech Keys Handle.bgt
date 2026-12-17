@@ -1,0 +1,14 @@
+//Speech.bgt, Keys.bgt and Handle.bgt, combined plus some more functions
+#include "Speech.bgt"
+#include "Keys.bgt"
+#include "Handle.bgt"
+//Stop speech when a control key is pressed plus exit command and default wait
+void dwc()
+{
+if(at(true)&&key_pressed(KEY_F4))
+exit();
+if(ct(true))
+sp.stop();
+dw();
+}
+//End

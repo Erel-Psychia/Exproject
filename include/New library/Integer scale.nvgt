@@ -1,0 +1,4 @@
+enum scale
+{
+negative=-1, none=0, positive=1
+}

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>legacy_sound</title>
+</head>
+<body>
+<h1>legacy_sound</h1>
+<p>The legacy_sound plugin replaces NVGT's built-in sound system with the older, BASS based implementation that NVGT shipped with before its current audio engine was written. It exists so that older projects can keep running unchanged while they are migrated, and it should not be used for new projects.</p>
+<p>To activate it, add the following line to your script:</p>
+<p><code>#pragma plugin legacy_sound</code></p>
+<p>When the plugin is active, it registers its own versions of the <code>sound</code>, <code>mixer</code> and <code>sound_environment</code> classes in place of the built-in ones, along with the legacy <code>pack</code> class documented here. The built-in <code>pack_file</code> class is still available, but when the legacy sound class loads a sound from a pack, that pack must be a legacy <code>pack</code>. Includes such as menu.nvgt, number_speaker.nvgt and bgt_compat.nvgt detect the plugin with <code>#if plugin_legacy_sound</code> and switch to the legacy pack class automatically.</p>
+<p>Packs created by the legacy <code>pack</code> class use a different file format from those created by <code>pack_file</code>, and the two classes cannot open each other's files.</p>
+<h2>classes</h2>
+<h3>pack</h3>
+<p>The legacy pack class, which reads and writes pack files in the format used by NVGT before the <code>pack_file</code> class was introduced. It is only available when the legacy_sound plugin is loaded.</p>
+<p><code>pack();</code></p>
+<h4>Remarks:</h4>
+<p>A pack is a single file that contains many other files, usually the sounds and other assets of a game. Unlike <code>pack_file</code>, a legacy pack can be opened for appending, and files can be deleted from it or replaced in place.</p>
+<p>New projects should use the built-in <code>pack_file</code> class instead. This class is documented so that existing projects can be maintained while they are migrated.</p>
+<h4>methods</h4>
+<h5>add_file</h5>
+<p>Add a file on disk to a pack.</p>
+<p><code>bool pack::add_file(const string&amp;in disk_filename, const string&amp;in pack_filename, bool allow_replace = false);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in disk_filename: the filename of the file to add to the pack.</li>
+<li>const string&amp;in pack_filename: the name the file should have in your pack.</li>
+<li>bool allow_replace = false: if a file already exists in the pack with that name, should it be overwritten?</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true if the file was successfully added, false otherwise.</p>
+<h5>add_memory</h5>
+<p>Add content stored in memory to a pack.</p>
+<p><code>bool pack::add_memory(const string&amp;in pack_filename, const string&amp;in data, bool replace = false);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in pack_filename: the name the file should have in your pack.</li>
+<li>const string&amp;in data: a string containing the data to be added.</li>
+<li>bool allow_replace = false: if a file already exists in the pack with that name, should it be overwritten?</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true if the data was successfully added, false otherwise.</p>
+<h5>close</h5>
+<p>Closes a pack, freeing all its resources.</p>
+<p><code>bool pack::close();</code></p>
+<h6>Returns:</h6>
+<p>bool: true if the pack was successfully closed, false otherwise.</p>
+<h5>delete_file</h5>
+<p>Attempt to remove a file from a pack.</p>
+<p><code>bool pack::delete_file(const string&amp;in filename);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in filename: the name of the file to be deleted.</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true if the file was successfully deleted, false otherwise.</p>
+<h5>file_exists</h5>
+<p>Query whether or not a file exists in your pack.</p>
+<p><code>bool pack::file_exists(const string&amp;in filename);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in filename: the name of the file to query.</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true if the file exists in the pack, false if not.</p>
+<h5>get_file_name</h5>
+<p>Get the name of a file with a particular index.</p>
+<p><code>string pack::get_file_name(int index);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>int index: the index of the file to retrieve (see remarks).</li>
+</ul>
+<h6>Returns:</h6>
+<p>string: the name of the file if found, or an empty string if not.</p>
+<h6>Remarks:</h6>
+<p>The index you pass to this function is the same index you'd use to access an element in the return value from <code>pack::list_files()</code>.</p>
+<h5>get_file_offset</h5>
+<p>Get the offset of a file in your pack.</p>
+<p><code>uint pack::get_file_offset(const string&amp;in filename);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in filename: the name of the file to get the offset of.</li>
+</ul>
+<h6>Returns:</h6>
+<p>uint: the offset of the file (in bytes).</p>
+<h6>Remarks:</h6>
+<p>Do not confuse this with the offset parameter in the pack::read_file method. This function is provided encase you wish to re-open the pack file with your own file object and seek to a file's data within that external object. The offset_in_file parameter in the read_file method is relative to the file being read.</p>
+<h5>get_file_size</h5>
+<p>Returns the size of a particula file in the pack.</p>
+<p><code>uint pack::get_file_size(const string&amp;in filename);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in filename: the name of the file to query the size of.</li>
+</ul>
+<h6>Returns:</h6>
+<p>uint: the size of the file (in bytes), or 0 if no file with that name was found.</p>
+<h5>list_files</h5>
+<p>Get a list of all the files in the pack.</p>
+<p><code>string[]@ pack::list_files();</code></p>
+<h6>Returns:</h6>
+<p>string[]@: a handle to an array of strings containing the names of every file in the pack.</p>
+<h5>open</h5>
+<p>Open a pack to perform operations on it.</p>
+<p><code>bool pack::open(const string&amp;in filename, uint mode = PACK_OPEN_MODE_READ, bool memload = false);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in filename: the name of the pack file to open.</li>
+<li>uint mode = PACK_OPEN_MODE_READ: the mode to open the pack in (see <code>pack_open_modes</code> for more information).</li>
+<li>bool memload = false: whether or not the pack should be loaded into memory as opposed to on disk.</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true if the pack was successfully opened with the given mode, false otherwise.</p>
+<h6>Remarks:</h6>
+<p>To open an embedded pack, prefix it with <code>*</code>, like this:</p>
+<p><code>pack.open(&quot;*embedded.dat&quot;);</code></p>
+<p>For BGT compatibility, you can use a single <code>*</code> to open the first available embedded pack.</p>
+<p><code>pack.open(&quot;*&quot;);</code></p>
+<h5>read_file</h5>
+<p>Get the contents of a file contained in a pack.</p>
+<p><code>string pack::read_file(const string&amp;in pack_filename, uint offset_in_file, uint size);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in pack_filename: the name of the file to be read.</li>
+<li>uint offset_in_file: the offset within the file to begin reading data from (do not confuse this with pack::get_file_offset)</li>
+<li>uint size: the number of bytes to read (see <code>pack::get_file_size</code> to read the entire file).</li>
+</ul>
+<h6>Returns:</h6>
+<p>string: the contents of the file.</p>
+<h6>Remarks:</h6>
+<p>This function allows you to read chunks of data from a file, as well as an entire file in one call. To facilitate this, the offset and size parameters are provided. offset is relative to the file being read E. 0 for the beginning of it. So to read a file in one chunk, you could execute:</p>
+<pre><code>string file_contents = my_pack.read_file(&quot;filename&quot;, 0, my_pack.get_file_size(&quot;filename&quot;));
+</code></pre>
+<h5>set_pack_identifier</h5>
+<p>Set the identifier of this pack object (e.g. the first 8-bytes that determine if you have a valid pack or not).</p>
+<p><code>bool pack::set_pack_identifier(const string&amp;in ident);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>const string&amp;in ident: the new identifier (see remarks).</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true if the pack's identifier was properly set, false otherwise.</p>
+<h6>Remarks:</h6>
+<ul>
+<li>The default pack identifier is &quot;NVPK&quot; followed by 4 NULL bytes.</li>
+<li>Your pack identifier should be 8 characters or less. If it's less than 8 characters, 0s will be added as padding on the end. If it's larger than 8, the first 8 characters will be used.</li>
+</ul>
+<h3>sound</h3>
+<h4>methods</h4>
+<h5>set_position</h5>
+<p>Sets the sound's position in 3d space.</p>
+<p><code>bool sound::set_position(float listener_x, float listener_y, float listener_z, float sound_x, float sound_y, float sound_z, float rotation, float pan_step, float volume_step);</code></p>
+<h6>Arguments:</h6>
+<ul>
+<li>float listener_x: the x position of the listener.</li>
+<li>float listener_y: the y position of the listener.</li>
+<li>float listener_z: the z position of the listener.</li>
+<li>float sound_x: the x position of the sound.</li>
+<li>float sound_y: the y position of the sound.</li>
+<li>float sound_z: the z position of the sound.</li>
+<li>float rotation: the rotation of the listener (in radians).</li>
+<li>float pan_step: the pan step (e.g. how extreme the panning is).</li>
+<li>float volume_step: the volume step (very similar to pan_step but for volume).</li>
+</ul>
+<h6>Returns:</h6>
+<p>bool: true if the position was successfully set, false otherwise.</p>
+<h2>enums</h2>
+<h3>pack_open_modes</h3>
+<p>This is a list of all the possible open modes to be passed to the <code>pack::open()</code> function.</p>
+<ul>
+<li>PACK_OPEN_MODE_NONE.</li>
+<li>PACK_OPEN_MODE_APPEND: open the pack and append data to it.</li>
+<li>PACK_OPEN_MODE_CREATE: create a new pack.</li>
+<li>PACK_OPEN_MODE_READ: open the pack for reading.</li>
+</ul>
+<h2>functions</h2>
+<h3>pack_set_global_identifier</h3>
+<p>Set the global identifier of all your packs (e.g. the first 8-bytes that determine if you have a valid pack or not).</p>
+<p><code>bool pack_set_global_identifier(const string&amp;in ident);</code></p>
+<h4>Arguments:</h4>
+<ul>
+<li>const string&amp;in ident: the new identifier (see remarks).</li>
+</ul>
+<h4>Returns:</h4>
+<p>bool: true if the identifier was properly set, false otherwise.</p>
+<h4>Remarks:</h4>
+<ul>
+<li>The default pack identifier is &quot;NVPK&quot; followed by 4 NULL bytes.</li>
+<li>Your pack identifier should be 8 characters or less. If it's less than 8 characters, 0s will be added as padding on the end. If it's larger than 8, the first 8 characters will be used.</li>
+<li>NVGT will refuse to open any pack files that do not match this identifier.</li>
+</ul>
+<h2>global properties</h2>
+<h3>pack_global_identifier</h3>
+<p>Represents the identifier currently being used for all your packs.</p>
+<p><code>const string pack_global_identifier;</code></p>
+
+</body>
+</html>

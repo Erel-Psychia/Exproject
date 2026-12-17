@@ -1,0 +1,24 @@
+#include "Info.bgt"
+void main()
+{
+file f;
+f.open("List.txt", "w");
+string r;
+r+="Gifts.\n";
+for(uint8 a=0; a<255; a++)
+{
+string c=gtw(a);
+if(c!="")
+r+=a+". "+c+"\n";
+}
+r+="\nSkills.\n";
+for(uint8 b=0; b<255; b++)
+{
+string c=qtw(b);
+if(c!="")
+r+=b+". "+c+"\n";
+}
+f.write(r);
+f.close();
+alert("", "List completed!");
+}

@@ -1,0 +1,9 @@
+regexp::bool match(const string&in text, uint64 offset = 0) const
+regexp::bool match(const string&in text, uint64 offset, int options) const
+regexp::bool opEquals(const string&in text) const
+regexp::string extract(const string&in text, uint64 offset = 0) const
+regexp::string extract(const string&in text, uint64 offset, int options) const
+regexp::int subst(string&inout text, uint64 offset, const string&in replacement, int options = RE_UTF8) const
+regexp::int subst(string&inout text, const string&in replacement, int options = RE_UTF8) const
+regexp::array<string>@ split(const string&in text, uint64 offset = 0) const
+regexp::array<string>@ split(const string&in text, uint64 offset, int options) const

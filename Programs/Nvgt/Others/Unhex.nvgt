@@ -1,0 +1,8 @@
+void main()
+{
+string text=input_box("Unhex", "Enter the text to unhex");
+if(text=="")
+return;
+alert("Result", hex_to_string(text.replace(",", "")));
+}
+

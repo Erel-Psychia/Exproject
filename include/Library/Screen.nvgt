@@ -1,0 +1,828 @@
+//Screen gesture to keyboard commands
+
+//Constants
+const float max_swipe_distance=10;
+const uint8 max_tap_time=200;
+const uint16 max_hold_time=3000;
+const float min_swipe_distance=1;
+const uint8 min_tap_time=100;
+const uint16 min_hold_time=1000;
+const float orig_swipe_distance=5;
+const uint8 orig_rotation=3;
+const uint8 orig_tap_time=150;
+const uint16 orig_hold_time=2000;
+const float swipe_distance_factor=100;
+
+//Enumerations
+enum gestures
+{
+swipe_left=-1,
+swipe_up=-2,
+swipe_right=-3,
+swipe_down=-4,
+finger_enter=-5,
+finger_exit=-6,
+finger_tap=-7,
+finger_lift=-8,
+finger_hold=-9,
+no_gesture=0
+}
+
+//Classes
+class screen_section
+{
+//Is multi gesture supported
+private bool real_multi_gesture=true;
+//Gesture command dictionary
+private dictionary gestures;
+//Range
+private float fx=0;
+private float fy=0;
+private float lx=1;
+private float ly=1;
+//Event identifier
+private int8 screen_event=0;
+//Number of taps detected
+uint8 taps=0;
+
+//Constructor, configure the screen section
+screen_section(const float new_fx, const float new_lx, const float new_fy, const float new_ly, const bool new_multi_gesture)
+{
+fx=new_fx;
+lx=new_lx;
+fy=new_fy;
+ly=new_ly;
+real_multi_gesture=new_multi_gesture;
+}
+
+//Check if the given coordinates are within the bounderies of this screen part
+bool check_bounds(const float x, const float y)
+{
+return x>=fx&&x<=lx&&y>=fy&&y<=ly;
+}
+
+//Execute a gesture command in the dictionary, with an option specifying if this gesture is held
+bool run_command(const int8 gesture, const bool held=false)
+{
+//Obtain old event ID
+int8 old_screen_event=screen_event;
+//Store the gesture code in a string
+string name=gesture;
+//If this gesture is held, modify the string accordingly
+if(held==true)
+name+="h";
+//If the gesture command does not exist, return false
+if(gestures.exists(name)==false)
+return false;
+//Otherwise, create keyboard command list
+int[] keys;
+//Obtain the keyboard command list from the gesture dictionary
+gestures.get(name, keys);
+//Obtain the length of the list
+uint8 l=keys.length();
+//Run a loop
+for(uint8 c=0; c<l; c++)
+{
+//If the command is an event and there was no event yet, store it in the event variable
+if(keys[c]<0&&screen_event==0)
+screen_event=keys[c];
+//Otherwise, it is a normal key that should be pressed, as long as the key is not pressed yet
+else if(key_down(keys[c])==false)
+simulate_key_down(keys[c]);
+}
+//If the event ID has not change and it is not 0, reset it
+if(screen_event==old_screen_event&&screen_event!=0)
+screen_event=0;
+//The command is successful
+return true;
+}
+
+//Is the screen part multi gestured
+bool multi_gesture()
+{
+return real_multi_gesture;
+}
+
+//Convert the bounderies into a readable string
+private string bounderies_to_words()
+{
+string a;
+string b;
+if(fx<=0.25&&lx<=0.25)
+a="Left edge";
+else if(lx<=0.5)
+a="Left";
+else if(fx>=0.5)
+a="Right";
+else if(fx>=0.75&&lx>=0.75)
+a="Right edge";
+else
+a="Center";
+if(fy<=0.25&&ly<=0.25)
+b="Bottom edge";
+else if(ly<=0.5)
+b="Bottom";
+else if(fy>=0.5)
+b="Top";
+else if(fy>=0.75&&ly>=0.75)
+b="Top edge";
+else
+b="Center";
+if(a==b)
+return "Center";
+return b+" "+a;
+}
+
+//Get a character from the screen part
+string read_character()
+{
+if(screen_event==-1)
+return "a";
+if(screen_event==-2)
+return "b";
+if(screen_event==-3)
+return "c";
+if(screen_event==-4)
+return "d";
+if(screen_event==-5)
+return "e";
+if(screen_event==-6)
+return "f";
+if(screen_event==-7)
+return "g";
+if(screen_event==-8)
+return "h";
+if(screen_event==-9)
+return "i";
+if(screen_event==-10)
+return "j";
+if(screen_event==-11)
+return "k";
+if(screen_event==-12)
+return "l";
+if(screen_event==-13)
+return "m";
+if(screen_event==-14)
+return "n";
+if(screen_event==-15)
+return "o";
+if(screen_event==-16)
+return "p";
+if(screen_event==-17)
+return "q";
+if(screen_event==-18)
+return "r";
+if(screen_event==-19)
+return "s";
+if(screen_event==-20)
+return "t";
+if(screen_event==-21)
+return "u";
+if(screen_event==-22)
+return "v";
+if(screen_event==-23)
+return "w";
+if(screen_event==-24)
+return "x";
+if(screen_event==-25)
+return "y";
+if(screen_event==-26)
+return "z";
+return "";
+}
+
+//Convert a gesture code into a readable text
+private string gesture_to_words(string gesture)
+{
+//Is gesture held
+bool held=false;
+//If the gesture code ends with h, it is a held gesture
+if(gesture.ends_with("h"))
+{
+held=true;
+gesture.erase(gesture.length()-1);
+}
+//Gesture ID
+int8 command=parse_int(gesture);
+//Gesture name
+string name;
+//Convert gesture naturally
+if(command==-1)
+name="Swipe left";
+else if(command==-2)
+name="Swipe up";
+else if(command==-3)
+name="Swipe right";
+else if(command==-4)
+name="Swipe down";
+else if(command==1)
+name="Single tap";
+else if(command==2)
+name="Double tap";
+else if(command==3)
+name="Tripple tap";
+else
+name=command+" taps";
+//If the gesture is held, modify the name accordingly
+if(held==true)
+name+=" and hold";
+//Return the gesture name
+return name;
+}
+
+//Get the list of gestures and their commands
+string[] list_gestures()
+{
+//Get an alphabetical list of the gestures
+string[] data=gestures.get_keys();
+data.sort_ascending();
+//Obtain the number of gestures
+uint8 l=data.length();
+//Run a loop
+for(uint8 c=0; c<l; c++)
+{
+//Get the commands for the current gesture
+int[] keys;
+gestures.get(data[c], keys);
+//Create a string
+string command;
+//Obtain the number of commands
+uint8 n=keys.length();
+//Run a second loop
+for(uint8 e=0; e<n; e++)
+{
+//If the current key is not the first and last, add a plus in the command
+if(e>0&&e<n-1)
+command+=" Plus ";
+//Add the key name in the command
+command+=get_key_name(keys[e]);
+}
+//If there is no command, add the phrase no command
+if(command=="")
+command="No command";
+//Replace the gesture name with the bounderies, gesture name and command combined
+data[c]=bounderies_to_words()+" "+gesture_to_words(data[c])+": "+command;
+}
+//Return the data
+return data;
+}
+
+//Add a command to the gesture dictionary
+void add(const string gesture, const int[] keys)
+{
+gestures.set(gesture, keys);
+}
+
+//Release all commands
+void reset()
+{
+//List all the gestures in the dictionary
+string[] data=gestures.get_keys();
+//Obtain the amount of gestures
+uint8 l=data.length();
+//Run a loop
+for(uint8 c=0; c<l; c++)
+{
+//Obtain a list of keys
+int[] keys;
+//Obtain the list of commands for the current gesture
+gestures.get(data[c], keys);
+//Obtain the length of the keys
+uint8 n=keys.length();
+//Run a second loop
+for(uint8 e=0; e<n; e++)
+{
+//If the current command is not an event, release it
+if(keys[e]>=0)
+simulate_key_up(keys[e]);
+}
+}
+//Forget any recorded taps
+taps=0;
+}
+
+//End
+}
+
+class screen
+{
+//Screen section handle array
+private screen_section@[] parts;
+//Screen name
+private string name;
+
+//Constructor, create a screen with the specified name and part
+screen(const string new_name, const screen_section@[]@ new_parts)
+{
+name=new_name;
+parts=new_parts;
+}
+
+//Return the screen sections handle array
+screen_section@[] get_screen_parts()
+{
+return parts;
+}
+
+//Get the screen name
+string get_name()
+{
+return name;
+}
+
+//End
+}
+
+class screen_manager
+{
+//Screen manager class
+//First and last coordinates of the finger
+private float fx=-1;
+private float fy=-1;
+private float lx=-1;
+private float ly=-1;
+//Hold time, swipe distance and tap time
+private float hold_time;
+private float swipe_distance;
+private float tap_time;
+//Screen orientation
+private int8 rotation;
+//Screen handle array
+private screen@[] screens;
+//Screen section handle array
+private screen_section@[] parts;
+//Hold and tap timers
+private timer hold_timer;
+private timer tap_timer;
+//Finger handle array
+private touch_finger[]@ fingers;
+//Current number of fingers
+private uint8 finger_count=0;
+//Previous number of fingers
+private uint8 last_finger_count=0;
+//Number of screen sections
+private uint8 part_count=0;
+
+//Constructor, create pre-made screens
+screen_manager()
+{
+reset_configuration();
+add_section(0.0, 1.0, 0.25, 1.0);
+add_command_scroll();
+add_section(0.0, 1.0, 0.0, 0.25);
+add_command_scroll(true);
+add_screen("Menu screen");
+}
+
+//Add a specified command to the last added screen part, with an option specifying if the gesture for it should be held
+bool add_command(const int8 gesture, const int key, bool held=false)
+{
+return add_command(gesture, {key}, held);
+}
+
+//Add multiple commands to the last screen part, with an option specifying if the gesture for them should be held
+bool add_command(const int8 gesture, const int[] keys, const bool held=false)
+{
+//If there are no screen parts, do nothing
+if(part_count==0)
+return false;
+//Otherwise, make a command
+string name=gesture;
+//If the gesture should be held, modify the command accordingly
+if(held==true)
+name+="h";
+//Finally, add this command list to the last part and return true
+parts[part_count-1].add(name, keys);
+return true;
+}
+
+//A command template for converting various swipes into navigational commands, with an option to use the home, end, and page keys, and an option to specify if all the commands should be added or not
+bool add_command_scroll(const bool secondary_commands=false, const bool exclude_extra=false)
+{
+//If there are no screen parts, do nothing
+if(part_count==0)
+return false;
+//Otherwise, add the commands as normal
+if(secondary_commands==true)
+{
+//Use home, end, and page keys
+add_command(-1, KEY_PAGEDOWN);
+add_command(-2, KEY_HOME);
+add_command(-3, KEY_PAGEUP);
+add_command(-4, KEY_END);
+add_command(1, KEY_SPACE);
+add_command(2, {KEY_LSHIFT, KEY_SPACE});
+return true;
+}
+//Otherwise, use arrow, enter, escape, and copy keys
+add_command(-1, KEY_LEFT);
+add_command(-2, KEY_UP);
+add_command(-3, KEY_RIGHT);
+add_command(-4, KEY_DOWN);
+add_command(2, KEY_RETURN);
+if(exclude_extra==false)
+{
+add_command(1, {KEY_LCTRL, KEY_C}, true);
+add_command(2, {KEY_LCTRL, KEY_LSHIFT, KEY_C}, true);
+}
+add_command(3, KEY_ESCAPE);
+return true;
+}
+
+//Add a screen interface with the specified name
+bool add_screen(const string name)
+{
+//If the screen has no name, do nothing
+if(name=="")
+return false;
+//Otherwise, add the screen as normal and reset the screen sections
+screens.insert_last(screen(name, parts));
+reset();
+return true;
+}
+
+//Add a screen section with the specified configuration
+bool add_section(const float fx=0, const float lx=1, const float fy=0, const float ly=1, const bool multi_gesture=true)
+{
+//If the screen sections are full, do nothing
+if(part_count==255)
+return false;
+//Otherwise, add the screen section as normal
+parts.insert_last(screen_section(fx, lx, fy, ly, multi_gesture));
+part_count++;
+return true;
+}
+
+//Set the used screen parts based on the specified screen interface
+bool set(const uint8 kind)
+{
+if(kind>screens.length()-1)
+return false;
+parts=screens[kind].get_screen_parts();
+part_count=parts.length();
+return true;
+}
+
+//Get hold time
+float get_hold_time()
+{
+return hold_time;
+}
+
+//Obtain a rotated coordinate
+float rotate_finger(const float x, const float y, const bool vertical=false)
+{
+float new_x=0;
+float new_y=0;
+if(rotation==-2)
+{
+//Reverse rotation
+new_x=1-x;
+new_y=1-y;
+}
+else if(rotation==-1)
+{
+//Rotate left
+new_x=1-y;
+new_y=x;
+}
+else if(rotation==1)
+{
+//Rotate right
+new_x=y;
+new_y=1-x;
+}
+else
+{
+//Do not rotate
+new_x=x;
+new_y=y;
+}
+//Return requested coordinate
+if(vertical==true)
+return new_y;
+return new_x;
+}
+
+//Get the user friendly swipe distance
+float get_swipe_distance()
+{
+return swipe_distance*swipe_distance_factor;
+}
+
+//Get tap time
+float get_tap_time()
+{
+return tap_time;
+}
+
+//Provide screen orientation
+uint8 get_orientation()
+{
+return rotation+3;
+}
+
+//Record a detected gesture in the screen
+int8 detect_gesture()
+{
+//If a bound is invalid, there is no swipe detected
+if(fx==-1||fy==-1||lx==-1||ly==-1)
+return 0;
+//Create coordinate difference variables
+float difference_x;
+float difference_y;
+//Store the differences between the first and last coordinates
+if(fx>lx)
+difference_x=fx-lx;
+else if(lx>fx)
+difference_x=lx-fx;
+if(fy>ly)
+difference_y=fy-ly;
+else if(ly>fy)
+difference_y=ly-fy;
+//Calculate the diffrences to identify the swipe's direction
+if(difference_y<swipe_distance&&difference_x>swipe_distance)
+{
+//West
+if(lx<fx-swipe_distance)
+return -1;
+//East
+if(lx>fx+swipe_distance)
+return -3;
+}
+if(difference_x<swipe_distance&&difference_y>swipe_distance)
+{
+//North
+if(ly>fy+swipe_distance)
+return -2;
+//South
+if(ly<fy-swipe_distance)
+return -4;
+}
+//Otherwise, the gesture is a tap
+return 1;
+}
+
+//Look for a screen part that can detect the finger coordinates
+screen_section@ detect_finger()
+{
+for(uint8 c=0; c<part_count; c++)
+{
+if(@parts[c] !is null&&parts[c].check_bounds(fx, fy)&&parts[c].check_bounds(lx, ly))
+return parts[c];
+}
+return null;
+}
+
+//Look for a screen part that can detect the given coordinates
+screen_section@ detect_point(const float x, const float y)
+{
+for(uint8 c=0; c<part_count; c++)
+{
+if(@parts[c] !is null&&parts[c].check_bounds(x, y))
+return parts[c];
+}
+return null;
+}
+
+//Get the typed character on the screen
+string read_character()
+{
+string result;
+for(uint8 c=0; c<part_count; c++)
+{
+if(@parts[c] is null)
+continue;
+result=parts[c].read_character();
+if(result!="")
+return result;
+}
+return "";
+}
+
+//Return an array of gesture commands from a screen or a list of screen names
+string[] info(const uint8 kind=0)
+{
+//Create a list
+string[] list;
+//Obtain the number of screens
+uint8 l=screens.length();
+//Run a loop
+for(uint8 c=0; c<l; c++)
+//List screen names
+list.insert_last(screens[c].get_name());
+//If a screen is not specified, return the list of screen names
+if(kind==0)
+return list;
+//Create data array
+string[] data;
+//If the screen chosen is not in the list, return a different information
+if(kind>l)
+data.insert_last("Unknown screen "+kind);
+//Otherwise, return the normal information
+else
+{
+//Obtain the chosen screen sections
+screen_section@[] sections=screens[kind-1].get_screen_parts();
+//Obtain the number of chosen sections
+l=sections.length();
+//Run a loop
+for(uint8 c=0; c<l; c++)
+//Obtain all the gestures in the chosen screen part}
+data.extend(sections[c].list_gestures());
+}
+//Return the array
+return data;
+}
+
+//Monitor the screen for any gestures, they will not be recognized when the hold timer is paused
+void act()
+{
+//Detect gestures made on the screen
+int8 gesture=detect_gesture();
+//Detect the fingers on the screen
+@fingers=query_touch_device(0);
+//Count the number of fingers found
+finger_count=fingers.length();
+//If there are fingers on the screen
+if(hold_timer.running&&finger_count>0)
+{
+//Restart the tap timer for accurate gesture recording
+tap_timer.restart();
+//Obtain the finger's current coordinates
+lx=rotate_finger(fingers[finger_count-1].x, 1-fingers[finger_count-1].y);
+ly=rotate_finger(fingers[finger_count-1].x, 1-fingers[finger_count-1].y, true);
+//If the current number of fingers is greater than the previous number of fingers
+if(finger_count>last_finger_count)
+{
+//Restart the hold timer
+hold_timer.restart();
+//If there are previously no fingers, the first finger tapped the screen
+if(last_finger_count==0)
+{
+//Store the finger's current coordinates as the first coordinates
+fx=lx;
+fy=ly;
+//Look for a screen part
+screen_section@ section=detect_point(lx, ly);
+//If the screen part does not support multi-gestures, try to execute the single tap command
+if(@section !is null&&section.multi_gesture()==false)
+section.run_command(1);
+}
+}
+//If a gesture is detected
+if(gesture<0)
+{
+//Restart the hold timer
+hold_timer.restart();
+//Look for a screen part
+screen_section@ section=detect_finger();
+//If the screen part supports multi-gestures, try to execute a command for the swipe
+if(@section !is null&&section.multi_gesture())
+section.run_command(gesture);
+}
+//If the fingers are held for a certain amount of time
+else if(gesture==1&&hold_timer.elapsed>hold_time)
+{
+//Look for a screen part
+screen_section@ section=detect_point(lx, ly);
+//If this screen part supports multiple gestures
+if(@section !is null&&section.multi_gesture())
+{
+//Increase the number of detected taps
+section.taps++;
+//Try to execute a tap and hold command on this screen part
+if(section.run_command(section.taps, true))
+{
+//If successful, forget any recorded taps and pause hold timer
+section.taps=0;
+hold_timer.pause();
+}
+}
+}
+}
+//If the previous number of fingers is greater than the current number of fingers, a finger has been released
+if(hold_timer.running&&last_finger_count>finger_count)
+{
+//Restart the hold timer
+hold_timer.restart();
+//If a tap is detected
+if(gesture==1)
+{
+//Look for a screen part
+screen_section@ section=detect_point(lx, ly);
+//If one is found
+if(@section !is null)
+{
+//If the screen part supports multi-gestures, increase the number of taps recognized by this screen part
+if(section.multi_gesture())
+section.taps++;
+//Otherwise, execute the lift command on this screen part
+else
+section.run_command(0);
+}
+}
+}
+//If there are no more fingers on the screen
+if(finger_count==0&&lx>-1&&ly>-1)
+{
+//If the hold timer is paused or some time have passed
+if(hold_timer.running==false||tap_timer.elapsed>tap_time)
+{
+//Reset the recorded coordinates for later use
+fx=-1;
+fy=-1;
+lx=-1;
+ly=-1;
+//If the hold timer is not paused, reset commands
+if(hold_timer.running)
+reset(true);
+//Otherwise, restart the hold timer
+else
+hold_timer.resume();
+}
+}
+//Update the recorded number of fingers
+last_finger_count=finger_count;
+}
+
+//Configure screen
+void configure(const int8 new_rotation, const float new_swipe_distance, const float new_tap_time, const float new_hold_time)
+{
+set_orientation(new_rotation);
+set_swipe_distance(new_swipe_distance);
+set_tap_time(new_tap_time);
+set_hold_time(new_hold_time);
+}
+
+//Reset screen parts, with an option to specify if only the commands should be reset
+void reset(const bool only_commands=false)
+{
+for(uint8 c=0; c<part_count; c++)
+{
+//If the current screen part is empty, continue
+if(@parts[c] is null)
+continue;
+//If only the commands should be reset, check if a part has recorded some taps
+if(only_commands==true&&parts[c].taps>0)
+//If a tap is found, try to execute a command that corresponds to the number of recorded taps
+parts[c].run_command(parts[c].taps);
+//Reset all gestures
+parts[c].reset();
+//If the part should be reset, erase the current part
+if(only_commands==false)
+@parts[c]=null;
+}
+//If the reset is true, Clear all parts
+if(only_commands==false)
+{
+parts.resize(0);
+part_count=0;
+}
+}
+
+//Reset screen manager settings
+void reset_configuration()
+{
+configure(orig_rotation, orig_swipe_distance, orig_tap_time, orig_hold_time);
+}
+
+//Set hold time
+void set_hold_time(const float new_hold_time)
+{
+hold_time=clamp(new_hold_time, min_hold_time, max_hold_time);
+}
+
+//Set screen orientation
+void set_orientation(const int8 new_rotation)
+{
+rotation=clamp(new_rotation, 1, 4)-3;
+}
+
+//Set swipe distance
+void set_swipe_distance(const float new_swipe_distance)
+{
+swipe_distance=clamp(new_swipe_distance/swipe_distance_factor, min_swipe_distance/swipe_distance_factor, max_swipe_distance/swipe_distance_factor);
+}
+
+//Set tap time
+void set_tap_time(const float new_tap_time)
+{
+tap_time=clamp(new_tap_time, min_tap_time, max_tap_time);
+}
+
+//End
+}
+
+//Global object: Screen
+screen_manager tap;
+
+//Get characters, both compatible with computers and mobile
+string read_character()
+{
+if(OS==OS_ANDROID)
+return tap.read_character();
+return get_characters();
+}
+
+//End

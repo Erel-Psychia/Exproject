@@ -1,0 +1,1318 @@
+//Main game
+//For sound playing and controls
+#include "Library\Audio.nvgt"
+//For converting time into text
+#include "Library\Clock.nvgt"
+//For the game system
+#include "Library\Game.nvgt"
+//The pack file
+#include "T.dat"
+
+//Global variables
+//The character is killed by this method
+uint8 km=0;
+//Number of blocked frisbees
+uint nb=0;
+//Number of picked up speed decreasing plants
+uint nc=0;
+//Number of picked up speed increasing plants
+uint nd=0;
+//Number of picked up healing plants
+uint nh=0;
+//Number of jumps taken
+uint nj=0;
+//Number of encountered kids
+uint nk=0;
+//Number of encountered moving slides
+uint nl=0;
+//Number of encountered motorbirds
+uint nm=0;
+//Number of picked up prawn shields
+uint nn=0;
+//Number of pits passed
+uint np=0;
+//Number of cars passed
+uint nr=0;
+//Number of steps taken
+uint ns=0;
+//Number of picked up toxic plants
+uint nt=0;
+//Number of hits from frisbees
+uint ny=0;
+//Number of walls destroyed
+uint wd=0;
+
+//Functions
+//Constant radius of effect
+uint8 rl(bool s=false)
+{
+if(s==true)
+return 10;
+return 30;
+}
+//Constant size of the map
+uint xl()
+{
+return 65500;
+}
+//Classes
+class ext
+{
+//Existence class
+//Existence audio handle
+aud@ a;
+//Position x
+uint16 x;
+//Play a sound and return it
+aud@ sls(string n, float p=100, float v=0, bool l=false)
+{
+return sa.sls(n, p, x, 0, 0, v, l);
+}
+//End
+}
+class itm : ext
+{
+//Item class with propperties and methods from existence class
+//Item kind
+uint8 k=0;
+//Define item
+void df(string nn, uint8 nk)
+{
+@a=sls(nn, random(50, 150), 0, true);
+k=nk;
+}
+//End
+}
+//Global object: Item handle array
+itm@[] item;
+//Create item for spawning, with an option to stop when an item is encountered by the coordinate of spawn
+void ci(uint8 k, uint16 x, bool s=false)
+{
+if(x<0)
+x=random(0, 20);
+if(x>xl())
+x=xl()-random(0, 20);
+uint8 l=item.length();
+for(uint8 c=0; c<l; c++)
+{
+if(s==false&&@item[c] !is null&&item[c].x==x)
+{
+@item[c].a=ra(item[c].a);
+@item[c]=null;
+break;
+}
+}
+itm i;
+string n;
+i.x=x;
+if(k==0||k==6||k==7)
+n="pln";
+if(k==1)
+n="hr";
+if(k==2)
+n="pls";
+if(k==3)
+n="sl";
+if(k==4)
+n="pl";
+if(k==5)
+n="wl";
+i.df(n, k);
+item.insert_last(i);
+}
+
+class obj : ext
+{
+//Object class with propperties and methods from existence class
+//Is completed
+bool c=false;
+//Is erased
+bool e=false;
+//Is moving forward
+bool f;
+//Position z
+int8 z=0;
+//Object health
+int16 h;
+//Movement speed
+int16 s;
+//Movement timer
+timer t;
+//Play a sound and return it, object class version
+aud@ sls(string n, float p=100, float v=0, bool l=false)
+{
+return sa.sls(n, p, x, 0, z, v, l);
+}
+//Move object, with an option to specify if the movement should be continuous
+bool mv(bool c=false)
+{
+if(z<0)
+return false;
+if(t.elapsed<sd())
+return c;
+t.restart();
+if(f==true)
+{
+if(x<xl())
+x++;
+else
+{
+x=0;
+return false;
+}
+}
+if(f==false)
+{
+if(x>0)
+x--;
+else
+{
+x=xl();
+return false;
+}
+}
+return true;
+}
+//Object actual speed
+float sd()
+{
+return 1000-s;
+}
+//Object loop
+void act()
+{
+if(@a !is null)
+{
+a.set(x, 0, z, a.v);
+if(e==true)
+{
+if(c==true)
+{
+if(a.p>=5)
+a.p--;
+else
+{
+@a=ra(a);
+c=false;
+}
+return;
+}
+else
+{
+a.p=random(a.p-1, a.p+1);
+if(@mp !is null&&@mp.o !is null)
+{
+a.v+=random(-1, 1)/2;
+if(a.v<-10)
+a.v=-10;
+if(a.v>-5)
+a.v=-5;
+}
+else
+{
+a.v+=random(-1, 1);
+if(a.v<-10)
+a.v=-10;
+if(a.v>0)
+a.v=0;
+}
+}
+}
+else
+a.p=random(a.p-5, a.p+5);
+if(a.p<50)
+a.p=50;
+if(a.p>150)
+a.p=150;
+}
+if(mv(true)==false)
+{
+if(h==0)
+{
+@a=ra(a);
+e=true;
+}
+return;
+}
+if(@mp !is null&&mp.x==x&&mp.z>=0)
+{
+if(mp.e==true)
+{
+c=true;
+e=true;
+h=0;
+}
+else if(h==0)
+{
+if(c==true)
+{
+sa.slc("wn");
+e=true;
+mp.e=true;
+mp.et.restart();
+}
+else
+{
+@a=ra(a);
+e=true;
+mp.hit(f);
+}
+return;
+}
+if(mp.b>1)
+{
+if(mp.b!=2&&f==true)
+return;
+if(mp.b!=4&&f==false)
+return;
+sa.slc("ftp", random(100, 200));
+if(f==true)
+ci(2, x+1);
+else
+ci(2, x-1);
+c=true;
+e=true;
+h=0;
+return;
+}
+if(@mp.o !is null)
+return;
+if(h<0)
+{
+if(e==true)
+{
+if(mp.z==0)
+ds("ms", 5);
+else
+{
+sa.slc("mn");
+nl++;
+mp.j=true;
+@mp.o=this;
+}
+}
+else if(c==false)
+{
+if(mp.z==0)
+ds("cs", 4);
+else
+{
+c=true;
+nr++;
+}
+}
+}
+if(h>0)
+{
+if(e==true)
+{
+if(mp.z==0)
+ds("bs", 6);
+else
+{
+nm++;
+sa.slc("in", random(50, 150));
+mp.j=true;
+@mp.o=this;
+}
+}
+else if(mp.z==0)
+{
+sa.slc("cb", random(45, 55), random(-5, 0));
+@mp.a=ra(mp.a);
+@mp.a=mp.sls("cph", random(100, 200), 0, true);
+nk++;
+@mp.o=this;
+}
+}
+}
+}
+//Define object
+void df(string nn, int8 nh, uint16 ns)
+{
+if(ns>1000)
+ns=1000;
+@a=sls(nn, random(50, 150), 0, true);
+h=nh;
+s=ns;
+}
+//Pause object
+void pause()
+{
+t.pause();
+}
+//Resume object
+void resume()
+{
+t.resume();
+}
+//End
+}
+//Global object: Object handle array
+obj@[] thin;
+//Clear event that erases all items and objects
+void ce()
+{
+uint8 l=item.length();
+for(uint8 c=0; c<l; c++)
+{
+if(@item[c] is null)
+continue;
+if(@item[c].a !is null)
+item[c].a.res();
+@item[c].a=null;
+@item[c]=null;
+}
+item.resize(0);
+if(@mp !is null&&@mp.o !is null)
+@mp.o=null;
+l=thin.length();
+for(uint8 d=0; d<l; d++)
+{
+if(d>=thin.length())
+break;
+if(@thin[d] is null)
+continue;
+thin[d].c=true;
+thin[d].e=true;
+thin[d].h=0;
+}
+}
+//Create object
+void co(uint8 k, uint16 x)
+{
+if(thin.length()>=250)
+return;
+obj o;
+if(@mp !is null)
+{
+if(mp.x>x)
+o.f=true;
+else if(mp.x<x)
+o.f=false;
+}
+if(k==1)
+o.df("flb", 0, random(900, 950));
+if(k==2)
+o.df("kd", random(3, 15), random(800, 850));
+if(k==3)
+o.df("cl", -1, random(700, 750));
+if(k>3&&k<6)
+o.e=true;
+if(k==4)
+o.df("ml", random(-15, -3), random(600, 650));
+if(k==5)
+o.df("bl", random(3, 15), random(500, 550));
+if(k==6)
+{
+o.c=true;
+o.df("wr", 0, random(400, 450));
+}
+o.x=x;
+thin.insert_last(o);
+}
+//Death sound and event for chicken
+void ds(string n, uint8 k)
+{
+sa.slc(n, random(50, 150));
+km=k;
+if(@mp !is null)
+{
+@mp.a=ra(mp.a);
+@mp.a=sa.slc("cph", random(100, 200));
+mp.h=0;
+mp.z=-1;
+}
+}
+//Spawn item in the map
+void sn(uint8 k, bool s=false)
+{
+int x;
+do
+x=random(px-rl(), px+rl());
+while(x==px);
+if(x<px&&x>px-rl())
+x=px-rl();
+if(x>px&&x<px+rl())
+x=px+rl();
+if(x<0)
+x=0;
+if(x>xl())
+x=xl();
+if(k==0)
+ci(random(0, s==true ? 7 : 6), x);
+else
+co(k, x);
+}
+
+class ctr : obj
+{
+//Character class with propperties and methods from object class
+//Is jumping
+bool j=false;
+//Is lightning about to strike
+bool l=false;
+//Is protected
+bool p=false;
+//Block direction
+int8 b=0;
+//Object handle
+obj@ o;
+//Block timer
+timer bt;
+//Erased timer
+timer et;
+//Jump timer
+timer jt;
+//Lightning strike timer
+timer lt;
+//Protection timer
+timer pt;
+//Wall resistence
+uint8 r=0;
+//Wall size
+uint8 w=0;
+//Assign direction, default health, default speed, and position
+ctr()
+{
+f=true;
+h=150;
+s=750;
+x=16000;
+}
+//Jump time
+uint16 jl()
+{
+if(j==true&&z<0)
+return 2000;
+return 200;
+}
+//Character loop
+void act()
+{
+if(e==true&&et.elapsed>30000)
+{
+sa.slc("wf");
+e=false;
+z=10;
+et.restart();
+}
+px=x;
+pz=z;
+if(@a !is null)
+{
+a.set(x, 0, z);
+if(h<=0)
+{
+if(a.p>0)
+a.p-=(a.p/25);
+else
+{
+if(a.v>-50)
+a.v--;
+else
+@a=ra(a);
+}
+}
+else
+{
+a.p=random(a.p-5, a.p+5);
+if(a.p<100)
+a.p=100;
+if(a.p>200)
+a.p=200;
+}
+}
+if(b!=0&&bt.elapsed>300)
+{
+if(b>1)
+b=3;
+else
+b=0;
+bt.restart();
+}
+if(jt.elapsed>jl()&&z!=0)
+{
+jt.restart();
+if(j==true)
+{
+if(@o is null&&z==2)
+j=false;
+else
+{
+if(z<10)
+{
+z++;
+if(z==0)
+j=false;
+}
+if(@o !is null&&o.e==true&&o.h<0)
+{
+o.h++;
+if(o.h==0)
+{
+sa.slc("mf");
+j=false;
+o.c=true;
+@o=null;
+}
+}
+}
+}
+else
+{
+z--;
+if(z==0)
+{
+fs(true);
+t.restart();
+}
+if(z==-40)
+@mp=null;
+}
+}
+if(l==true&&lt.elapsed>1000)
+{
+l=false;
+lt.restart();
+@a=ra(a);
+if(r>0)
+{
+r=0;
+w=0;
+sa.slc("wh", random(50, 150));
+}
+ce();
+uint16 sp=random(0, 2);
+if(sp>0)
+sp=x;
+else
+sp=random(x-rl(true), x+rl(true));
+sa.sls("ls1", 100, sp, 0, z);
+if(b>1)
+{
+sa.slc("co", random(50, 150));
+b=0;
+return;
+}
+if(sp==x&&z==0)
+{
+sa.slc("ls2", random(40, 200), -5);
+h-=random(20, 40);
+if(h<=0)
+km=8;
+else
+{
+j=true;
+jt.restart();
+}
+z=-1;
+}
+else
+{
+if(z>2)
+j=false;
+sa.sls("ls2", random(40, 200), sp, 0, z);
+ci(4, sp, true);
+}
+}
+if(p==true&&pt.elapsed>20000)
+{
+sa.slc("sd");
+p=false;
+}
+if(r>0)
+return;
+if(@o is null)
+{
+if(mv())
+{
+if(z>=0)
+{
+uint8 l=item.length();
+for(uint8 c=0; c<l; c++)
+{
+if(@item[c] is null)
+continue;
+if(item[c].x!=x)
+continue;
+it(item[c].k);
+if(item[c].k==4||item[c].k==5)
+continue;
+@item[c].a=ra(item[c].a);
+@item[c]=null;
+item.remove_at(c);
+l=item.length();
+}
+}
+if(z==0)
+fs();
+}
+}
+else
+{
+x=o.x;
+o.z=z;
+if(z>0)
+return;
+uint8 l=item.length();
+for(uint8 c=0; c<l; c++)
+{
+if(@item[c] is null)
+continue;
+if(item[c].k==4&&item[c].x==x)
+{
+it(item[c].k);
+break;
+}
+}
+}
+}
+//Block in a specified direction
+void bc(bool d)
+{
+if(z<0)
+return;
+if(b!=0&&b!=3)
+return;
+bt.restart();
+if(b==0)
+{
+if(d==true)
+{
+sa.slc("cb", random(105, 110));
+b=1;
+}
+if(d==false)
+{
+sa.slc("cb", random(90, 95));
+b=-1;
+}
+}
+if(b==3)
+{
+if(d==true)
+{
+sa.slc("cb", random(190, 200));
+b=4;
+}
+if(d==false)
+{
+sa.slc("cb", random(140, 150));
+b=2;
+}
+}
+}
+//Foot step or land sound
+void fs(bool l=false)
+{
+if(e==true)
+return;
+if(l==true)
+{
+sls("fs"+random(1, 22), random(95, 105));
+return;
+}
+float i=-5;
+if(s>900)
+i-=((s-900)/10);
+sls("fs"+random(1, 22), random(95, 105), random(i-5, i));
+ns++;
+}
+//Character hit
+void hit(bool t)
+{
+sa.slc("fht"+random(1, 3), random(50, 150));
+if(p==true)
+{
+sls("ftp", random(50, 150));
+if(f==true)
+ci(random(0, 1), x+1);
+else
+ci(random(0, 1), x-1);
+return;
+}
+if(t==true)
+{
+if(b==-1||b==2)
+{
+nb++;
+return;
+}
+}
+if(t==false)
+{
+if(b==1||b==4)
+{
+nb++;
+return;
+}
+}
+sls("chb"+random(1, 7), random(50, 150));
+if(@o !is null&&o.h>0)
+{
+if(o.e==true)
+{
+sa.slc("bh", random(50, 150), random(-10, 0));
+o.h--;
+if(o.h==0)
+{
+sa.slc("if", random(50, 150));
+j=false;
+o.c=true;
+@o=null;
+}
+}
+return;
+}
+@a=ra(a);
+h-=random(2, 4);
+ny++;
+if(h<=0)
+{
+@a=sa.slc("cht", random(50, 100));
+km=1;
+z=-1;
+}
+else
+@a=sa.slc("cht", random(100, 200));
+}
+//Interact with item
+void it(uint8 k, bool ft=false)
+{
+if(k!=5&&z>0)
+{
+if(k==4)
+np++;
+return;
+}
+if(k==0)
+{
+sa.slc("pp");
+s+=random(5, 10);
+if(s>1000)
+s=1000;
+nd++;
+}
+if(k==1)
+{
+sa.slc("hr", 30);
+h+=random(5, 10);
+if(h>150)
+h=150;
+nh++;
+}
+if(k==2)
+{
+sa.slc("tp");
+h-=random(4, 8);
+s-=random(3, 6);
+if(h<=0)
+{
+km=2;
+z=-1;
+}
+if(s<0)
+s=0;
+nt++;
+}
+if(k==3)
+{
+sa.slc("sp");
+p=true;
+pt.restart();
+nn++;
+}
+if(k==4)
+{
+if(e==true)
+{
+sa.slc("wf");
+e=false;
+z=10;
+}
+else
+{
+sa.slc("fl");
+z=-1;
+if(@o !is null)
+{
+@a=ra(a);
+@o=null;
+km=7;
+}
+else
+km=3;
+}
+}
+if(k==5&&r==0&&z<=2)
+{
+sa.slc("wh", 200);
+r=random(4, 16);
+w=random(50, 150);
+}
+if(k==6)
+{
+sa.slc("pp", 200);
+s-=random(4, 8);
+if(s<0)
+s=0;
+nc++;
+}
+if(k==7)
+{
+sa.slc("ca", random(50, 150));
+b=3;
+}
+}
+//Jump character
+void jp()
+{
+if(j==false&&z==0&&@o is null&&jt.elapsed>100)
+{
+nj++;
+sa.slc("jp");
+j=true;
+jt.restart();
+z++;
+}
+}
+//Pause character
+void pause()
+{
+bt.pause();
+jt.pause();
+pt.pause();
+t.pause();
+}
+//Peck walls
+void pw()
+{
+if(t.elapsed<sd())
+return;
+if(r>0)
+{
+sa.slc("wp", w);
+r--;
+if(r==0)
+{
+sa.slc("wh", random(50, 150));
+w=0;
+uint8 l=item.length();
+for(uint8 c=0; c<l; c++)
+{
+if(@item[c] !is null&&item[c].x==x&&item[c].k==5)
+{
+if(@item[c].a !is null)
+{
+item[c].a.res();
+@item[c]=null;
+}
+@item[c]=null;
+item.remove_at(c);
+break;
+}
+}
+wd++;
+}
+}
+}
+//Resume character
+void resume()
+{
+bt.resume();
+jt.resume();
+pt.resume();
+t.resume();
+}
+//Turn while being picked up
+void tn(bool r)
+{
+if(z<0)
+return;
+if(@o !is null)
+{
+if(o.e==true||t.elapsed<sd())
+return;
+t.restart();
+if(r==true)
+sa.slc("tn", random(55, 60));
+if(r==false)
+sa.slc("tn", random(40, 45));
+o.h--;
+if(o.h==0)
+{
+if(@a !is null)
+a.res();
+o.f=!o.f;
+@o=null;
+}
+return;
+}
+if(r==true&&f==false)
+{
+sa.slc("tn", random(90, 95));
+f=true;
+}
+if(r==false&&f==true)
+{
+sa.slc("tn", random(105, 110));
+f=false;
+}
+}
+//End
+}
+//Global object
+//Player handle
+ctr@ mp;
+//Make a new character and return it
+ctr@ cc()
+{
+ctr c;
+return c;
+}
+
+//Main function
+void main()
+{
+tl("The Tornado Chicken");
+@dlg=info("dlg");
+@etr=info("etr");
+@msg=info("msg");
+@scb=info("scb");
+@sce=info("sce");
+@scf=info("scf");
+@wrp=info("wrp");
+pr=0;
+lst("SiM4l&c8a0", "*");
+lsd("log");
+rm();
+}
+//Run a menu
+void rm(bool p=false)
+{
+smn s;
+uint8 o;
+if(p==true)
+{
+//Pause menu
+mp.pause();
+uint8 l=thin.length();
+for(uint8 c=0; c<l; c++)
+thin[c].pause();
+sa.ps();
+s.add("Resume game");
+s.add("Return to the main menu");
+o=s.run("Pause menu");
+if(o==2)
+{
+res();
+rm();
+}
+else
+{
+if(@mp !is null)
+mp.resume();
+for(uint8 c=0; c<l; c++)
+thin[c].resume();
+sa.rs();
+}
+return;
+}
+else
+{
+//Main menu
+st.play("et1");
+s.add("Play");
+s.add("Test speakers");
+s.add("Learn game sounds");
+s.add("Configure settings");
+s.add("Exit");
+o=s.run("Main menu");
+if(o==1)
+pg();
+if(o==2)
+{
+st.fo();
+pw("tst", 50);
+st.res();
+rm();
+}
+if(o==3)
+{
+ls();
+rm();
+}
+if(o==4)
+{
+stm();
+sst("SiM4l&c8a0");
+rm();
+}
+else
+{
+st.fo();
+sst("SiM4l&c8a0");
+exit();
+return;
+}
+}
+}
+//Play game
+void pg()
+{
+//Play game song
+st.play("et2");
+//Reset all stats and scores
+km=0;
+nb=0;
+nc=0;
+nd=0;
+nh=0;
+nj=0;
+nk=0;
+nl=0;
+nm=0;
+nn=0;
+np=0;
+ns=0;
+nt=0;
+ny=0;
+wd=0;
+//Create player
+@mp=cc();
+//Extra difficulty toggle
+bool d=false;
+//Extra fether toggle
+bool f=false;
+//Extra reversing toggle
+bool g=false;
+//Create character spawn timer
+timer ct;
+//Create lightning spawn timer
+timer et;
+//Create object spawn timer
+timer ot;
+//Create playing duration timer
+timer pt;
+//Create item spawn timer
+timer t;
+//Propperly start all timers
+ct.restart();
+et.restart();
+ot.restart();
+pt.restart();
+t.restart();
+while(@mp !is null)
+{
+if(mp.j==false&&mp.z<0)
+break;
+if(key_pressed(KEY_F10))
+{
+ct.pause();
+et.pause();
+ot.pause();
+pt.pause();
+t.pause();
+rm(true);
+ct.resume();
+et.resume();
+ot.resume();
+pt.resume();
+t.resume();
+}
+if(key_pressed(KEY_BACK)&&t.elapsed>1000)
+{
+if(sf()&&g==false)
+{
+sa.slc("cn", random(50, 150));
+g=true;
+}
+else if(f==false)
+{
+sa.slc("sn", random(50, 150));
+f=true;
+}
+}
+if(key_pressed(KEY_F))
+mp.bc(false);
+if(key_pressed(KEY_H))
+spe(mp.h);
+if(key_pressed(KEY_J))
+mp.bc(true);
+if(key_pressed(KEY_SPACE))
+mp.pw();
+if(ck()&&t.elapsed>1000)
+{
+if(sf()&&d==false)
+d=true;
+else
+mp.s=1000;
+}
+if(key_down(KEY_UP))
+mp.jp();
+if(@mp.o is null)
+{
+if(key_pressed(KEY_LEFT)&&mp.f==true)
+mp.tn(false);
+if(key_pressed(KEY_RIGHT)&&mp.f==false)
+mp.tn(true);
+}
+if(@mp.o !is null)
+{
+if(key_pressed(KEY_LCTRL))
+mp.tn(false);
+if(key_pressed(KEY_RCTRL))
+mp.tn(true);
+}
+if(ct.elapsed>random(10000, 1000000)/(d==true ? 3 : 1))
+{
+ct.restart();
+sn(random(2, f==true ? 6 : 5));
+}
+if(et.elapsed>random(50000, 50000000)/(d==true ? 2 : 1))
+{
+et.restart();
+mp.lt.restart();
+sa.slc("lw");
+mp.l=true;
+}
+if(ot.elapsed>random(500, 500000)/(d==true ? 3 : 1))
+{
+ot.restart();
+sn(1);
+}
+if(t.elapsed>random(2000, 2000000)/(d==true ? 2 : 1))
+{
+t.restart();
+sn(0, g);
+}
+if(mp.z<0&&pt.running==true)
+pt.pause();
+gl();
+}
+st.fo();
+timer s;
+s.restart();
+while(s.elapsed<5000)
+{
+if(ck())
+break;
+gl();
+}
+res();
+gm(pt.elapsed);
+rm();
+}
+//Game loop
+void gl()
+{
+if(@mp !is null)
+mp.act();
+uint8 l=thin.length();
+for(uint8 c=0; c<l; c++)
+{
+if(@thin[c] is null)
+continue;
+thin[c].act();
+if(c>=l)
+break;
+if(@thin[c].a is null&&thin[c].c==false&&thin[c].e==true&&thin[c].h==0)
+{
+@thin[c]=null;
+thin.remove_at(c);
+l=thin.length();
+}
+}
+sa.upd();
+dw();
+}
+//Reset the game
+void res()
+{
+uint8 l=item.length();
+for(uint8 c=0; c<l; c++)
+@item[c]=null;
+item.resize(0);
+l=thin.length();
+for(uint8 c=0; c<l; c++)
+@thin[c]=null;
+thin.resize(0);
+sa.res();
+}
+//Game over menu, asking how long the game is played in milliseconds
+void gm(float t)
+{
+st.play("et3");
+smn s;
+if(km==1)
+s.add("You got hit so many times, you can no longer keep running");
+if(km==2)
+s.add("You ate a toxic plant that made you very sick");
+if(km==3)
+s.add("You fell into a deep pit");
+if(km==4)
+s.add("You got ran over by a small but fast car");
+if(km==5)
+s.add("A moving slide crashed against you");
+if(km==6)
+s.add("You have been grinded to pieces by a motorbird");
+if(km==7)
+s.add("A kid threw you into a deep pit");
+if(km==8)
+s.add("You have been struck by lightning and never survived");
+s.add("You played for "+dt(t));
+s.add("You ran a distance of "+ns+" feet, and traveled by air "+nj+" times");
+s.add("You jumped over "+np+" pits and "+nr+" cars");
+s.add("You blocked "+nb+" flying disks, and "+ny+" managed to hit you");
+s.add("You managed to find "+nn+" prawn shields and pecked "+wd+" walls");
+s.add(nk+" kids picked you up, "+nl+" slides captured you, and you rode "+nm+" motorbirds");
+s.add("You picked up "+nd+" speed increasing plants and "+nc+" speed decreasing plants");
+s.add("You picked up "+nh+" healing plants and "+nt+" toxic plants");
+s.run("Gameplay stats and scores");
+}
+//Learn game sounds
+void ls(uint8 k=0)
+{
+smn s;
+s.add("A normal plant");
+s.add("A toxic plant");
+s.add("A healing plant");
+s.add("The Prawn Shield");
+s.add("A pit that you must jump over");
+s.add("A wooden wall");
+s.add("Flying frisbee");
+s.add("Laughing kid");
+s.add("Small cars");
+s.add("Moving slides");
+s.add("The Motorbird");
+uint8 o=s.run("Game sounds list. Press enter to play a sound.", k, k>0);
+if(o==0)
+return;
+string n;
+if(o==1)
+n="pln";
+if(o==2)
+n="pls";
+if(o==3)
+n="hr";
+if(o==4)
+n="sl";
+if(o==5)
+n="pl";
+if(o==6)
+n="wl";
+if(o==7)
+n="flb";
+if(o==8)
+n="kd";
+if(o==9)
+n="cl";
+if(o==10)
+n="ml";
+if(o==11)
+n="bl";
+@ue=lc(n);
+ls(o);
+}
+//End

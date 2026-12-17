@@ -1,0 +1,388 @@
+#include "Library\Input.bgt"
+#include "Library\Log.bgt"
+#include "Library\Input.bgt"
+#include "Library\Window.bgt"
+const string g="Team battle, v0.7";
+uint8 loc=0;
+uint16 loe=0;
+void ac()
+{
+if(@note is null)
+@note=cl("All, Chat, Telepathy, Events, Others");
+string t=s.n+" - "+g;
+if(s.h==true)
+t="Hosting "+t;
+show_game_window(t);
+}
+bool con(bool q=false, bool p=false)
+{
+if(n.active==false)
+{
+if(q==false)
+spe("Not online", 1);
+return false;
+}
+if(p==false)
+spe("Already online", 1);
+return true;
+}
+void rm(uint8 k, uint8 d=0)
+{
+smn m;
+uint8 o=0;
+if(k==1)
+{
+m.add("Output sound device, "+go());
+m.add("Allow menu wrapping, "+ste(wp));
+m.add("Use NVDA screen reader when speaking, "+ste(sr));
+m.add("Current sapi voice, "+gv());
+m.add("Sapi voice rate, "+(sp.rate+10));
+m.add("Sapi voice pitch, "+(sp.pitch+10));
+m.add("Sapi voice volume, "+(sp.volume+100));
+m.add("Ambience volume, "+(st.mv+100));
+m.add("Return to main window");
+o=m.run("Game settings", d);
+if(o==1)
+{
+uint8 oso=so;
+m.lst(list_sound_devices());
+so=m.run("Change output audio device", so+1);
+if(so==0||so-1==oso)
+so=oso;
+else
+{
+so--;
+mg("Please restart the game for this setting to take effect");
+}
+rm(1);
+return;
+}
+if(o==2)
+{
+if(wp==true)
+wp=false;
+else
+wp=true;
+rm(1, 2);
+return;
+}
+if(o==3)
+{
+if(sr==false)
+sr=true;
+else
+sr=false;
+rm(1, 3);
+return;
+}
+if(o==4)
+{
+m.lst(sp.get_voice_names());
+sv=m.run("Change voice", sv+1);
+if(sv==0)
+sv=osv;
+if(sp.set_current_voice(sv-1)==false)
+{
+sv=osv;
+mg("The new voice cannot be loaded");
+}
+else
+{
+sv--;
+osv=sv;
+}
+rm(1, 4);
+return;
+}
+if(o==5)
+{
+sp.rate=m.sl("Change voice rate", 21, 0, sp.rate+11)-11;
+rm(1, 5);
+return;
+}
+if(o==6)
+{
+sp.pitch=m.sl("Change voice pitch", 21, 0, sp.pitch+11)-11;
+rm(1, 6);
+return;
+}
+if(o==7)
+{
+sp.volume=m.sl("Change voice volume", 101, 0, sp.volume+101)-101;
+rm(1, 7);
+return;
+}
+if(o==8)
+{
+st.sv(m.sl("Change music volume", 101, 0, st.mv+101)-101);
+rm(1, 8);
+return;
+}
+file f;
+f.open("Data\\Settings.cfg", "w");
+f.write(string_encrypt(so+" "+wp+" "+sr+" "+sv+" "+sp.rate+" "+sp.pitch+" "+sp.volume+" "+st.mv, "z//z=11="));
+f.close();
+}
+if(k==2)
+{
+m.add("Name*, "+s.n);
+m.add("Message*, "+s.i);
+m.add("Port, "+s.p);
+m.add("Create");
+o=m.run("Create a server", d);
+if(o==1)
+{
+s.n=ib("Enter server name");
+if(s.n.length()>25)
+s.n=string_left(s.n, 25);
+rm(2);
+return;
+}
+if(o==2)
+{
+s.i=ib("Enter server message");
+rm(2, 2);
+return;
+}
+if(o==3)
+{
+s.p=string_to_number(ib("Enter a port number that is not less than 1000", s.p));
+if(s.p<1000)
+s.p=1000;
+rm(2, 3);
+return;
+}
+if(o==4)
+{
+if(s.n==""||s.i=="")
+{
+mg("Server name or message is not specified");
+rm(2);
+return;
+}
+if(n.setup_server(s.p, 2, 25))
+{
+s.h=true;
+ac();
+}
+else
+mg("Server creation failed");
+}
+}
+if(k==3)
+{
+m.add("Name*, "+cn);
+m.add("Identity*, "+ci);
+m.add("Create");
+o=m.run("Create character", d);
+if(o==1)
+{
+cn=ib("Enter character's name", cn);
+if(cn.length()>25)
+cn=string_left(cn, 25);
+rm(3);
+return;
+}
+if(o==2)
+{
+ci=ib("Enter character's identity", ci);
+rm(3, 2);
+return;
+}
+if(o==3)
+{
+if(cn==""||ci=="")
+{
+mg("The character cannot have a blank name or identity");
+rm(3);
+return;
+}
+else
+nc(cn, ci);
+}
+}
+if(k==4)
+{
+m.add("Server name, "+s.n);
+m.add("Server message, "+s.i);
+m.add("Peers connected, "+n.connected_peers);
+m.run("Server information");
+}
+if(k==5)
+{
+m.add("Yes");
+m.add("No");
+o=m.run("Are you sure you wish to disconnect the server?");
+if(o==1)
+{
+n.destroy();
+mg("The server is now offline");
+show_game_window(g);
+}
+}
+if(k==6)
+{
+for(uint8 c=0; c<pers.length(); c++)
+m.add(pers[c].n+", "+pers[c].i+", "+pers[c].c);
+m.run("List of charaters and their IDs");
+}
+spe(g, 1);
+}
+network n;
+network_event e;
+string ci;
+string cn;
+class svr
+{
+bool h=false;
+bool m=false;
+string i;
+string n;
+uint16 p=1000;
+uint c=0;
+}
+svr s;
+uint c=0;
+class itm
+{
+uint8 a=0;
+uint8 i=0;
+}
+class ctr
+{
+itm[] item;
+string i;
+string n;
+uint16 c=0;
+bool sfi(uint8 t)
+{
+for(uint8 c=0; c<item.length(); c++)
+{
+if(t==item[c].i)
+return true;
+}
+return false;
+}
+}
+string itw(uint8 i)
+{
+return "Unknown item";
+}
+void nc(string nn, string ni, uint16 nc=0)
+{
+for(uint8 c=0; c<pers.length(); c++)
+{
+if(string_distance(nn, pers[c].n)==0)
+{
+mg("This character already exists");
+rm(0);
+return;
+}
+}
+ctr c;
+c.c=nc;
+c.i=ni;
+c.n=nn;
+if(n.active==false)
+{
+char.insert_last(c);
+return;
+}
+pers.insert_last(c);
+if(s.m==true)
+{
+s.m=false;
+for(uint8 c=0; c<char.length(); c++)
+{
+if(string_distance(nn, char[c].n)==0)
+{
+mg("You already made this character");
+rm(0);
+return;
+}
+}
+char.insert_last(c);
+}
+}
+ctr@[] char;
+ctr@[] pers;
+uint8 co=0;
+uint8 po=0;
+void mta()
+{
+if(n.active==false)
+return;
+e=n.request();
+if(e.type==1)
+n.send_reliable(e.peer_id, "s\n"+s.n+"\n"+s.i, 0);
+if(e.type==2)
+ann(e.message);
+}
+void sen(string m)
+{
+if(c>0)
+n.send_reliable(c, m, 0);
+}
+void ann(string d, bool a=false)
+{
+string en;
+uint8 ca=4;
+string[] data=string_split(d, "\n", true);
+if(data.length()==2)
+{
+if(s.m==true)
+{
+play("Mo", 50);
+s.m=false;
+}
+else
+play("Mi", 50);
+en=data[0]+": "+data[1];
+ca=1;
+}
+if(data.length()>=3)
+{
+if(data[0]=="s")
+{
+s.n=data[1];
+s.i=data[2];
+ac();
+en="Connected to "+data[1];
+ca=3;
+}
+if(data[0]=="i")
+{
+play("Li", 50);
+if(data.length()==4)
+nc(data[1], data[2], string_to_number(data[3]));
+else
+{
+if(s.h==true)
+{
+s.c++;
+d+="\n"+s.c;
+nc(data[1], data[2], s.c);
+}
+}
+en=data[1]+" enters";
+ca=3;
+}
+}
+if(@note !is null&&en!="")
+{
+spe(en, 1);
+note.cl(en, ca);
+}
+if(a==false)
+return;
+uint[] list=n.get_peer_list();
+for(uint8 c=0; c<list.length(); c++)
+n.send_reliable(list[c], d, 0);
+}
+void play(string n, float p=100, bool s=false)
+{
+if(s==true)
+@se=lc(n, p);
+else
+@ue=lc(n, p);
+}

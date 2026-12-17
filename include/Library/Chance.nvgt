@@ -1,0 +1,7 @@
+//Get a boolean with a rare chance of being true
+bool chance(uint probability)
+{
+return random(0, probability)==0;
+}
+
+//End

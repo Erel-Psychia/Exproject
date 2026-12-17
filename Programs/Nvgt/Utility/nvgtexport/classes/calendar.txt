@@ -1,0 +1,48 @@
+calendar::calendar& opAssign(const calendar&in other)
+calendar::calendar& opAssign(const timestamp&in value)
+calendar::calendar& opAssign(double julian_day)
+calendar::calendar& set(int year, int month, int day, int hour = 0, int minute = 0, int second = 0, int millisecond = 0, int microsecond = 0)
+calendar::int get_year() const property
+calendar::int get_yearday() const property
+calendar::int get_month() const property
+calendar::int week(int first_day_of_week = 1) const
+calendar::int get_weekday() const property
+calendar::int get_day() const property
+calendar::int get_hour() const property
+calendar::int get_hour12() const property
+calendar::bool get_AM() const property
+calendar::bool get_PM() const property
+calendar::int get_minute() const property
+calendar::int get_second() const property
+calendar::int get_millisecond() const property
+calendar::int get_microsecond() const property
+calendar::double get_julian_day() const property
+calendar::int get_tzd() const property
+calendar::datetime@ get_UTC() const property
+calendar::timestamp get_timestamp() const property
+calendar::int64 get_UTC_time() const property
+calendar::bool opEquals(const calendar&in other) const
+calendar::int opCmp(const calendar&in other) const
+calendar::calendar@ opAdd(const timespan&in value) const
+calendar::calendar@ opSub(const timespan&in value) const
+calendar::timespan opSub(const calendar&in other) const
+calendar::calendar& opAddAssign(const timespan&in value)
+calendar::calendar& opSubAssign(const timespan&in value)
+calendar::void reset()
+calendar::string get_month_name() const property
+calendar::string get_weekday_name() const property
+calendar::bool add_days(int amount)
+calendar::bool add_hours(int amount)
+calendar::bool add_minutes(int amount)
+calendar::bool add_seconds(int amount)
+calendar::bool add_months(int amount)
+calendar::bool add_years(int amount)
+calendar::int64 diff_days(const calendar&in other)
+calendar::int64 diff_hours(const calendar&in other)
+calendar::int64 diff_minutes(const calendar&in other)
+calendar::int64 diff_seconds(const calendar&in other)
+calendar::double diff_years(const calendar&in other)
+calendar::int64 diff_months(const calendar&in other)
+calendar::bool get_valid() const property
+calendar::bool get_leap_year()
+calendar::string format(const string&in fmt)

@@ -1,0 +1,61 @@
+//Word structures
+
+class word_piece
+{
+//Word piece class
+//Words array
+private string[] words;
+//Word count
+private uint count;
+
+//Choose a random word
+string shuffle()
+{
+if(count>0)
+return words[random(0, count-1)];
+return "";
+}
+
+//Add word
+void add(const string word)
+{
+words.insert_last(word);
+count++;
+}
+
+//End
+}
+
+class word_player
+{
+//Word player class
+//Word dictionary
+private dictionary words;
+
+//Add a word piece
+bool add(const string name, const word_piece@ word)
+{
+if(words.exists(name)||@word is null)
+return false;
+words.set(name, word);
+return true;
+}
+
+//Get the sound of the word for playing
+string play(const string word)
+{
+word_piece result;
+words.get(word, result);
+return result.shuffle();
+}
+
+//Reset words
+void reset()
+{
+words.delete_all();
+}
+
+//End
+}
+
+//End

@@ -1,0 +1,19 @@
+engine_touch_motion_event::int find(engine_touch_motion_event_listener@ listener) const
+engine_touch_motion_event::bool insert(engine_touch_motion_event_listener@ listener, int index = -1)
+engine_touch_motion_event::bool opAddAssign(engine_touch_motion_event_listener@ listener)
+engine_touch_motion_event::bool remove(engine_touch_motion_event_listener@ listener)
+engine_touch_motion_event::bool opSubAssign(engine_touch_motion_event_listener@ listener)
+engine_touch_motion_event::int find(engine_touch_motion_event_callback@ listener) const
+engine_touch_motion_event::bool insert(engine_touch_motion_event_callback@ listener, int index = -1)
+engine_touch_motion_event::bool opAddAssign(engine_touch_motion_event_callback@ listener)
+engine_touch_motion_event::bool remove(engine_touch_motion_event_callback@ listener)
+engine_touch_motion_event::bool opSubAssign(engine_touch_motion_event_callback@ listener)
+engine_touch_motion_event::int find(engine_touch_motion_event_passthrough_callback@ listener) const
+engine_touch_motion_event::bool insert(engine_touch_motion_event_passthrough_callback@ listener, int index = -1)
+engine_touch_motion_event::bool opAddAssign(engine_touch_motion_event_passthrough_callback@ listener)
+engine_touch_motion_event::bool remove(engine_touch_motion_event_passthrough_callback@ listener)
+engine_touch_motion_event::bool opSubAssign(engine_touch_motion_event_passthrough_callback@ listener)
+engine_touch_motion_event::bool remove(uint index)
+engine_touch_motion_event::void opCall(uint64 device, const touch_finger&inout finger, float relative_x, float relative_y)
+engine_touch_motion_event::void clear()
+engine_touch_motion_event::uint get_count() const property

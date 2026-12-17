@@ -1,0 +1,31 @@
+float = max_separation_distance 0;
+physics_character::float get_max_slope_angle() const property
+physics_character::void set_max_slope_angle(float radians) property
+physics_character::vector@ get_up() const property
+physics_character::void set_up(const vector&in up) property
+physics_character::bool is_slope_too_steep(const vector&in normal) const
+physics_character::physics_ground_state get_ground_state() const property
+physics_character::bool get_supported() const property
+physics_character::vector@ get_ground_position() const property
+physics_character::vector@ get_ground_normal() const property
+physics_character::vector@ get_ground_velocity() const property
+physics_character::physics_body_id get_ground_body() const property
+physics_character::physics_material@ get_ground_material() const property
+physics_character::physics_shape@ get_shape() const property
+physics_character::physics_world@ get_world() const property
+physics_character::physics_body_id get_body() const property
+physics_character::vector@ get_position() const property
+physics_character::void set_position(const vector&in position) property
+physics_character::quaternion@ get_rotation() const property
+physics_character::void set_rotation(const quaternion&in rotation) property
+physics_character::vector@ get_center_of_mass_position() const property
+physics_character::vector@ get_linear_velocity() const property
+physics_character::void set_linear_velocity(const vector&in velocity) property
+physics_character::void add_linear_velocity(const vector&in velocity)
+physics_character::void add_impulse(const vector&in impulse)
+physics_character::void activate()
+physics_character::bool get_acoustically_transparent() const property
+physics_character::void set_acoustically_transparent(bool transparent) property
+physics_character::uint16 get_layer() const property
+physics_character::void set_layer(uint16 layer) property
+physics_character::bool set_shape(physics_shape@ shape, float max_penetration_depth = FLOAT_MAX)

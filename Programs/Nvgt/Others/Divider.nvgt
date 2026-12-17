@@ -1,0 +1,10 @@
+void main()
+{
+float first=parse_float(input_box("Divider", "Enter the first number"));
+float second=parse_float(input_box("Divider", "Enter the second number"));
+if(first==0&&second==0)
+alert("Error", "Division by 0");
+else
+alert("Result", first/second);
+}
+

@@ -1,0 +1,144 @@
+//Sound pack player
+#include "Library\Handle.nvgt"
+#include "Library\Lock.nvgt"
+
+//Global variables
+bool follow_pitch=false;
+float pitch=100;
+int8 volume=0;
+int cursor=0;
+pack_file pack;
+sound player;
+string[] list;
+uint total=0;
+
+//Main function
+void main()
+{
+string name=input_box("Data player", "Enter a pack file's name and directory. The .pcv extention will automatically be added.");
+if(name=="")
+return;
+name+=".pcv";
+if(file_exists(name)==false)
+dev("The pack file does not exist");
+if(pack.open(name, get_engine_key())==false)
+dev("Cannot open pack file");
+list=pack.list_files();
+list.sort_ascending();
+total=list.length();
+play();
+while(true)
+{
+if(key_pressed(KEY_ESCAPE))
+exit();
+if(key_pressed(KEY_I))
+alert("Pitch information", player.pitch);
+if(key_pressed(KEY_P))
+{
+pitch=100;
+player.pitch=pitch;
+}
+if(key_pressed(KEY_PAGEUP))
+{
+volume+=5;
+if(volume>0)
+volume=0;
+player.volume=volume;
+}
+if(key_pressed(KEY_PAGEDOWN))
+{
+volume-=5;
+if(volume<-50)
+volume=-50;
+player.volume=volume;
+}
+if(key_pressed(KEY_F))
+{
+follow_pitch=!follow_pitch;
+say("Follow pitch is "+follow_pitch);
+}
+if(key_pressed(KEY_L))
+player.play_looped();
+if(key_pressed(KEY_V))
+{
+volume=0;
+player.volume=volume;
+}
+if(key_pressed(KEY_SPACE))
+{
+if(player.playing==true)
+{
+if(control())
+player.pause();
+else
+player.stop();
+}
+else
+player.play();
+}
+if(key_pressed(KEY_LEFT))
+{
+if(control())
+pitch=25;
+if(alt())
+pitch/=2;
+else
+pitch-=5;
+if(pitch<0)
+pitch=0;
+player.pitch=pitch;
+if(pitch!=player.pitch)
+pitch=player.pitch;
+}
+if(key_pressed(KEY_UP))
+{
+if(control())
+cursor-=10;
+else
+cursor--;
+if(cursor<0)
+cursor=0;
+play();
+}
+if(key_pressed(KEY_RIGHT))
+{
+if(control())
+pitch+=25;
+if(alt())
+pitch*=2;
+else
+pitch+=5;
+player.pitch=pitch;
+if(pitch!=player.pitch)
+pitch=player.pitch;
+}
+if(key_pressed(KEY_DOWN))
+{
+if(control())
+cursor+=10;
+else
+cursor++;
+if(cursor>=total)
+cursor=total-1;
+play();
+}
+dw();
+}
+}
+
+//Play the sound and display sound name
+void play()
+{
+if(cursor>=total)
+return;
+show_window("Dataplayer - "+(cursor+1)+" of "+total+" - "+list[cursor]);
+player.load(list[cursor], pack);
+if(follow_pitch==true)
+player.pitch=pitch;
+else
+pitch=player.pitch;
+player.volume=volume;
+player.play();
+}
+
+//End

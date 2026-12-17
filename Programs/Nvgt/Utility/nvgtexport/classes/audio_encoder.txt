@@ -1,0 +1,33 @@
+audio_encoder::uint get_input_bus_count() const property
+audio_encoder::uint get_output_bus_count() const property
+audio_encoder::uint get_input_channels(uint bus) const
+audio_encoder::uint get_output_channels(uint bus) const
+audio_encoder::bool attach_output_bus(uint output_bus, audio_node@ destination, uint destination_input_bus)
+audio_encoder::bool detach_output_bus(uint bus)
+audio_encoder::bool detach_all_output_buses()
+audio_encoder::bool set_output_bus_volume(uint bus, float volume)
+audio_encoder::float get_output_bus_volume(uint bus)
+audio_encoder::bool set_state(audio_node_state state)
+audio_encoder::audio_node_state get_state()
+audio_encoder::bool set_state_time(audio_node_state state, uint64 time)
+audio_encoder::uint64 get_state_time(audio_node_state state)
+audio_encoder::audio_node_state get_state_by_time(uint64 global_time)
+audio_encoder::audio_node_state get_state_by_time_range(uint64 global_time_begin, uint64 global_time_end)
+audio_encoder::uint64 get_time() const
+audio_encoder::bool set_time(uint64 local_time)
+audio_encoder::audio_node@ opImplCast()
+audio_encoder::uint get_default_open_flags() const property
+audio_encoder::bool open(uint sample_rate, uint channels, uint flags = AUDIO_ENCODER_DEFAULTS)
+audio_encoder::bool open(const string&in filename, uint sample_rate, uint channels, uint flags = AUDIO_ENCODER_DEFAULTS)
+audio_encoder::bool open(datastream@ stream, uint sample_rate, uint channels, uint flags = AUDIO_ENCODER_DEFAULTS)
+audio_encoder::bool close()
+audio_encoder::bool get_active() const property
+audio_encoder::uint64 get_frames_written() const property
+audio_encoder::uint write(const array<float>@ frames)
+audio_encoder::uint write(const memory_buffer<float>&inout frames)
+audio_encoder::string read()
+audio_encoder::string get_format() const property
+audio_encoder::uint get_sample_rate() const property
+audio_encoder::uint get_channels() const property
+audio_encoder::audio_wav_encoder@ opCast()
+audio_encoder::audio_opus_encoder@ opCast()

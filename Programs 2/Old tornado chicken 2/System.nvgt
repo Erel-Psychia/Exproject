@@ -1,0 +1,32 @@
+//Game system
+#include "Library\Audio.nvgt"
+
+//Global variables
+//Size of the map
+const int16 xl=32700;
+
+//Classes
+class stationary_item
+{
+//Stationary item class
+//Audio handle
+aud@ a;
+//Position x
+int x;
+
+//Play a sound and return it
+aud@ sls(const string n, const float p=100, const float v=0, const bool l=false)
+{
+return sa.sls(n, p, x, 0, 0, v, l);
+}
+
+//Stationary item name
+string name()
+{
+return "Unknown stationary item";
+}
+
+//End
+}
+
+//End

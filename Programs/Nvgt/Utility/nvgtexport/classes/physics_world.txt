@@ -1,0 +1,54 @@
+physics_world::void update(float delta_time, int collision_steps = 1)
+physics_world::void optimize_broadphase()
+physics_world::vector@ get_gravity() const property
+physics_world::void set_gravity(const vector&in) property
+physics_world::uint get_num_bodies() const property
+physics_world::uint get_num_active_bodies() const property
+physics_world::physics_body_id create_and_add_body(physics_shape@ shape, const vector&in position, const quaternion&in rotation, physics_body_type motion_type, uint16 layer = PHYSICS_LAYER_MOVING, physics_activation activation = PHYSICS_ACTIVATE)
+physics_world::void remove_body(const physics_body_id&in id)
+physics_world::void destroy_body(const physics_body_id&in id)
+physics_world::void remove_and_destroy_body(const physics_body_id&in id)
+physics_world::vector@ get_position(const physics_body_id&in id) const
+physics_world::void set_position(const physics_body_id&in id, const vector&in pos, physics_activation activation = PHYSICS_ACTIVATE)
+physics_world::quaternion@ get_rotation(const physics_body_id&in id) const
+physics_world::void set_rotation(const physics_body_id&in id, const quaternion&in rot, physics_activation activation = PHYSICS_ACTIVATE)
+physics_world::void set_position_and_rotation(const physics_body_id&in id, const vector&in pos, const quaternion&in rot, physics_activation activation = PHYSICS_ACTIVATE)
+physics_world::vector@ get_center_of_mass_position(const physics_body_id&in id) const
+physics_world::physics_transform get_transform(const physics_body_id&in id) const
+physics_world::vector@ get_linear_velocity(const physics_body_id&in id) const
+physics_world::void set_linear_velocity(const physics_body_id&in id, const vector&in v)
+physics_world::vector@ get_angular_velocity(const physics_body_id&in id) const
+physics_world::void set_angular_velocity(const physics_body_id&in id, const vector&in v)
+physics_world::void add_linear_velocity(const physics_body_id&in id, const vector&in v)
+physics_world::void add_force(const physics_body_id&in id, const vector&in force)
+physics_world::void add_force(const physics_body_id&in id, const vector&in force, const vector&in point)
+physics_world::void add_torque(const physics_body_id&in id, const vector&in torque)
+physics_world::void add_impulse(const physics_body_id&in id, const vector&in impulse)
+physics_world::void add_impulse(const physics_body_id&in id, const vector&in impulse, const vector&in point)
+physics_world::void add_angular_impulse(const physics_body_id&in id, const vector&in impulse)
+physics_world::void activate_body(const physics_body_id&in id)
+physics_world::void deactivate_body(const physics_body_id&in id)
+physics_world::bool is_active(const physics_body_id&in id) const
+physics_world::bool is_added(const physics_body_id&in id) const
+physics_world::void set_motion_type(const physics_body_id&in id, physics_body_type type, physics_activation activation = PHYSICS_ACTIVATE)
+physics_world::physics_body_type get_motion_type(const physics_body_id&in id) const
+physics_world::void set_shape(const physics_body_id&in id, physics_shape@ shape, bool update_mass = true, physics_activation activation = PHYSICS_ACTIVATE)
+physics_world::float get_friction(const physics_body_id&in id) const
+physics_world::void set_friction(const physics_body_id&in id, float v)
+physics_world::float get_restitution(const physics_body_id&in id) const
+physics_world::void set_restitution(const physics_body_id&in id, float v)
+physics_world::float get_gravity_factor(const physics_body_id&in id) const
+physics_world::void set_gravity_factor(const physics_body_id&in id, float v)
+physics_world::vector@ get_closest_point(const physics_body_id&in id, const vector&in point) const
+physics_world::aabb@ get_world_space_bounds(const physics_body_id&in id) const
+physics_world::float get_max_linear_velocity(const physics_body_id&in id) const
+physics_world::void set_max_linear_velocity(const physics_body_id&in id, float v)
+physics_world::float get_max_angular_velocity(const physics_body_id&in id) const
+physics_world::void set_max_angular_velocity(const physics_body_id&in id, float v)
+physics_world::bool apply_buoyancy_impulse(const physics_body_id&in id, const vector&in surface_pos, const vector&in surface_normal, float buoyancy, float linear_drag, float angular_drag, const vector&in fluid_velocity, const vector&in gravity, float delta_time)
+physics_world::void move_kinematic(const physics_body_id&in id, const vector&in target_pos, const quaternion&in target_rot, float delta_time)
+physics_world::bool were_bodies_in_contact(const physics_body_id&in a, const physics_body_id&in b) const
+physics_world::bool cast_ray(const vector&in origin, const vector&in direction, physics_body_id&out hit_body, float&out hit_fraction) const
+physics_world::void set_user_data(const physics_body_id&in id, any@ data)
+physics_world::any@ get_user_data(const physics_body_id&in id) const
+physics_world::void set_contact_listener(physics_contact_added_callback@ on_added, physics_contact_persisted_callback@ on_persisted, physics_contact_removed_callback@ on_removed)

@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Active Notes Converter</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --border-color: #cbd5e1;
+            --note-bg: #FFFF88;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: #1e293b;
+            color: white;
+            padding: 1.5rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.75rem;
+        }
+
+        header p {
+            margin: 0.5rem 0 0 0;
+            color: #94a3b8;
+            font-size: 0.95rem;
+        }
+
+        main {
+            flex: 1;
+            max-width: 900px;
+            width: 100%;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            box-sizing: border-box;
+            display: grid;
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        .card h2 {
+            margin-top: 0;
+            font-size: 1.25rem;
+            color: #0f172a;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 140px;
+        }
+
+        .file-drop-area {
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            background-color: #fafafa;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .file-drop-area:hover {
+            background-color: #f1f5f9;
+            border-color: var(--primary);
+        }
+
+        .file-drop-area input[type="file"] {
+            display: none;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .file-list {
+            margin-top: 1rem;
+            max-height: 150px;
+            overflow-y: auto;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 0.5rem;
+            background: #f8fafc;
+            font-size: 0.875rem;
+        }
+
+        .file-item {
+            padding: 0.35rem 0.5rem;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .file-item:last-child {
+            border-bottom: none;
+        }
+
+        .preview-box {
+            background-color: var(--note-bg);
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            font-family: arial, sans-serif;
+            min-height: 100px;
+            max-height: 200px;
+            overflow-y: auto;
+            margin-top: 1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: #64748b;
+            font-size: 0.85rem;
+            border-top: 1px solid #e2e8f0;
+            background-color: white;
+        }
+
+        .success-msg {
+            margin-top: 1rem;
+            padding: 0.75rem;
+            background-color: #dcfce7;
+            color: #166534;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Active Notes Converter</h1>
+        <p>Convert plain text (.txt) files and typed notes into valid Active Notes HTML format offline.</p>
+    </header>
+
+    <main>
+        <!-- Section 1: New Note -->
+        <div class="card">
+            <h2>✍️ New Note</h2>
+            <form id="newNoteForm">
+                <div class="form-group">
+                    <label for="noteTitle">File Name (optional):</label>
+                    <input type="text" id="noteTitle" placeholder="my_note.html" value="note.html">
+                </div>
+                <div class="form-group">
+                    <label for="noteContent">Note Content (multi-line):</label>
+                    <textarea id="noteContent" placeholder="Type your note here...
+Example:
+November 15; 2026 .
+5:28 pm.
+Hello Active Notes!"></textarea>
+                </div>
+                <button type="submit" class="btn">Save & Download Active Note</button>
+                <div id="newNoteSuccess" class="success-msg">Note successfully generated and downloaded!</div>
+            </form>
+        </div>
+
+        <!-- Section 2: Import Notes -->
+        <div class="card">
+            <h2>📂 Import Multiple .txt Files</h2>
+            <div class="file-drop-area" id="dropArea">
+                <p>Drag & drop multiple <strong>.txt</strong> files here, or click to browse</p>
+                <input type="file" id="fileInput" accept=".txt" multiple>
+            </div>
+            <div id="fileListContainer" style="display: none; margin-top: 1rem;">
+                <label>Selected Files (<span id="fileCount">0</span>):</label>
+                <div class="file-list" id="fileList"></div>
+                <button type="button" id="convertBtn" class="btn" style="margin-top: 1rem;">Convert & Download All as Active Notes</button>
+            </div>
+            <div id="importSuccess" class="success-msg">All selected files successfully converted and downloaded!</div>
+        </div>
+    </main>
+
+    <footer>
+        Active Notes Converter &bull; Runs 100% Offline in your Browser
+    </footer>
+
+    <script>
+        // Generate random 32-char hex string for an_nuid and an_duid
+        function generateHex32() {
+            let hex = '';
+            const chars = '0123456789abcdef';
+            for (let i = 0; i < 32; i++) {
+                hex += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return hex;
+        }
+
+        // Convert plain text content to exact Active Notes HTML format
+        function convertTextToActiveNotes(plainText) {
+            const lines = plainText.split(/\r?\n/);
+            
+            let paragraphsHtml = '';
+            lines.forEach(line => {
+                const escapedLine = line
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#039;');
+                
+                if (escapedLine.trim() === '') {
+                    paragraphsHtml += '<p>\n</p>\n';
+                } else {
+                    paragraphsHtml += '<p> \n\t<font>' + escapedLine + '</font>\n</p>\n';
+                }
+            });
+
+            const nuid = generateHex32();
+            const duid = generateHex32();
+
+            return `<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<title></title>
+	<style type="text/css">
+		body {background-color: #FFFF88; font-family: arial;}
+		img {border: none;}
+	</style>
+<an_nuid data="${nuid}"/>
+<an_duid data="${duid}"/>
+</head>
+<body>
+${paragraphsHtml}</body>
+</html>`;
+        }
+
+        // Helper to trigger file download
+        function downloadFile(filename, content) {
+            const blob = new Blob([content], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // 1. New Note Form Handler
+        document.getElementById('newNoteForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            let filename = document.getElementById('noteTitle').value.trim();
+            if (!filename) filename = 'note.html';
+            if (!filename.endsWith('.html')) filename += '.html';
+
+            const content = document.getElementById('noteContent').value;
+            const activeNotesHtml = convertTextToActiveNotes(content);
+
+            downloadFile(filename, activeNotesHtml);
+
+            const successMsg = document.getElementById('newNoteSuccess');
+            successMsg.style.display = 'block';
+            setTimeout(() => {
+                successMsg.style.display = 'none';
+            }, 4000);
+        });
+
+        // 2. Import Notes Handler
+        const dropArea = document.getElementById('dropArea');
+        const fileInput = document.getElementById('fileInput');
+        const fileListContainer = document.getElementById('fileListContainer');
+        const fileList = document.getElementById('fileList');
+        const fileCount = document.getElementById('fileCount');
+        const convertBtn = document.getElementById('convertBtn');
+        let selectedFiles = [];
+
+        dropArea.addEventListener('click', () => fileInput.click());
+
+        dropArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropArea.style.backgroundColor = '#f1f5f9';
+        });
+
+        dropArea.addEventListener('dragleave', () => {
+            dropArea.style.backgroundColor = '#fafafa';
+        });
+
+        dropArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropArea.style.backgroundColor = '#fafafa';
+            if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                handleFiles(e.dataTransfer.files);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files.length > 0) {
+                handleFiles(e.target.files);
+            }
+        });
+
+        function handleFiles(files) {
+            selectedFiles = Array.from(files).filter(file => file.name.endsWith('.txt') || file.type === 'text/plain');
+            if (selectedFiles.length === 0) {
+                alert('Please select valid .txt files.');
+                return;
+            }
+
+            fileList.innerHTML = '';
+            selectedFiles.forEach((file, index) => {
+                const div = document.createElement('div');
+                div.className = 'file-item';
+                div.innerHTML = `<span><strong>${index + 1}.</strong> ${file.name}</span><span>(${(file.size/1024).toFixed(1)} KB)</span>`;
+                fileList.appendChild(div);
+            });
+
+            fileCount.textContent = selectedFiles.length;
+            fileListContainer.style.display = 'block';
+        }
+
+        convertBtn.addEventListener('click', () => {
+            if (selectedFiles.length === 0) return;
+
+            let completed = 0;
+            selectedFiles.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const textContent = e.target.result;
+                    const activeNotesHtml = convertTextToActiveNotes(textContent);
+                    
+                    // Generate output filename (replace .txt with .html or append .html)
+                    let outName = file.name.replace(/\.[^/.]+$/, "") + '.html';
+                    downloadFile(outName, activeNotesHtml);
+
+                    completed++;
+                    if (completed === selectedFiles.length) {
+                        const successMsg = document.getElementById('importSuccess');
+                        successMsg.style.display = 'block';
+                        setTimeout(() => {
+                            successMsg.style.display = 'none';
+                        }, 4000);
+                    }
+                };
+                reader.readAsText(file);
+            });
+        });
+    </script>
+</body>
+</html>

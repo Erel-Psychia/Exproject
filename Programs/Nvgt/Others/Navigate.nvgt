@@ -1,0 +1,22 @@
+#include "Library\Window.nvgt"
+
+void main()
+{
+display("Navigate");
+menu s;
+s.add("Part 1, words");
+s.add("Play");
+s.add("Test speakers");
+s.add("Learn game sounds");
+s.add("Configure gameplay");
+s.add("Configure options");
+s.add("Help");
+s.add("Learn touch screen gestures");
+s.add("Check for updates");
+s.add("Exit");
+s.add("Part 2, numbers");
+for(uint16 c=0; c<65535; c++)
+s.add(c);
+s.run("Navigate", -1);
+}
+

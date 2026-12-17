@@ -1,0 +1,352 @@
+//Game existence and item class
+//For playing audio
+#include "Library\Audio.nvgt"
+
+//Global variables:
+//ID counter
+uint ci=0;
+
+//Classes
+class fre
+{
+//Force class: Force amount, force kind
+float a=0;
+uint k=0;
+
+//End
+}
+
+class fler
+{
+//Force cluster class: Force handle array
+fre@[] fors;
+
+//Add a given force to the cluster
+bool add(uint8 k, float a=0)
+{
+//Obtain the number of forces
+uint16 l=fors.length();
+//Run a loop
+for(uint16 c=0; c<l; c++)
+{
+//If the specified force is found, return false
+if(@fors[c] !is null&&fors[c].k==k)
+return false;
+}
+//Otherwise, create a force
+fre f;
+//Specify force amount and kind
+f.a=a;
+f.k=k;
+//Add the force to the force handle array
+fors.insert_last(f);
+//Return true
+return true;
+}
+
+//Delete a specified force
+bool del(uint8 k)
+{
+//Obtain the number of forces
+uint16 l=fors.length();
+//Run a loop
+for(uint16 c=0; c<l; c++)
+{
+//If the specified force is found, erase it
+if(@fors[c] !is null&&fors[c].k==k)
+{
+@fors[c]=null;
+fors.remove_at(c);
+return true;
+}
+}
+//Otherwise, do nothing
+return false;
+}
+
+//Reset force cluster
+void res()
+{
+//Obtain the number of forces
+uint16 l=fors.length();
+//Run a loop
+for(uint16 c=0; c<l; c++)
+//Erase the current force
+@fors[c]=null;
+//Then resize the force handle array
+fors.resize(0);
+}
+
+//End
+}
+
+class ext
+{
+//Existence class: Variables will be explained below
+//Existence force cluster handle, public
+fler f;
+//Existence ID, private
+private uint id;
+
+//Existence constructor, assign an ID and increase the counter
+ext()
+{
+id=ci;
+ci++;
+}
+
+//Programmable existence loop, with an option to use a momentum loop instead
+bool act(bool m=false)
+{
+//The original class has no loop
+return true;
+}
+
+//Apply a given force to the existence
+bool af(fre@ o)
+{
+//The original existence has no reactions
+return false;
+}
+
+//Compare this existence to another
+bool eq(ext@ e)
+{
+return @e !is null&&e.id==id;
+}
+
+//Interact with this existence using the specified action
+bool it(uint8 a)
+{
+//The original class has no actions
+return false;
+}
+
+//Is the existence physical
+bool pl()
+{
+return false;
+}
+
+//Attempt to change the coordinates of this existence, if available
+bool sc(float nx, float ny, float nz=0)
+{
+//The original class has no coordinates
+return false;
+}
+
+//Attempt to change the sound settings of this existence
+bool sp(float p=pan, float v=vol, float t=dec)
+{
+//The original existence has no sounds
+return false;
+}
+
+//Attempt to change the size of this existence
+bool sz(float nxl, float nyl, float nzl)
+{
+//The original class has no size
+return false;
+}
+
+//Programmable existence hit
+float hit(float as=0, fler@ fs=null)
+{
+//The original class will do nothing
+return 0;
+}
+
+//Programmable existence hit with coordinates
+float hit(float ax, float ay, float az, float as=0, fler@ fs=null)
+{
+return hit(as, fs);
+}
+
+//Existence name
+string n(uint8 k=0)
+{
+//Only this class can directly read it's own ID
+return "Unknown existence "+id;
+}
+
+//Get the existence's ID
+uint gid()
+{
+//Classes using this class as their parent class must use this function to obtain their assigned ID
+return id;
+}
+
+//Existence reaction to world changes
+void ecs()
+{
+//The original class has no reactions
+}
+
+//Original existence hit
+void ehit(float as=0, fler@ fs=null)
+{
+//If a force cluster is given
+if(@fs !is null)
+{
+//Obtain the number of forces
+uint16 l=fs.fors.length();
+//Run a loop
+for(uint16 c=0; c<l; c++)
+//Apply the current force on the character
+af(fs.fors[c]);
+}
+}
+
+//Programmable existence pause
+void pause()
+{
+}
+
+//Programmable existence resume
+void resume()
+{
+}
+
+//End
+}
+
+class itm : ext
+{
+//Item class with propperties and methods from existence class: Variables will be explained below
+//Carried sounds, private
+private aud@[] auds;
+//Item owner, public
+ext@ o;
+//Sound pan step, private
+private float ps=pan;
+//Sound tone step, private
+private float ts=dec;
+//Sound volume step, private
+private float vs=vol;
+//Defense, health and power
+float d=0;
+float h=0;
+float p=0;
+//Location, public
+float x=0;
+float y=0;
+float z=0;
+//Size, public
+float xl=0;
+float yl=0;
+float zl=0;
+//Rotation, public
+int8 r=0;
+
+//Play an audio for the item, specifying if this sound should be carried
+aud@ sls(string n, float p=100, float v=0, bool l=false, bool c=false)
+{
+aud@ a=sa.slz(n, p, x, xl, y, yl, z, zl, v, l);
+if(c==true)
+auds.insert_last(a);
+return a;
+}
+
+//Play an audio for the item, extended version, specifying if this sound should be carried
+aud@ slse(string n, float p=100, float k=0, float v=0, bool l=false, bool c=false)
+{
+aud@ a=sa.slze(n, p, k, x, xl, y, yl, z, zl, v, ps, vs, ts, l);
+if(c==true)
+auds.insert_last(a);
+return a;
+}
+
+//Move this item based on it's rotation
+bool mc(float ax, float ay, float az=0)
+{
+return sc(x+ro(ax, ay, r), y+ro(ax, ay, r, true), z+az);
+}
+
+//Most items are physical
+bool pl()
+{
+return true;
+}
+
+//Set the coordinates of this item
+bool sc(float nx, float ny, float nz=0)
+{
+x=nx;
+y=ny;
+z=nz;
+return true;
+}
+
+//Change the audio settings of this item
+bool sp(float p=pan, float v=vol, float t=dec)
+{
+ps=p;
+vs=v;
+ts=t;
+return true;
+}
+
+//Set the size of this item
+bool sz(float nxl, float nyl, float nzl)
+{
+xl=nxl;
+yl=nyl;
+zl=nzl;
+return true;
+}
+
+//Item name
+string n(uint8 ik=0)
+{
+return "Unknown item "+gid();
+}
+
+//The item has landed on a surface with the specified amount of force
+void hitf(float as=0)
+{
+}
+
+//Set the item's health, defense and power
+void shl(float nh, float nd=0, float np=0)
+{
+if(h>=0)
+h=nh;
+if(nd>=0)
+d=nd;
+if(np>=0)
+p=np;
+}
+
+//Item sound update, specifying if the item will influence the player's position and rotation
+void upd(bool p=false)
+{
+//If asked to, update player's position and rotation, based on the item's position and rotation
+if(p==true)
+{
+px=x;
+py=y;
+pz=z;
+pr=r;
+}
+//Count the number of carried sounds
+uint16 l=auds.length();
+//Run a loop
+for(uint16 c=0; c<l; c++)
+{
+//If a carried sound is finished playing, remove it and continue
+if(ba(auds[c])==false)
+{
+@auds[c]=ra(auds[c]);
+auds.remove_at(c);
+l--;
+continue;
+}
+//Otherwise, update the position, rotation and volume of the carried sound, based on the item's position and rotation
+auds[c].set(x, y, z, auds[c].v);
+}
+}
+
+//End
+}
+
+//End
