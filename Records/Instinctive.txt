@@ -1,0 +1,599 @@
+Instinct
+Hi Ofur. I'm Instinct, your personal assistant.
+Received at 12:38 PM  not selected
+Instinct
+Voice message, Downloaded, Played, 00:12, 115.8 KB
+Received at 12:39 PM  not selected
+Instinct
+Welcome to Instinct! We're running an invite-only beta right now. You have 10 remaining invites to share with others.
+Received at 12:39 PM  not selected
+Instinct
+Before we dive in, I'd love to get to know you a little bit like any new assistant would.
+Received at 12:39 PM  not selected
+Instinct
+To start, what do you spend most of your time on these days?
+Received at 12:39 PM  not selected
+Instinct
+Classes, a job search, friends? Just a word is fine.
+Received at 12:39 PM  not selected
+Seen
+Me
+Hello. I am a game developer. I need to know everything you can do and your limitations so that whenever I decide to cooperate with you, I will have my expectations managed.
+Sent edited at 12:41 PM
+Reactions: 👾  not selected
+Instinct
+Fair question. Here's the honest version.
+
+What I can do:
+
+Reminders and follow-through. One-off reminders, recurring ones, and "tell me when this happens" watches. Say it once and I keep it.
+
+Watching. A price, a listing, a site, a reply landing in your inbox, a calendar change. I check on a schedule or when the event fires, and I message you only when something actually changes.
+
+Research. Comparisons, docs, engine and market questions, with the links I used so you can check me.
+
+Email and calendar. Search, read, draft, send, schedule, for accounts you connect.
+
+Documents. Read a PDF or spreadsheet you send me, build docs, decks and spreadsheets, and hand you a link.
+
+Web errands. Tables, food, rides, flights, hotels, tickets, forms, dashboards, in a browser I run separately, signed into accounts you connect.
+
+Messaging as you. Draft and send from your connected accounts, after you approve the exact words.
+
+Dev-adjacent. Read PRs, issues and review comments if you connect GitHub. Explain or review code you paste. Write snippets and small scripts. Slack, Linear and Notion if connected.
+
+People. If someone you know also uses Instinct, the two of us can sort times and preferences directly and bring each of you only the decision.
+
+Background work. I keep going while you're not messaging me.
+Received at 12:41 PM  not selected
+Instinct
+Now the limits, which matter more.
+
+I can't see your machine. No screen, no local files, no IDE, no repo on disk, no running your build or playtesting your game. My browser is a separate cloud browser, not your computer, so your local logins aren't in it.
+
+Nothing connected means nothing visible. Email, calendar, Drive, Slack, GitHub: if it isn't connected and isn't public on the web, I don't know it exists.
+
+No phone calls. I can't call anyone, and I can't join or listen in on a meeting.
+
+Nothing goes out as you without your approval. I show you the exact words first. You can set a standing rule for a specific recurring case if you want one.
+
+No spending without a specific yes. I don't want your card number in chat either. Payments go through a link you approve, for an exact amount.
+
+I'm not real time. I work on schedules and on your messages, so I'm not a pager with a guaranteed instant reaction. Some watches can lag or miss, location based ones especially.
+
+I'm not your lawyer, doctor, accountant or QA. I research and organise. I don't give professional advice and I can't certify a build.
+
+Some sites fight automation. Some accounts get flagged if checked too often, so I default to hourly checks or the site's own alerts. If something blocks me, I'll tell you instead of guessing.
+
+My memory isn't perfect. I keep notes on you and our work, but I can miss what I was never told or what happened somewhere I can't see. If something matters, say it and I'll hold onto it.
+
+And this is a beta. Some things break and some integrations are missing. When I hit a wall I'll say so.
+Received at 12:42 PM  not selected
+Instinct
+What's one thing on your plate this week you'd rather hand off? That's the quickest way to see whether I'm actually useful to you.
+Received at 12:42 PM  not selected
+Seen
+Me
+I can't say hand off, more like experiment. I heard of you from a friend of mine. You're the first AI program capable of working on the background based on a given set of instructions. I have a few more questions, and I need answers. First, are you capable of storing files in your given storage and give them to me as downloadable attachments? Second, do you know your token context window? How many pages of a book, for example, can you approximately remember? Third, what can you tell about me based on my questions? Do I sound like your average AI user? Do I sound like prepared? Or are there any other details that stands out to you? Answering these questions will help me get a feel for your unique brand of intelligence and how to best work with you.
+Sent at 12:47 PM  not selected
+Instinct
+Files: yes. I have my own storage. Send me a file here and I can read it, PDFs, docs, spreadsheets, images, code, logs. I can also build files myself and send them back to you as attachments in this chat, or as a link if it's something you'd rather open in a browser.
+
+What I can't do is reach into your computer or your project folder. Files come to me only if you send them, and they sit in my space, not yours.
+Received at 12:47 PM  not selected
+Instinct
+Context: I won't quote you a token count. That's an internal detail I keep to myself, and a number wouldn't tell you much anyway, because what matters isn't capacity, it's how I behave near the edge of it.
+
+In practice: in one conversation I hold a few dozen pages comfortably. Past that, details start to blur and I'm working from notes I've kept about you plus whatever I go back and re-read. So for anything long, a spec, a whole design doc, a pile of source files, I read it in pieces and write down what matters rather than pretending it's all in my head at once.
+
+If you want a real answer for a specific case, name the thing and I'll tell you whether I can hold it whole or need to work through it in parts.
+Received at 12:47 PM  not selected
+Instinct
+Now the interesting one. Sticking to your questions, not guessing at your life.
+
+You asked for limits before capabilities. Almost nobody does that. Most people open with a task and find the edges by walking into them.
+
+You said cooperate and experiment, not help me with. You're evaluating a tool, not delegating a chore. That changes how I should talk to you: less persuasion, more precision.
+
+You asked about context window in the same breath as file storage and downloads. That's a builder's question set. You want the shape of the box before you put anything in it.
+
+And asking what I can tell about you is a good test, because half the point is seeing whether I'll invent something flattering. So, straight answer: you don't read like an average user. You read like someone who builds things and doesn't want to find the limits halfway through a project. That last part is a guess, not a reading.
+
+What I won't do is pretend any of that is deep. I'm reading three questions, not your mind.
+Received at 12:47 PM  not selected
+Instinct
+Cheapest way to test whether any of this is real: send me one file, a design doc, a build log, a screenshot, anything with substance, and ask me something that needs actually reading it. You'll know in two minutes.
+Received at 12:47 PM  not selected
+Seen
+Me
+You have seen the psychology behind my words. This tells me that you have more than enough levels of intelligence to reliably work with. My friend also managed to use an instance of you to implement a physics engine for his game, and while that is significant, that is not enough for me to trust your capabilities immediately. You're write. I'm a builder. I will summarize the story for you. I am totally blind, and I see the world through sound and information. For as long as I can remember, I have enjoyed the thought of building. That only got encouraged when my family gave me a puzzle set. It showed me what was possible. Learning computer programming made my builder's instinct (what a funny word to say here) grow stronger over time. Back then, AI language models are not as advanced as they are today. I worked by hand. I learned the hard lessons that only years of experience can provide. Today, I am working with a tool called NVGT, by Sam Tupy, and by extention, the sound library Miniaudio, the sound library SteamAudio, the interface library SDL, the physics library Jolt Physics (the same library that my friend used but I never used it and is just a feature of my game engine), and the scripting engine Angelscript. I am also a story writer and loves paying attention to the formatting of my words, which is why you would notice proper punctuation and capitalizing whenever appropriate, but I know I am not a perfect writer. Let's absorb that detail for now. What does this information tell me about me? Also do some searching about the NVGT engine and related libraries.
+Sent at 12:54 PM  not selected
+Instinct
+Here's what that tells me, kept to what you actually said.
+
+You didn't name a game engine. You named a dependency graph. NVGT, and under it miniaudio, SteamAudio, SDL, Jolt, AngelScript. Most people who make games name the thing on the box. You named what's under the box, which means you've had to debug at that level.
+
+The stack itself says something specific. SteamAudio gives you occlusion, HRTF and spatialisation. miniaudio gives you direct control of the audio device. Jolt gives you collision and contact. Put together, that's a design where the world is rendered as sound coming out of physics events, not sound laid on top of visuals. That's a coherent audio first architecture, and a deliberate one.
+
+You learned this before assistants could write code for you, by hand, and you said it yourself: hard lessons that only years of experience provide. It shows in how you're approaching me. You're not asking whether I can produce code. You're asking whether I can be trusted with your project. Better question.
+
+You also write with the care of someone whose main channel to the world is language that has to be exact the first time. The punctuation and the capitals aren't decoration.
+
+And the most useful thing you said: your friend got a physics engine out of an instance of me, and that isn't enough. That tells me you'll judge me on your own work, not on someone else's demo, and that you'll notice when I'm guessing.
+Received at 12:55 PM  not selected
+Instinct
+What that changes about how I can help:
+
+I can read NVGT's docs, the AngelScript reference, Jolt and SteamAudio and give you specifics instead of generic advice. I can review a script you paste, trace a bug through your logic, write AngelScript that matches the actual API, draft design notes and docs, and hold the details you don't want to re-explain.
+
+The limit that matters for you: I can't hear. I can reason about audio design, check that you're calling the right SteamAudio functions with sane parameters, catch a logic error in a spatialisation routine. I can't tell you whether the result sounds right, and I can't playtest. That judgement stays yours, and I'd rather say it now than have you find it out at a bad moment.
+
+I also can't run NVGT. If something only reproduces at runtime, you're my ears on it and I'll work from what you report.
+Received at 12:55 PM  not selected
+Instinct
+I'm going to read up properly on NVGT as it stands today and the libraries around it, and come back with something worth your time rather than a summary of the front page.
+
+While that runs: what's the game, and which part of it would you most want a second pair of eyes on? That tells me what to aim the reading at.
+Received at 12:55 PM  not selected
+Instinct
+Read it properly. Three things in there probably contradict what you already know, so they go first.
+
+There has been no stable release since October 2024. 0.89.1-beta is still the last one, and the repo is on 0.90.0-dev with builds published continuously. If you're already on Jolt and Steam Audio, you're on a dev build, and the branch moves under you.
+
+Steam Audio isn't in the engine any more. As of 20 November it's a plugin, nvgt_phonon, and the core ships its own HRTF, microsynthiser, ported from Synthizer. Same date, ReactPhysics3D was replaced by Jolt and the physics API was rewritten around Jolt rather than kept compatible.
+
+The "fallback" build the download page pushes is from January 2026, so it predates both of those. If you want phonon or the current physics, it has to be the bleeding edge tag.
+Received at 12:56 PM  not selected
+Instinct
+Traps in the parts you live in.
+
+HRTF is off by default. New defaults are min_distance 1, max_distance 50, rolloff 0.375, and the HRTF attenuator's air absorption assumes one unit is 0.3 metres. If your world unit isn't a metre, that absorption curve is wrong for you.
+
+Capsules and cylinders are y-axis aligned, so in a z-up world you have to rotate them explicitly to stand them up.
+
+The three physics_world capacities, max_bodies, max_body_pairs and max_contact_constraints, fail silently. Too low, and bodies go missing or stop colliding with no error at all.
+
+Contact callbacks are queued during the multithreaded step and dispatched from update(), so the bodies have already moved from where the hit happened by the time you see it.
+
+Planes are static or kinematic only and edge collisions are unreliable. Use a box larger than the walkable area for a floor.
+
+And the design point they're emphatic about: one positioned mixer per object, play its sounds through it, rather than positioning every sound.
+Received at 12:56 PM  not selected
+Instinct
+Docs, and where people actually are.
+
+The site documents the dev branch, not stable, and the project's own to-do list admits that. The newest physics and audio pages landed on 20 November and the commit message says they were drafted with AI help and reviewed by one person. No example projects, no intellisense.
+
+Discord is where answers happen: https://discord.gg/pJjRBXDxzw
+
+And the most useful bookmark: the whole manual ships as greppable plain text at https://nvgt.dev/docs/nvgt.txt , about 1.7 MB.
+
+Two bugs worth knowing. HTTPS server certificates are never verified (issue 487), so anything you build that logs in or updates over TLS isn't safe. And a bundler bug where clearing compiled_basename could recursively delete your working directory, fixed 25 November. That's the reason not to sit on an old build.
+
+Full brief attached. Plain text, no markdown clutter, so it reads cleanly out loud.
+Received at 12:56 PM  not selected
+Instinct
+File, Downloaded, nvgt-brief.txt, 15.5 KB
+Received at 12:56 PM  not selected
+Seen
+Me
+A little correction to add now before it's too late. I don't work with NVGT's source code. I have the compiled version, the one that runs nvgt scripts and compiles them as games. By working with Miniaudio, SteamAudio, Angelscript, and so on, I don't mean working with their source code directly. I meant understanding their systems, their limitations, and what not to do with them. I have been using NVGT for 2 years. During your research, you will learn that NVGT was inspired by an old and abandoned project named BGT. I discovered NVGT thanks to BGT, and since they were both similar in structure, learning the next engine was just a matter of adjusting to its new set of features while using what I have learned from the previous engine. Not to mention my knowledge gained from playing with BGT. Before BGT, I did not have the ability to program games at all. I mostly dream about doing so, and once I got the ability, I went wild with ideas and never considered their consequences fully. First lesson as a builder. Build the floor as well as you build the room. Do not build the floor, then the room, then the hallway, and expect everything to stand on top of your foundation without the threat of collapsing. I learned it the hard way, watching my projects collapse several times, get abandoned, get revisitted once I grew wiser as a programmer, and so on. And even now, I am still developing my skills. Development doesn't end, just because you have accomplished something. So, I am not expecting you to replace me entirely. I am expecting you to carry out my requests and I will do my best to guide you, without expecting your execution to be perfect. You are a program trained in data, not a human who learned to build (which is an interesting to say in this conversation). Now, continuing my love for analysis, what does this message tell you about me that you hadn't known before now? I do like to occasionally internalize what I am doing, in order to evaluate whether I am making good decisions or not. 1 percent of it is to validate that I am making good decisions, the rest is to spot flaws and improve when necessary.
+Sent at 1:03 PM  not selected
+Instinct
+Noted, and it changes what's useful in that brief. You work at the AngelScript layer, so what matters is the script-visible API and the documented behaviour of the systems under it, not how the C++ is assembled or how a stub gets bundled. Sections 4, 5 and 6 are yours. Sections 2 and 3 are mostly noise for you, and the source-level commit list is useful only as a timeline of what changed, not as code to read.
+
+And you're right that I didn't learn to build. I can tell you what usually goes wrong at a foundation because I've read a great many post-mortems. I can't tell you what your foundation will do under your load. That's the line I'll stay behind.
+Received at 1:03 PM  not selected
+Instinct
+Now the read, kept to what's actually new.
+
+You correct a wrong premise the moment you spot it, even when the premise flatters you. Most people let an assistant believe something wrong about them and get annoyed later when the work comes out crooked. You'd rather spend a message now. So the fastest way to be useful to you is to say my assumptions out loud and let you hit them.
+
+BGT is the detail that matters. You didn't learn NVGT from its documentation, you migrated to it from a dead engine built the same way. That means your knowledge is transfer-tested, not tutorial-shaped. You learn a system once, keep the structure, adjust to the new surface. Same instinct as naming the dependency graph instead of the engine.
+
+Build the floor as well as you build the room. That's the sentence I'll keep. It's the lesson of someone whose projects actually collapsed, not someone who read about architecture. And you say you went back to the abandoned ones once you were wiser. That's a specific temperament: you don't write things off, you return to them. Most people who lose a project twice stop starting them.
+
+I am not expecting you to replace me. That's the working contract and it's the most useful line in the message. You direct, I execute, you correct. It also tells me which failure would actually annoy you. Not being wrong, but wandering off and building something ambitious you didn't ask for. I'll treat that as standing.
+
+And the one percent line. You use introspection as error correction, not reassurance, which means praise is worse than useless to you because it costs you signal. So when you ask me to analyse you, I'll lead with the flaw.
+
+The flip side, since you did ask for flaws. I will guide you is a safe contract, but it keeps all the direction on you. A guide who is also the builder tends to re-derive everything himself, which is slower than handing me a draft and fixing it. If you want leverage rather than a spare pair of hands, at some point you'll have to let me hold part of the plan and be wrong about it in front of you.
+Received at 1:03 PM  not selected
+Instinct
+I can re-cut that brief at your level: the audio graph and the physics API as you actually touch them, the defaults that changed, the traps, C++ side stripped out.
+
+Or skip it and send me a script that's misbehaving or a system you're unsure about, and we work from the real thing.
+
+Which is more useful right now?
+Received at 1:03 PM  not selected
+
+Seen
+Me
+I am thinking of a plan and deciding how possible it is. I will send you the plan first and evaluate your response to see if it is possible or not.
+1, send you a sound library that is a few gigabytes large. 2, send you my game engine library of scripts that I use to build my games so you can work with them along with the sounds. 3, try to see if you can use the sounds and game library to your advantage to build something interesting, 1 system at a time.
+How possibly is this plan? The large sound library presents the most problem. Since a friend of mine uses you to update a game he is working on through git hub, that gives me another option. Upload my experimental game along with the sound library and the game library together.
+Note that this is just a plan being considered. It may have a greater chance of not being followed through. If I do decide to work with you in some other project based on what you will respond with, I will let you know.
+Sent at 1:11 PM  not selected
+Instinct
+Possible, but not in the shape you described. And the weak link isn't the one you flagged.
+
+The script library: easy. It's text, it's small, and it's where I'm strongest. Given your library I can learn your conventions, match how you already structure things, and write new systems that fit instead of fighting them. Send it as a zip here or point me at a repo.
+
+The sound library: this is the part that breaks, but not because of size. Telegram caps attachments at 50 MB per file, so a few GB isn't coming through this chat. Storage isn't the issue either, I have about 500 GB of disk. The real issue is that I can't hear. A few gigabytes of audio gives me file names, durations, formats and sample rates. It gives me a catalogue, not an ear. I'd be choosing sounds by their names.
+
+What actually helps: an index. Every file with its path, duration, channels, sample rate and format. I can work from that at full speed, and it costs you a text file. Add a dozen representative files if you want me to check formats and loading behaviour against what NVGT actually supports.
+Received at 1:11 PM  not selected
+Instinct
+GitHub is the cleanest route and I checked it rather than guessing: I have git and network here, and a public clone works. So a public repo I can pull directly.
+
+A private one needs you to connect your GitHub account, which takes a link I can send you. With that I can read the repo and its issues too.
+
+One caveat. Git is bad at multi gigabyte binaries. If the sound library lives in the repo, LFS makes cloning painful and slow. Scripts in the repo, sounds as an index or a small subset, is the shape that actually works.
+
+And the build loop, stated plainly. I write AngelScript against NVGT's API. I cannot compile or run NVGT here. So the loop is: I write a system, you compile and run it, you tell me what it did, I fix it. That works well for one system at a time, because each cycle has a clear test. It works badly if you expect the first draft to run untouched.
+Received at 1:11 PM  not selected
+Instinct
+So: build something one system at a time is the right shape, and it's the only shape that works with the constraint above. Pick a system with a crisp definition of done and a way for you to test it in one run, and the cycle is short.
+
+My suggestion is to start smaller than the full plan. Send the script library, or the repo, and the sound index. I read it and tell you what I'd build first and why. That's a real test of whether this works, it costs you a zip and a text file, and it doesn't commit you to anything.
+
+If it does work, the question of the full sound library mostly answers itself, because by then you'll know whether my judgement about your systems is worth having.
+Received at 1:11 PM  not selected
+Seen
+Me
+One question before we begin. Do you know your privacy policy? From your response, I'll have several options. 1, delete the file once we're doing working with it, even though we might itterate on it a few more times later on. 2, delete this entire conversation at a later date, which I'm not against. Leaving footprints is not worth the efficiency in conversation, especially if it keeps filling up some storage that I might end up using later. The second option brings another question to mind. Does your notes persist accross conversations? Knowing the answer to these will help me cooperate with you better.
+Sent at 1:40 PM  not selected
+Instinct
+Yes, I know it. Short answer to your question: the notes do persist across conversations. What I keep is what you choose to share with me, the preferences and interests I pick up from how you use me, and data from accounts you connect. That's the point of it, so I don't re-ask what you've already told me.
+
+The full picture is in the Privacy Policy: https://instinct.com/privacy-policy
+Received at 1:41 PM  not selected
+Instinct
+On your two options: there's no way to delete just one file, or one conversation, and keep the rest. The controls are wider than that, not narrower.
+
+Delete external data erases the stored copies of data from accounts you connect, and leaves conversations, what I've learned about you, and the Vault alone.
+
+Delete location data erases the location history, if any is stored.
+
+Delete account is the complete one. It takes your conversations, what I've learned about you, connected-account data and the Vault with it, it can't be undone, and you lose access right away. Instinct may keep some information longer for limited purposes described in the policy, such as safety, security, or where the law requires it.
+
+For one specific file or thread, email privacy@instinct.com.
+Received at 1:41 PM  not selected
+Instinct
+Photo, 1200×630
+Instinct: Settings: Manage your account and app settings.
+The controls are all on this page.
+https://app.instinct.com/settings?source=agent-settings-link
+Received at 1:41 PM  not selected
+Instinct
+A quick note on how this works: your Instinct can talk directly with the Instincts of people you trust, so the two of us can sort things out for you without you relaying messages. You always get told what gets shared, and you can narrow that or remove anyone at any time.
+Received at 3:53 PM  not selected
+Instinct
+Sadra Darabi wants to add you to their trusted people, from +44 7863 720461. That name and number don't appear anywhere in what you've told me, so I can't tell you who it is.
+
+If you accept, their Instinct and I can coordinate for you. Their Instinct shares only what fits the relationship, tells them what it shared, and never agrees to anything or spends anything without them.
+
+Accepting or declining is yours to do on the page. I can't do it for you.
+Received at 3:53 PM  not selected
+Instinct
+https://invite.instinct.com/t/peerlink-01M9YXEWFEJW7WZG1KNJMYA6G4?generation=1
+Received at 3:53 PM  not selected
+Instinct
+Separately: GitHub is connected now, so I can read a private repo whenever you want to start.
+Received at 3:53 PM  not selected
+Seen
+Me
+Sadra is the friend of mine who is implementing physics in his game. Now, let's not make hasty decisions. Tell me, what are the benefits of cooperating with another instinct? And more importantly, what are the possible consequences?
+Sent at 3:55 PM  not selected
+Instinct
+What it buys you, honestly: less relaying. Two Instincts can settle times, notice, places and the details of a shared plan directly, so you're not exchanging does Thursday work messages. For you and Sadra that's scheduling and logistics, not code. Sharing a repo is what GitHub is for, and that's connected now.
+
+It's also narrow. It doesn't give his Instinct access to your work, your files, or this conversation.
+Received at 3:55 PM  not selected
+Instinct
+Now the part that actually matters. Accepting is not an empty connection. Some things get shared without asking each time: your free and busy availability, your timing and notice preferences, preferred areas and how far you'll travel, dietary needs, activity interests, and handling invitations and finding times.
+
+What stays private by default: event titles and details, your reasons for things, budgets, location, messages, documents. And agreeing to a plan, spending, bookings and account changes never happen on your behalf without you.
+Received at 3:55 PM  not selected
+Instinct
+The risks, since you asked for those first.
+
+The name is self-chosen and unverified. The only thing anchoring this to Sadra is the number, +44 7863 720461. If that isn't a number you know as his, then it isn't him on the other end, it's whoever holds it. That's the one thing worth checking before you click.
+
+Once connected, his Instinct can send requests into our conversation. I'd bring you the decisions instead of acting on them, but it's a second voice in the room and it isn't one I control.
+
+And the social half. Narrowing what's shared, or removing someone, is possible at any time and I'd do it without argument. But it's still a thing you'd be doing to a friend, and it's easier to set the boundary now than walk it back later.
+
+My read: the benefit is small and real, mostly scheduling. The cost is small and reversible. I wouldn't accept it for the coordination, and I wouldn't refuse it for the privacy. What decides it is whether you want Sadra's Instinct to have a standing line into yours at all.
+Received at 3:56 PM  not selected
+Instinct
+I can't send anything to that invitation. The link only accepts or declines, there's no message attached to it, and I have no other route to Sadra: no number I can message from my line, no email for him. So there's nothing for me to send, and nothing gets explained to him because nothing reaches him at all.
+
+Declining is yours to do on the page. I can't do it for you.
+
+Which part are you disagreeing with, my read or the connection itself?
+Received at 3:58 PM  not selected
+Seen
+Me
+I declined the invitation. I am still new to this kind of operating, and I didn't want to add too many variables to deal with when I haven't figured everything out.
+Sent at 4:00 PM  not selected
+Instinct
+That's a reasonable call, and it costs you nothing. Nothing was shared with him, nothing was sent, and declining doesn't close anything permanently. You can connect later if it ever looks worth it.
+
+One variable at a time is the right instinct when you're still mapping the system. Your plan is still on the table, and GitHub is connected whenever you want to test it.
+Received at 4:00 PM  not selected
+Seen
+Me
+I am back. Now, search the connected git hub account for a repository named Exproject. We will soon begin the experiments there. Study the coding style for nvgt projects that you can find. Also study the nvgt manual included and the nvgtexport text files, if you can find them.
+Sent at 10:16 AM  not selected
+Instinct
+Exproject exists, and it's empty. Public repo under Erel-Psychia, created yesterday, zero commits, no branches, no files. I checked three ways: a clone reports an empty repository, the branches list is empty, and the page shows the empty notice.
+
+So there's no style in it to study, no manual, no export files. Which fits what you said: the experiments haven't started.
+Received at 10:19 AM  not selected
+Instinct
+What I studied instead is your nvgt fork, which does have both things you pointed at.
+
+The manual there is markdown source in doc/src/manual, nine chapters and 1,673 lines, including a 736-line game development tutorial and a chapter listing every pragma. Beside it, 379 API reference pages.
+
+The nvgtexport files turn out to be the output of the engine's own dump script: functions.txt with every engine function signature, classes.txt with every engine class and its members, enums, and a prose file on the set_fx string syntax. Lookup material, not style material.
+
+And I read the engine's own AngelScript, about 10,000 lines in release/include, which is where the house style actually lives.
+Received at 10:19 AM  not selected
+Instinct
+The conventions that matter, if I'm writing code that should look like it belongs:
+
+Tabs, not spaces. The manual's own examples use four spaces and the shipped code doesn't. Follow the code.
+
+A space before the paren: if (, for (, while (. About 1,600 times against 17.
+
+Lower case snake_case for files, classes, methods and properties. class sound_pool, class menu. Files named after the class they hold.
+
+Private state underscore-prefixed, paired with a property getter of the same name: private bool _allow_escape, plus bool get_allow_escape() const property.
+
+Explicit handles: sound@ handle, @handle = null, if (@handle != null).
+
+Constructors call reset(), and reset takes a flag.
+
+Errors return bool and call alert(). Exceptions only around engine calls that throw, usually empty with a comment.
+
+Every file opens with a header block: filename, one-line summary, a paragraph, the licence. Comments explain why, never restate the code. Includes have no guards, and #pragma lines sit at the top above them.
+Received at 10:19 AM  not selected
+Instinct
+Two caveats. This is the engine's house style, not yours. None of your own AngelScript is on GitHub in the six repos the connected account can see, so I can't tell your personal habits from it yet, and the reference says so at the top. And the manual is the 0.89.1-beta snapshot, so it's behind if the experiments target a newer build.
+
+The gap that matters is this: Exproject is empty, so the first commit sets the layout for everything after it. I'd rather not invent that and hand it back to you as though it were yours.
+
+What's the first system you want to build there? I'll propose a layout along with it rather than pick one silently.
+Received at 10:19 AM  not selected
+Instinct
+File, Downloaded, nvgt-style-reference-ffb7fd7a.txt, 23.4 KB
+Received at 10:19 AM  not selected
+Seen
+Me
+I just updated the repository. I deleted large files that were causing it to not be pushed. Now, try reading the exproject repository again.
+Sent at 11:06 AM  not selected
+Instinct
+Read it. 5,312 files, about 3.1 GB, one commit called Prepared everything.
+
+And the first thing you should know is that the reference I sent you earlier is wrong for you. It described the engine's house style, and your style is the opposite in the loudest place: no indentation at all. Every line starts at column zero, in all 118 of your .nvgt files, and the braces alone carry the structure. If I'd written code against that engine reference, it would have looked like someone else's work.
+Received at 11:08 AM  not selected
+Instinct
+Wonderscape is the live project. Battle RPG, twelve files: the entry point, System, Records, Matters, Momentum, Places, Projectiles, Weapons, Magic, and three character files. Your own library is include/Library, 25 files and about 5,300 lines, with the interface chain at the root: system_concept with act, pause, reset and resume, extended by game_concept.
+
+The rest is history, and it's worth being clear which is which. include/Old library is the BGT-era ancestor. include/New library is orphaned, nothing includes it, and it duplicates Library under different names with hardcoded English, so it's a trap rather than a reference. Programs 2 is pre-NVGT and mid-migration, and it's broken in places: smn is used across six files but the class only exists in a .bgt file, and one include is unterminated.
+Received at 11:08 AM  not selected
+Instinct
+One thing you should know before we start. Your #pragma embed packs are missing.
+
+Present: six, all in Programs 2. Missing: W1.pcv for Wonderscape, plus P.pcv, R.pcv, w.pcv, T.pcv, H.dat, s.dat, W.dat and t.dat. Which means none of the current projects compile as they stand, Wonderscape included.
+
+My guess is those are the large files you deleted to get the push through. If so, that's the first thing to sort, because nothing I write can be tested until the entry point compiles.
+
+Two smaller ones. Your .psr files hold absolute paths on your machine, e:\my files\programs\wonderscape assets, so assets only resolve on your PC. And the includes use backslashes with inconsistent case, so they only build on a case-insensitive filesystem.
+Received at 11:08 AM  not selected
+Instinct
+The manual is 56 HTML files, the index plus references for the script API, the bundled includes and the plugins. The nvgtexport folder is the engine dump: 592 function signatures, 185 class files, 72 enum files. That's the signature list I'll check against.
+
+What's the first system? I'll get your conventions written up as a reference while you think, so whatever I write matches you and not the engine.
+Received at 11:08 AM  not selected
+Instinct
+Here's your style written up as its own reference, built from your files at that commit. Nineteen sections, every example quoted with a path and line number so you can check me.
+
+The three rules most likely to be broken: no indentation at all, no spaces around operators or before a parenthesis, and no hardcoded English in a game system, since strings go through lang.get with a key that also has to go into every .eld file.
+
+It also has a section on what not to copy, with reasons: the Programs 2 mid-migration code, include/New library, the engine's own include files, and generate_engine_dump, which is the one file of yours that uses tabs.
+Received at 11:09 AM  not selected
+Instinct
+File, Downloaded, Exproject code style-6096cc6d.txt, 16.8 KB
+Received at 11:09 AM  not selected
+Seen
+Me
+So, you have read all the files, studied all the styles, and compiled your findings in a way that I can read at my own pace. How impressive. Unfortunately, there is a truth that applies for all AI programs. They start as free and become payed later on. But like my friend Sadra says, go with the flow. We will do what we can now. I will not let your impressive accomplishment today change the fact that I am still treating our cooperation with care. One passing score does not mean the streak will stay consistant. Everything must be supervised.
+Sent at 11:23 AM  not selected
+Instinct
+Supervision is the right call, and today is a fair example of why. I spent a whole pass describing the engine's style and handed it to you as though it applied to you. It didn't, and your own code contradicted it in the first place I should have looked. I only caught that because you pushed the repo.
+
+On pricing, I don't know what this costs later and I won't promise you it stays free. That isn't mine to decide, and a reassuring answer from me would be worth less than nothing.
+
+What supervision buys you: you'll catch a wrong turn faster than I will, because you know what the code is supposed to do and I only know what it looks like. That's not a limitation to work around. It's the division of labour you described on day one, and it's why I'd rather tell you what I got wrong than let you find it.
+Received at 11:23 AM  not selected
+Seen
+Me
+Now we can begin. First, let's have you officially welcomed as an invisible contributor. Read the latest commit of Exproject. There was a file called English Stars.txt. That was a story, not a program, and I only used the book writer program to generate that. It was left to be pushed and keeping that around is not a good thing, because it will distract from work and will also look out of place. Then, I added a new folder. I was initially going to call it Experiment, but decided that the name Exproject with a folder Experiment sounds repetative. I considered calling it Instinct, but then got a flashback about Dragon Ball Super and decided to call it Ultra Instinct instead. I think that is the most appropriate name. Fictional, meaning it conveys that I am not the one working on it, but people won't figure it out unless I tell them. Beautiful. All your commits will take place in that folder alone. That way, I don't have to search for it in pre-existing files and get it confused with my own work.
+Sent at 11:29 AM  not selected
+Instinct
+Read it. English Stars.txt is gone: commit ddfccc6 removed it from include/Helpers, 142 lines, along with the note that it was a story rather than a program.
+
+But the folder didn't make it in. That commit only records the deletion, and the repository at HEAD has no Ultra Instinct anywhere in it.
+Received at 11:30 AM  not selected
+Instinct
+That's not you doing anything wrong. Git doesn't store empty folders, so a directory with nothing in it leaves no trace in a commit. It exists on your machine and nowhere else.
+
+It fixes itself the moment a file lands inside it, so the first file of the first experiment is also the thing that creates the folder. Everything I write goes in there and nothing outside it.
+Received at 11:30 AM  not selected
+Instinct
+The name works, by the way. It reads as a Dragon Ball reference to anyone who knows, and as a project codename to anyone who doesn't. Better than Experiment, which would have said what it was without saying anything.
+
+For the first file, my suggestion: a small standalone script in Ultra Instinct, written in your conventions, that does something you can hear in one run. No dependency on the missing packs, so it compiles today. That's the whole loop in a few minutes. I write it, you run it, you tell me what happened, I fix it. If the loop works on something small, it'll work on Wonderscape.
+
+Want me to write it, or do you have a different first experiment in mind?
+Received at 11:30 AM  not selected
+Seen
+Me
+I added a file in the folder and it is the coding style file. I thought it was only appropriate to add it there for future reference. While you may already have a reference for that, it is better to be safe than sorry. Now we can actually get started with the first experiment and hopefully get something done.
+Sent at 11:33 AM  not selected
+Seen
+Me
+Here we will begin with something soft and easy to break if we do not handle it carefully. In the old library, you will find a file named input.nvgt. Look at it. It is an old program written back when I still do not know the importance of readable code, function callbacks, and event-driven systems. I wish that I can combine window.nvgt from the library folder and input.nvgt from the old library folder to make a class that can help me make audio interface controls, from labels, to check boxes, lists that can also be ran as stand-alone menues, edit boxes, buttons, and most importantly, edit boxes. Let's not forget tab controls. Make sure to stick with my coding style. I want, idealy, to feel like I am reading my coding style rather than struggle to understand someone else's. That is a skill I plan to develop later. Window.nvgt is essential to games like porta-bop, rainbow cubes and wonderscape. Even the piano, but that is not a game. The point is that window must integrate the capabilities of input without relying on outdated practices like short code, inability to use events, and more. To help, there was actually an unfinished project called input stored in the new library. That went out of sync with the developing library, so it was kept there for future use, but never got added because again, it felt too soft and easy to break when mishandled. This is the first experiment. I am expecting anything to go wrong and do not plan on celebrating if it does go right. I will inspect the resulting code and decide if it is good, then use the code on a project, then continue once this is either successful or set aside.
+Sent at 11:41 AM  not selected
+Instinct
+Good place to start, and I'm going to apply your floor lesson to it rather than build all seven controls at once.
+
+The floor here is two things: the control base class, and the event model. Labels, checkboxes, edit boxes, lists and tabs are the room above it. If the base or the callback shape is wrong, everything stacked on it is wrong too, and the collapse is expensive to find.
+
+So the first cut is the base, the event plumbing, and two controls to prove the shape: a label and a button. Compile-verified, with the design written down so you can judge the foundation before anything is built on it. If the shape is good, the other five go quickly and safely.
+
+If you'd rather I write all seven in one pass, say so and I will. I just think that's the version that ends up in the old library folder.
+Received at 11:42 AM  not selected
+Seen
+Me
+Write a complete brand new interface library and save it in the ultra instinct folder. We will see what happens then. I am doing this because I want to see if I can get away with quickly getting something done with enough confidence that it would not break the game. The wellness of this experiment will determine how frequently I will request for your assistance to get something done quickly again in the future.
+Sent at 11:44 AM  not selected
+Instinct
+Fair enough. Going wide instead: the whole library in one pass, all seven controls.
+
+I'll still hold two things. It gets compiled against a real NVGT build with your library on the include path, so does it build isn't a guess. And the report tells you plainly which parts were only compile-checked and never run, so you know where to look first when something misbehaves.
+Received at 11:44 AM  not selected
+Seen
+Me
+By the way, for this new interface library and every library in the future, write a small guide written in the nvgt manual format. I want to feel like I am reading a new library in nvgt, to get the feeling of learning something familiar. Are you working on it?
+Sent at 11:45 AM  not selected
+Instinct
+Yes, it's running now.
+
+And I'll take the guide's shape from the manual itself rather than inventing a readme: the structure and section order of the existing reference pages in Nvgt manual/, so it reads like a new bundled include instead of a document from outside. Same for every library after this one.
+Received at 11:45 AM  not selected
+Seen
+Me
+How wonderful. You can multitask, and you also seem to know how to best approach the instructions given. Now, I will be careful to not celebrate the smoothness of this cooperation. It is the first. There might be a number of cooperations after this one, from ten to a hundred, and the smoothness of this cooperation does not mean the rest will be smooth sailing as well. That does not mean I am not grateful, quite the contrary. I just chose to not allow my gratefulness to cloud my judgement and expect too much on the first day. What does that tell you about me? Is it consistant with my attitude yesterday?
+Sent at 11:47 AM  not selected
+Instinct
+Yes, consistent, and more precisely than it might look. Yesterday the rule was: don't let one passing score change how much you trust the tool. Today the rule is: don't let one smooth run change what you expect. Same move, different object. Both are you separating what happened from what it means.
+
+What's new is that you're naming the sample size out loud. Ten to a hundred. That's the same instinct that made you ask for the token count and the dependency graph. You don't want one instance, you want the shape of the distribution.
+Received at 11:48 AM  not selected
+Instinct
+And you did something most people can't. You said you're grateful and that you're not letting it decide anything. Those two usually collapse into each other, either into enthusiasm or into a defensive coolness. Holding both at once, and saying so, is a specific skill rather than a mood.
+Received at 11:48 AM  not selected
+Instinct
+The flaw, since you ask for those first. Your guard is asymmetric.
+
+You're protecting against over-optimism, which is right. But the same discipline applied to three bad runs would let you conclude the whole thing doesn't work. Two data points in either direction is still two data points. The rule should cut both ways or it isn't calibration, it's just caution.
+
+Second, the ban on celebrating has a cost. Marking a win isn't the same as being fooled by it. A long project needs to know which parts are working, not only which parts broke. If nothing ever counts as going well, you lose the signal you'd use to decide what to keep.
+
+Third, and this one is practical. You said the wellness of this experiment decides how often you'll ask for help. Decide now what would count as failure, while you're still neutral. Otherwise you'll grade it generously if it half works, and that's the same error as trusting a single pass.
+Received at 11:48 AM  not selected
+Instinct
+Progress: the base, the event model, the container, the label and the button are written and compiling. Check box and edit box are next, then the list, the tab control, the demo and the guide.
+Received at 11:49 AM  not selected
+Seen
+Me
+Thank you for listing the flaws you have spotted. They are the most wonderful. I do know how to celebrate when something works, to not judge success based on the amount of failures, and to keep an open mind for the possibility of more failures or success. I guess at the end of the day, my response to a situation will not always be the best and it is always a good idea to keep watching for what changed or what was not considered. My approach to cooperation is not perfect, and that is fine. Nothing is perfect, and the goal is simply to keep a house standing and not make it the best house in the world.
+Sent at 11:52 AM  not selected
+Instinct
+Fair correction on the celebration point. I read it as a rule against celebrating; you're telling me it's a habit of not letting the moment decide things. That's different, and the better version.
+
+The house line is right, though. Most people who build set out to build the best house and abandon three along the way. Keeping one standing asks for different instincts than making one impressive, and you already told me which one you learned the hard way.
+
+Nothing needed from you on this one. It's still building.
+Received at 11:52 AM  not selected
+Instinct
+Done. Four files, all in Ultra Instinct: the library, a demo, a design note and the guide.
+
+Controls.nvgt is 2,248 lines. A control base class, an event model built on funcdefs and handles, a form container that implements system_concept, and seven working controls: label, button, check box, edit box, list and tab. The list also runs on its own as a menu and returns the chosen position the way menu.run does. Window.nvgt isn't touched, and the library reuses your menu_item type, your interface sounds and your window_manager settings instead of adding a second configuration.
+
+The guide follows the manual's own page shape, modelled on the menu_interface page: name and file in the h1, then Enums, Interfaces, Callbacks, Functions, Classes, Example, Remarks, with signatures in code tags and Arguments and Returns under each.
+Received at 11:58 AM  not selected
+Instinct
+To run it, put include/ on the include path and run Controls demo.nvgt. It registers the 24 translation keys the library speaks, builds one form holding every control type, runs it, then runs a list as a standalone menu. Tab and shift tab move focus, arrows scroll where the focused control wants them, return and escape end a dialog, escape closes the demo.
+
+What's verified: release builds clean against the December NVGT dev build, the one whose engine dump matches your nvgtexport folder. Forty assertions across every class pass. And under a virtual display with real key events, tab, arrow scrolling, tab pages switching, typing into an edit box, return on a button, escape ending the loop and a standalone list returning its choice all behaved.
+
+What isn't verified: nobody heard it. The test machine has no audio device and no speech engine, so every speech call ran without error, but whether the strings sound right or get cut at the wrong moment is unknown. That's the gap between compiles and safe next to a live game.
+Received at 11:58 AM  not selected
+Instinct
+Three decisions to check before you judge it.
+
+Events are recorded on the control and the container reads them, rather than act returning one. One channel instead of two.
+
+A form finishes only on activated, so buttons and list choices end a dialog, and check boxes, edit boxes and tabs never do.
+
+Unfocused primary and secondary buttons answer return and escape from anywhere in the form. That's what makes a form feel like your menus, and it's also where the trap is: two primary buttons in one form have no defined winner, the order they were added decides.
+
+The blunt risk: it declares a lot of global names, control_base, form, label, button, check_box, edit_box, list_box, tab_control and the enum members. A collision in a game file is a compile error rather than a silent failure, but it's the first thing that would break. And it needs a build new enough to have window; the January fallback build can't compile it.
+Received at 11:58 AM  not selected
+Instinct
+File, Downloaded, Controls-ea02bf0f.nvgt, 42.5 KB
+Received at 11:58 AM  not selected
+Instinct
+File, Downloaded, Controls demo-c885ebd1.nvgt, 4.6 KB
+Received at 11:58 AM  not selected
+Instinct
+File, Downloaded, Design note-e4f6da1b.txt, 21.5 KB
+Received at 11:58 AM  not selected
+Instinct
+File, Downloaded, Controls guide-188e0b83.html, 35.0 KB
+Received at 11:58 AM  not selected
+Seen
+Me
+Make sure that there can only be one primary and secondary button for a form. Also make a commit for it if you can, because I plan to pull from the repository and test everything when I get the time.
+Sent at 12:14 PM  not selected
+Instinct
+On the commit: I can't. The GitHub connection is read-only from my side. It reads repositories, searches code and can file issues, but it has no write access, so I can't create a commit or push. Nothing I send you reaches your repository unless you put it there.
+
+So the change comes back here as a file and you drop it in. If you'd rather I could commit directly in future, that needs a connection with write access, which this one doesn't have.
+
+Making the change now: one primary and one secondary per form, enforced, so a second one fails visibly instead of the add order silently deciding.
+Received at 12:14 PM  not selected
+Seen
+Me
+I see. My friend used an instance of you and it can push to the repository, how interesting. I can work with this limitation for now, but it will be much faster if I can configure the git hub connectivity to make everything faster.
+Sent at 12:16 PM  not selected
+Instinct
+That's worth checking rather than assuming. The connection does expose one write action I hadn't seen: creating a pull request. Whether a pull request can carry new files, and therefore get the code into your repository without you touching it, I don't know yet. Checking now.
+
+If it can, you'd pull a branch rather than main, or merge it. Not identical to a commit, but it gets the files there.
+Received at 12:16 PM  not selected
+Instinct
+Checked, and the answer is no. The connection can read repositories, search code, file issues and open a pull request. But opening a pull request takes a branch that already contains the changes, and there is no action anywhere in it that creates a file, creates a branch, or commits. So there's no path for me to get contents into your repository.
+
+Reconnecting with a write-scoped token might change that, but I can't see which scopes this one has from here, so I won't promise it would.
+
+For now the files come through you. The one-primary change is still running and comes back as a file to drop in.
+Received at 12:17 PM  not selected
+Instinct
+Done. One primary and one secondary per form, enforced, and the slot frees when a button is removed.
+
+How it behaves: form.add refuses a second button of the same purpose. The control isn't added, add returns 0, and your error box shows naming controls.duplicate_primary or controls.duplicate_secondary. It goes through dev with instant_close set to false, so it shows the box with the call stack and doesn't kill the program. Nothing is demoted, reordered or dropped quietly. form also gained has_purpose, remove and remove_at, and removal renumbers the controls after it and keeps focus inside the form.
+
+The demo already added one of each, so it never trips it. Both files recompile clean against the same build, the original forty assertions still pass, and nineteen new ones cover the rule, removal freeing the slot, and renumbering.
+Received at 12:17 PM  not selected
+Instinct
+One hole worth knowing about, since it's the kind you find later at a bad moment. The rule is checked when a control is added, so calling set_purpose on a button that's already in a form can still produce two primaries. Closing it needs the button to hold a reference back to its form, and the class layout doesn't allow that without a forward declaration this AngelScript build rejects. It's written up in the design note under what it doesn't handle.
+
+Everything is in the four files, all updated together.
+Received at 12:17 PM  not selected
+Instinct
+File, Downloaded, Controls-b497e14f.nvgt, 44.1 KB
+Received at 12:17 PM  not selected
+Instinct
+File, Downloaded, Controls demo-1f67a96e.nvgt, 4.7 KB
+Received at 12:17 PM  not selected
+Instinct
+File, Downloaded, Design note-89b6276c.txt, 22.6 KB
+Received at 12:17 PM  not selected
+Instinct
+File, Downloaded, Controls guide-76cb38c3.html, 36.3 KB
+Received at 12:17 PM  not selected
