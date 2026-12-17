@@ -1,0 +1,323 @@
+SPELLING, TENSE AND PHRASES
+Built from Ofur's own writing
+
+
+WHAT THIS IS BUILT FROM
+
+164 files, 219,679 words, from the public Exproject repository. Commentaries is 100 files, Plans is 56, Erel Interviews is 8.
+
+Studies is left out of every spelling count. It holds 60 files and about 95,000 words, and some of it is not his writing: a pasted wikiHow page, a psychic website page saved in a different text encoding, a list of brand archetypes, a list of business stages, a Dragon Ball move list. There is no clean way to separate pasted text from his own inside that folder, so none of it went into the counts. His own Studies files repeat several of the words below, which supports the list rather than changing it.
+
+Every word was checked against a standard US English dictionary, then read in its sentence to confirm what he meant. Character and place names are gone: Erel, Saroor, Hilsafarre, Rigshag, Resarr, Wonderscape, and the rest. Words he invented on purpose are gone too, like litchy and crystalizing. So is Tagalog, which he mixes in freely and correctly.
+
+
+PART ONE. MISSPELLINGS
+
+
+Group one. These come back constantly.
+
+signiture - signature - 25
+equipments - equipment - 24
+menues - menus - 18
+resistence - resistance - 11
+recquired - required - 10
+catigory - category - 8
+tought - taught - 7
+trates - traits - 7
+transfering - transferring - 7
+signitures - signatures - 6
+accross - across - 6
+greatful - grateful - 6
+sloap - slope - 6
+stuf - stuff - 6
+teritory - territory - 6
+
+The pattern: the vowel the ear does not hear. Signiture, resistence and catigory all lose or swap an unstressed vowel, which is the part a screen reader runs over fastest. Tought, trates and sloap are spelled the way they sound, not the way they sit on the page. Transfering, accross and recquired put the double letter in the wrong place. Equipments and menues are plurals English does not use: equipment is already a mass noun, and menu takes a plain s.
+
+
+Group two. Common, still worth fixing.
+
+appologize - apologize - 5
+catigories - categories - 5
+dungion - dungeon - 5
+jellous - jealous - 5
+jelous - jealous - 5
+recognizeable - recognizable - 5
+surprize - surprise - 5
+blaim - blame - 4
+blaiming - blaming - 4
+braught - brought - 4
+croud - crowd - 4
+faught - fought - 4
+itteration - iteration - 4
+recquire - require - 4
+survivers - survivors - 4
+transfered - transferred - 4
+truely - truly - 4
+universial - universal - 4
+unrecognizeable - unrecognizable - 4
+untill - until - 4
+visitted - visited - 4
+
+The pattern: the same three habits, grown up. Jellous and jelous are one word with the double letter moved, and he uses both spellings, so it is not a habit he can hear. Recognizeable and unrecognizeable add an e that English does not want before able. Blaim, braught, faught and croud are spelled by sound. Appologize has one p where English wants two, and visitted, itteration and untill have two where English wants one. Truely and universial are the dropped vowel again.
+
+
+Group three. Rarer, but they repeat.
+
+boundery - boundary - 3
+boundries - boundaries - 3
+corse - course - 3
+devide - divide - 3
+disciplin - discipline - 3
+dout - doubt - 3
+enrole - enroll - 3
+limitted - limited - 3
+masiv - massive - 3
+menny - many - 3
+nead - need - 3
+noisey - noisy - 3
+noticeing - noticing - 3
+oscilation - oscillation - 3
+
+The pattern: the ear winning outright. Menny, nead, masiv and dout are the sound of the word and nothing else. Boundery and boundries run the double letter habit again. Enrole and disciplin drop a letter English keeps. Noticeing keeps an e that English drops.
+
+That is fifty. Everything below three occurrences was left off. Most of it is a single slip in a rough draft, and a list of those would teach him nothing.
+
+
+PART TWO. TENSE
+
+
+It runs both ways, and which way depends on which voice he is in.
+
+
+Direction one. Present-tense narration that drops into past.
+
+All of these are from the Erel Interviews, where Erel walks the reader through an interview as it happens. The frame is present tense. It drops to past on the sentence where something happens on the page.
+
+From Special!, describing Handler taking the robot check:
+
+He pressed the check box! Listen carefully.
+Correction: He presses the check box! Listen carefully.
+
+He identified 2 of them without losing composure!
+Correction: He identifies 2 of them without losing composure.
+
+Handler passed all 5 audio challenges!
+Correction: Handler passes all 5 audio challenges.
+
+From Magus!, describing Ross lifting a table:
+
+He touched the table! Oh, this is it!
+Correction: He touches the table! Oh, this is it!
+
+Wow, he answered them all! He answered them all!
+Correction: Wow, he answers them all! He answers them all!
+
+Thank goodness I stopped him in time.
+Correction: Thank goodness I stop him in time.
+
+From Illusion!:
+
+Wow, Saroor looked relaxed!
+Correction: Wow, Saroor looks relaxed!
+
+You stopped smiling right there.
+Correction: You stop smiling right there.
+
+I was busy driving, I stopped paying attention to what was real.
+Correction: I was busy driving, I stop paying attention to what was real.
+
+From effect!:
+
+He smiled at me, guys! He learned how to smile! It's a good sign! He had a good time!
+Correction: He smiles at me, guys! He learns how to smile! It's a good sign! He is having a good time.
+
+From Sorcery!:
+
+My head hurts, and the pieces are scattered now. They fell on the floor.
+Correction: My head hurts, and the pieces are scattered now. They fall on the floor.
+
+From Copy!:
+
+Cheers to Charls! He gave the exact feedback I wanted to give.
+Correction: Cheers to Charls! He gives the exact feedback I wanted to give.
+
+From Warrior!:
+
+Oh my! Someone surprized me today!
+Correction: Oh my! Someone surprises me today.
+
+
+Direction two. Past-tense narration that rises into present.
+
+These come from the fiction and the memory pieces, where the frame is past.
+
+From Conversation with Warrior!, a sword fight told in past tense:
+
+After what felt like an eternity, my opponent swung his sword at my direction. I raised my weapon with practiced eas. Our blades clashed, accompanied by the sound of metal ringing. His strike is powerful, but manageable.
+Correction: His strike was powerful, but manageable.
+
+The moment I understood his rhythm, I struck him when the time was right, bringing his defenses down whenever the opportunity presents itself.
+Correction: The moment I understood his rhythm, I struck him when the time was right, bringing his defenses down whenever the opportunity presented itself.
+
+My opponent is strong, worthy of an award.
+Correction: My opponent was strong, worthy of an award.
+
+From Eulogy prologue, remembering his grandfather:
+
+He would play with me often. He would talk to me and ask me questions. He interacts with every family member.
+Correction: He would play with me often. He would talk to me and ask me questions. He interacted with every family member.
+
+He is smart and struggled through his life.
+Correction: He was smart and struggled through his life.
+
+He is good at carpintry and would make constructions I can play with.
+Correction: He was good at carpintry and would make constructions I could play with.
+
+Life is just more lively when he was around.
+Correction: Life was just more lively when he was around.
+
+From Funny!, remembering his father:
+
+We went to a beach, and I finally spoke to my father in person. He was easy-going and has so much knowledge about the world! But he is not familiar with me, and I noticed it very much.
+Correction: We went to a beach, and I finally spoke to my father in person. He was easy-going and had so much knowledge about the world! But he was not familiar with me, and I noticed it very much.
+
+From Funny!, remembering the swimming pool:
+
+Everyone guiding me was a family relative, and they are all girls. For some reason, I was thinking that they are soft and not strong.
+Correction: Everyone guiding me was a family relative, and they were all girls. For some reason, I was thinking that they were soft and not strong.
+
+They would scream and act softly. They are not quiet and solid.
+Correction: They would scream and act softly. They were not quiet and solid.
+
+My favorite toys are my large puzzle collection that Mother would give me.
+Correction: My favorite toys were my large puzzle collection that Mother would give me.
+
+From A quest to remain alive!:
+
+The sound is melodic and immediately made me notice how it sounds strange. I knew that something important is happening in the sound, in the spell.
+Correction: The sound is melodic and immediately made me notice how it sounds strange. I knew that something important was happening in the sound, in the spell.
+
+
+THE PATTERN
+
+Which way it runs: from present to past when he is narrating in present tense, and from past to present when he is narrating in past tense. It is the same reflex in both cases. His hand leaves the tense of the paragraph and lands on the tense of the thing he is looking at.
+
+At what kind of moment, going present to past: the action beat. The exact sentence where a character does something the reader is watching. He presses, he touches, he smiles, he answers, he lifts. The beat lands, and the sentence that reports it is written as already finished. It is always a bare action, never a description and never a line of dialogue.
+
+At what kind of moment, going past to present: the description. The line where he stops telling what happened and starts telling what a person or a thing is like. A grandfather is smart, a strike is powerful, a toy collection is a collection, a father is not familiar with him. Present tense is the tense of a fact that is still true, so the moment the sentence stops being an event and becomes a truth, his hand reaches for it.
+
+Emotion is where the two directions meet, and it is the clearest signal in the whole corpus. In the interviews, the drop to past lands on the beat he is excited about: the check box, the lifted table, the smile. In the past-tense pieces, the rise to present lands on the line he cares most about: his grandfather being smart, the strike being strong, the toys being his. The sentence carrying the feeling is the sentence that changes tense. That is why the breaks are not random and why they are worth keeping in mind rather than hunting one by one.
+
+Dialogue tags: they stay put. He does not drift inside "he said" or "she asked".
+
+How often: 27 places I could confirm by hand, across 11 of the fiction files. 14 of them are present dropping to past, 13 are past rising to present. That is about one break for every 4,000 words of fiction, and they cluster in a few files: Funny! has 5, Eulogy prologue 4, Magus! 4, Special! 4, Conversation with Warrior! 3, Illusion! 3.
+
+How the count was made: I scanned every paragraph in the fiction for a sentence whose verbs sit in the opposite tense from the paragraph around it, then read every hit and threw out the ones that were deliberate. He uses present-tense asides inside past narration on purpose, like "I can feel the ceramic tiles", "I do not remember that", "I wonder", and those are voice, not error. The 27 are the ones that are not.
+
+One thing that looks like an error and is not: the Erel Interviews switch between Erel's present-tense narration and his guests' past-tense storytelling. That is correct as written.
+
+
+PART THREE. PHRASES
+
+
+PART A. HIS OWN CONSTRUCTIONS, WORTH KEEPING
+
+How he turns an abstraction into something you could hold.
+
+I transformed a list of spells for a game into a spell tree. (It's just like cold coffee)
+The system is strong enough to stand on its own. It has effectively transformed from a plant to a tree. (It's just like cold coffee)
+I would feel like I rode a helicopter to get there, and the only thing I did was direct the vehicle. (It's just like cold coffee)
+This fight is a conversation, and I must have the final word. No one may counter the last syllable, the last strike. (Conversation with Warrior!)
+Give them gear, send them to the battlefield, and watch as they master their potential. A catalist for growth, a third sword. (Conversation with Warrior!)
+I just make the cover where the story can exist. (A quest to remain alive!)
+The instruments are the materials, while velocity, vibrato, and other parameters are the forces. (His name is Rain!)
+I wanted to grab all the floors and walls I could, then arrange them into a world. (His name is Rain!)
+It is easier to build when nothing is in the way. (His name is Rain!)
+Someone, or something else, is sitting on the table with my projects. (It's just like cold coffee)
+
+How he addresses the reader.
+
+do you know what Suno is? (Hello, world with an edge!)
+Do you know the instrument called sfx rain? (His name is Rain!)
+Have you ever heard of the adventure cannon? (Conversation with Warrior!)
+Think like a warrior. (Conversation with Warrior!)
+Listen to me, programmer. (Conversation with Warrior!)
+Do you not see? (Conversation with Warrior!)
+So? To fix this, I will use one of my happiest skills. Time to imagine! (The founder of Hally is going Crazy!)
+Do you want 1000? Or 1000000? (Letter for Shiney!)
+
+How he opens a confession.
+
+Hello. So, I'm a programmer. (It's just like cold coffee)
+I have a question. I asked my friend this question, the same friend who introduced me to the AI agent I am using. He is not responding yet, so I am asking it here, in my personal notes. (It's just like cold coffee)
+I don't know what to feel about that. I feel scared. (It's just like cold coffee)
+So, before we continue, please give me a moment to appologize for this emotional session. (Dream has evolved into promise!)
+So. Um. Ehem. (Accidentally talking like Hilsafarre and being sarcastic while admitting my feelings!)
+It is a bit sad that I am writing a eulogy now when I should have done something like this 9 years ago. (Eulogy prologue)
+
+The small repeated word when he is moved.
+
+The word is so. It appears 122 times in the corpus, and it always lands where the feeling gets bigger than the sentence: I missed you so much, my shiney. I missed you so much! (Letter for Shiney!) I am so greatful! (Sorcery!) That must have meant so much for him. (Eulogy prologue)
+
+When so is not enough, he repeats the whole clause instead of pushing the word harder: He is gonna be so jellous of me, jellous of me, jellous of me, jellous of me. (Letter for Shiney!)
+
+
+PART B. NEW PHRASES, IN HIS REGISTER
+
+Thirty-five, grouped by the job they do. None of these are quoted from him. Each one is built the way he builds: plain words, short sentences, an abstraction that turns into something with a shape or a weight, and a turn toward the person reading.
+
+
+Opening a piece
+
+1. I sat down to write about one thing, and something else happened first.
+2. There is a thing I keep coming back to, and it has no name yet.
+3. I have a question. It has been sitting in my head for three days.
+4. Something small happened today, and it turned out to be the whole day.
+5. I do not know how to start this, so I will start with the room I am in.
+6. This is not the piece I planned to write. It is the one that came out.
+7. Before I begin, I want you to know that this one took me a while.
+
+
+Admitting something
+
+8. I was wrong about this, and I want to say it before I explain it.
+9. I am going to say the ugly part first.
+10. I do not have a good reason for this. I have a reason, but it is not a good one.
+11. I keep pretending that I am fine with it. I am not.
+12. I said I would not do this again. I did it again on Tuesday.
+13. It is easier to write that I am angry than to say it out loud.
+14. I wanted to be the one who was right, and that want made me deaf.
+
+
+Describing a problem
+
+15. The problem is not the bug. The problem is that I stopped believing the bug would end.
+16. It works, and that is the problem. It works in a way I did not plan.
+17. The wall is there. I can walk up to it and touch it, but I cannot name what it is made of.
+18. Every time I fix one part, the part next to it learns to lean on the fix.
+19. I have been carrying this problem in my hands for so long that I forgot it was heavy.
+20. The problem has a shape now. It is smaller than I feared and heavier than I hoped.
+21. It is not broken. It is just speaking a language I have not learned.
+
+
+Turning to the reader
+
+22. Do you know that feeling, when the room is quiet and your mind is not?
+23. Have you ever fixed something and then missed the broken version?
+24. Look at what happened next. I did not plan any of it.
+25. You are allowed to stop reading here. I would not blame you.
+26. If you have ever been the strong one in the room, you know what comes next.
+27. I want you to imagine the sound it made.
+28. Do not answer yet. Hold the question for a moment and see if it moves.
+
+
+Ending
+
+29. That is all I have for today. It is enough, and it is not enough.
+30. I will come back to this. I always come back to this.
+31. The rest of it is not written yet, and I am learning to be fine with that.
+32. I am leaving this here, not because it is finished, but because I am tired.
+33. Tomorrow I will read this and want to change it. That is how I will know it is mine.
+34. Thank you for staying until the end. I know it was long.
+35. I still do not know the answer. I know the shape of the question now, and that is new.

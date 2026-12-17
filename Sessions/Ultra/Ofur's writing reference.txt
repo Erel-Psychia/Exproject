@@ -1,0 +1,1478 @@
+OFUR CELESTORI
+A WRITING REFERENCE
+How he sounds, how he formats, what to imitate, what to fix
+
+Built from all 224 text files in the public repository Erel-Psychia/Exproject
+(Commentaries, Plans, Studies, Erel Interviews). Read in full, December 2026.
+Prepared as groundwork for writing fiction with him and for him.
+
+
+HOW TO USE THIS
+
+Sections 1 to 9 describe him. Sections 10 to 12 judge him. Section 13 is the
+working checklist a writer should keep open. Section 14 holds the raw numbers
+and names the strongest and weakest files.
+
+Every claim here is either counted or quoted. Where a number appears, it was
+measured over the corpus. Where a quote appears, the file name follows it.
+
+Two things to hold in mind while reading.
+
+First, he is blind and writes with a screen reader. Formatting is not decoration
+for him. It is the sound of the page. Paragraph breaks, quotation marks, a lone
+ellipsis on its own line: these are the things he hears as he moves through his
+own text. Treat his punctuation as performance directions, not as grammar
+mistakes to be tidied.
+
+Second, he has asked for flaws rather than praise. Section 11 is therefore as
+blunt as the evidence allows, and section 10 is deliberately narrow: only what
+he actually does better than most writers.
+
+
+1. WHAT IS ACTUALLY IN THE CORPUS
+
+224 files, 312,679 words.
+
+  Commentaries        100 files   139,692 words
+  Studies              60 files    92,999 words
+  Plans                56 files    28,438 words
+  Erel Interviews       8 files    51,550 words
+
+Commentaries is the writing. The other three folders are the workshop around
+it, and they matter for two reasons: they carry the world he keeps referring
+to, and they show what his prose looks like when it is not being performed for
+a reader.
+
+The corpus is uneven, and it should be said plainly which parts are his.
+
+  Roughly a dozen Studies files are not his prose at all. They are pasted
+  reference material: wiki pages, Quizlet cards, an Instructables page, a
+  psychology article, a Filipino guide to naming fictional characters
+  (Kyaxdlol), an algebra worksheet, "How to Pretend to Have Ice Powers". Useful
+  as evidence of what he reads. Useless as evidence of how he writes.
+
+  One file is corrupted beyond recovery. Escape!.txt is two words of mojibake.
+
+  One pair of files is the same text twice. Shock!.txt and Brand New Store!.txt
+  are identical, word for word, all 571 words of them.
+
+  Several pieces are drafts of the same piece, kept side by side rather than
+  merged. The founder of Hally is going Crazy! and The origin of Hally! cover
+  the same ground at 3,233 and 1,639 words. An entire system came out of
+  sitting down! and Programmer visits adventurer share about a third of their
+  wording. Car study! and The spirit of cars! are two versions of one essay.
+
+  A few files are single-sentence notes. Testformer.txt is eight words. Mirror
+  characters.txt is a list of nine names.
+
+So: 100 Commentaries, of which perhaps 85 are finished pieces of writing, and
+of those perhaps 20 are strong. That is the real shape of the corpus, and any
+style guide built on it has to say so.
+
+Length is wildly uneven. Median Commentary is 834 words. Mean is 1,397, pulled
+up by a handful of long pieces: Care (8,526), My epic journey with problem
+hunting (7,237), Conversation with Warrior (5,946), Hello, world with an edge
+(5,387), Letter for Shiney (5,024). Twenty-five pieces are under 400 words.
+October reflection is 43 words, and it is complete.
+
+
+2. WHAT HE SOUNDS LIKE
+
+He sounds like a person thinking out loud at a keyboard and refusing to hide
+the thinking. The sentences are short and mostly flat, and then a long one
+arrives carrying an idea that excited him. He addresses someone who is not in
+the room: a future self, a persona he invented, a friend, God, a game. He asks
+questions constantly, and many of them he answers himself in the next line. He
+interrupts himself, corrects himself, and announces the interruption. When
+something moves him he does not reach for a bigger word, he repeats the small
+one until it turns into rhythm. And he almost always ends by turning outward:
+a promise, a thank you, an invitation, a joke, a plan for tomorrow.
+
+The voice has a floor and a ceiling. The floor is a calm, plain, slightly
+formal narrator who says "I do not wish" and "It is not important" and "That is
+all I can say." The ceiling is a shouting, laughing, run-on child who types
+"Muwahahahahaha" and "yes yes yes yes yes" and "I will teach you how to smile
+until your face becomes split in 3." Most pieces live between the two, and the
+movement between them is the thing that makes the prose his.
+
+
+3. VOICE: PERSON, TENSE, RHYTHM
+
+Person. First person, almost without exception. 90 of the 100 Commentaries use
+first-person pronouns as the main engine of the piece. The other ten are either
+technical documents written in the imperative (Wonderscape recent improvements,
+Making voices for my game characters), pure dialogue with no narrator (Hills,
+Talking to my wisdom, Summation, Is it a problem), pitches that address the
+player (Dungeon cleaner, Mana shell), or Rigshag's pieces, which use his own
+name instead of "I".
+
+Even the borrowed voices are first person. When he writes as Saroor he writes
+"I". The one real exception is Rigshag, who says "Rigshag" instead of "I", and
+that is deliberate and consistent.
+
+Second person appears in three places: letters to a future self ("Dear future
+self", "Hello, Erel"), instructional writing ("You begin with a list of
+stats"), and one second-person prologue in Plans/Canceled game chronology
+("You found yourself sitting down on a well-made chair").
+
+Third person is rare and mostly reserved for summary: the plots of his games,
+the story of a character, the account of a friend's behaviour.
+
+Tense. Present tense is his default, even for the past. He writes "I am making
+a plan", "I want to fix a problem", "My mind is feeling full tonight". Diary
+entries are present tense written after the fact. Fiction is usually present
+tense too. Past tense appears for specific remembered scenes, and that is where
+tense slips show up (see section 11).
+
+Sentence length. 12,822 sentences in Commentaries. Mean 10.9 words. Median 9.
+
+  one to three words      15.1 per cent
+  four to six words       18.7 per cent
+  seven to ten words      23.1 per cent
+  eleven to fifteen       19.6 per cent
+  sixteen to twenty       12.5 per cent
+  twenty-one to thirty     8.6 per cent
+  thirty-one or more       2.3 per cent
+
+Read that as a rhythm: a third of everything he writes is six words or fewer,
+and the same amount again is between seven and fifteen. He builds paragraphs
+out of short bricks and then, maybe twice a page, lays down one long sentence
+that runs twenty-five or thirty words and carries the emotional weight.
+
+  "I do not wish to see them anymore. I do not wish to see the hunger and
+  thirst system in my mind." (Dream has evolved into promise!)
+
+Fragments. He uses them constantly, and they are doing work, not just
+imitating speech. A fragment usually lands after a long sentence to stop it
+dead.
+
+  "The goal is clear. The ideas that can help me get there are also clear. But
+  should I give up on it, or work on it?" (Spill on the board!)
+
+  "Not surprising. Explaining painful. Explaining fun." (Rigshag on battles)
+
+Single-word paragraphs are a real device for him. 16 per cent of his paragraph
+lines are three words or fewer, and a lot of those are one word: "Ugh!", "Yahoo!",
+"Ok?", "Aww!", "Care."
+
+Reader address. He talks to the reader directly in about a fifth of the pieces,
+and the address is almost always warm and slightly formal, never chummy.
+
+  "I want to know the right terms, but first, analyze my system first before
+  introducing me to better terms." (An entire system came out of sitting down!)
+
+  "You might even disagree with some of my feelings, and that is completely
+  fine!" (Dream has evolved into promise!)
+
+  "Do not look at me like I'm some grand old wizard, but I know you won't stop
+  doing that." (An entire system came out of sitting down!)
+
+His most common sentence openings, counted across all 224 files:
+
+  it is (424)      i have (328)     i am (253)      i want (252)
+  that is (200)    i will (197)     i don't (170)   i can (154)
+  there are (152)  but i (113)      i was (111)     i just (101)
+  if i (100)       i know (90)      i need (86)     for example (86)
+
+"I want to" alone opens 166 sentences. In Commentaries the words "I want"
+appear 278 times in 139,692 words, twice per thousand. "But" appears 677 times,
+"so" 670, "just" 567. This is a voice built on wanting and on turning.
+
+Favourite moves, with counts inside Commentaries:
+
+  "It is ..." as a judgement opener                     163
+  "That is ..." as a conclusion opener                  106
+  "Why ..." as a question opener                        103
+  "Maybe ..." as a hedge                                 86
+  "I just ..." as a minimiser                            97
+  "so much" as the intensifier of choice                 96
+  "I must ..." as self-command                           93
+  "I wish ..."                                           66
+  "What if ..."                                          51
+  "accidentally" (in 17 different files)                 29
+  "I cannot believe"                                     22
+
+The word "accidentally" deserves its own line. It is his favourite way of
+describing his own invention. He does not say he built something. He says he
+found it happening to him.
+
+  "I accidentally made a spiritual economy!" (A quest to remain alive!)
+  "Oh no! I accidentally made another world!" (Dungeon cleaner!)
+  "I accidentally made a langugage system!" (Really looking forward to time)
+  "Did I just accidentally write the 3 most important questions of existing?"
+  (Studies/Writing)
+  "Oh wow I accidentally made an accommodating world!" (Hello, world with an edge!)
+
+Laughter and noise. He types laughter as a run, not a word: "Hahahahahahaha",
+"Hehehehehe", "Muwahahahaha", "Huhuhuhuhu", "Wuhuw!", "Yahoo!", "Aww!". These
+appear 56, 13, 9, 4, 6, 10 and 11 times respectively. "Hmm" appears 75 times,
+mostly as a one-word paragraph in invented dialogue. "Oh" 143 times, "Ah" 27,
+"Ugh" 15.
+
+He uses "Hmm." as a whole characterisation. In Care, an imagined game answers
+everything with a bracketed syllable and the reader learns to read it:
+
+  "(Hmm.)" ... "(Hmm hmm.)" ... "(Ah.)" ... "(Er.)" ... "(Sh.)" ... "(Ofur.)"
+
+That is one of the best things in the corpus and section 10 returns to it.
+
+
+4. HOW HE OPENS AND HOW HE ENDS
+
+Openings. 53 of 100 Commentaries open with a date on its own line.
+
+  "November 22, 2026." (3x3 dream!)
+  "September 30, 2026." (Care)
+  "August 10; 2026." (Progress report! - note the semicolon, a recurring slip)
+
+26 of those put a name on the line immediately after the date. The name is
+either himself or the persona who is speaking.
+
+  "November 16, 2026.
+  Erel." (Breaking news!)
+
+  "November 25, 2026.
+  Lintero." (Lintero is leaving Warshovel!)
+
+  "Erel.
+  November 1, 2026. Afternoon." (Sad - sometimes the order reverses)
+
+So the standard opening gesture is: a stamp of time, then a name, then a
+sentence that starts in the middle of a thought as if the reader had been
+sitting there the whole time.
+
+  "My mind is feeling full tonight, so I need to write down my thoughts."
+  (Brand New Store!)
+
+  "So I am a programmer and I am 22 years old." (Care)
+
+  "I want to fix a fantastic problem with the power of science!" (A pencil with a star)
+
+  "Hello. You remember me? My name is Saroor." (Birthday present from Saroor)
+
+When he does not date a piece, the first line is usually a thesis he then
+spends the piece testing.
+
+  "I believe that true magic needs no wand, and it is a mage's goal to learn
+  true magic. But casting magic by hand is like holding a cyclone." (Mana shell!)
+
+Endings. Of 100 endings: 71 statements, 24 exclamations, 5 questions.
+
+The dominant closing move is a turn outward. Not a summary. A promise, an
+address, a wish, or a small joke that releases the tension.
+
+  "I must simply stand back up every time I fall, for that is my promise and my
+  purpose." (For the sake of college and my future life)
+
+  "Keep going, Erel, because your journey is far from over!" (Get ready for hope!)
+
+  "That is all I can say. Gratitude for listening." (Rigshag on himself!)
+
+  "Care is a funny word..." (Care)
+
+  "SO SHALL IT BE!" (Funny!)
+
+  "Yahoo!" (Mindfill!)
+
+Second most common: the quiet, deflating admission.
+
+  "The victory was so quiet I feel like it was not normal." (It is good to be wrong)
+
+  "I guess I should just stop arguing and just take a break." (Care)
+
+  "Maybe I will solve them later, because my mind is full right now." (Database!)
+
+Almost never does he end on an image without a thought attached. He is not a
+writer who trusts a picture to close a piece. He trusts a decision.
+
+5. FORMATTING: THE PART THAT MATTERS MOST
+
+This is where another writer will get him wrong most often, and where getting
+it right will make the page sound like him out loud.
+
+5.1 One paragraph per line, single-spaced.
+
+He does not put blank lines between paragraphs. He presses return once and
+starts the next paragraph on the next line. Only 13 per cent of the lines in
+Commentaries are blank, and those are almost always deliberate beats.
+
+Consequence for a writer: never double-space his paragraphs. A blank line is a
+dramatic pause, not a paragraph break. If you want a normal paragraph break,
+use one newline. If you want silence, use two.
+
+5.2 Paragraph length.
+
+Measured per line, one line being one paragraph:
+
+  mean            23 words
+  median          19 words
+  90th percentile 47 words
+  3 words or less 16.3 per cent of paragraphs
+  26 to 50 words  32.5 per cent of paragraphs
+  over 100 words   0.6 per cent of paragraphs
+
+So the typical paragraph is one or two sentences, about twenty words. The
+common shape is: a short paragraph, a short paragraph, then one medium
+paragraph of thirty to fifty words that carries the thought.
+
+Important conflict to note. In My thinking profile! he states a preference:
+"When writing stories, I like it when each paragraph is 5 or more sentences
+long and characters will have dialogs." His practice in these files is the
+opposite: median 19 words is roughly one to two sentences. My reading is that
+the stated preference describes what he wants in finished fiction, and the
+files are working notes. But this is a genuine unresolved tension, and it
+should be asked about rather than assumed. If you are writing fiction for him,
+start longer than his notes: five or six sentences per paragraph, with dialogue,
+as he says. If you are writing an essay as him, match the notes: short lines.
+
+5.3 Punctuation density, per 1,000 words, Commentaries only.
+
+  exclamation marks        15.3
+  question marks           10.8
+  comma                    58.5
+  colon                     1.7
+  ellipsis (three dots)     1.9
+  quotation marks           2.7
+  parentheses               2.4
+  double hyphen             0.2
+  em dash                   0.0
+  en dash                   0.0
+  semicolon                 0.2
+  ALL-CAPS words            1.4
+
+Read that table twice. Two facts in it matter more than the rest.
+
+He never uses em dashes. Not once in 139,692 words. Where another writer would
+put a dash he uses a full stop, a comma, a colon, or three dots. Do not give
+him dashes.
+
+He uses exclamation marks roughly once every 65 words, and question marks once
+every 92. That is high for prose and normal for speech. It is the single
+biggest thing that will make a pastiche feel wrong if you under-use them: calm
+the exclamations down and the voice becomes a different, flatter person.
+
+5.4 Ellipsis as a beat, not as a trailing thought.
+
+268 occurrences in Commentaries. Two uses.
+
+Inside a sentence, to mean a hesitation or a change of mind:
+  "But my mind went... Miracle!" (Accidentally talking like Hilsafarre...)
+  "I want to talk to you... I want to tell you something." (Really looking
+  forward to time)
+
+On a line of its own, to mean a pause in speech or a silence between people:
+  "..."
+  "..."
+  "..."
+  "..."
+  "..."
+  (Care, five in a row during a shared silence)
+
+The five-line run is not laziness. It is a held pause, and it reads aloud
+exactly as intended. A writer imitating him should use the standalone ellipsis
+line, and should use it rarely, and should mean it.
+
+5.5 Parentheses, braces and brackets each carry a voice.
+
+This is his most distinctive typographic system, and it is consistent enough to
+be a rule.
+
+Parentheses are a second speaker. Usually the cheerful inner voice, sometimes
+a non-verbal sound. In Hello, world with an edge the whole piece alternates
+between the narrator and a parenthetical Adventurer:
+
+  "Adventurer?
+  (He's just a person.)
+  What do you mean?
+  (Well, if magic is anything, the person is not. ...)"
+
+In Care they are the imagined game's sounds: "(Hmm.)", "(Ofur.)", "(Sh.)".
+
+In Dear mother, wow! they are the inner child answering the adult:
+
+  "Should I help them develop instead of judging them? Can I help them if their
+  eyes and ears are closed?"
+  "(Maybe.)"
+
+Braces are the voice of Handler, the cold logical self. 11 brace spans, all in
+the same few pieces.
+
+  "{It is important to list your priorities and complete them accordingly.}"
+
+Brackets are a fourth voice or an editorial aside. Used once.
+
+  "[Enough thinking about others! Get a hold of yourself! Focus on your life!]"
+
+The rule to carry: if you write him a scene with more than one self in it, give
+each self its own bracket. He will recognise the system instantly because he
+invented it.
+
+5.6 Capitals.
+
+Sentence case throughout. He does not use capitals for emphasis in the ordinary
+way. When he shouts, he shouts a whole clause or a whole line, in caps, once.
+
+  "IT WAS HIS PROJECT! NOT MY PROJECT, HIS PROJECT!" (Care)
+  "BUT PLEASE! SIT DOWN WITH YOUR PROJECT EVEN FOR A SINGLE MINUTE!" (Care)
+  "SO SHALL IT BE!" (Funny!)
+  "ADVENTURER WE HAVE AN EMERGENCY!" (Hello, world with an edge!)
+
+Never a single capitalised word in the middle of a sentence for stress. The
+whole clause goes or nothing goes.
+
+Only 1.4 ALL-CAPS words per 1,000, and they cluster. If a pastiche scatters
+capitalised words for stress, it is wrong. He either stays level or goes all
+the way and shouts a sentence.
+
+5.7 Lowercase proper nouns, inconsistently.
+
+He lowercases months, weekdays, languages, and technology names far more often
+than he capitalises them. Counted in Commentaries:
+
+  "english" lower 28, "English" 3
+  "google" lower 10, "Google" 0
+  "android" lower 6, "Android" 0
+  "christmas" lower 7, "Christmas" 2
+  "january" lower 9, "January" 1
+  "monday" lower 6, "Monday" 2
+  "philippines" lower 1, "Philippines" 0
+
+But months are mixed rather than consistent: "september" appears capitalised 18
+times and lowercase once. His own project names are usually capitalised
+(Wonderscape 94, wonderscape 33). "God" is always capitalised.
+
+Practical rule for a writer: write months, weekdays, languages and tech names
+in lowercase, keep character and project names capitalised, and do not try to
+make it perfectly consistent, because he is not.
+
+5.8 Headings, lists and numbering.
+
+He does not use markdown. There is exactly one "#" heading in 224 files, and it
+is inside pasted reference material. His structural markers are:
+
+  A short line with no full stop, acting as a title.
+    "Plans for input." / "Specifications." / "Strategy." / "Part 1."
+
+  Numbered lists with a full stop and a space: "1. ", "2. ", and nested
+  numbering "2.1", "3.4".
+
+  A date and time on its own line, used as a timestamp in a work log.
+    "December 3."
+    "8:20 AM."
+    (My epic journey with problem hunting, which is a twelve-day diary with
+    roughly thirty such stamps)
+
+  A row of hyphens or equals signs as a scene break, used twice in the whole
+  corpus: "-----" in Dear mother, wow!, "=====" in Summation.
+
+  Arrow chevrons as a hard cut into another voice, used once, in Owning the
+  name of Ofur:
+
+    ">>>>>
+    >>>
+    >"
+
+  Asterisks around a section name or a stage direction, used three times:
+  "*Lecture*" and "*Discussion*" in 3x3 dream!, "*Throw!*" and "*...*" in Hills.
+
+5.9 Quotation and dialogue.
+
+He marks speech in four different ways depending on the piece, and this is
+inconsistent enough that a writer should pick one per piece and stay with it.
+
+  Script format, name then colon on its own line:
+    "Hilsafarre: You! Hear me well, Programmer.
+    Programmer: How did you know I was a programmer?"
+    (Hills, Sternly worded letter from Hilsafarre, and all eight Erel Interviews)
+
+  Inline script format, name and speech on one line:
+    "Erel: Hello everyone, and hello again!" (Illusion!)
+
+  Standard quotation marks:
+    ""Did you know that we were watching you?"" (A quest to remain alive!)
+
+  Bracketed voice, as above.
+
+One further detail worth copying: in the Erel Interviews the speaker tag is
+sometimes on its own line and sometimes inline, in the same file. That is a
+flaw, not a feature (see section 11).
+
+5.10 Spelling.
+
+He spells by ear and by screen reader, and he does not clean it up. The errors
+are consistent, which means they are imitable, but section 12 argues against
+imitating them wholesale. A sample of the real ones, verbatim:
+
+  "kasual" (3x3 dream!)            "eventuallys" (3x3 dream!)
+  "practiced eas" (Conversation with Warrior!)
+  "the prise of the victorious" (Conversation with Warrior!)
+  "to hoan my strength" (Conversation with Warrior!)
+  "He faught with the first character" (My epic journey)
+  "I tought my opponents" (Conversation with Warrior!)
+  "seperated from Shim" (A pencil with a star)
+  "the boundry between the worlds" (A quest to remain alive!)
+  "What an amazing scenary!" (A quest to remain alive!)
+  "I am completely jelous" (Accidentally talking like Hilsafarre...)
+  "a character signiture" (Alliance tree!, and about 12 other files)
+  "the menues in the game" (My epic journey)
+  "they will not learn anything" vs "I will not bother to differenciate"
+  "appologize" (several files)     "teritory" (Funny!, six times)
+  "braught" (several)              "recieved" / "beleive" (several)
+
+The pattern: doubled consonants dropped or added, "ie" and "ei" swapped, "ough"
+reduced to "ought", silent letters dropped. It is phonetic, not random.
+
+
+6. STRUCTURE: THE SEVEN SHAPES
+
+Almost every piece in Commentaries is one of seven shapes. Recognising the
+shape tells you how the piece will move.
+
+Shape 1. The problem hunt.
+A dated log of a day spent solving a technical problem, timestamped, with
+failures left in and the fix arriving near the end.
+Example: My epic journey with problem hunting (7,237 words, twelve days, about
+thirty timestamps). Also Database, Spill on the board, Breaking news.
+Movement: here is the problem, here is why it is worse than I thought, here is
+another problem, here is the moment of clarity, here is what I will do tomorrow.
+
+Shape 2. The accidental world.
+He starts with a small practical question, answers it, and the answer turns
+into a whole fictional world by the last paragraph, which he then announces.
+Example: A quest to remain alive, Dungeon cleaner, Hello, world with an edge,
+Chessaria, Triangle.
+Movement: small problem, curiosity, invention, escalation, "oh no, I made a
+world", delight. This is his most reliable and most charming structure, and the
+best of them (A quest to remain alive) is genuinely good writing.
+
+Shape 3. The dialogue with a self.
+He writes both halves. One voice is anxious or tired, the other is a persona
+who is wiser or harsher: Warrior, Wisdom, Hilsafarre, Handler, the Adventurer.
+Example: Conversation with Warrior, Talking to my wisdom who just came before
+he could ever leave!, Hills, Sternly worded letter from Hilsafarre, Dear mother,
+wow! (four voices).
+Movement: question, resistance, argument, concession, a line of advice that
+lands, and a closing instruction to rest or to keep going.
+
+Shape 4. The letter to a self across time.
+Dated, addressed, signed. Written to a past or future Erel, quoting his own
+earlier words back at himself.
+Example: Get ready for hope! (January, to the future), Get ready for a better
+hope! (July, answering the January letter), Really looking forward to time,
+Fishing for hope!, Letter for Shiney (the manic one).
+Movement: here is what happened, here is what I feared, here is what I now
+know, keep going.
+
+Shape 5. The complaint turned into a design rule.
+He plays a game, is annoyed, and writes the annoyance down as a list of rules
+for his own work.
+Example: Complaining! (about Mist World), Dear legacy of the wild, TK good and
+bad, Lintero is leaving Warshovel.
+Movement: this is what the game does, this is why it is wrong, this is what I
+will do instead. Note how often the complaint ends in generosity rather than
+contempt: "I will miss that world."
+
+Shape 6. The pitch.
+A game concept written as if to a publisher, with a Plot heading and a hook,
+often ending in an exclamation of surprise at his own invention.
+Example: Dungeon cleaner, Inspyromancer, Spirit driver, The country of Chessaria,
+Mana shell.
+Movement: title, plot, the twist, the systems, the doubt ("I do not have enough
+experience"), then resolve.
+
+Shape 7. The timed free-write.
+No subject, no plan, a clock running, and the clock itself becomes the subject.
+Example: Thought process, Words from type away, Writing (Studies), Open World
+(the extreme case, which abandons words for typographic noise).
+Movement: nothing, then everything, then a chant, then an admission, then a
+full stop. These are the pieces that read most like an unedited mind and least
+like a document, and they are where his most quotable lines come from.
+
+How length relates to subject.
+
+Under 400 words: a single feeling, a single idea, a prayer, a note. October
+reflection (43 words), My deepest wish for Christmas (180), Letter to the star
+(157). Short pieces are emotional, not technical.
+
+400 to 1,000: the typical diary entry or the typical concept note. This is
+where most of the corpus sits, and it is the natural size of one of his
+thoughts.
+
+1,000 to 2,500: a piece with a problem to work through, or a persona to
+sustain. Care, Progress report, Funny, Eulogy prologue.
+
+Over 2,500: only fourteen pieces, and they are all either a multi-day log or a
+piece where he is arguing with himself at length. He does not write long
+because the subject demands it. He writes long when he cannot stop.
+
+
+7. THEMES AND SUBJECTS, WITH COUNTS
+
+These counts are keyword counts, not judgements: a file counts once for a
+theme if the theme's words appear in it twice or more. They are approximate,
+but they are measured, and the order is reliable.
+
+Out of the 100 Commentaries, number of files touching each subject:
+
+  game design and programming      77
+  invented worlds and fiction      66
+  time and memory                  65
+  music and sound                  43
+  friendship and betrayal          32
+  his own games by name            23
+  loneliness and not belonging     20
+  his inner voices and selves      18
+  anger and revenge                16
+  blindness and accessibility      15
+  college and study                14
+  AI                               10
+  family                            8
+  God and prayer                    5
+
+Read the top three together and they say something exact about him: he writes
+about building a world, about invented worlds, and about time, more than he
+writes about anything else. Family and God are present but rare, and when they
+appear they carry more weight per page than any of the technical subjects.
+
+What he actually writes about, in order of how often it appears:
+
+1. A system he is building, described as if it were a living thing with a will.
+2. His own mind, inspected like a system.
+3. The gap between what he wanted a project to be and what it is.
+4. People who disappointed him, and the difficulty of not becoming cruel about it.
+5. The moment a small idea turns into a large one and frightens him.
+6. Rest, and the guilt of resting.
+
+What he almost never writes about: plot. There is very little narrative fiction
+in the ordinary sense. Even the invented worlds are presented as concepts,
+characters, and rules, not as scenes with events. The exceptions are Care,
+Owning the name of Ofur, and the Erel Interviews, and those are the three
+places where he is unmistakably writing fiction rather than thinking.
+
+
+8. THE WORLD: PEOPLE, PLACES, PROJECTS
+
+He has built a world across these files, but it is not one world. It is three
+overlapping ones. Counts in this section are across all 224 files, not just
+Commentaries. the real people in his life, the invented people inside his
+head, and the fictional people in his games. The three share names, and they
+leak into each other constantly. A map follows, with where each thing appears.
+
+8.1 Names he uses for himself.
+
+  Erel. His writing name, used in 48 of the 100 Commentaries and 1,382 times.
+  In the Erel Interviews he is also a character: the announcer who hosts a
+  magic-world talk show.
+
+  Ofur. The name he took in October 2026, and the most interesting thing in
+  the corpus. He made the word up for his own cosmology, where it is the soul
+  of "magnificence, water, adaptation, growth" and the art of resilience. Then
+  he used it as a character name in Legacy of the Wilds, and then, after a
+  friend turned on him, he built Ofur as a second self and tried to become him.
+  "I am Ofur. I don't know anyone well enough for them to betray me." He
+  describes the practice openly, including the fantasy that he keeps his old
+  self as "a fish in the aquarium".
+
+  Erel Psychia, Programmer Psychia, Psycho-Logica. Author and pen names. Hills
+  ends a line with the footnote "*The name is a fictional name.*"
+
+8.2 The inner voices. This is his largest invention, and the most useful thing
+for a writer to understand. He names his own mental states and then gives them
+dialogue.
+
+  Handler. Cold logic. Speaks in braces. Appears in 9 files. In Dear mother,
+  wow! he is the one who says "It is important to list your priorities and
+  complete them accordingly." In Care he is the administrator of Wonderscape.
+  In Letter for Shiney the child voice says "I killed him so hard he will not
+  come back."
+
+  Hilsafarre. Sarcasm and threat, protecting what he loves. 12 files, 128
+  mentions. A "celestial power" and an "inner master" who once swallowed a
+  star. Writes letters, insults the reader, and underneath is fond: "I can't
+  say that you are my friend. Power is the first thing that entered my heart,
+  not people."
+
+  The Warrior. The fighting teacher in Conversation with Warrior. Speaks in
+  imperatives, ends every lesson with "You already have the answer."
+
+  Wisdom. A patient counsellor in Talking to my wisdom... and Studies/What is
+  a game. Answers questions with questions.
+
+  Saroor. Gentle, foreign-sounding, simple sentences, an illusion mage who
+  writes compliments as similes. 11 files, 304 mentions. "You are a big and
+  tall tree." "You are a piano." "You are a shelf." Also the mask he wears in
+  a real group chat, where he became jealous and apologised for days.
+
+  Rigshag. An alien from Sirilsin, in another plane of existence, who writes
+  in flat third-person statements and repeats his own name. 4 files. "Rigshag
+  was not writing good, but Rigshag's writing was very good."
+
+  Maral. Rigshag's human friend, who asks Rigshag to write and then comments
+  on the result. 7 files. Comic and warm.
+
+  Old Erel. The manic child. Letter for Shiney, 5,024 words of it. Types in
+  run-ons, declares love, chants, threatens Handler, ends "I am old Erel, and
+  I will not be apart from you again."
+
+  The inner child. Unnamed, speaks in parentheses in Dear mother, wow!. "I
+  want to fire a gun!" "I want to make music!"
+
+  The Adventurer. Cheerful, reckless, in Hello, world with an edge. Speaks in
+  parentheses and drives the narrator to distraction.
+
+  One. A watcher of "little ones" in Written by One. Written in a deliberately
+  damaged spelling, with letters missing throughout.
+
+  Peter Conlins and Rogpoor Tsahif. Two correspondents in an email exchange in
+  Summation. Tsahif is described as a name he gave to "an existing character
+  that you did not create."
+
+  Billy. The addressee of two pieces, one by Hilsafarre and one by One. A
+  young student figure.
+
+8.3 Real people, named as they are.
+
+  Family: his mother (the most important person in the corpus, present in
+  roughly a dozen pieces, and the subject of Dear mother, wow!), his father
+  (absent for most of his childhood, returned in 2023, and the subject of
+  Funny!), his grandfather (died 2016, subject of Eulogy prologue), grandmother
+  Mareng, aunts Myra and Cathy, and cousins Denden, Kenken, Basty, Pyke and the
+  baby Aiyela.
+
+  Friends and others: Richard, the patient friend who talks him down in Is it a
+  problem. Cristal, Lana and Lawrence, in the same group. Fatima, Ivan, Freya,
+  Jeriel, Aljhean and Credo, all complimented by name in Compliments of Saroor.
+  Richmond, a blind friend described in the same piece. Mir, who invited him
+  into Legacy of the Wilds. Chad, Summers, Sky. Amirreza, the beta tester who
+  laughed at Wonderscape. Sadra, the younger friend who gave him the Open World
+  project and later took it back and renamed it Kaboomba. Diego, the man who
+  faked a relationship and became the origin of the restaurant game, and whose
+  name is explicitly not his real name.
+
+  One naming ambiguity worth flagging rather than resolving: the friend who
+  bans him from a server is called Mac in Owning the name of Ofur and Care, and
+  Dylan in Sad. It is either the same person under two names or two separate
+  incidents. He never says which.
+
+8.4 His games, in the order they appear.
+
+  X Pack (2017). Not really a game: a Virtual DJ key mapping that turned a
+  mixing program into a pretend fighting game. The origin of everything.
+
+  Phase Player. An early fighting game, discarded because it felt like pressing
+  buttons. Later mined for its round system.
+
+  Wonderscape (December 2022, four remasters). His dream project and the centre
+  of the corpus, present in 59 files and named 215 times. A fighting game about
+  tournaments, magic, and characters who each have a reason to fight. Named
+  from "mindscape" and "wonderland". Characters named in the files include
+  Article, Cookie, Rogue, Dragonshade, Flasher, Light, Crystal, Fatal, Space,
+  Cheer, Silent and Fairy. Its administrator is Handler. Its cities begin with
+  Leeseh and Glerihalle.
+
+  Tornado Chicken (2024). His first published game, an endless runner, made
+  from a friend's nickname.
+
+  Wheels of Prio (2025). A racing game for blind players, inspired by his wish
+  to drive.
+
+  Porta-Bop. A Bop-It style game.
+
+  Number Cubes. A small economy game built around a store system.
+
+  Hally. A restaurant game named from "hallucination", where food produces
+  stories, and where he turns the voices of people who hurt him into dishes:
+  marijuana cake, forgiveness cake, lying spaghetti, cookie, hamburger, egg,
+  steak. The single strangest and most original idea in the corpus.
+
+  Dungeon Cleaner. A game about a giant ball of soap cleaning a dungeon, with a
+  shape-shifting servant named Ofur. Written in a single sitting and announced
+  with "Oh no! I accidentally made another world!"
+
+  Open World, later Kaboomba. Sadra's abandoned project, given to him, imagined
+  as a silent tired man, then taken back.
+
+  Also named as concepts: Safety Towers, Chessaria, Physica, Spherica, Mystica
+  (three systems he named like fairies), the Empathic Councel (a real group
+  chat he started for feelings).
+
+8.5 His cosmology, and the other world's furniture.
+
+  A list of invented words from Owning the name of Ofur, each a force or a
+  soul: Prig (purest creation), Fira (positive force), Truv (negative force),
+  Krim (supernatural force), Koro (earth), Zila (ascension), Ikto (belonging),
+  Ofur (water and resilience), Tarm (consequence), Shan (perfection), Irum
+  (circle and time).
+
+  Wonderscape has 22 elements and a magic system divided into branches
+  (darkness, earth, energy, fire, frost, light, lightning, mental, nature,
+  sound, space, time, water, wind, law) and types (blessing, curse, condition).
+
+  Other place names scattered across the files: Sirilsin and its language
+  Sirift (Rigshag), Kunsil city (Tsahif), Warshovel (Lintero's guild), the
+  country of Sessiona and its cities Leeseh and Glerihalle (Wonderscape), and a
+  long list of place names in Plans/Alternate cities and Plans/Citinames, which
+  are "Kind of Giki", "Gold of Giba", "Bishop Ganza", "Light of Zero", and
+  thirty more in the same pattern.
+
+8.6 The games and people outside his world that he writes about.
+
+  Survive the Wild, by Sam Tupy, shut down in 2024, and the wound at the
+  centre of Dream has evolved into promise! and Dear legacy of the wild. Its
+  clones: Life in Nature, Legacy of the Wilds, Ultimate Life, Daily Life,
+  Bloodwar, Ultra World. Also Mist World (the subject of Complaining!), The
+  Killer (TK good and bad), Bloodworld: Age of Living (the guest in Copy!),
+  Sketchbook Your World (the subject of Thank you, Sketchbook), Red Spot,
+  Crimson Splash.
+
+  And the outside art that feeds him, named honestly: Tekken, Street Fighter,
+  Dragon Ball Z, Naruto, JoJo's Bizarre Adventure, The Matrix, Minecraft,
+  Portal, My Hero Academia, Charmed, Need for Speed, Pixel Junk Monsters,
+  Fairy Tail, Forest of Piano, General MIDI, and the Nokia screen reader Talks
+  and Zooms, which he mentions more often than any of them.
+
+
+9. REGISTER AND GENRE
+
+Seven registers, and they are not cleanly separated. This is the part a writer
+most needs, because picking the wrong register for the wrong piece is how a
+pastiche goes wrong.
+
+9.1 Diary and reflection. About half the Commentaries. Dated, first person,
+present tense, written the same day. This is his natural register and the one
+his voice was formed in. Its markers: a date, a name, "My mind is feeling full
+tonight", "I need to write my thoughts down", and an ending that resolves
+something small.
+
+9.2 The working notebook. About a third. No date, or a date used as a
+timestamp. Technical, sequential, numbered, with a problem stated and a
+solution attempted. Register: plain, declarative, "The problem is", "The
+solution is", "I realized". The best of these (Progress report!) are genuinely
+readable essays. The worst are unedited changelogs.
+
+9.3 Persona monologue. About a fifth. Written entirely in the voice of
+Hilsafarre, Saroor, Rigshag, One, or Old Erel. These are the pieces where he is
+most clearly doing fiction, and they are the most stylised prose in the corpus.
+The persona voices are strongly differentiated, which is the strongest evidence
+that he can write character when he commits to it.
+
+9.4 The pitch. A game concept written to persuade. Present tense, second
+person address to the player, a Plot heading, and an escalating hook. These
+pieces blur into fiction constantly, because the pitch is usually where he
+first discovers the world.
+
+9.5 Prayer. One piece, My deepest wish for Christmas, addressed to "Father God"
+and ending "in the name of your son Jesus Christ, amen." Sincere, plain,
+repetitive by design. Do not imitate this register lightly.
+
+9.6 Verse. One piece, Letter to the star, twelve short lines, rhymed loosely
+or not at all, with the apostrophe errors that come from writing by ear
+("you're music", "you're ways", "It's you're fault"). He is not a poet and does
+not pretend to be.
+
+9.7 Script. Hills, Sternly worded letter from Hilsafarre, Talking to my wisdom,
+and all eight Erel Interviews. Dialogue only, speaker names as tags, stage
+directions in asterisks. The interviews are the largest sustained fiction he
+has written: 51,550 words across eight pieces, all in one format.
+
+Where the boundaries blur, and this is important:
+
+  A diary entry turns into fiction without warning. Care begins as an essay
+  about a friend's programming habits and, by the fifth paragraph, he is in an
+  imagined living room talking to a game. Nothing marks the transition except a
+  change of tense and a blank line.
+
+  A design document becomes a story. A quest to remain alive begins "I am
+  making a plan for a set of necromancy spells" and ends with imagined dialogue
+  between a resurrected player and a necromancer.
+
+  A persona letter becomes an essay about himself. Letter from Hilsafarre is
+  written by a fictional celestial being and is transparently about his own
+  difficulty being close to people.
+
+  A complaint becomes a manifesto. Complaining! starts as a review of Mist
+  World and becomes a statement of what games should be.
+
+For a writer, the practical rule is: he does not respect the wall between
+genres, and neither should a piece written as him. But he does keep the wall
+between voices. When Hilsafarre speaks, no diary language leaks in. That
+discipline is worth copying even where the genre boundaries are not.
+
+
+10. WHAT HE DOES WELL
+
+Specific, and only where the evidence is strong.
+
+10.1 He turns an abstraction into a physical object, and the object explains
+the abstraction better than the abstraction did.
+
+This is his single best skill and it is not common. He does not describe a
+feeling or a system. He hands you something you can hold.
+
+  "It feels like the problem is a piece of orange and I am crushing it to make
+  orange juice." (Root!)
+
+  "I just realized that resurrection is like coming back home, so your welcome
+  must be very good and very organized, especially since home has changed
+  meaning after days of being away!" (A quest to remain alive!)
+
+  "I feel like a pianist in a concert, climbing up the stage, feeling the cold
+  air on my skin and hearing the audience applauding me." (My epic journey with
+  problem hunting)
+
+  "The victory was so quiet I feel like it was not normal. ... It made me think
+  of a car arriving at a destination. There was no car horn or engine revving.
+  The wheels simply stop and the passengers open the door." (It is good to be wrong)
+
+Notice what the images have in common: they are domestic, cheap, and slightly
+wrong for the occasion. Orange juice, a welcome home, a car park, a concert he
+is not actually playing. That mismatch is what makes them land.
+
+10.2 He invented a grammar for a character who cannot speak, and then taught
+the reader to read it.
+
+Care.txt contains a sustained passage where an imagined game (a tired man with
+"radio static" in his eyes) communicates only through single syllables in
+parentheses, pointing, pulse-checking, and drawing on paper. The narrator
+guesses, gets it wrong, and revises. By the end the reader is fluent in a code
+that did not exist forty pages earlier.
+
+  "(Hmm.)
+  You're pointing at the project on the tv? Ok.
+  You're pointing at yourself...
+  Ok, I know the old project and the new one are one and the same..."
+
+Then later:
+
+  "You just said something.
+  Woh, woh, why are you picking up my hand again? If I didn't know better, I
+  would say that you liked playing with it."
+
+And the payoff:
+
+  "(o.)
+  (Fff.)
+  Hahaha.
+  (Fur.)
+  He's actually doing it...
+  (o.)
+  (Fur?)
+  (Mm.)
+  (Of...)
+  (R.)
+  I'm gonna cry..."
+
+That is real craft. It is also the only place in 312,679 words where he fully
+commits to a formal device and executes it without breaking it.
+
+10.3 He can build a comic engine that keeps accelerating.
+
+A quest to remain alive begins as a note about necromancy spells and, in 1,596
+words, escalates through an afterlife, a spirit-matter economy, a jail realm,
+and a time-loop spell, arriving at:
+
+  "What have I done! I accidentally created a spiritual economy! And they are
+  supposed to be dead..."
+
+The escalation is controlled. Each new idea is bigger than the last, and each
+one is discovered rather than announced. This is the structure of his best
+pieces and it is genuinely funny, which is rarer in the corpus than the sadness.
+
+10.4 He writes sound better than he writes sight.
+
+This is not a consolation prize. Because he listens for a living, his auditory
+description is specific in a way most writers cannot manage.
+
+  "I can hear the metals rattling every time I touch a heavy equipment stored in
+  the weaponry or armory rack." (Conversation with Warrior!)
+
+  "I imagined a lot of coins placed inside a wooden container. Grinding them
+  together will make the sound of applause." (Sonostream!)
+
+  "It brought me to a house with a carpet floor, painted walls, and plenty of
+  wooden couches. Someone made an effort to make me feel at home while waiting
+  for the departure of the rain." (His name is Rain!)
+
+That last one is the best paragraph in the corpus about music, and it is a
+description of a General MIDI preset called "sfx rain".
+
+10.5 He admits things most writers hide.
+
+  "I am not very expressive, but I did my best to remain quiet, even though I am
+  being surprised and ammused about how everyone is reacting. I wish I laughed
+  less." (Eulogy prologue)
+
+  "I want to be Ofur. Ofur has no friends who betrayed him, so he has o reason
+  to feel this pain." (Owning the name of Ofur, typo his)
+
+  "I don't know if I hate him because he lied or I love him because he lied."
+  (The founder of Hally is going Crazy!)
+
+  "I stopped treating him like a normal human." (same piece)
+
+An unflattering admission, stated plainly and not excused, is the hardest thing
+in first-person writing. He does it without being asked, and it is why the best
+pieces are trustworthy.
+
+10.6 The persona voices are distinct and stay distinct.
+
+Compare four first lines.
+
+  "Hello. You remember me? My name is Saroor." (Birthday present from Saroor)
+  "You! Hear me well, Programmer." (Hills)
+  "My name is Rigshag. My history is not normal." (Rigshag on himself!)
+  "{It is important to list your priorities and complete them accordingly.}"
+  (Dear mother, wow!)
+
+No reader could confuse them. He has four or five working voices, and the
+control is consistent across pieces written months apart. That is a real
+achievement and it is the reason a writer can imitate him at all.
+
+10.7 He writes a good last line more often than a good first one.
+
+  "Care is a funny word..."
+  "The answer was hiding within the shade." (Rigshag on wonderscape)
+  "SO SHALL IT BE!" (Funny!)
+  "I am so, so, proud!" (My epic journey with problem hunting)
+  "If only I can exist for an entire day, I will be strong tomorrow." (Take me home)
+
+11. WHAT A GOOD EDITOR WOULD TELL HIM
+
+He asked for flaws. These are the ones the text actually shows, worst first,
+with the evidence.
+
+11.1 He does not cut. He rewrites and keeps both.
+
+Two files are byte-for-byte the same piece: Shock!.txt and Brand New Store!.txt.
+Both are 571 words, both open "November 14, 2026. Erel. My mind is feeling full
+tonight", both end on the same sentence about a stable store. Nothing marks one
+as the draft.
+
+Worse, a paragraph is pasted across pieces. The December 11 entry about freezing
+in front of the city system appears in My epic journey with problem hunting and
+again in Spill on the board!, which is a separate file.
+
+And several concepts are written twice or three times at different lengths: The
+founder of Hally is going Crazy! (3,233 words) and The origin of Hally! (1,639)
+tell the same story with the same examples. Car study! and The spirit of cars!
+are the same essay. Cosmology full and Prig are the same list. An entire system
+came out of sitting down! and Programmer visits adventurer share the same
+past-self scene almost word for word.
+
+What an editor says: you are not editing, you are re-performing. Choose the
+better version, delete the other, and keep a folder called "old" that never
+ships. The corpus is 312,679 words; a ruthless edit would leave 150,000 and lose
+nothing.
+
+11.2 The anaphora runs past the point where it works.
+
+Repetition is a real part of his voice and three beats of it is powerful. He
+regularly goes to eight or twenty.
+
+  "I can't believe we won't receive a greeting from him next year. I can't
+  believe we won't get to talk to him anymore. I can't believe that he betrayed
+  us and he hasn't explained why yet. I can't believe that he is going to live
+  without us, and I can't believe that we can't hope to hear from him ever
+  again. I can't believe that reaching out to him will do nothing, because he
+  has decided to ignore us." (Fishing for hope!)
+
+That is five in a row inside a passage that has more before and after. The
+effect stops being incantation and becomes a person pressing a bruise.
+
+  "I want to rest. I want to stop worrying about college. I want to finish the
+  last workbook... I want to enjoy this moment... I want to remember how to
+  live." (Moment of wishful thinking, twenty-two "I want" sentences)
+
+  "Wait a second, a minute, an hour, a day, a week, a month, a year, a decade
+  and forever." (Words from type away. The Thought process version drops "a
+  week" and repeats three times in one piece.)
+
+What an editor says: three is a drumbeat, six is a sermon, twenty is a stuck
+record. Pick the number deliberately. When you want twenty, cut everything else
+in the paragraph so the twenty is the only thing happening.
+
+11.3 He explains his own metaphor after the reader has already understood it.
+
+In Care, the strongest piece, the narrator translates the silent character's
+drawing for us immediately after the drawing has done its work.
+
+  "So, if I understand correctly. you drew a coin. One side has me programming,
+  or someone programming, while the other side has this simple, beautiful
+  garden on a beautiful sunrise?"
+
+The reader got there. The sentence exists to reassure the writer, not the
+reader. This happens at least four times in that piece, and each time it
+deflates the scene slightly.
+
+Same pattern elsewhere: "Did I just accidentally write the 3 most important
+questions of existing?" (Studies/Writing), which is a good line but is the
+writer telling us the line was good.
+
+What an editor says: state the image, then trust it for a paragraph. If you
+must interpret, let the other character do it, badly, so the interpretation is
+in the scene rather than over it.
+
+11.4 Tense slips in the fiction.
+
+Conversation with Warrior! opens in past tense and holds it well, then:
+
+  "I raised my weapon with practiced eas. Our blades clashed, accompanied by
+  the sound of metal ringing. His strike is powerful, but manageable."
+
+Past, past, present. The present-tense sentence is the one carrying the
+judgement, so the slip has a cause: when he feels something, he moves to
+present. It reads as a mistake, not a choice, because it happens once and never
+returns.
+
+What an editor says: if the scene is past, keep the judgement in past ("His
+strike was powerful, but manageable"). If you want the present for immediacy,
+commit to it for the whole scene.
+
+11.5 Subject-verb agreement and dropped words in fast passages.
+
+  "Speed sometimes require a smooth road to exist." (Breaking news!)
+  "Characters has different balance masteries." (My epic journey with problem hunting)
+  "The responses of AI is starting to become repetative to me." (same)
+  "IT WAS HIS PROJECT! NOT MY PROJECT, HIS PROJECT!" (Care, correct, and the
+  exception: when he is angry the grammar holds)
+
+And words dropped entirely:
+
+  "Ofur is now a " (Owning the name of Ofur, the sentence is simply abandoned)
+  "(H)" (Care, a single letter where a syllable should be)
+
+Because he writes with a screen reader, a dropped word is not visible on the
+page the way it is to a sighted proofreader. He hears the sentence in his head
+and it sounds complete. This is the single most fixable flaw in the corpus: one
+read-aloud pass per piece would catch nearly all of it.
+
+What an editor says: read it aloud before you save it. Not for style. For the
+words that are missing.
+
+11.6 Numbering and internal structure slip when the piece grows.
+
+  Plans for the future runs 1, 2, 4, 5. There is no 3.
+  Wonderscape recent improvements runs 2.1, 2.2, 2.4, 2.4. No 2.3, and 2.4 twice.
+  Mindfill! runs to 15 with a stray "8. add" in lowercase.
+  My thinking profile! says paragraphs should be five sentences; his own median
+  paragraph is nineteen words.
+
+What an editor says: after you finish, renumber by hand. And when a stated
+principle contradicts the practice, either change the principle or change the
+practice. Do not leave both.
+
+11.7 He deflates his own sad endings.
+
+This is the most interesting flaw because it is a temperament, not an error. A
+piece will reach its real ending, and then he adds a cheerful coda that lets
+the air out.
+
+Care ends on "Care. Care is a funny word..." which is perfect, and it is the
+rare case where he stops at the right place. But Take me home reaches "If only I
+can exist for an entire day, I will be strong tomorrow" and then adds a
+paragraph about chaos energy that explains the metaphor. Dream has evolved into
+promise! ends on a promise so loud it almost cancels the grief before it. Even
+the darkest piece, Sad, ends by hoping the person who hurt him never regrets it,
+which is generous and also a way of not staying in the anger.
+
+What an editor says: you have two endings. The first one is the true one. Cut
+the second and let the reader sit in it. You are allowed to end a piece sad.
+
+11.8 Length without a spine.
+
+Care is 8,526 words. Inside it are perhaps 3,000 words of the best writing he
+has done. The rest is the narrator asking the silent character the same question
+in slightly different words ("What does that mean?" appears again and again),
+and a joke about being in a while loop that is funny the first time and then
+repeats.
+
+Letter for Shiney is 5,024 words of the manic voice at full pressure. It is
+exhilarating for 800 words and exhausting for the remaining 4,200.
+
+What an editor says: a piece this long needs a change of state, not more of the
+same state. Care has one (the second visit, in December, when the promise has
+been broken). That is the spine. Everything before it is approach.
+
+11.9 The interviews let the host win.
+
+The eight Erel Interviews total 51,550 words. In Copy!, Erel speaks 192 times
+and the guest Mahdi 191 times, which looks balanced until you measure the lines:
+Erel's turns are long comic riffs, and Mahdi's are three or four words. The
+guest exists to feed setups.
+
+  "Erel: What? No swinging for doors? No flickers between force field
+  activations?
+  Mahdi: Mm."
+
+The result is funny and readable, and the guest never wants anything. A guest
+with a desire of his own would turn a monologue with interruptions into a scene.
+
+What an editor says: give the guest one thing he wants from the interview, and
+let him try to get it.
+
+11.10 Spelling, which he cannot see.
+
+Listed in section 5.10. The reason it belongs in the flaws rather than the
+quirks is that he cares about how his words sound when a screen reader reads
+them, and a misspelling is the one error that changes the sound. "Practiced eas"
+is read as a nonsense word. "Prise" is read as "prize" only if the synthesiser
+guesses. He would want to know.
+
+
+12. WHAT TO IMITATE AND WHAT NOT TO
+
+The difference between his signature and his habits is the difference between
+writing that sounds like him on purpose and writing that sounds like him by
+accident. A writer needs both lists.
+
+12.1 Imitate these. They are the signature.
+
+  The dated opening. A date, then a name, then a sentence already in motion.
+  It costs one line and it puts the reader inside a day.
+
+  One paragraph per line, about twenty words, with the occasional long one of
+  forty to fifty words to carry the weight.
+
+  "It is" and "That is" as judgement openers. He decides things in short
+  declarative sentences and does not hedge the decision.
+
+  The question, then the answer in the next line. Not rhetorical questions for
+  decoration: actual questions he then answers, which makes the reader feel
+  present at the thinking.
+
+  The bracketed second voice. One self in plain text, the other in parentheses
+  or braces, and they disagree.
+
+  The standalone ellipsis line as a held pause. Once or twice a piece, maximum.
+
+  Exclamation marks at his rate, roughly one every sixty-five words. This is
+  the single most important dial. Under-use it and the voice goes dead.
+
+  The accidental-invention engine. Start with a small practical question,
+  answer it, and let the answer become enormous. Announce the enormity with
+  "accidentally" or "oh no" or "I can't believe".
+
+  The simile from ordinary life. Not poetry. Orange juice, a car park, a
+  helicopter, cold coffee, a house instead of fireworks, a piano lesson.
+
+  The ending that turns outward: a promise, a thank you, an instruction to
+  rest, an invitation to come back.
+
+  The plain admission. One unflattering true sentence per piece, not softened.
+
+12.2 Do not imitate these. They are habits, and they will read as parody.
+
+  The misspellings. They are part of how he types, not part of how he writes.
+  A pastiche that spells "prise" and "faught" correctly-intentionally is
+  mocking him. If a piece is going out under his name, spell it correctly and
+  let him decide what to keep.
+
+  Duplicate drafts. Never deliver two versions of the same piece.
+
+  Anaphora past three beats. Three is his rhythm. Twenty is his habit.
+
+  Explaining the image after the image. Let it stand.
+
+  The cheerful coda after a sad ending. Cut it.
+
+  "very, very", "so much", "very, very, very". 96 uses of "so much" in
+  Commentaries. It is his verbal tic, not his voice.
+
+  Numbering slips, abandoned sentences, half-finished lists.
+
+  All-caps shouting more than once per piece.
+
+  The manic run-on voice at full length. Letter for Shiney works as a set piece
+  because it is rare. A whole book in that voice would be unreadable.
+
+  The borrowed voices used decoratively. Rigshag and Saroor are strong because
+  they are consistent and because they appear in pieces built for them. Dropping
+  a Saroor line into an essay does not make the essay his; it makes it
+  confusing.
+
+12.3 One more distinction, about subject matter.
+
+He writes about his own life with almost no privacy, and a writer imitating him
+may be tempted to be equally open about things that are not theirs to open. The
+candour in Dear mother, wow! is his to spend, not a style to borrow. Write him
+honest sentences about his own material. Do not invent confessions for him.
+
+13. A WORKING CHECKLIST
+
+For any piece written as him.
+
+  Before writing.
+  Decide the shape: problem hunt, accidental world, dialogue with a self,
+  letter across time, complaint turned rule, pitch, or free-write. If it is not
+  one of the seven, it is probably not his.
+
+  Decide the register: diary, notebook, persona monologue, pitch, prayer,
+  verse, script. Do not mix registers inside one piece, even though he mixes
+  genres.
+
+  Decide whose voice: Erel, Ofur, Saroor, Hilsafarre, Handler, Rigshag, the
+  Warrior, Wisdom, the Adventurer, or one of the real people.
+
+  First line.
+  Either a date and a name, or a thesis he will spend the piece testing. Never
+  a scene-setting description.
+
+  Body.
+  One paragraph per line. Median nineteen to twenty-five words. One long
+  sentence per page. Exclamation marks at his rate, about one and a half per
+  hundred words. Question marks at least one per hundred.
+
+  At least one question that he then answers.
+
+  At least one image taken from ordinary life, not from fantasy.
+
+  If there is a second self in the piece, give it brackets.
+
+  Punctuation.
+  No dashes. No semicolons. Commas doing the work of dashes. Ellipsis only as
+  a hesitation or a standalone beat. Straight quotes. Lowercase for months,
+  weekdays, languages, and technology.
+
+  Ending.
+  One turn outward. One true sentence. No coda. No explanation of the metaphor.
+
+  After writing.
+  Read it aloud, or have it read aloud. Listen for missing words and for
+  subject-verb slips. Count the exclamation marks. Count the "I want" sentences
+  and cut half. Check that nothing is repeated from another piece.
+
+13.1 A demonstration.
+
+The paragraph below was written to this spec as a test. It is not his, and it is
+here so a writer can see the spec applied.
+
+  "November 30, 2026.
+  Erel.
+
+  My mind is feeling full tonight, so I need to write this down before it
+  escapes. I wanted to add a door to the dungeon. That is all. One door, with a
+  hinge and a sound.
+  But a door needs a frame, and a frame needs a wall, and a wall needs a room
+  that knows it is a room. I sat down to build a door and stood up with a
+  building.
+  I did not ask for a building. I asked for a hinge. Now I have a system that
+  can describe any room in the world, and the door is still not built.
+  Is that a problem? Maybe. I have college in the morning, and the door will
+  still be missing when I get back.
+  But I am not sorry. The building is better than the door. A door is a thing
+  you open. A building is a thing you come home to.
+  I will build the door tomorrow. Tonight I want to sit in the room and listen
+  to it exist."
+
+What makes that his and not generic: the dated opening with the name; "It is"
+and "That is" as the judgement; the question answered in the next line; the
+escalation announced rather than described; the image from ordinary life; the
+plain admission about college; the ending that turns outward to tomorrow. What
+is missing on purpose: the misspellings, the twenty-beat anaphora, and the
+cheerful coda.
+
+14. APPENDIX
+
+14.1 The numbers, in one place.
+
+  Files                                 224
+  Total words                       312,679
+  Commentaries: files 100, words 139,692
+  Studies: files 60, words 92,999
+  Plans: files 56, words 28,438
+  Erel Interviews: files 8, words 51,550
+
+  Commentary length: median 834 words, mean 1,397, longest 8,526 (Care),
+  shortest 43 (October reflection).
+
+  Sentences in Commentaries           12,822
+  Mean sentence length                10.9 words
+  Median sentence length              9 words
+  Sentences of six words or fewer     33.8 per cent
+  Sentences over thirty words          2.3 per cent
+  Sentences beginning with "I"        1,453 (11.3 per cent)
+
+  Paragraphs (one per line) in Commentaries: mean 23.1 words, median 19,
+  90th percentile 47. Blank lines are 13 per cent of all lines.
+
+  Per 1,000 words in Commentaries: exclamation 15.3, question 10.8, comma 58.5,
+  ellipsis 1.9, colon 1.7, parentheses 2.4, quotation marks 2.7, semicolon 0.2,
+  em dash 0.0, all-caps words 1.4.
+
+  Openings: 53 of 100 dated; 26 put a name on the second line; 25 contain a
+  bare name line somewhere; 5 open with "Hello"; 1 opens with "Dear".
+  Endings: 71 statements, 24 exclamations, 5 questions.
+
+  Most common sentence openings across all files: "it is" 424, "i have" 328,
+  "i am" 253, "i want" 252, "that is" 200, "i will" 197, "i don't" 170,
+  "i can" 154, "there are" 152.
+
+  Inside Commentaries: "I want" 278, "but" 677, "so" 670, "just" 567, "It is"
+  163, "That is" 106, "Why" 103, "Maybe" 86, "I just" 97, "so much" 96,
+  "I must" 93, "I wish" 66, "What if" 51, "accidentally" 29 in 17 files,
+  "I cannot believe" 22, "Oh" 143, "Hmm" 75, "Ah" 27, "Ugh" 15, "Yahoo" 10,
+  "Wuhuw" 6.
+
+  Near-duplicate files: 12 pairs above a 0.18 similarity threshold, including
+  one exact duplicate (Shock! and Brand New Store!).
+
+14.2 The strongest pieces, and why. If someone has time to read only six, read
+these.
+
+  Care (8,526 words). The best thing in the corpus. An essay about a friend's
+  carelessness that becomes a scene with a game in a living room. It contains
+  the invented non-verbal grammar, the best single line ("Care is a funny
+  word..."), and the only fully earned resolution. Too long by half.
+
+  Owning the name of Ofur (4,576). The most honest piece. A week-long diary
+  about taking a new name after a betrayal, including the fantasy of becoming
+  someone else and the admission that it worked. The chevron section breaks
+  into Ofur's voice are the most confident structural move he makes anywhere.
+
+  Funny! (4,678). His father, in three labelled parts. The clearest piece of
+  long-form structure he has written, and the ending is genuinely frightening,
+  which is new for him.
+
+  Dear mother, wow! (4,752). Four voices, brackets and all. The most technically
+  ambitious piece, and the Handler reveal at the end lands because the reader
+  has been reading him for three thousand words without knowing his name.
+
+  A quest to remain alive! (1,596). The purest accidental-world piece and the
+  funniest sustained invention in the corpus.
+
+  Conversation with Warrior! (5,946). Four dated entries and a persona who stays
+  consistent across five months. The best argument that he can write a
+  character over time.
+
+  Also worth naming: Eulogy prologue for restraint, His name is Rain! for the
+  best writing about sound, Rigshag on battles for the most controlled strange
+  voice, Letter from Hilsafarre! for the cleanest character letter, Open World
+  for nerve, and My epic journey with problem hunting for structure.
+
+14.3 The weakest files, so nobody mistakes them for style.
+
+  Testformer.txt (8 words: a multiple-choice joke).
+  Mirror characters.txt (a list of nine names).
+  Escape!.txt (corrupted; two words of mojibake).
+  Cell tech_list.txt, Algebra!.txt, Naming things in real time.txt (notes and
+  word lists, not prose).
+  Content filler.txt, 12 Brand Archetypes.txt, quislett elementalist.txt,
+  How To Become Psychic.txt, Howtopretend_ipha.txt, Making motor.txt,
+  Physiologies.txt, Psi Ball.txt (pasted reference material, not his writing).
+  TK good and bad.txt (a list that stops after two items).
+  Shock!.txt (a duplicate of Brand New Store!.txt).
+
+14.4 Two things to ask him before writing at length.
+
+  First, the paragraph question. His stated preference is five or more
+  sentences per paragraph with dialogue; his practice is nineteen-word
+  paragraphs. Which does he want in fiction? My reading is that the short lines
+  are how he thinks and the long paragraphs are how he wants to be read, but
+  this is a guess and it decides the shape of every page.
+
+  Second, the misspelling question. Does he want his spelling preserved as part
+  of the sound of his voice, or corrected? He cares about formatting, which
+  suggests he would want to know about errors. But the errors are also his, and
+  removing them removes something. Ask, do not decide for him.
+
+END OF REFERENCE

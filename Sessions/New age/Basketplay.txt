@@ -1,0 +1,139 @@
+The city of Galanfell was enormous, noisy, and ordinary in the way that enormous cities often become ordinary to the people who live inside them. Its streets carried merchants, travelers, students, musicians, engineers, athletes, and people who were simply trying to get through another day, while towers of stone and glass rose above old houses whose windows glowed warmly at night. There were markets where people argued over fruit prices, public squares where performers gathered crowds, workshops where machines hummed from morning until evening, and countless homes where nothing particularly remarkable happened.
+Yet on one quiet street, inside one otherwise unremarkable house, two people were engaged in a debate that had absolutely no chance of being settled that afternoon. One of them was Ko, an adventurer whose mind could leap from one subject to another with the speed of a bird changing direction in flight. The other was Handler, a master programmer who could stare at a problem for hours without becoming tired, provided the problem had enough structure to keep him interested.
+They had learned to live together despite being almost opposites in the way they approached existence, and their current argument had begun, as many of their arguments did, with something Handler considered obvious and Ko considered unnecessarily complicated.
+Handler sat upright at his desk, his uniform neat and orderly, with one hand resting beside the keyboard while lines of familiar code occupied the monitor before him. His eyes moved from one expression to another, following the flow of variables as though they were roads on a map that only he could see.
+“Floating-point variables are useful for realistic movement,” he explained, his voice calm and precise. “If an object needs to move across the screen at a speed that isn't an exact whole number, floating-point values allow us to represent intermediate positions. We can store something like 0.25 or 13.7, update the position gradually, and produce smoother motion. If we restrict ourselves to integers, movement becomes more coarse, and the result may look artificial. We can also use floating-point calculations for acceleration, friction, interpolation, trajectories, and other systems where continuous-looking behavior is desirable. The numbers are not merely arbitrary pieces of data, Ko. They are the foundation from which the movement we see emerges.”
+Ko was sitting nearby, listening with his usual quiet smile, and when Handler finished, he tilted his head as though he had just been handed a beautifully wrapped present only to discover that the box contained a brick.
+“But the numbers aren't important,” Ko replied. “The experience is important. Nobody goes outside and says, ‘Wow, that person's movement was generated using a floating-point value of 4.375!’ They see someone moving. They feel something about the movement. Maybe it looks smooth, maybe it looks funny, maybe it makes them want to run too. The numbers are behind the experience. They aren't the thing we actually care about.”
+Handler looked back at the screen. “The experience comes from the datapoints,” he said. “If there were no positions, velocities, accelerations, and time values, the computer would have nothing from which to construct that experience. We cannot simply tell a computer to produce ‘smoothness’ without defining something that can represent it.”
+Ko's smile widened. “And the datapoints came from experience,” he answered. “People had problems first. They wanted machines to help them solve those problems. Computers came later. Someone experienced something and thought, ‘I wish this were easier,’ and then someone else figured out a way to represent the problem with numbers. So you keep saying experience comes from datapoints, but datapoints came from people experiencing things.”
+Handler's fingers stopped moving. He did not answer immediately. He knew that Ko had not contradicted the mechanism he was describing, so much as reversed the direction of the explanation. Handler could have constructed an argument about causality, abstraction, implementation, or the difference between historical invention and runtime computation, but he knew from experience that doing so would simply give Ko another surface from which to launch a new question.
+So he remained silent, staring at the familiar code while Ko sat opposite him with the satisfied expression of someone who had just placed a stone in the middle of a road and was waiting to see what would happen. Neither of them was surprised by this silence. It was not the first time Ko had turned a technical explanation into a philosophical challenge, and it certainly would not be the last.
+A few moments later, Ko suddenly asked, “Handler, are there curved numbers?”
+Handler turned his head. “Curved numbers?”
+Ko nodded enthusiastically. “Yes. Numbers where it begins at zero, ends at one, but the middle isn't 0.5. Imagine a number traveling from zero to one, but instead of going straight through the middle, it bends. Can a number do that?”
+Handler leaned back in his chair. For several seconds he said nothing, and his mind began constructing possible interpretations. “You might be describing a sine-based interpolation,” he said eventually. “Or perhaps a quadratic curve. If you're asking about a function whose output begins at zero and ends at one but changes according to a nonlinear relationship, then there are many possibilities. A quadratic easing function could spend more time near one endpoint before accelerating toward the other. A sine curve could create a smoother transition. If you specify the shape you're imagining, I could probably represent it mathematically.”
+Ko did not answer. He simply smiled. It was not the smile of someone who had received an answer. It was the smile of someone who had successfully caused another person's mind to run in an unexpected direction. Handler stared at him for another moment and finally sighed. “You did that deliberately.”
+Ko's smile became even wider. “Maybe.”
+Handler returned his attention to the monitor. He knew exactly what had happened. Ko had thrown another challenge at him, not because he desperately needed to know whether curved numbers existed, but because he had discovered another doorway and wanted to see whether Handler would follow him through it. This was their arrangement, whether either of them had consciously chosen it or not.
+Ko was the adventurer, always looking toward the next unknown thing. Handler was the problem solver, always trying to determine how unknown things worked. Ko could not solve problems in Handler's method, and Handler could not discover adventures in Ko's method. Somehow, impossibly, they had become a remarkably effective pair.
+Then Ko stood up. “I want to play outside!”
+Handler looked at the clock. “Now?”
+“Yes.”
+“I have work to finish.”
+“Then finish it!”
+Handler raised an eyebrow. Ko shrugged.
+“You can solve problems later. The outside isn't going to wait forever, you know?”
+Handler stared at the code for a few seconds, and then, to his own surprise, began wrapping up his work. He saved the current project, closed the relevant applications, checked that nothing needed immediate attention, and stood from his chair. “Fine,” he said.
+Ko immediately moved toward the door. “Excellent! Come on!”
+Handler followed, and within minutes they were walking through the streets of Galanfell toward the famous Klathara Court, a broad public sporting ground surrounded by stone seating and old trees. The court was usually full of people, especially during the afternoon, but on this particular day it was almost completely empty. There was only a ball resting near the center of the court and a large ring mounted some distance away.
+Ko stopped the moment he felt the ball beneath his feet. “Oh!” he exclaimed. “It's waiting for us!”
+Handler glanced toward it. “It's an inanimate object.”
+“That's what you think,” Ko said, already walking toward it. Ko picked up the ball and began dribbling it. At first he simply bounced it against the ground, but soon he was jumping between bounces, changing direction, laughing whenever the ball struck the ground in a way he hadn't expected.
+His movements had no obvious purpose. He wasn't practicing a technique, trying to improve his accuracy, or attempting to reach a score. He was simply interacting with the ball because the ball was there. He laughed so freely that for a moment Handler stopped watching the ball and watched Ko instead. There was something strange about him when he played. He seemed almost lost, but not lost in the sense of being confused. He was lost in the sense of having disappeared into the activity completely.
+Then Ko suddenly threw the ball directly at Handler. Handler had barely enough time to react before the ball struck him, bounced away, and rolled across the court. Handler stood perfectly still for a moment. “Ko.”
+Ko burst into laughter. “You didn't catch it!”
+Handler walked after the ball. “You threw it without warning.”
+“That's the fun part!”
+“There was no reasonable expectation that I would be prepared.”
+“Exactly!”
+Handler retrieved the ball, returned to the center, and began dribbling it himself. But his attention immediately moved toward the mechanics. The ball had a certain mass. Gravity affected its downward movement. The collision with the ground altered its velocity. The surface probably had a particular coefficient of restitution. Air resistance was present, though relatively small.
+Handler watched the ball rise and fall. “Interesting,” he murmured. “The bounce height decreases in a way that suggests—”
+Ko slapped the ball out of his hands. “Crime!” he shouted.
+Handler looked at him in confusion. “What?”
+“You committed the crime of ruining fun!”
+“I did nothing.”
+“You were thinking too hard.”
+“Thinking is not a crime.”
+“It is, when you're playing!”
+Handler picked up the ball again. “There is no rule stating that players cannot analyze physics while dribbling.”
+“There is now.”
+Ko grinned and threw the ball at him again. Handler caught it this time. He looked at Ko. Ko looked at Handler. Then Handler threw the ball back. Ko dodged it, laughing, and the game immediately became a chaotic ball fight that had never been part of any official sport.
+They threw the ball across the court, chased it when it bounced away, hid behind posts, attempted impossible shots, and repeatedly failed to establish any consistent rules.
+Handler initially calculated trajectories. Every time Ko threw the ball, Handler estimated its direction, velocity, angle, and likely landing point. He began catching throws before they reached him and occasionally intercepted them with almost ridiculous precision.
+“You're calculating where I'm throwing!” Ko shouted.
+“Yes.”
+“Stop!”
+“Why?”
+“Because then I have to invent harder throws!”
+Handler caught another one. “That sounds like a challenge.”
+“It is!”
+Ko laughed, and threw the ball again.
+But as the minutes passed, something unexpected happened. Handler's calculations began to fade. At first they became less detailed. Then they became intermittent. Then, for several moments, they disappeared entirely. He still moved. He still caught the ball sometimes. He still threw it back. But he stopped asking himself what physical parameters were responsible for the motion. He stopped estimating every trajectory. He stopped trying to understand why Ko's throws behaved the way they did.
+The court began to feel unfamiliar. The air felt different against his face. The sound of the ball hitting the ground became strangely distinct, and the empty court seemed much larger than it had when he first arrived. Handler stood still for a moment, holding the ball, and realized that he had forgotten what he was supposed to be thinking about.
+Ko was laughing somewhere nearby. “Handler!” he shouted. “Throw it!”
+Handler threw it. Ko missed. They both laughed. Handler was surprised by his own laughter, not because he had never laughed before, but because for once the laughter had not been preceded by an internal decision that something was funny. It had simply appeared.
+Eventually, exhaustion defeated them both. They walked home under the changing afternoon light, Ko still humming and occasionally breaking into fragments of the melody he had apparently invented during the game.
+Handler kept an eye on their surroundings, making sure they crossed streets safely and didn't walk into obstacles. Ko, meanwhile, seemed incapable of stopping smiling. He sang under his breath, then louder, then quietly again, sometimes replacing the melody with nonsense syllables.
+Handler listened carefully. The tune had structure. It had rhythm. It had repeated phrases. There were intervals that seemed deliberate and a recognizable pattern in the way the melody returned to certain notes. Yet Handler could not identify the song.
+“What are you singing?” he asked.
+“My song.”
+“What is it called?”
+“I don't know.”
+“Did you compose it?”
+“I guess.”
+“What is the key?”
+Ko laughed. “Why do you always ask questions like that?”
+Handler remained silent. He was beginning to understand that the fact that a melody had structure did not mean the person singing it needed to know the structure. Ko could carry a complete musical pattern in his mind without knowing its theoretical description. He could simply sing it. Handler found this deeply strange.
+When they arrived home, they changed clothes, drank some water, and rested for a while. Handler eventually returned to his desk and opened another project. His hands moved over the keyboard with familiar confidence. He had barely begun examining the code when Ko appeared beside him.
+“Make a song.”
+Handler looked up. “What song?”
+Ko began singing the melody from the walk home. “That one.”
+Handler listened. “You want me to reproduce the melody?”
+“Yes.”
+“Exactly?”
+“Yes.”
+“What instrumentation?”
+Ko paused. “Make it sound fun.”
+Handler stared at him. “That isn't a technical specification.”
+“It is to me.”
+Handler almost objected, but stopped himself. He opened a music project instead. “All right. Tell me what you want.”
+Ko began giving instructions. Handler tried to translate them into musical decisions. Ko would reject one sound because it felt too serious, request another because it felt more alive, then change his mind because a different instrument sounded better. Handler would propose a particular rhythm, and Ko would say it was technically fine but didn't feel right. Handler would adjust the arrangement, and Ko would interrupt with another idea.
+Unlike the songs Handler composed alone, this one was filled with conflicting decisions, corrections, reversals, and sudden discoveries. Handler repeatedly found himself thinking that the process would be much easier if Ko would simply provide a specification. Ko repeatedly demonstrated that a specification was exactly what he did not want.
+After a long time, Handler finally pressed the button to play the finished arrangement. The speakers filled the room with the melody Ko had been humming. The song was called Basketplay, because Ko had insisted on the name without providing a satisfactory explanation.
+Handler listened carefully. He heard a normal piece of music, properly arranged and balanced, with the melody, rhythm, instrumentation, and transitions all behaving as intended. Ko heard something completely different. He clapped his hands, laughed, and began thanking Handler repeatedly. “Thank you! Thank you! Thank you! That's it! That's the song! That's exactly it!”
+Handler looked at him. “There is no reason to thank me this many times.”
+“There absolutely is!” Ko replied. “You made it real!”
+Handler considered correcting the statement. The melody had existed before the program. The musical idea had existed before the arrangement. The sound itself was merely an output of a sequence of instructions and data. But he stopped. “You're welcome,” he said instead.
+This was always how it happened. Ko became excited by things Handler considered ordinary, and Handler was slowly learning that this wasn't an error in Ko's thinking. It was simply the way Ko experienced the world.
+While Basketplay continued playing, Ko suddenly asked, “How is the physics system doing?”
+Handler glanced toward his computer. “It's doing well. Actually, today's ball game gave me several ideas. I think some of the movement mechanisms could be improved. The bounce model could probably be adjusted, and I might experiment with—”
+“Don't think about the mechanisms,” Ko interrupted.
+Handler stopped. “Then what should I think about?”
+Ko answered immediately. “The experience.”
+Handler looked toward him. “The experience.”
+“Yes. Remember how you were throwing the ball without thinking about the numbers? That was fun. You don't have to forget the numbers forever, but don't let them become the whole thing!”
+Handler was quiet. He could have argued. He could have explained that mechanisms were necessary, that experiences emerged from mechanisms, that without the physics model there would be no ball to throw. But he remembered the court. He remembered the strange moment when his calculations had disappeared. “I will consider the idea,” he said.
+Ko smiled. “Good!”
+The argument was not resolved. Handler knew it wasn't resolved. Ko knew it wasn't resolved. Yet neither of them seemed particularly concerned, because their disagreements had stopped being battles and had become part of the strange language through which they understood each other.
+Then came the most important activity of the evening: food. The meal was takeout from a nearby restaurant, still warm when Handler opened the containers. The smell filled the room, and Ko immediately became quiet. Handler sat down and ate without analyzing the ingredients, without considering the nutritional values, without asking how the restaurant's kitchen had organized its preparation system. Ko ate with a smile.
+For once, neither of them needed to persuade the other of anything. There were no arguments about datapoints, no debates about experience, no questions about algorithms, no demands for definitions. Food had a peculiar power over them. They both understood why.
+Neither of them knew how to cook. One day, perhaps, they would learn. Handler would undoubtedly want to understand the chemistry of cooking, the temperature changes, the timing, and the ratios. Ko would probably want to throw ingredients together and see what happened. They would almost certainly argue. But tonight they didn't need to. They could simply sit at the same table, eat the same meal, and experience the same basic human act from two different minds. For those few minutes, their differences didn't matter because neither of them needed to explain the experience for it to be real.
+Later that night, the house became quiet. The city of Galanfell continued outside their windows, with distant footsteps, occasional voices, and the faint movement of traffic passing through the streets. Ko wandered through the living room, singing softly to himself and imagining everything that could happen tomorrow.Perhaps they would visit a new place. Perhaps someone would knock on the door. Perhaps they would find another strange object. Perhaps Ko would invent another impossible question. Perhaps Handler would discover a new problem. Perhaps neither of them would accomplish anything particularly important.
+Handler watched him from the doorway. “Should I make a future prediction program?” he asked.
+Ko stopped singing. “You want to predict the future?”
+“I could construct a model. We could identify variables, historical patterns, probabilities, and possible outcomes.”
+Ko smiled. “No.”
+Handler waited. “Then what should I do?”
+Ko walked closer and said, “Learn to predict the future yourself.”
+Handler frowned slightly. “That doesn't sound like a programming task.”
+“It isn't.” Ko pointed toward him. “And the most important part is doing it wrong.”
+Handler considered this. “Why would incorrect predictions be important?”
+Ko laughed. “Because then you get surprised!”
+Handler remained silent. The concept was simple, yet it resisted his usual methods of classification. A prediction that was always correct would eliminate surprise. A prediction that could be wrong left room for discovery. For the first time, Handler began to wonder whether uncertainty itself could be useful.
+Ko returned to the living room and began singing again. Handler listened from the doorway. The melody was still structurally analyzable. He could identify its rhythm. He could identify repeated motifs. He could probably reconstruct the intervals if he wanted to. But he didn't. He simply listened.
+Handler still didn't fully understand Ko. He didn't understand why pizza needed to be an entire circle, why an edit box full of nonsense could be exciting, why a ball could become an adventure, why a song needed to be called Basketplay, or why someone could ask about curved numbers and then smile instead of caring about the answer. There were countless things about Ko that remained unresolved. Yet, for perhaps the first time, Handler realized that not every unresolved thing was a problem waiting to be solved. Some unknowns could simply remain unknown.
+Ko stopped singing. “Handler?”
+“Yes?”
+“Are you thinking?”
+Handler paused. “A little.”
+“About what?”
+Handler looked toward the living room, where Ko stood with a smile on his face. “I'm thinking that tomorrow will probably be unpredictable.”
+Ko's smile widened. “Good.”
+Handler nodded. “Good.”
+The two of them eventually went to bed, and the house became silent. Tomorrow, Ko would wake with a mind full of possibilities, imagining bread, music, stories, people, strange places, impossible questions, and adventures that did not yet exist. Handler would wake with projects, structures, algorithms, unfinished tasks, and problems waiting patiently for solutions.
+Neither of them would become the other. Ko would remain the adventurer who could turn an ordinary afternoon into a ball fight, and Handler would remain the master who could turn a vague idea into a working system. But something had changed. Handler no longer regarded Ko's unpredictability as merely an obstacle to efficient work, and Ko no longer regarded Handler's seriousness as something that needed to be defeated.
+They were beginning to understand that the world was large enough for both of them. And somewhere in the quiet house, between the last notes of Ko's fading melody and the soft hum of Handler's computer entering sleep mode, there was a new possibility neither of them had quite learned to name yet.
+Perhaps an adventure did not have to oppose a system. Perhaps a system did not have to destroy an adventure. Perhaps Ko could dream of a world and Handler could build it, and then both of them could enter it together without either one having to decide whether the world was fundamentally a collection of datapoints or an experience worth living.
+Handler still had much to learn. Ko still had many strange lessons to teach him. But there was fun in the experience now, even if Handler couldn't yet define what fun was. And for Handler, that was perhaps the strangest discovery of all.
+the house had once been perfectly manageable when he was alone in it, but somehow, with an adventurer laughing in the next room, it had become a much better place to live.
