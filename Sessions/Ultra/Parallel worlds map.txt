@@ -1,0 +1,816 @@
+PARALLEL WORLDS AND RECURRING NAMES
+A map of the Exproject corpus
+
+Source: github.com/Erel-Psychia/Exproject, cloned fresh 17 December 2026 (commit 63ded6c).
+827 text files, about 4.12 million words.
+Prepared as a reference document, not a story. Every claim below names the file it came from.
+
+
+HOW THIS WAS BUILT, AND WHAT IT CANNOT TELL YOU
+
+Everything in this document was counted or read in the files. Where I say a name appears in a world, it is because the name appears in files belonging to that world. Where I quote, the file name follows the quote.
+
+Three limits you should know before you trust a line.
+
+First, the corpus is 4.12 million words and much of it is long. I read the world-defining documents in full (Records, Plans, Studies, the Erel Interviews, the openings and key scenes of the long stories) and I built a full index of every proper name in all 827 files with counts and file lists. I did not read every sentence of the eight longest files, which run from 250,000 to 2.4 million characters. Where a judgement rests on a passage I did not open directly, I say the evidence is thin.
+
+Second, not everything in the repository is yours. Three layers are mixed together and they behave completely differently when you compare names.
+
+  Your own work. The One Place material, Wonderscape, the sessions, the specials, the Erel Interviews, Commentaries, Plans, Studies, Records, Logs.
+
+  Other people's work you saved. Six Wattpad novels with the authors' own notes in them: Titan Academy, Silviar Academy, Charm Academy, The Powers Academy, Reign Academy, Magistic Academy. Each carries a different author's voice, vote requests and Facebook handles. Also Ibong Adarna, a public-domain Filipino epic; a copied article about the Montauk Chair; and at least one other person's school story, The Hallucination, Vision of Earth and Water. None of these contains a single one of your names, which is how I know they are not yours. A seventh Wattpad novel, Altheria (the largest file in the repository), is the ambiguous one: its notes are in the first person and it is entered in a Wattpad contest, but it also contains none of your names or settings. I have treated it as someone else's. If it is yours, it is a whole world I have left out, and that is question 11 below.
+
+  Material written with an AI and saved. A large part of Sessions reads as machine prose in your voice and your settings: the Giant sessions, the New age sessions, the English stars, Warm, C. One file says so outright: "This document is reworded by chat-gpt, an AI language modle." (Stories/Simple talents - modern.txt). This layer matters for your question because it is where most of the contradictions come from. A name changing role between two AI sessions is a different kind of event from a name changing role between two things you wrote by hand.
+
+Third, a name appearing in two files is not automatically a name appearing in two worlds. Most of the corpus is one world written across two years. The next section is where I argue which worlds are actually separate.
+
+
+PART ONE: THE WORLDS
+
+I count eleven worlds of yours, plus two shelves that are not worlds: one of borrowed universes and one of real life. Confidence is stated for each, and it means: how sure I am that this is a separate world rather than a different story in one you already have.
+
+A note on what "separate world" means here, because the corpus uses the word loosely. I treated something as a separate world when it has its own creation story or none, its own rules for what magic is and who can have it, its own geography with its own names, and its own cast that does not need the other world's cast to function. Two stories set in the same place at different times are one world. Two stories with the same characters in incompatible cosmologies are two worlds.
+
+
+W1. THE ONE PLACE UNIVERSE
+Confidence: very high. This is the main one.
+
+What you call it: "One place universe" and "One place world". Both appear as headings.
+
+  "One place universe. Book 1. 15 chapters." (Records/One place ideas.txt)
+
+  "One place world. Prologue. This is a world full of imposible things. A world full of everything you can imagine. A world ownly open for those who have a special abilities. In short, this world is full of magic. But this world is divided in 2 continent. Reverse is full of peace, they use their powers for good and to help others. While the Contrary is evil and violent. ... The Contrary has a queen. Her name is Rena." (Stories - the specials/English place.txt)
+
+What makes it a world: a modern Philippines-shaped everyday life (bicycles, supermarkets, videoke, arcades, school months) where magic is real and private, plus one impossible building where several hundred "dears" and a handful of "masters" live. Time is dated in real years. The cast is Shim Reverb, the dears, and the masters. Nothing in it needs another world to work.
+
+Geography: two continents, Reverse and the Contrary. A queen named Rena rules the Contrary and is looking for her lost son. Later material treats "Reversian" as a past era of this same world.
+
+  "I have decided to create a document about the occultists of the pre-reversian era." (Records/One place universe religion.txt)
+
+The building: the One Place Building, with a main hall, a special room, a studio hall, a mini room, a maze, and a kitchen. Its population is the dears (adventurers) and the masters (inner masters). Most of Sessions/Stars, Sessions/Misc/Warm, Sessions/Misc/C, and Stories - the specials take place inside it.
+
+Timeline in the files: the specials are dated diaries running December 2020 to March 2022 and then 2024. The Stars sessions run 30 April 2024 to 20 June 2024, 71 files numbered up to 75. Warm is 1 May 2024, C is 20 June 2024. The Commentaries that discuss the building run through 2026.
+
+Sub-era inside W1: the Reversian material (Records/One place ideas.txt, Records/One place universe religion.txt, Records/Names.txt). It reads as the deep past or the founding myth of the same world. I am not confident enough to call it a separate world, and I say why in Part Three.
+
+
+W2. THE CANDARA VERSE
+Confidence: high that it is its own world. Medium on whether it is a parallel of W1 or a neighbour of it.
+
+What you call it: "the Candara verse", and the world itself "Candara".
+
+  "Crystals representing the entire Candara verse in different colors and sizes were projected through the key's power, which could only mean one thing for Zeluss. 'Is something wrong with another parallel world?'" (Stories/Speciality.txt)
+
+What makes it a world: an entirely different cosmology and politics. Kingdoms named Magneira, Sorviela, Candara and Illusea. Clans (Archianus). Elemental magic tied to earth, life, water, wind, light and fire. A hereditary office of Noctariun Guardians, one per parallel world, each holding a key. The whole verse is visualised as a field of crystals, one crystal per world, and the size of a crystal is the age of that world.
+
+  "Well, you know that the keys from every parallel worlds are connected to one another. Although, I'm not quite certain about the reason why or how it landed here and not somewhere else." (Stories/Speciality.txt)
+
+This is the only world in the corpus with an explicit, stated multiverse mechanic. The mechanic is: each parallel world has a Noctariun key and a Guardian, keys from different worlds connect to each other, and travel between worlds is restricted to key-bearers to avoid leaving traces. The same people exist in more than one of these worlds with different histories and different identities. That is stated as the normal condition, not as an error.
+
+  "He saw the people they just met a few days ago in a world outside Candara, but now they were living a completely different life with new identities." (Stories/Speciality.txt)
+
+  "Unlike before, traveling to another world, dimension, or parallel worlds is only possible for us through the key's power. This is to avoid leaving traces that may give hints to oth..." (Stories/Reversians and Canda.txt)
+
+Cast: Zeluss, his father Alnyrio, his cousin Ormeo, Izaaro and Mira, Genuin, Nilla, Hazarrious, Luna'lizzlei, Null, Shim Reverb, Shim Jr, the Shims.
+
+Files: Stories/Reversians and Canda.txt (91,482 words), Stories/Speciality.txt (12,514), Stories/Racs.txt (a 2,176-word draft of Speciality), Stories/Specializer.txt, Stories/Resoca.txt, Stories/Ultra Epilogue!.txt, Stories/Second and Third Chases.txt, Stories/The Air House, Part 2.txt.
+
+The W1 link: Zeluss has been to "Reverse" and the Shims remember him.
+
+  "He realized that something happened back in Reverse which made the Shims aware of his fear of fire" (Stories/Speciality.txt)
+
+So Candara and One Place are two worlds that characters cross between. Whether Reverse in that sentence is the One Place continent or a third place is not settled anywhere I found. This is one of the questions in Part Four.
+
+
+W3. WONDERSCAPE, THE REALM
+Confidence: high. It is separate from W1, and it is the container for W4.
+
+What you call it: "the Wonderscape realm", and in the design files simply Wonderscape.
+
+  "I was able to sense the pure static form of the Wonderscape realm, right before it turned solid." (Stories/April of 2023I was a.txt)
+
+What makes it a world: it has a documented magic system with 22 elements and branches (darkness, earth, energy, fire, frost, light, lightning, mental, nature, sound, space, time, water, wind, law) and types (blessing, curse, condition), a documented combat system with stamina, mental power, levels 0 to 300, weapons in hands, posture, and slow motion on impact (Records/Read me fileA bit of.txt), and a documented geography (Plans/Citinames.txt, Plans/Alternate cities.txt). It is also the only world you describe from the inside as a place you enter rather than a place you narrate.
+
+  "Only I can dictate what happens in the entire Wonderscape realm. Even the actions of Agent Orb is secretly powere..." (Stories/Wonderscape entirity.txt)
+
+Cast in the realm: Agent Orb, the Matrix agents, the trial and tournament fighters, Eresh Crysaun (Trial), Shull (Wheels), Par (Papyrus), Nir (Iron), Dune (Rubber), Jiyar (Clay), Iantor (Ice), Bowl (Cotton), Egorene Rikste (Principal), Flerous (River), Agent Orb (Silent), Mahdi, Flasher (Aralshar).
+
+Files: Plans/Wonderscape* (22 files), Records/Wonderscape documentation draft.txt, Stories/Wonderscape entirity.txt, Stories/The evolution of Wonderscape.txt, Stories/Finally!.txt, Commentaries/Wonderscape recent improvements.txt, Logs/Wonderscape change log.txt, Commentaries/My epic journey with problem hunting!.txt.
+
+Dating: the change log starts 15 December 2022. Commentaries about the build run through 2026. The change log's last entries are 2026.
+
+
+W4. SESSIONA
+Confidence: high that it is its own setting. Medium on whether it counts as a world or as a country inside W3, because you have written it both ways.
+
+What you call it: "the land of Sessiona" and "the Country of Sessiona".
+
+  "In the vibrant and enchanting land of Sessiona, a realm filled with lively cities and communities, each with its own unique tales, we find ourselves amidst the tranquil morning of the city of Ohceel." (Sessions/New age/Untold.txt)
+
+  "Cities in the wonderscape realm. Country of Sessiona. City of Glerihalle. Town of Zamand. Smile of Leeseh." (Plans/Citinames.txt)
+
+That second line is the whole problem in two sentences. Sessiona is described as a land with its own government, principal, academy and news broadcasts, and it is also listed as a country inside the Wonderscape realm. I treat it as a separate world for the purpose of comparing names, because its stories never mention Wonderscape's game systems, and its magic works differently: portals are regulated by a school, spirits guard cities, and there is a state.
+
+What makes it a world: a modern state with schools, ministries, broadcast news, coffee shops, academies (Rijuon Academy), cities (Ohceel, Glerihalle, Psyra, Pathell, Resularrow, Illusea), a government that issues emergency broadcasts, and a race called the Stohrin. Magic is regulated. There is a concept called the Niagatim, a protector of magic, and a Randomness Factor.
+
+Cast: Samuel Buddiono the historian, Egorene Rikste the principal, Shaz, Resarr Cendenara, Shull the mechanic, Dune, Par, Nir, Iantor, Jiyar, Heerah, Coware Percival, Baionel Luatha the spirit of sound, Maral, Solure, Pherkeen, Golser.
+
+Files: Sessions/New age/* (17 files), Sessions/Gimena/* (8 files, partly), Sessions/Misc/World1.txt and World2.txt (the simulated version), Records/Names.txt, Plans/Citinames.txt.
+
+Dating: no in-file dates in most New age files. Gimena 2 mentions "The midday Gimena sun". The New age folder sits after the Old age folder in your own ordering, which is the only chronology available.
+
+
+W5. ERESH'S IMAGINARY WORLD (THE ORB SESSIONS)
+Confidence: high. This is the earliest clearly separate world.
+
+What you call it: Eresh's "imaginary world". There is no series name.
+
+  "Here in his imaginary world, blindness means nothing to him, since he can observe his imagination using only his mind." (Sessions/Old age/Giant session 1Safet.txt)
+
+What makes it a world: it is explicitly a world inside one boy's head, entered by imagining, where the weather obeys his mood and the physics obey his attention. It has a rule the other worlds do not: everything in it is a copy of something he has seen or wanted. Agent Orb is a copy of a Matrix agent, made safe.
+
+  "Now, Shre longs to feel safety again, so he made a copy of Orb in his mind. In Shre's imagined world, Orb is blessed with the same abilities, with the additional capability to understand Shre's emotions." (Sessions/Ancient age/First session, april.txt)
+
+  "I am Orb, the program designed to protect the virtual world from harm." (same file, dated 6 April 2023)
+
+Cast: Eresh (earlier spelled Shre), Agent Orb, Agent Erel, the Matrix agents, the Collector, the Contender, the Trickster, the Angel, the Philosopher, the Occultist, Gold, the Charmed sisters (Prue, Piper, Phoebe, Paige), Noel, Tempus, Sector, Laser, Gem, Key, Null, Shim.
+
+Files: Sessions/Ancient age/* (3 files, April to May 2023), Sessions/Old age/* (16 files, August 2022 to July 2023), Stories/Wonderscape entirity.txt, Stories/The story of Eresh.txt, Stories/April of 2023I was a.txt, Stories/The matrix remembering.txt.
+
+Note the crossover layer: the Giant sessions drop Eresh and Orb into the plot of Charmed and play it straight, then return. That is a fanfic inside his own world, not a separate world, and it is the reason Prue, Piper and Phoebe show up in the name index next to your own characters.
+
+
+W6. THE EREL INTERVIEWS WORLD
+Confidence: high. Eight files, 51,550 words, and a cosmology that cannot be reconciled with W1.
+
+What you call it: the Erel Interviews. The folder name is the only name it has. Inside, it is a broadcast interview series hosted by Erel.
+
+What makes it a world: magic in this world is one hundred years old, publicly documented, and studied. That single fact rules out W1, W3 and W4, where magic is older than history or is a game system.
+
+  "According to records, magic started to exist around a hundred years ago." (Erel Interviews/Magus!.txt)
+
+  "We learned that magic appeared just a hundred years ago!" (Erel Interviews/Sorcery!.txt)
+
+Its cast is drawn from your other worlds, which is the point of the comparison. Ross the modern mage, Resarr the necromancer, Saroor the illusion master, Mahdi, Flasher, Erel the announcer, Handler. The world is a talk show about magic, and each guest brings a different theory of what magic is: a mage's discipline, a necromancer's prayer, an illusionist's craft.
+
+Files: Erel Interviews/Copy!.txt, Event!.txt, Illusion!.txt, Magus!.txt, Sorcery!.txt, Special!.txt, Warrior!.txt, effect!.txt. No in-file dates. Copy! refers back to earlier interviews in the series, which is the only ordering.
+
+This world is the cleanest case in the corpus of names travelling without their world. The characters keep their names and their skills and lose their history.
+
+
+W7. THE MIRROR HOUSE
+Confidence: medium. It may be a psychological model rather than a world, and I say so.
+
+What you call it: "the mirror house". Two separate things use that phrase.
+
+  The list. "Plans/Mirror characters.txt" is nine words: You, Bread, Blacksmith, Pride, Symbolism, Ruler, Belltell, Daylight. That is the whole file. Eight names for a set that is usually described as seven or five elsewhere.
+
+  The house. Eresh's five to seven personas, each with a name and a role.
+
+  "Transitioning to the second persona within the mirror house, the Contender, Eresh explored the individual blessed with an extraordinary affinity for sound and music." (Stories/Simple talents - modern.txt)
+
+The mirror house has its own residents: the Collector, the Contender, the Trickster, the Angel, the Philosopher, the Occultist, Gold. It has its own rule: each persona is a part of one person, and the parts argue. It appears in Stories/Simple talent - Latest.txt, Stories/Simple talents - modern.txt, and in the Trickster passage that the Giant sessions lift and drop into Charmed (Sessions/Old age/Giant session 13Safe.txt). Candara also uses "Prince of Mirrors" as a title for Izaaro and "mirror world" for his technique, which is a collision of wording rather than of worlds.
+
+Why I am unsure: the mirror house is never given a place or a time. It is a model of a mind, written as if it were a room. I list it as a world because you write it with its own residents and its own arguments, and because "Mirror characters" is a list of characters, not of feelings.
+
+
+W8. THE SHINY ROOM
+Confidence: high that it is a distinct space. Low on how much of it is fiction.
+
+What you call it: "a mixing room", and "a screaming room".
+
+  "This document shall be a mixing room where ideas can exist with no judgement and no order! Here I will talk until there is nothing to talk about. My brain needs a screaming room and this room is the best place!" (Stories/Conversation with shiny! 1.txt)
+
+What makes it a world: it has no physics, no geography, and one rule, which is that nothing is refused. It also has residents who exist nowhere else. Spirspar, the largest of them, appears 342 times and only in these five files. Nogo, Euros, Toba, Cobold, Cenaras, Gindelle, Zonzon, Rhed, Alpacha, Crefas, Bramike, Chakilo, Spherica.
+
+  "Spirspar is going to be scary." (Stories/Conversation with shiny! 1.txt)
+
+Files: Stories/Conversation with shiny! 1 through 5, Stories/Screaming room!.txt (which is the same text as shiny 1 under a different name). Shiney also appears as a person outside this room: "a part of him he had named Shiney" (Sessions/Gimena/Gimena 7.txt) and in Commentaries/Letter for Shiney!.txt. Whether Shiney and the shiny room are the same thing is not stated. I think they are, and I cannot prove it.
+
+
+W9. THE TEN SPIRITS (THE ORIGINATORS)
+Confidence: high that it is a separate belief system. Medium on whether it is a world.
+
+What you call it: there is no name in the file. The document is "Records/Originators.txt", 7,034 words, and it opens with a hymn.
+
+  "Spirit of star and wisdom / Show us now, the right way / Spirit of song and seasons / Singing, all night and day" (Records/Originators.txt)
+
+The ten, in the order you list them:
+
+  Star and Wisdom: Uyran
+  Song and Seasons: Lota
+  Past and Future: Par
+  Seed and Healing: Nir
+  Dreams and Mountains: Dune
+  Tieds and Orbits: Jiyar
+  Chill and Turning: Iantor
+  Flight and Rustles: Shull
+  Ash and Forging: Bowl
+  Space and Shadows: Alice
+
+Each has two elements, a prayer, a human form, a personality, a voice, likes and dislikes, and a purpose. The file also gives each a quote. Alice's is the one that matters later:
+
+  "Why in the universe would you call me Alice? There is no Alice, only darkness!" (Records/Originators.txt)
+
+This is a pantheon with a fixed roster, and it is the single most reusable list in your corpus. The same ten names turn up as townsfolk in Sessiona, as spirits created by Handler in the World Simulator, and as Wonderscape characters with material names. That is the finding I would put first if I had to pick one. It is in Part Two under the individual names.
+
+Files: Records/Originators.txt. Cross-references in Sessions/Misc/World1.txt, Sessions/New age/Jiyar's Return.txt, Plans/Latest character plan for Wonderscape.txt.
+
+
+W10. THE WORLD SIMULATOR
+Confidence: medium. It is a world only in the sense that a generated world is one.
+
+What you call it: nothing. The files are "World1.txt" and "World2.txt" and they are transcripts of a command line that builds a universe.
+
+  "world_sim> create Pay / Creating entity 'Pay'... / Initializing new conscious entity... / Type: Anthropomorphic personification" (Sessions/Misc/World1.txt)
+
+What makes it separate: it has an explicit creation sequence, an explicit set of universal concepts, natural forces, natural elements, raw materials, celestial bodies, and countries. It is the only place in the corpus where the cosmos is assembled in order and named as it goes.
+
+  "Handler also creates Lota, the spirit of sound, Par, the spirit of paper, Nir, the spirit of life, Dune, the spirit of earth, Jiyar, the spirit of water, Iantor, the spirit of ice, Shull, the spirit of air, and Analyst, the spirit of fire." (Sessions/Misc/World1.txt)
+
+Read that against the Originators list and you have the contradiction that matters most in this document: same ten names, different elements, different prayers, a different creator. Lota is "song and seasons" in one and "sound" in the other. Par is "past and future" in one and "paper" in the other. Shull is "flight and rustles" in one and "air" in the other. Jiyar is "tieds and orbits" in one and "water" in the other. Two of the ten change name entirely: Bowl becomes Analyst, and Alice is not created at all.
+
+Also here: countries are created by name, and the names are the Sessiona names.
+
+  "Creating countries 'Glerihalle', 'Elementene', 'Ohceel', 'Candarene', 'Psyra', 'Shelterice', and 'Eltenios'" (Sessions/Misc/World1.txt)
+
+
+W11. PSYRA, LATER ELEMENTENE
+Confidence: high that it exists. Medium on whether to call it a world.
+
+What you call it: Psyra, then Elementene.
+
+  "You may know me as the Handler of Elementene, which is formerly known as Psyra." (Stories/Lot.txt)
+
+What makes it a world: it has a population, an administrator, a sacred book, a prophet, and a history. It began as a real chat server and became a mythology.
+
+  "After a while, one of those friends, let's call him alex, gained his own server, and he called it Psyra Productions." (Stories/Handler of Psyra Whe.txt)
+
+  "Then, the only administrator of Psyra, Alice, informed everyone that her schoolwork is increasing, and that she will not be able to visit the server as often as she would like." (Stories/Handler profile.txt)
+
+  "Herein lies the sacred text of Psyra, as revealed through the ages." (Sessions/Misc/Book of Ta 0.txt)
+
+  "A significant portion of the Book of Ta is comprised of conversations between the prophet Erel Psychia (the Handler in his mortal guise) and his faithful companion, Dylan." (Sessions/Misc/Book of Ta 1.txt)
+
+This is the strangest of the eleven and the one I would most want you to confirm. A TeamTalk server you were part of has been written up as a scripture with a prophet, and its administrator is called Alice. In Sessiona, Psyra is a city with a mayor named Hend Lero. In the World Simulator it is a country. Three Psyras, three kinds of thing.
+
+Files: Stories/Handler of Psyra Whe.txt, Stories/Handler profile.txt, Stories/Handler logs.txt, Stories/Lot.txt, Sessions/Misc/Book of Ta 0.txt, Book of Ta 1.txt, Book of Ta 2.txt, Records/Psyra Productions Post compilation!.txt.
+
+
+W12. THE FANFIC SHELF (NOT A WORLD)
+Confidence: these are not your worlds, and names crossing into yours from them is a real pattern.
+
+Four borrowed universes are used at length, and one of them has left permanent marks on W1.
+
+  Remnant (RWBY crossed with Dragon Ball). "Stories/The Saiyan Of Remnant.txt", 105,183 words, and "Stories/Remnant saiyan.txt". The file says what it is: "This is a crossover between DBZ AND RWBY." Cast: Ruby, Weiss, Yang, Qrow, Jaune, Blake, Grimm, Ozpin, Raven, Sun, Nora, Ren, Goku, Vegeta.
+
+  Dragon Ball. "Stories/The Unwanted Warrior.txt" (63,559 words), "Stories/Cell vs. Frieza (my own!).txt", "Studies/Ceabli.txt". Cast: Goku, Gohan, Frieza, Cell, Vegeta, Krillin, Bulma, Tien, Buu.
+
+  My Hero Academia. "Sessions/Fiction Test/Handler is a quirk 1 to 5.txt". Cast: Izuku, Inko, Bakugo, All Might. Handler is written as a quirk inside Izuku.
+
+  A slime isekai setting, series unnamed in the file. "Sessions/Fiction Test/Erel is an orb.txt". Erel is reborn as an orb in a world with rune magic, and a slime and a system voice are present in form if not in name.
+
+  Grand Chase. "Stories/The Guardian_s keys.txt", 137,841 words. The file opens with a cast list that maps game characters onto new names: "Elesis seighart as Miyura Elesis", "Ronan Erudon as Ronan Ashford", "Mari Ming Onette as Takishima Mari carmen". Cast: Elesis, Lire, Ronan, Amy, Jin, Mari, Ryan, Arme, Lass, Dio, Ley, Zero.
+
+  Charmed. Not a separate file. It is played inside W5 (the Giant sessions) with Prue, Piper and Phoebe as characters, and it is named in Records/List of inspirations.txt as an influence on Wonderscape's magic.
+
+The important consequence is in Part Two. Cell, Kibito, Bison and Mitsurugi are all names from borrowed fighting games and anime, and in W1 they are your masters. Cell is the former master of the playlist in the specials. Kibito is the healing master. Mitsurugi is the sword master. Bison is the former dictator who now teaches. Those four are discussed under their own entries.
+
+
+W13. THE REAL-LIFE SHELF (NOT A WORLD)
+Not a world, listed so you do not mistake it for one. Stories/Cath.txt, Stories/Karen gold.txt, Stories/Karen silver.txt, Stories/Short story english.txt, Stories/What remains.txt and the Commentaries are about your actual life: Karen, Ivan, Cathy, Jonathan, Ethan, Rowena, Calamba. The names are real people. They do not recur in the fictional worlds and I have not compared them.
+
+
+PART TWO: THE NAMES, ALPHABETICALLY
+
+Every entry below is a name that appears in two or more worlds, or in two incompatible roles inside one world. Each entry gives the roles one line per world, what stays the same, what changes, and the evidence with dates.
+
+Two conventions. "W" numbers refer to Part One. A date in brackets is the date inside the file, not the date of the file in the repository, because the repository was uploaded in one day and carries no useful history. Where a file has no internal date I say so.
+
+
+ALICE
+  W1, past life: Rogatam's wife, a researcher, who is told he has become a spirit. (Stories/Rogatam's past life!.txt, undated)
+  W1, present day: a young visitor to the One Place Building, sister of Sarah, excited about snacks. (Sessions/Misc/Warm.txt, 1 May 2024; Sessions/Stars/English stars 07.txt, 1 May 2024)
+  W9: the tenth spirit, Space and Shadows, True Dark and Dimensions, who denies being Alice at all. (Records/Originators.txt, undated)
+  W11: the only administrator of the Psyra server. (Stories/Handler profile.txt, undated)
+  W11: a server admin arguing about admin power with Hilsafarre. (Stories/Hilsafarre and Alice about power.txt, undated)
+
+  What stays: she is always a woman, always close to Rogatam or to whoever runs the place, and always slightly absent. Four of the five roles have her either leaving, denying her name, or being talked about rather than talking.
+
+  What changes: everything else. Wife becomes sister becomes spirit becomes administrator becomes teenager. The denial line is repeated in three separate worlds, which is the closest thing she has to a constant:
+
+  "There is no Sadra, and there is no Alice!" (Sessions/New age/Sqalvar Spreeqal.txt; also Stories/Legend of Elementene.txt)
+  "Why in the universe would you call me Alice? There is no Alice, only darkness!" (Records/Originators.txt)
+
+  This is the name with the most versions and the least agreement. See Part Three, item 1.
+
+
+SARAH
+  W1, past life: Rogatam's wife, "a passionate researcher". (Sessions/Stars/English stars 01.txt, 30 April 2024; Stories - the specials/English stars summerized.txt, 30 April 2024)
+  W1, present day: a visitor to the building, sister of Alice, who thanks Shim for telling Peter's story. (Sessions/Misc/Warm.txt, 1 May 2024)
+  W4: a bubbly friend with fiery red hair in a story about a knight called Isure. (Sessions/Gimena/Gimena 4.txt, undated)
+  W1, plan: a wind summoner in a city called Riamil. (Plans/Canceled story.txt, undated)
+
+  What stays: research, warmth, and a connection to Rogatam's past.
+
+  What changes: whether she is the wife or the sister of the wife. In the April 2024 version she is the wife. In the May 2024 version she is the wife and Alice is her sister, which is a compromise between the two drafts. In "Rogatam's past life!" she does not exist and Alice is the wife, with a new suitor named Morice. That third version is the only one with Morice in it, and Morice appears nowhere else in 4.12 million words.
+
+  "He had a wife, a passionate researcher named Sarah" (English stars summerized, 30 April 2024)
+  "Sarah got clarified about the marrage and that she would like to visit us today, along with her sister, Alice." (same file)
+  "Rogatam: Her name's Alice. ... His name is Morice." (Rogatam's past life!, undated)
+
+
+PETER
+  W1, past life: Rogatam's human name, a radio host whose wife was a researcher, dispersed by a ritual on 11 September 2023. (Stories/Rogatam's past life!.txt; Sessions/Stars/English stars 01.txt, 30 April 2024)
+  W1, correspondence: "From: Peter Conlins (r) To: Rogpoor Tsahif (r)", an email persona used for a joke letter. (Commentaries/Summation.txt, undated)
+  Not a world: a pasted self-defence reference quotes "self-protection legend Peter Consterdine". (Records/Copy of punch types.txt)
+
+  What stays: Peter is the man before the spirit. What changes: in one version he is a radio host with a wife named Alice, in another a radio host with a wife named Sarah, and in the joke letter he is a separate correspondent writing to Rogpoor. The name is a mask Rogatam wears backwards.
+
+
+ROGATAM
+  W1: the spirit of depth and outcome, master of the One Place Building, with parallel minds, silver hair and purple eyes, best element lightning. (Stories/The Spirit of Depth and Outcome.txt, undated; Stories/Almost completed quest!.txt)
+  W1, past life: Peter. (see above)
+  W4: a master who appears in the Sessiona sessions, including a scene where he reconnects with a woman named Linsa and learns about the man he used to be. (Sessions/Gimena/Gimena 3.txt, undated)
+  W1, alternate outcome: retired, settled with a girl named Rona, father of a son named Erel. (Stories/Almost completed quest!.txt)
+
+  What stays: analysis, patience, teaching, and a past life he investigates. What changes: whether his story ends with a wife named Alice, a wife named Sarah, or a wife named Rona and a son. The three endings cannot all be true in one world.
+
+  "Rogatam was a name that was imagined by the wizard and was never used." (The Spirit of Depth and Outcome)
+  "Rogatam retired from being a master and settled with a girl named Rona. He started a family. His new life began when he held his son, Erel, for the first time." (Almost completed quest!)
+
+
+ROGPoor
+  W1: a master, the master of potential, whose alternate form is called Jeller. (Sessions/Misc/Warm.txt, 1 May 2024; Sessions/Stars/English stars 08.txt, 1 May 2024)
+  W1: a name Shim gave him as a placeholder. (English stars summerized, 30 April 2024)
+  W11 or real life: the handle "Rogpoor Tsahif", used in correspondence and in a 2026 story about an aunt's account. (Commentaries/Summation.txt; Stories/Rogpoor Tsahif.txt, 24 August 2026)
+
+  What stays: potential, observation, and a name that is admitted to be temporary. What changes: master, placeholder, and handle. The placeholder line is worth keeping:
+
+  "I suggested Rogpoor as a temporary name." (English stars summerized, 30 April 2024)
+  "I have learned that Rogpoor's name while on his alternate form is Jeller." (same file)
+
+
+SHIM
+  W1: Shim Reverb, the blind leader of the dears, first written as a four-year-old child in 2008. (Records/One place ideas.txt; Sessions/Stars/*, 2024)
+  W2: Shim Reverb, friend of Null, plus a second, younger Shim called Shim Jr, plus a plural "the Shims" who share memory imperfectly. (Stories/Reversians and Canda.txt; Stories/Speciality.txt; Stories/Resoca.txt)
+  W5: a host or announcer figure inside the orb sessions. (Sessions/Ancient age/First session, april.txt, 6 April 2023)
+  W4: "There was a young man named Shim." (Sessions/Misc/Consulting the problem about the problem! Part 1.txt)
+
+  What stays: the name, blindness or near-blindness in most versions, leadership, and a habit of asking questions. What changes: age, world, and whether there is one of him.
+
+  The full name in the master name list is "Shimvar Rinoro" (Records/Names.txt), which never appears in a story.
+
+
+ERESH
+  W5: Eresh Criftson, a totally blind young man with a gift, who builds an imaginary world and a copy of a Matrix agent. (Sessions/Ancient age/First session, april.txt, 6 April 2023; Sessions/Old age/*, 2022 to 2023)
+  W4: Eresh Criftson, "a seasoned collector of rare artifacts" at the edge of a forgotten city. (Sessions/Gimena/Gimena.txt)
+  W4: a young man on Earth, in "some undisclosed corner of our vast planet Earth", with an imaginary circle of named companions. (Sessions/New age/Jiyar's Return.txt)
+  W3: "Eresh Crysaun, Trial, level 20", a starting-roster fighter. (Plans/Latest character plan for Wonderscape.txt)
+  W7: the owner of the mirror house and its seven personas. (Stories/Simple talents - modern.txt)
+
+  What stays: blindness, curiosity, collecting, and a circle of named inner people. What changes: surname (Criftson, Crysaun), profession (boy, artifact collector, fighter), and whether he is a person or a character in someone's imagination. The last point is not resolvable: in W5 he is a boy imagining, and in W4 he is written as if he were real.
+
+
+SHRE
+  W5, earliest layer: the name Eresh had before it became Eresh. (Sessions/Ancient age/First session, april.txt, 6 April 2023)
+
+  "As for the story of Shre, I find it interesting." (same file)
+
+  One file, three uses, and then never again in 4.12 million words. This is a draft name, not a world.
+
+
+ORB and AGENT ORB
+  W5: a copy of a Matrix agent, made safe by being imagined, who protects Eresh and carries him. (Sessions/Ancient age/*, 2023; Sessions/Old age/*, 2022 to 2023)
+  W4: "a being crafted by a long-dead wizard, possessing immense strength and speed but devoid of emotions". (Sessions/Gimena/Gimena 2.txt)
+  W3: "Agent Orb, Silent, level 15", a starting-roster fighter. (Plans/Latest character plan for Wonderscape.txt)
+  W1: the subject of a Commentary about a small orb. (Commentaries/Legend of Little Orb.txt, 14 September 2026)
+
+  What stays: silence, strength, protection, and no facial expression. What changes: whether he is a copy, a crafted being, a game character, or a small orb. The name never changes and the nature always does. That is the clearest example in the corpus of a name that is a role rather than a person.
+
+
+EREL
+  W6: the announcer and host of the interview series. (Erel Interviews/*, all eight files)
+  W11: Erel Psychia, the prophet of the Book of Ta, "the Handler in his mortal guise". (Sessions/Misc/Book of Ta 1.txt)
+  W1: Rogatam's son, in the retirement version of Rogatam's story. (Stories/Almost completed quest!.txt)
+  W4: Agent Erel, "a formidable survivor dwelling near a majestic waterfall", a character inside Eresh's imagination. (Sessions/New age/Jiyar's Return.txt)
+  W12: Erel reincarnated as an orb in a slime world. (Sessions/Fiction Test/Erel is an orb.txt)
+
+  What stays: the name, curiosity, and a voice that explains. What changes: whether he is a host, a prophet, a son, a survivor, or a light. Erel is the name that most often stands for you, and the corpus uses it for at least four different people. In W1 he is someone's son, which is the version I would least expect and the one I would most want confirmed.
+
+
+HANDLER
+  W5 and W11: the logical self, cold, in braces, who manages rather than feels. (Stories/Amazing recovery!.txt; Sessions/Misc/Accidental explosion!.txt)
+  W11: a username. "Handler logged in for the first time with the username of sadra." (Stories/Handler logs.txt, 29 January 2024)
+  W11: a title, "the Handler of Elementene". (Stories/Lot.txt)
+  W3: a name in the character-origin list, described as a name-collecting copy. (Plans/Wonderscape characters and their origin.txt)
+  W12: a quirk inside Izuku in a My Hero Academia setting. (Sessions/Fiction Test/Handler is a quirk 1 to 5.txt)
+
+  What stays: the function. Handler is always the part that decides, counts, and does not cry. What changes: whether he is a voice in brackets, an account, an office, a character, or a superpower. Handler is the most stable personality in the corpus and the least stable identity.
+
+
+SADRA
+  W11: the account name Handler logs in with. (Handler logs, 29 January 2024)
+  W11: a name that is denied. "There is no Sadra, and there is no Alice!" (Sessions/New age/Sqalvar Spreeqal.txt)
+  W3: a friend's name attached to a character. "Sadra Daraby (Flower): Hemmy Solth." (Plans/Wonderscape characters and their origin.txt)
+  Real life: an abandoned project called Open World, later Kaboomba, described as "Sadra's abandoned project, given to him". (per the writing reference, Sessions/Ultra/Ofur's writing reference.txt)
+
+  What stays: a name that is half yours and half someone else's. What changes: account, denial, attribution, and ownership of a project. This is the name I understand least, and I would rather say so than build a theory on it.
+
+
+HILSAFARRE
+  W1: an inner master who manifested from "the celestial curiosity of Shim", fiercely independent, feared by Shim. (Sessions/Misc/C.txt, 20 June 2024; Sessions/Stars/English stars 71.txt, 20 June 2024)
+  W1: the same character under a variant spelling, Hilsofarre. (Sessions/Misc/C.txt)
+  W1: a character with his own Commentary voice and his own letters. (Commentaries/Letter from Hilsafarre!.txt; Commentaries/Sternly worded letter from Hilsafarre.txt)
+
+  What stays: curiosity, sarcasm, independence, and a habit of talking back. What changes: spelling only. Hilsafarre is one of the most stable names in the corpus and one of the very few that keeps its personality across two years of files. The spelling varies between Hilsafarre and Hilsofarre inside a single file, which matters for search but not for meaning.
+
+
+SAROOR
+  W1: the illusion master, a resident of the building. (Sessions/Misc/Saroor as the tutorial master!.txt; Sessions/Misc/Saroor.txt)
+  W6: the guest in the Illusion interview, who meets "a much improved version" of Erel. (Erel Interviews/Illusion!.txt)
+  W4: a figure in the Sessiona sessions. (Sessions/Gimena/Gimena 7.txt)
+  W1: the writer of a love letter. (Stories/Saroor's love letter!.txt)
+
+  What stays: illusion, politeness, and a slight formality. What changes: almost nothing. Saroor is the best-behaved multi-world name in the corpus: he is the same person in every file he appears in, which is why I use him as a control when comparing the others.
+
+
+LINTERO
+  W1: the master of the maze and of "all its strange and wonderful elements". (Sessions/Misc/The evolution of Hilsafarre!.txt, 12 June 2024)
+  W1: a departing member of a guild. (Commentaries/Lintero is leaving Warshovel!.txt, 25 November 2026)
+  Real game: Lintero's guild is Warshovel, an idle RPG that exists outside the fiction. (per Sessions/Ultra/Ofur's writing reference.txt)
+
+  What stays: mazes, instinct, cooking, and a quiet leaving. What changes: whether the guild is fictional or the game is real. This is one of the few names that crosses from fiction into a real game account rather than the other way around.
+
+
+KNOMENKLATER
+  W1: a master whose "specific potential" plus a knowledge ball produced Rogpoor. (Sessions/Misc/C.txt, 20 June 2024)
+  W1: "a being who was once Knomenklater", implying he was replaced by his own potential. (Sessions/Misc/How to make a home for magic!.txt, 15 January 2024)
+  W1: the first of the inner masters, the one the others followed. (Sessions/Misc/The evolution of Hilsafarre!.txt, 12 June 2024)
+
+  What stays: potential, and the role of first. What changes: whether he exists now. Three files, three tenses. I would call this a name in the middle of being retired.
+
+
+JELLER
+  W1: the name Rogpoor takes in his alternate form. (English stars summerized, 30 April 2024)
+  W1: a resident of the building in his own right, with his own POV scenes. (Sessions/Misc/Warm.txt, 1 May 2024)
+
+  What stays: intensity and confidence, "a more intense, more overtly confident version of myself". What changes: whether he is a form or a person. This is a small, clean example of the pattern the whole corpus runs on: a second self that gradually becomes a character.
+
+
+FLEROUS
+  W1: a master with a time-freezing gaze. (Sessions/Misc/C.txt, 20 June 2024)
+  W1: a POV narrator in the studio hall. (Sessions/Misc/The evolution of Hilsafarre!.txt, 12 June 2024)
+  W3: "Flerous, River, level 28". (Plans/Latest character plan for Wonderscape.txt)
+
+  What stays: stillness, cold, and a gaze that stops things. What changes: whether he is a master, a narrator, or a fighter with the material "River". The material names in the Wonderscape plan are worth noticing: Flerous is River, Jiyar is Clay, Nir is Iron, Dune is Rubber, Bowl is Cotton, Par is Papyrus, Shull is Wheels. The same person becomes a substance.
+
+
+BISON
+  W1: a former dictator turned teacher, "whose persona was now more performance than reality". (Sessions/Misc/English hearts 2.txt, 14 February 2024)
+  W1: used by Rogatam as the example that a past life does not define you. (Stories/Rogatam's past life!.txt)
+  Borrowed: the name matches M. Bison of Street Fighter, which Records/List of inspirations.txt names as an influence. The corpus never says the master was named after him.
+
+  What stays: menace turned into performance, and a soft spot he pretends not to have. What changes: nothing inside the fiction. The change is outside it: a fighting-game villain's name is worn by a gentle teacher, and the joke only works if you know both.
+
+
+KIBITO
+  W1: the healing master. (Stories - the specials/'And now, my dear audience.txt; Sessions/Misc/English hearts 2.txt, 14 February 2024)
+  Borrowed: the name matches Kibito of Dragon Ball, which Records/List of inspirations.txt names as an influence.
+
+  What stays: healing and calm. What changes: nothing stated. Same pattern as Bison. Thin evidence: I have the role, not the reason.
+
+
+MITSURUGI
+  W1: the sword master, "the competitive swordsman who harbored a surprisingly cheerful disposition". (Sessions/Misc/English hearts 2.txt, 14 February 2024)
+  Borrowed: the name matches Mitsurugi of Soul Calibur. Records/List of inspirations.txt names Tekken and Street Fighter but not Soul Calibur.
+
+  What stays: swordsmanship and competitiveness. What changes: nothing stated. Weakest of the four borrowings, because the inspiration is not named anywhere I found.
+
+
+CELL
+  W1: the former master of the playlist, the one the dears turn against. (Stories - the specials/Now, my dear audience.txt; Stories - the specials/December 1 2020, Shi.txt)
+  W12: the Dragon Ball villain, fought by Frieza in your own crossover. (Stories/Cell vs. Frieza (my own!).txt)
+  Not a world: a pasted move list for Imperfect Cell. (Studies/Ceabli.txt)
+
+  What stays: nothing. This is the sharpest collision in the corpus. A master the dears stop loving and a genocidal android share one name, and the only thing linking them is that both are powerful and both get defeated. I would not try to reconcile them.
+
+
+TEMSIO
+  W1: Temsio Kibellson, a master who can read minds, introduced in the earliest specials. (Stories - the specials/December 1 2020, Shi.txt, 1 December 2020)
+
+  The name is built from Kibito and Cell, the two borrowed names above. One file only. I include it because it is the clearest evidence that the borrowed names were being recombined on purpose rather than copied by accident.
+
+
+LOSHEM
+  W1: a former master, a counsellor, "this very peaceful, very kind man, who's a counceler with lots of wisdom". (Stories - the specials/English spirit 1.txt, 15 January 2024)
+  W1: the master who taught Rogatam to make a body out of energy. (Sessions/Stars/English stars 01.txt, 30 April 2024)
+
+  What stays: kindness, teaching, and the making of bodies. What changes: nothing. A rare single-purpose name.
+
+
+NULL
+  W2: Shim Reverb's friend, who can control ice, space and time, and who is dragged along for his own protection. (Stories/Resoca.txt; Stories/Reversians and Canda.txt)
+  W5: the same description, word for word, in the earliest session. "His friend, Null, has the power to control ice, space and time." (Sessions/Ancient age/First session, april.txt, 6 April 2023)
+  W8: a philosophical statement, not a person. "Null is nothing." (Stories/Conversation with shiny! 4.txt)
+  Not a world: a set theory term. (Records/Set!.txt)
+
+  What stays: ice, space, time, and being dragged into other people's plans. What changes: person, phrase, and mathematical term. The identical sentence in W2 and W5 is the strongest evidence in the corpus that the Candara material and the orb sessions share a source draft.
+
+
+ZELUSS, ALNYRIO, ORMEO, IZAARO, GENUIN, NILLA, SHIM JR
+  W2 only. These are stable local names: each appears in several Candara files with one role and no variants.
+
+  Zeluss is the first Magneirian prince, son of Alnyrio, who travels between parallel worlds on errands for his father. Ormeo is his cousin, a fire user who makes flame portals in libraries. Izaaro is a Sorvielese prince who hunts Zeluss in one world and fights beside him in another. Genuin is a minister. Nilla is his mother, a seamstress named after a flower. Shim Jr is the younger of the two Shims.
+
+  I list them here rather than in Part Three because they do not move between worlds. They are the clearest evidence that you can keep a cast consistent when you want to: inside W2 nothing slips.
+
+
+SHAZ
+  W4: a former student of Rijuon Academy, a Niagatim, a protector of magic, with a calm demeanour. (Sessions/New age/Resurrection of Pherkeen.txt)
+  W4: "a being of pure energy" with a mischievous glint, in a different Sessiona story. (Sessions/Gimena/Gimena 2.txt)
+
+  What stays: energy, randomness, and a slightly dangerous cheerfulness. What changes: species and history. One world, two incompatible roles, which is the second kind of entry you asked for.
+
+
+EGORENE
+  W4: Egorene Rikste, principal of Rijuon Academy, who tells a historian to learn from students rather than books. (Sessions/New age/Untold.txt)
+  W3: "Egorene Rikste, Principal, level 30". (Plans/Latest character plan for Wonderscape.txt)
+
+  What stays: principal, and a speech about doing your best despite your flaws. What changes: whether he is a person in a state or a fighter in a game. Note the academy's name drifts: Rijuon in most files, Rijuon in one.
+
+
+SAMUEL
+  W4: Samuel Buddiono, a historian from Glerihalle, on a quest for enlightenment. (Sessions/New age/Untold.txt)
+  W3: "Samuel Guio, Crystal, level 7". (Plans/Latest character plan for Wonderscape.txt)
+  Real life, lightly fictionalized: Samuel Tauson, a developer, in a story about Survive the Wild. (Sessions/Misc/Nature of Life.txt)
+
+  Three different Samuels. Only the surname changes, and it changes completely. Thin evidence for anything beyond coincidence of a common name.
+
+
+RESARR
+  W4: Resarr Cendenara, a gentle baker and later a necromancer, with a past life as a collector of tutorials. (Sessions/Gimena/Gimena 2.txt; Sessions/Gimena/Gimena.txt)
+  W6: the necromancer guest, who says gratitude and self-knowledge are the weapons against darkness. (Erel Interviews/Sorcery!.txt)
+  W1: a name invoked for a prescription. (Stories - the specials/english plant 2.txt, 1 March 2022)
+
+  What stays: gentleness, baking, and death magic, which is an unusual combination to keep across three worlds. What changes: whether he is a baker, a guest, or a doctor figure. Resarr is the most consistent multi-world character after Saroor.
+
+
+RESULTENE ARROW
+  W4 and W5: the name Resarr had before he was Resarr, "an echo of a past life, a collector of tutorials, and a programmer passionate about compilers". (Sessions/Gimena/Gimena.txt)
+  W10: a created entity, "Type: Conceptual weapon", that always hits its mark. (Sessions/Misc/World1.txt)
+  The master name list keeps it as its own entry. (Records/Names.txt)
+
+  What stays: inevitability, and a bow. What changes: whether it is a person's old name or a weapon with a will. This is the best example in the corpus of a name that began as a self and ended as an object.
+
+
+SHULL
+  W9: the spirit of Flight and Rustles. (Records/Originators.txt)
+  W10: the spirit of air, created by Handler. (Sessions/Misc/World1.txt)
+  W4: a mechanic made of car tires who gives directions to a historian. (Sessions/New age/Untold.txt)
+  W3: "Shull, Wheels, level 30". (Plans/Latest character plan for Wonderscape.txt)
+
+  What stays: air, movement, and helpfulness. What changes: everything else. Shull is one of the ten spirits and also a man made of tires, and both versions are polite.
+
+
+DUNE, JIYAR, PAR, NIR, IANTOR, BOWL, UYRAN, LOTA
+  The same pattern as Shull, with one addition worth stating separately. These nine plus Alice are the pantheon in W9, the created spirits in W10, the Stohrin townsfolk in W4, and material-named fighters in W3.
+
+  Dune: Dreams and Mountains, then earth, then a being with plastic skin and a speaker for a head, then Rubber.
+  Jiyar: Tieds and Orbits, then water, then someone in a tomb, then Clay.
+  Par: Past and Future, then paper, then a Stohrin with obsidian skin, then Papyrus.
+  Nir: Seed and Healing, then life, then a healer, then Iron.
+  Iantor: Chill and Turning, then ice, then a man of glass and ice, then Ice.
+  Bowl: Ash and Forging, then replaced in the World Simulator by a new spirit called Analyst, then a bouncing ball that repeats the word "Bowl!", then Cotton.
+  Uyran: Star and Wisdom, and almost nowhere else. Five uses, one of them in the Book of Ta.
+  Lota: Song and Seasons, then sound. In Sessiona the spirit of sound is called Baionel Luatha instead, which is a different name for the same job.
+
+  What stays: the roster. The ten names survive every rewrite as a set even when their elements change. What changes: their elements, their species, and in Bowl's case their name. This is the single most useful thing in the corpus for your question, because it shows the difference between a name that is kept for the sound of it and a name that is kept for the meaning.
+
+
+MARAL
+  W4: a man in a wheelchair, "the seasoned warrior", who leans on his friends. (Sessions/New age/Guidance of Fortune.txt; Sessions/Gimena/Gimena 4.txt)
+  W1: the writer of requests to Rigshag. "This is Maral writing his request for Rigshag." (Commentaries/Rigshag on battles.txt)
+  W3: a name in the character-origin list. (Plans/Wonderscape characters and their origin.txt)
+
+  What stays: age, experience, and a body that limits him. What changes: world and medium. Maral is the one character who is explicitly written as disabled in the same way the author is, and he keeps that in every version.
+
+
+RIGSHAG
+  W1: a commentator who speaks about himself in the third person, on battles, cars, himself, and Wonderscape. (Commentaries/Rigshag on battles.txt; Rigshag on cars.txt; Rigshag on himself!.txt; Rigshag on wonderscape.txt)
+  W4: a resident of Sessiona with a language of his own. (Stories/Rigshag.txt; Stories/Maral visitting.txt)
+  Not a world: "Sirilsin and its language Sirift (Rigshag)" is how the writing reference maps the name.
+
+  What stays: the third person, the bluntness, and the invented language. What changes: nothing. Rigshag is the most consistent voice in the corpus and the only narrator who never says "I".
+
+
+MAHDI
+  W1: an inner master composed of the potential of every adventurer, who wants to be original and cannot be. (Sessions/Misc/C.txt, 20 June 2024)
+  W6: a guest who is asked what people think he is. (Erel Interviews/Copy!.txt)
+  W4: a figure arriving at an academy gate. (Sessions/Gimena/Gimena 8.txt)
+
+  What stays: the problem. Mahdi is always the one who has no skill of his own and knows it. What changes: whether he is a master, an interviewee, or a student. This is the most self-aware character in the corpus and the one whose name fits its meaning best, since Mahdi means guided one and he is the one asking to be guided.
+
+
+SOLURE
+  W1: a master introduced with the plain line "My name is Solure". (Sessions/Stars/English stars 31.txt, 1 June 2024; Sessions/Misc/How to make a home for magic!.txt, 15 January 2024)
+  W4: "a young man from Pathell City" who leans on Maral. (Sessions/Gimena/Gimena 4.txt)
+
+  What stays: youth and weariness. What changes: world only. Thin evidence on role; the name is clear, the function is not.
+
+
+LAZE and TRIGGY
+  W1: two masters, both later than Knomenklater, both part of the inner-master research. (Sessions/Misc/The evolution of Hilsafarre!.txt, 12 June 2024; Sessions/Misc/Warm.txt, 1 May 2024)
+  W8: Laze introduces himself inside the shiny room. "My name is Laze." (Stories/Conversation with shiny! 5.txt)
+
+  What stays: time powers for Laze, invention for Triggy. What changes: little. Both are minor names that behave consistently.
+
+
+PSYRA
+  W11: a server, then a scripture, then a renamed community called Elementene. (Stories/Lot.txt; Sessions/Misc/Book of Ta 0.txt)
+  W4: a city "renowned for its strong spatial magic practitioners", with a mayor named Hend Lero. (Sessions/Gimena/Gimena 2.txt)
+  W10: a country. (Sessions/Misc/World1.txt)
+  Real life: a game studio, Psyra Productions, with a change log. (Records/Psyra Productions Post compilation!.txt, 11 September 2024)
+
+  What stays: a place people belong to. What changes: the kind of thing it is. Server, city, country, studio. Four kinds of entity, one name, and no file that admits the others exist.
+
+
+OFUR
+  Your own name, and the name with the widest spread.
+  W9-adjacent: an elemental soul, "Soul of magnificence, water, adaptation, growth. Resilience art." (Plans/Cosmology full.txt)
+  W1: a teacher named Ofur Walker in a 2026 story. (Stories/Waaaaaaaaaa!.txt, 21 October 2026)
+  W3-adjacent: the shape-shifting servant in Dungeon Cleaner, per Commentaries/Dungeon cleaner!.txt, 16 November 2026.
+  W1: the voice that says its own name in Care. "(Hmm.) My name is Ofur." (Commentaries/Care.txt, 30 September 2026)
+
+  What stays: water, resilience, and a name that is used when a character has to be the author. What changes: whether it is a cosmic principle, a teacher, a servant, or the author speaking. Ofur is the only name that is simultaneously a person, a force, and a signature.
+
+
+PRIO
+  W1: a game called Wheels of Prio, with its own change log from 1 January 2025. (Logs/Wheels of Prio change log.txt)
+  W5: "Welcome to the Prio Society." (Sessions/Ancient age/Thirty-first session.txt, 11 May 2023)
+  W4: "Wheel of Prio" as a city. (Plans/Citinames.txt)
+  W1: an adventurer named Prio. (Stories/Two day journal.txt)
+
+  What stays: wheels, and a society. What changes: game, greeting, city, person. Prio is the clearest case of a name that started as a title and became a place and then a person.
+
+
+ROSS
+  W6: the modern mage who explains how magic began. (Erel Interviews/Magus!.txt)
+  W5: "Ross, the mage". (Sessions/Misc/Legendary experiment!.txt)
+  W4: a young woman in the city of Resularrow. (Sessions/Gimena/Gimena 2.txt)
+  W1: a man who cannot paddle a boat, in a story set in Samville. (Stories/Azvern.txt; Stories/Charger.txt)
+
+  What stays: none that I can find, except the name. What changes: gender, world, and role. Ross is the strongest evidence that some of your names are chosen for sound rather than for a person, and I would not force a connection here.
+
+
+FLASHER
+  W6: a guest with a strange answer to a simple question. (Erel Interviews/Event!.txt)
+  W1: the final boss of a game, "a chaos mage named Flasher". (Commentaries/Hello, world with an edge!.txt, 4 October 2026)
+  W5: "His name is going to be Flasher." (Sessions/Misc/Flasher!.txt)
+  W3: "Aralshar, Flasher, level 50". (Plans/Latest character plan for Wonderscape.txt)
+
+  What stays: chaos, and a name that is given rather than born. What changes: whether he is a guest, a boss, or a fighter. The plan gives him a first name, Aralshar, which appears elsewhere as Iralshar, another draft pair.
+
+
+SHINEY
+  W8: the room and its resident. (Stories/Conversation with shiny! 1 to 5)
+  W4: "a part of him he had named Shiney". (Sessions/Gimena/Gimena 7.txt)
+  W1: the addressee of a letter. (Commentaries/Letter for Shiney!.txt, 17 October 2025)
+
+  What stays: brightness, and the role of the part that is spoken to. What changes: whether it is a room, a part of a person, or a correspondent.
+
+
+PART THREE: CONTRADICTIONS, DRAFTS, AND THE THREE LAYERS
+
+1. THE ONE THAT MATTERS: WHO WAS ROGATAM'S WIFE
+
+Three versions exist and none of them is a typo.
+
+  Version A, April 2024, the most repeated. The wife is Sarah. "He had a wife, a passionate researcher named Sarah." (Stories - the specials/English stars summerized.txt, 30 April 2024). The same name appears in Sessions/Stars/English stars 01.txt the same day, in the scene where Rogatam watches his own past life and thinks: "No memories of a wife named Sarah, or a community that feared magic."
+
+  Version B, May 2024, the compromise. The wife is Sarah and Alice is her sister. Both visit the building on 1 May 2024. Sarah says: "I wanted to thank you. Properly. For everything. For welcoming us. For telling Peter's story." (Sessions/Misc/Warm.txt, 1 May 2024)
+
+  Version C, undated, the odd one. The wife is Alice, and Alice has a new suitor named Morice. "Rogatam: Her name's Alice." (Stories/Rogatam's past life!.txt)
+
+Which is most recent: C cannot be dated from the file. It is the only version that names Morice, and Morice appears nowhere else in the corpus, which suggests it was written alone and not carried forward. B is dated 1 May 2024 and A is dated 30 April 2024, so B is one day later and is the version that reconciles the two names by giving them both a body.
+
+Which is most repeated: A. Sarah as the wife is in at least three files and is the version the summary file states as fact. Alice as the wife is in one file.
+
+Which I would treat as canon if forced: B, the May 2024 version, because it is the only one where both names exist as people and nobody has to be erased. But I would not treat it as settled. A reader who only read "Rogatam's past life!" would come away believing the wife was Alice and that she was left behind with a man called Morice, and nothing in the later files corrects that.
+
+This is the contradiction I would ask you to settle first, because it is the one you gave as context and the one the corpus answers three different ways.
+
+2. ROGATAM'S FAMILY, THREE ENDINGS
+
+  He ends with Alice, his past-life wife, whom he lets go. (Rogatam's past life!)
+  He ends with Sarah, his past-life wife, who finds peace. (Warm)
+  He retires and settles with a girl named Rona, and they have a son named Erel. (Almost completed quest!; The Spirit of Depth and Outcome)
+
+Rona appears once. Erel as Rogatam's son appears twice, in two files that are near-duplicates of each other. The two files with the son are the only ones where Rogatam gets an ordinary life rather than a reunion, and they are also the only ones where the name Erel is used for someone other than the author-persona. That is either a deliberate echo or an accident of drafting. I cannot tell which, and it is question 2 in Part Four.
+
+3. THE TEN SPIRITS HAVE TWO SETS OF ELEMENTS
+
+  Originators: Uyran star and wisdom, Lota song and seasons, Par past and future, Nir seed and healing, Dune dreams and mountains, Jiyar tieds and orbits, Iantor chill and turning, Shull flight and rustles, Bowl ash and forging, Alice space and shadows.
+
+  World Simulator: Lota sound, Par paper, Nir life, Dune earth, Jiyar water, Iantor ice, Shull air, Analyst fire, and no Alice.
+
+Same names, different jobs, different number. The Originators version is the fuller one, with prayers and personalities. The Simulator version is the earlier-looking one, with one-word elements. Neither file refers to the other.
+
+Which is canon: I would keep the Originators version, because it is longer, it has the hymn, and it is the only version that explains why these ten names keep coming back. The Simulator version reads like a first pass at the same idea.
+
+4. SESSIONA IS BOTH A COUNTRY AND A WORLD
+
+"Country of Sessiona" (Plans/Citinames.txt) sits under the heading "Cities in the wonderscape realm". In the New age files Sessiona is written as a whole world with its own government and news. Both statements are yours and they contradict each other on whether Sessiona is inside Wonderscape.
+
+I would treat Sessiona as a country inside the Wonderscape realm, because the plan file is the only one that states a relationship, and read the New age stories as taking place in that country without mentioning the game. That reading costs nothing.
+
+5. PSYRA IS FOUR THINGS
+
+A TeamTalk server (Psyra Productions), a scripture (the Book of Ta), a city in Sessiona, and a country in the World Simulator. Later renamed Elementene, which is also a country in the World Simulator and a name in the master list. This is not a contradiction so much as a name being reused at every scale, and I would leave it alone.
+
+6. DRAFT PAIRS
+
+These are files that are the same text twice, or one text rewritten. They are the reason several names look like they changed roles: they did, between drafts, not between worlds.
+
+  Stories/Racs.txt is a shortened draft of Stories/Speciality.txt. Same opening paragraph, word for word.
+  Stories/Almost completed quest!.txt and Stories/The Spirit of Depth and Outcome.txt open identically.
+  Commentaries/Shock!.txt and Commentaries/Brand New Store!.txt are identical, all 571 words.
+  Records/Legend of Library.txt and Stories/Library full story!.txt share 80 per cent of their wording.
+  Sessions/Misc/How to make a home for magic!.txt and Stories - the specials/English spirit.txt share 38 per cent, and English spirit 1 is a shorter version again.
+  Sessions/Misc/Warm.txt and Sessions/Stars/English stars 09.txt open identically.
+  Stories - the specials/December 31 2020, Sh.txt and English year.txt are the same text.
+  Stories/Conversation with shiny! 1.txt and Stories/Screaming room!.txt are the same text.
+  Studies/Car study!.txt and Studies/The spirit of cars!.txt are two versions of one essay.
+  Sessions/Misc/Consulting the problem about the problem! Part 1 and Part 2 open identically.
+  Commentaries/The founder of Hally is going Crazy! and The origin of Hally! cover the same ground.
+  Stories/Simple talent - Latest.txt and Stories/Simple talents - modern.txt are the same document, one of them reworded by an AI, which the file admits.
+
+7. THE THREE LAYERS OF NAMES
+
+Stable across everything. These keep their role in every world and every year.
+
+  Saroor, illusion master.
+  Rigshag, third-person commentator.
+  Hilsafarre, the sarcastic inner master. Spelling varies, personality does not.
+  Handler, the logical voice.
+  Resarr, gentle baker and necromancer.
+  Maral, the seasoned warrior in the wheelchair.
+  Loshem, the kind counsellor.
+  Bison, Kibito and Mitsurugi, the borrowed masters.
+
+Local to one world. These never travel, and they are the proof that you can hold a cast steady when you want to.
+
+  Candara: Zeluss, Alnyrio, Ormeo, Izaaro, Genuin, Nilla, Hazarrious, Luna'lizzlei, Lafrinda.
+  The shiny room: Spirspar, Nogo, Euros, Toba, Cobold, Cenaras, Gindelle.
+  The mirror house: the Collector, the Contender, the Trickster, the Angel, the Philosopher, the Occultist, Gold.
+  Sessiona: Samuel Buddiono, Egorene Rikste, Heerah, Coware Percival, Baionel Luatha, the Stohrin.
+  The real-life shelf: Karen, Ivan, Cathy, Jonathan, Ethan, Rowena.
+
+Draft names that were replaced. These look like earlier versions of names that changed.
+
+  Shre becomes Eresh. One file, 6 April 2023.
+  Hilsofarre becomes Hilsafarre, still used interchangeably.
+  Eresh Criftson becomes Eresh Crysaun in the Wonderscape plan.
+  Resultene Arrow becomes Resarr.
+  Aralshar becomes Iralshar, and both attach to Flasher.
+  Rogpoor is admitted to be a temporary name.
+  Rijuon becomes Rijuon in one Sessiona file.
+  Shimvar Rinoro exists in the master name list and never in a story, which makes it either a full name waiting to be used or a name from a draft I did not find.
+
+
+PART FOUR: QUESTIONS ONLY YOU CAN ANSWER
+
+1. Who was Rogatam's wife, Alice or Sarah? The corpus says both, and the May 2024 version says Alice is Sarah's sister. If both are true, which of them is the one he was married to, and is Morice still part of that story?
+
+2. Is Erel Rogatam's son? He is, in the two files where Rogatam retires with Rona. Everywhere else Erel is you, or a host, or a prophet. Is the son deliberate, or was the name borrowed because it was available?
+
+3. Is Sessiona a country inside the Wonderscape realm, or a world of its own? Plans/Citinames.txt says country. The New age stories read like a world.
+
+4. Is Candara a parallel world of the One Place universe, or a separate world that trades characters with it? Speciality says Zeluss visited "Reverse" and that the Shims remember him. Nothing says whether that Reverse is the One Place continent.
+
+5. Are Kibito, Bison, Mitsurugi and Cell named after the fighting-game characters on purpose? The corpus names Dragon Ball and Street Fighter as influences on Wonderscape but never says the masters borrowed their names. Temsio Kibellson suggests the borrowing was deliberate, because that name is Kibito and Cell combined.
+
+6. Was Psyra a server that became a myth, or a myth that was also a server? The Book of Ta calls Erel Psychia a prophet, and Handler logs in with the username sadra, and the same name is a city in Sessiona and a country in the World Simulator. Which one came first?
+
+7. Who is Sadra? An account name, a denied name, a friend's name attached to a character, and the owner of an abandoned project. I could not resolve it and I did not want to guess.
+
+8. Are Shiney and the shiny room the same thing? Shiney is a part of someone in Gimena 7, an addressee in a letter, and the name of a room with residents. If they are the same, the room is a person.
+
+9. What are the nine names in Plans/Mirror characters.txt for? You, Bread, Blacksmith, Pride, Symbolism, Ruler, Belltell, Daylight. That is the whole file. The mirror house in the stories has five to seven residents with different names. Are these two lists the same system at different dates?
+
+10. Which world is the oldest? The file dates say the specials (2020) and the orb sessions (2022 to 2023) come first, and Candara and Sessiona come later, but the repository was uploaded in one day and I cannot tell when any file was actually written. If you know which world you started with, the whole chronology changes.
+
+11. Is Altheria yours? If it is, it is the largest single world in the repository and I have excluded it. The reason I excluded it is that it contains none of your names, and the reason I hesitate is that its author notes are written in the first person.
+
+
+APPENDIX: WHAT WAS COUNTED
+
+Files read in full: Records/Originators.txt, Records/One place ideas.txt, Records/One place universe religion.txt, Records/One place universe adventures summery.txt, Records/Read me fileA bit of.txt, Records/List of inspirations.txt, Plans/Citinames.txt, Plans/Cosmology full.txt, Plans/The 10 spirits of wo.txt, Plans/Mirror characters.txt, Plans/Wonderscape characters and their origin.txt, Stories/Rogatam's past life!.txt, Stories/Racs.txt, Stories/Speciality.txt, Stories/The Spirit of Depth and Outcome.txt, Sessions/Ultra/Ofur's writing reference.txt, and the openings and key scenes of every other file.
+
+Name index: all 827 files, every capitalised token, filtered for sentence-initial noise and Filipino function words, giving 2,538 name candidates with counts, file lists and mid-sentence counts. 4,547 raw candidates before filtering.
+
+Frequency of the largest names across the whole corpus: Eresh 15,666 uses in 29 files. Orb 8,830 in 43. Agent 12,061 in 61. Shim 4,290 in 152. Erel 5,167 in 129. Rogatam 2,987 in 108. Rogpoor 2,134 in 81. Hilsafarre 2,874 in 63. Handler 1,544 in 65. Saroor 1,340 in 49. Lintero 523 in 53. Alice 349 in 30. Sarah 330 in 25.
+
+World sizes: One Place (specials, Stars, Warm, C) about 40 files and 400,000 words. Candara about 8 files and 250,000 words. Sessiona and Gimena about 25 files and 400,000 words. Orb sessions about 20 files and several million characters, the largest single block. Erel Interviews 8 files, 51,550 words. Wonderscape design and logs about 30 files.
+
+The single most useful list in the corpus for future work is Records/Names.txt, 523 words, which holds the master roster of names and mixes people with places. The second is Records/Originators.txt, which is the only place the ten spirits are given personalities and voices.

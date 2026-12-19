@@ -1,0 +1,97 @@
+WHY LANGUAGE! SOUNDS LIKE A PRETEND INTERVIEW
+
+1. The numbers
+
+I read the eight available transcripts in Erel Interviews and the five later drafts. Event! and Warrior! stop where their files stop. I did not count an invented ending. I kept the interviews in Sessions separate for reasons at the end.
+
+                      Words  Turns   Host/guest/other %   Max H/G    H? / turns   New names
+ORIGINALS
+Magus!                6,352    218   34.1/65.9/0         227/230     123 / 84        1
+Sorcery!              4,137    169   43.5/56.5/0         282/65       83 / 56        1
+Illusion!             6,070    477   65.7/34.3/0          72/37      220 / 156       3
+Special!              8,512    275   40.4/57.4/2.1       244/383     112 / 77       18
+Warrior! (partial)      448     34   61.6/38.4/0         108/21       14 / 8         1
+Copy!                 7,931    383   56.3/43.7/0         641/156     245 / 152      17
+effect!               4,567    227   56.3/43.7/0         293/149     126 / 74        5
+Event! (partial)     12,912    733   52.5/47.5/0         599/75      339 / 228       4
+DRAFTS
+Stranger!             7,563    438   61.5/18.0/20.5      448/128     171 / 114       1
+Outcome!              8,318    259   51.6/48.4/0         548/175     114 / 81        7
+Cake!                 2,891    107   63.8/36.2/0         295/71       28 / 24        3
+Practice!            12,138    361   25.7/72.0/2.4       99/157      90 / 87        2
+Language!            11,869    607   41.1/49.4/9.5       484/169      52 / 52        3
+
+Words are the text under speaker labels, including voiced numbers and in-turn action placeholders, excluding the labels, headings and editorial end notes. Contractions and hyphenated words count as one. Each label starts a turn, including silent turns. H/G are host and first billed guest. Ofur is the other guest in Stranger! Ross is a phone guest in Special! H? counts groups of question marks and the number of host turns they appear in. It includes rhetorical questions and misses requests like "Say it." New names are named characters, places, works, tools or unique objects first presented in the compared series. Aliases count once, and named references to things such as the Matrix film count even if a real reader already knows them. A form of address, a generic kind of magic or a code variable does not count. This is a conservative roster, not a guess at what every reader knows.
+
+I coded the same eight evenly spaced host turns in each piece, excluding opening and closing boundaries. The question column below counts actual requests for information, with a locally responsive answer in the numerator. An explicit refusal or inability can be a responsive answer. A switch is a host move to an independent subject, even one within the larger interview topic. A dropped bid is a guest's live question, correction or volunteered point that the host sidesteps rather than merely not elaborating on. Lesson and gloss count turns that tell us what to learn or what the preceding moment meant. Topic is a separate sample of eight equally spaced spoken-word positions. It counts whether the sampled word's surrounding clause belongs to the guest's stated subject, including their practical experience of it. These are counts in a sample, not totals for the full texts.
+
+                      Answered/asked   Switch   Dropped   Lesson   Gloss   Topic / 8
+Magus!                       3/6          1        0         0       0         7
+Sorcery!                     5/6          0        0         1       0         8
+Illusion!                    6/6          0        1         0       2         7
+Special!                     6/6          2        0         1       1         7
+Warrior!                     3/3          1        2         1       0         7
+Copy!                        5/6          0        0         0       1         8
+effect!                      5/9          0        0         0       2         8
+Event!                       4/4          0        0         0       2       4 to 7
+Stranger!                    4/4          0        0         0       1         7
+Outcome!                     2/2          0        0         0       0         8
+Cake!                        4/4          1        0         0       2         8
+Practice!                    3/3          1        0         0       1         8
+Language!                    3/3          1        0         0       1         7
+
+The subject of Event! includes Flasher's backstory. Where he and Erel are talking about conducting the interview rather than about how Flasher thinks or came to be, three samples were borderline. The sample does not show that my hosts ignore more replies or gloss more often. In fact Ross answers Erel closely in several windows. Do not mistake a sample that missed the showdown for proof that the showdown isn't there.
+
+The strongest whole-text count is question pressure. Ross's 52 marked questions are in 52 of his 229 turns, 23%. That's 11 marks per thousand host words. The originals run from 33 to 57 marks per thousand host words. Cake! is at 15, so adding question marks is not the fix. Nor is giving the guest more space. Ross gets 41% of the words, close to Erel's 40% in Special! Language! is not uniquely long and does not introduce many new names. It is very much on its stated subject. This rules out length, host share, lore load and simple topic drift as sufficient explanations.
+
+Where the opening lands:
+
+Magus! asks what a mage is, gets a definition about 85% in, then follows an incidental word into a warming demonstration and ends with Erel needing water. Sorcery! promises practical protection, delivers it during the jinx, signs off, then asks how Resarr retrieved the stones and why his eyes are grey. Illusion! promises the person behind the charm, tests his speech, discovers his origin and tries an illusion. It signs off with a warning about crashing the car. Special! reveals what Handler says he is after the opening CAPTCHA. Erel still calls Ross and eventually asks Handler to behave like a game. It ends by opening a new question about Erel himself. Copy! delivers the advertised story of a copy, then Mahdi gets to state what copies contain in his own words. effect! lets Arrow give his warning directly and ends with Erel still wanting to learn the power. Event! is still on Flasher's history when the transcription breaks off. Warrior! ends at "Should we begin?", after the name practice.
+
+Stranger! gets the meeting and closes with a common lesson about saying the name, even though Ofur still doesn't know what to do about the tank. Outcome! checks all three predictions and leaves the question about whether Rogatam loves anyone literally unanswered, then offers the room a larger answer about who he is anyway. Cake! answers why the first thing was a cake without playing the recording Erel brought. It ends with Diego at a table. Practice! gets an answer about tiredness, then leaves the woman's written question unread and gives her the chair. Language! returns to the opening question about 80% in. Ross and Erel answer it in succession. The show signs off about 90% in, then the two men do a private coda and Erel signs off again. Ross leaves one sentence untranslated. The answer to the hook does not stay open.
+
+2. The mechanism
+
+Language! feels like a pretend interview because it uses people's answers to get to a meaning it already wants, even when those answers should make the host change his mind, his next question, or his plan.
+
+That is narrower than my first guess. Ofur's originals know what they are going to ask. They have hooks, prep, demonstrations, running jokes, revelations and moral endings. Sometimes they push too hard or set something aside. The difference is that an answer can create work for the host. He has to get the name right, separate two things he thought were one, admit a bad guess, ask for an example, or stop asking. The reply changes what can honestly happen next. A staged test is fine. A test that cannot change the plan is a performance of finding out.
+
+You already named the paradox in the earlier version: a man creates the world that would have to have created him. That was a bad premise, not useful mystery. I don't know if by "the ambiguity, the difference" you meant that I still blurred your Erel with my version of him, or meant the gap between real inquiry and its imitation. The evidence supports the second reading and doesn't settle the first. There is a separate kind of ambiguity inside the stories. Saroor can understand more than he can readily say, and Erel's labels do not fully explain it. We can follow that conversation without a final diagnosis. Language! instead gives a final diagnosis that we can't square with what we heard. I should have removed that confusion and left the room free to wonder what no one there could yet know.
+
+3. The evidence on both sides
+
+Magus!, lines 13 to 15 and 450 to 465. Erel asks "What is a mage?" twice. The second time Ross says "Use it to cook, or use it to kill." Erel latches onto cooking. Ross corrects him about burning, introduces warming, and Erel asks to feel it. The writer did not need to hide the shape. The host didn't treat his own question as the finish line. Earlier, Erel explicitly worries about what hearing magic will do to his normal life. Ross says he can tune it out. Language! had a reason to ask whether this new experience changes that old answer. It did not have a reason to assume that becoming a mage was itself an answer.
+
+Illusion!, lines 74 to 100. Saroor says, "Mind has no words. Mind understands with no words." Erel hasn't got it. There is a misunderstanding about cheese, then an example that makes them stop over the word "weather," then more questions. That is almost the same subject as Language!, but Saroor's words are evidence. The reader can hear why Erel is still asking. In effect!, lines 415 to 430, Erel guesses too quickly at Arrow's warning. Arrow calls him "Child... Uh, child... Erel" and says "Too... Forward. Too... Ahead." Erel goes back and asks why Arrow said he wanted to warn them. He doesn't have to explain what the correction symbolizes.
+
+Language!, lines 391 to 399, 473 to 516, 973 to 995, and 1422 to 1527. The card and the voice initially behave differently. Erel later describes understanding a man talking on the phone to his mother and two strangers talking behind him. The recording also gives him one speaker's meaning. Then Ross has Ovan address Denn, and Erel declares "It is being spoken to." No one brings up the three cases of speech to someone else. No one pins down whether the sentence in the recipient test is in Ovan's order or the flattened order. The doubt that should produce the next question produces a conclusion instead. Then Ross says "Say it" and Erel supplies "I can never be a bystander again." The test is made to feed the line. At lines 1557 to 1573, Ross gives the answer to the hook. Erel says, "Ross, that is my answer. You just gave my answer." That is the draft telling on itself.
+
+This doesn't mean no one ever resists Ross. Miren corrects Erel: "You took the time out of it. You turned it into food." That is a good interview moment. We can hear what he got wrong and why she came back at him. But Erel begins explaining Miren to the audience and Ross interrupts to explain Erel. Ross already said the substance of the secret at line 432. What changes around line 1199 is that he says it was a secret and that he promised not to say it. The text treats the moment as the first revelation of the loss without letting anybody in the room remember the first mention. The hum goes further and offers a sentence from something that wasn't spoken language at all. Those moves make a conventional dramatic shape at the cost of what took place in the room and the three conditions you gave me.
+
+Cake! is a better control than an imaginary perfect original. It opens with a recap, has a callback and ends with advice. But Diego gives Erel a question he didn't bring: why the first cake was a cake. Erel doesn't play the recording. When offered almost anything, Diego says, "I would like to sit at a table." The interview has to become a different activity. The baker even changes how Erel serves the cake: don't tell him what to taste. Erel does give the audience a lesson afterward. By then the guest has changed something that still would have happened if the host never gave that lesson. Practice! has a related moment. Hilsafarre asks, "Don't you want to know which one I like?" That isn't the question Erel was trying to get through. Later the woman wants to hear where the fighters stand, rather than have Erel tell her what is interesting about the game. The piece earns those small changes, even when it spends too long between them.
+
+4. What this means for the next draft
+
+Keep the hook if it belongs to the show. Write down what the host knows, what the guest knows, and what neither knows yet. After each demonstration, check which result would make the host ask a different question. If no result would, it is an illustration, and I should not write it as discovery. If a later conclusion contradicts an earlier observation, somebody needs to remember the observation. Keep actual uncertainties open rather than inventing a rule to get the closing line.
+
+Read each follow-up next to the exact answer before it. Could I use it unchanged if the guest had given a different answer? If so, it is probably the outline talking. Look for where the guest gets to correct a word, refuse a request or change what the room does. When an answer suffices, leave it with the person who said it. Do not make everyone repeat the interview's meaning in the same voice.
+
+5. What I couldn't determine
+
+The counting cannot establish anyone's full reaction to these pieces, or where every reader would put the boundary between a follow-up and a new subject. The eight windows are small, miss the opens and ends by design and cannot give full totals for answered questions, switches, dropped bids, lessons or glosses. The subject samples give a rough share, not an exact word allocation. The text cannot prove what Ofur intended by "ambiguity." These are reasons to offer a diagnosis for correction, not to write the next interview on the strength of it.
+
+Source scope: the Dec 17 Exproject snapshot, commit 63ded6c4, and the five text drafts actually sent. In Sessions/Misc I found Light! (Shiny, with Ross), Lighter! (a narrated Shiny interview), Star! and Sunrise! (Hilsafarre), and another Warrior! (an alternate with Phelles and Sindarre). They are relevant comparison pieces, not reliable author controls. The commit adding them is titled "AI stories..." and does not prove who wrote each line. In the same commit, Sessions/Ultra/Stranger! exactly matches the attached Stranger! so I counted it once, as a draft. I screened embedded interviews separately, such as Shim interviewing Jelarre in Warm! and English stars 65, and the recalled podcast in Nature of Life. They are not standalone Erel transcripts.
+
+For scale only, the four labeled Sessions variants had these counts using the same speaker-label rules:
+
+                        Words   Turns   Host/guest/other %   Max H/G    H?
+Warrior! alternate      1,851      56   40.8/56.3/2.8         95/92     28
+Light!                  1,769      37   45.9/40.3/13.8       171/129    13
+Star!                  11,229     822   51.8/48.2/0          573/149   278
+Sunrise!                8,134     714   46.2/53.8/0          287/138   187
+
+Lighter! is 3,300 words including narration. I did not compare its unlabelled speech with the transcripts. I did not give Sessions variants the hand-coded scores or assume they establish Ofur's method.
+
+Source folders at the version counted:
+https://github.com/Erel-Psychia/Exproject/tree/63ded6c4a415c1761d4d4b9493606dbd4e233a98/Erel%20Interviews
+https://github.com/Erel-Psychia/Exproject/tree/63ded6c4a415c1761d4d4b9493606dbd4e233a98/Sessions
