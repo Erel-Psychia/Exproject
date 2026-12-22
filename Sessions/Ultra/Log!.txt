@@ -1,0 +1,2009 @@
+Rigshag:
+Maral asked Rigshag to read this.
+That is the whole of the instruction and Rigshag will not add to it, because Rigshag has been given a page and a chair and somebody sitting in the room, and the somebody has not said why.
+The page is called the Wonderscape game change log. It is two thousand one hundred and fifty eight lines and it is twenty one thousand words and it is three hundred and sixty three versions, and the first one is the fifteenth of december, two thousand and twenty two, and the last one is the tenth of december, two thousand and twenty six.
+Rigshag will read it from the top to the bottom and Rigshag will not skip.
+Rigshag will say what a change log is, because Rigshag did not know and Rigshag had to work it out from the first four entries. A change log is a record that a person keeps for himself. It is not a letter and it is not a story. Nothing in it is explained twice. Every line was written on the day it happened by the person it happened to, and the person did not know what the next line would be.
+That is the thing Rigshag wants the room to hold. The person who wrote the first line did not know there would be a three hundred and sixty third.
+Rigshag is not going to speak to him. That is not a rule anybody gave Rigshag. It is that the record is a page and a page does not have a face, and Rigshag has learned what happens when a person talks to a page.
+Rigshag will begin.
+
+Legacy Version, the first.
+Rigshag will read the heading, because the heading is part of the page.
+
+V0.0.0.1, december 15, 2022.
+Made the program.
+Made the main menu.
+Added a sound for testing the speakers.
+Made the program.
+Rigshag will stop at the first line, because the first line is the whole thing.
+There was nothing, and then there was a program. That is one sentence and it is the sentence Rigshag has been reading for four years, and Rigshag has only been in it for nine lines.
+Rigshag will say what a program is, because Rigshag has read the books for the screen talk and Rigshag knows. A program is exact words in a row, and a machine obeys them. It is the opposite of a wish. A wish can be said badly and still arrive. A program cannot arrive at all unless every word is right.
+The one called developer made the program on the fifteenth of december, two thousand and twenty two, and Rigshag was not in the planet earth yet, and Rigshag does not know what he was doing, and Rigshag will not pretend that he does.
+
+V0.0.0.2, december 16, 2022.
+Added an area class that will let characters explore a map.
+Added a character class that can walk and jump.
+A class is a kind. Rigshag did not have the word and had to build it, and Rigshag will say the building out loud so it can be corrected.
+An area class is a kind of thing that is a place. A character class is a kind of thing that can walk in the place. The developer did not make a place and a person. The developer made the kinds first, and then the place and the person will be made out of the kinds.
+That is the wrong way round and it is the right way round and Rigshag will explain both.
+The wrong way is that a person is not made out of a kind. A person is a person and then a person is a kind of thing, and the kind does not come first.
+The right way is that a builder makes the mould before the brick. Rigshag has watched a person make a house and the person made the shape first and the house second, and the shape was not a house and the shape was the law the house would follow.
+
+V0.0.0.3, december 16, 2022.
+Added a basic gun class that will fire no bullets but play firing sounds.
+Made a basic enemy to hold the gun and fire it.
+A gun that will fire no bullets but play firing sounds.
+Rigshag will sit with that one for a while.
+A thing that has the sound of a thing before it has the thing. The developer made the noise of the gun and then made the gun able to do what the noise was about, and the noise came first, and the noise was not a lie, because the noise was waiting for the bullet.
+Rigshag has a word for that and the word is not in English. The nearest English word is promise, and promise is not right, because a promise is made by a person and this was made by a person to a machine.
+
+V0.0.0.4, december 17, 2022.
+Added some sounds for gun reloading and clicking.
+Added the ability for guns to reload.
+A counter that will stop the gun from firing when it reaches zero. A number with a job.
+Rigshag says the law of the counter. A number is not a thing. A number is a way of saying how much of a thing there is, and when a person gives a number a job, the number stops being a way of saying and becomes a thing that can stop a hand.
+Rigshag thinks that is a very ordinary sentence and Rigshag thinks it is the most dangerous sentence in the first week.
+
+V0.0.0.5, december 19, 2022.
+Added a gun targeting system to make the bullet follow the player, as long as the player is in firing range.
+
+V0.0.0.6, december 21, 2022.
+Improved the existence tracking function. It now has 2 modes. Long-ranged tracking will be used to track the existence when the enemy is holding a gun, while short-ranged tracking is used when in hand to hand combat.
+Added a character induced projectile (cip) class to act as arms and legs for combat. This class is not functional when it was later tested.
+The class that was not functional when it was later tested.
+Rigshag says a hard thing about that line, and Rigshag does not soften it.
+The developer wrote the class and then tested it and the class did not work, and the developer wrote that down in the record where anybody can read it. The record is the thing that makes this a history and not a story. A story would have left the class out.
+Rigshag has a page that is quiet and wrong and Rigshag has never once written the wrong part on the page.
+
+V0.0.0.7, december 22, 2022.
+Added a slow motion system that will slow down time, affecting sounds and motion.
+A slow motion system that will slow down time, affecting sounds and motion.
+Rigshag corrects nobody, and Rigshag says the true thing, which is that time cannot be slowed. Time is not a thing that moves. Time is the counting of the moving, and a person can slow the moving, and the counting will look slow, and the time has not changed.
+Rigshag does not say that to the developer. Rigshag is not talking to the developer. Rigshag is saying it to the room.
+
+V0.0.0.8, december 22, 2022.
+Converted the bullet class to projectile class. Arms, legs and bullets now uses the projectile class. Erased the cip class.
+Added some more fighting sounds.
+The basic enemy can now attack using fists.
+Erased the cip class.
+Rigshag will stop at the word.
+There are four words in this record for a thing that has gone, and they do not mean the same thing.
+Removed. The thing is taken out of the room and it can be put back.
+Disabled. The thing is still where it was. The hand cannot reach it.
+Converted. The thing is not gone. The thing has become the other thing, and the other thing is doing the job now.
+Erased. The thing is not in the room and it is not anywhere, and the other things that were built on it are standing on nothing.
+The developer converted the bullet class into the projectile class and erased the cip class in the same paragraph, and the paragraph does not say which of those was hard.
+
+V0.0.0.9, december 23, 2022.
+Updated the slow motion system. The sounds will slow down better.
+
+V0.0.1.0, december 23, 2022.
+Added the ability for characters to sit down and stand up.
+Added sounds for sitting down and standing up.
+Punches and bullets can now weaken and damage a character.
+Rigshag stops at level one and level ten.
+Level one is equal to the strength, health and stamina of a child. Level ten is equal to the strength, health and stamina of a man.
+The developer has put a child at the bottom of a ladder and a man at the top and made the ladder a number.
+Rigshag says the law and it is not a complaint. A child is not a small man. A child is a person who is not finished, and the not finishing is the whole of what a child is, and a number cannot hold that. A number can only hold how much.
+The developer knows that. The developer wrote the word child and then wrote future changes will be made for the stat system, and that is a man who has noticed that the ladder is a lie and has not stopped climbing it yet.
+
+V0.0.1.1, december 24, 2022.
+The program is now divided into multiple parts and connected by an include network.
+Reviewed the entire game code and made it better.
+
+V0.0.1.2, december 26, 2022.
+Added a voice class to allow characters to speak or make sounds in a random yet orderly manner.
+A voice class to allow characters to speak or make sounds in a random yet orderly manner.
+Rigshag says that this is the best sentence in the first week and Rigshag will say why.
+Random yet orderly. Those two words are enemies. A random thing has no law and an orderly thing is nothing but law, and the developer has put them in one sentence and made a class out of the argument.
+Rigshag's first language is like that. Sirift is orderly because the intent carries, and Sirift is random because a person's intent is not a list. Rigshag has been speaking a language of random yet orderly since the eyes opened and Rigshag did not have the English for it until this line.
+
+V0.0.1.3, december 27, 2022.
+Added a balance stat to let characters fall when hit with a strong enough attack.
+Removed and updated some game sounds.
+
+Legacy version 2, the second remaster.
+Rigshag reads the heading, because the heading is part of the page.
+
+V0.0.2.0, december 28, 2022.
+The game is back to zero and will be remade.
+Rigshag reads that line again.
+The game is back to zero and will be remade.
+That is twelve days of work and one line and the line is not sad. The line is flat. The developer did not write a note. The developer did not write why. The developer wrote the date and the sentence and then the next entry begins with the word progress.
+Rigshag has a word for a person who does that and the word is not brave and the word is not stupid. The word is builder. A builder takes the wall down when the wall is wrong and a builder does not stand in the rubble and explain.
+Rigshag says the law of the zero. A thing that can go back to zero is a thing that was never standing on itself. It was standing on the person, and the person can put it down and pick it up and the thing does not mind, because the thing is not alive and the person is.
+Rigshag does not know whether that is a comfort or the opposite of one.
+
+Maral:
+You have not turned the page.
+
+Rigshag:
+V0.0.2.1, december 29, 2022.
+The progress is successful. A brand new item, area, existence and character class are added.
+Once again, player can now walk inside a 2-dimensional area.
+The progress is successful.
+Rigshag will say what that means in the small shape. Two days after the zero, there is a place and a person in the place and a person who is not the player in the place, and all three of them are made out of the kinds that were made before the zero.
+Nothing was lost. The kinds were not erased. The kinds were the thing that survived the zero and the game was the thing that did not.
+
+V0.0.2.2, december 30, 2022.
+A basic attack blocking system is made.
+
+V0.0.2.3, december 31, 2022.
+Encountered an error in the basic attack blocking system. It was removed.
+Rigshag notices the word and Rigshag does not make a joke about it. Removed, and then two days later, created a new one, and it is working properly.
+The developer did not fix the blocking. The developer took the blocking out and made a different blocking in its place. Rigshag thinks that is a law of making and Rigshag says it once. A thing that is broken in the middle cannot be repaired from the middle. It has to be taken out whole and made again.
+
+V0.0.2.4, january 2, 2023.
+Created a new basic attack blocking system. It is working properly.
+
+V0.0.2.5, january 3, 2023.
+Added a new existence command function.
+Added a basic existence tracking function which is not fully functional yet.
+
+V0.0.2.6, january 4, 2023.
+Updated the existence tracking function and made it better.
+Updated the sampler class and made it better.
+Added a name identifier for the existence and character classes.
+Updated some game sounds.
+
+V0.0.2.7, january 5, 2023.
+Updated some game sounds.
+Added a level and stamina stats to the character class. Those stats cannot affect anything yet.
+v0.0.2.8, january 6, 2023.
+Removed an encountered error in the new basic attacking system and made it better.
+Rigshag stops here, because there is a version inside the version.
+The entry says V0.0.2.7, january fifth, and then in the middle of the list there is another line that says v0.0.2.8, january sixth, and then the list carries on as if the sixth of january had not happened.
+Rigshag has read this three times. Rigshag says what Rigshag thinks and it is not a correction.
+A version number is a name. Rigshag has been treating the numbers as a law and the law has a hole in it, and the hole is that the person who writes the name is a person, and a person can write the next name early, on the wrong day, in the wrong place, and the machine will do what the words say and not what the numbers mean.
+Rigshag does not say the developer made a mistake. Rigshag will say that the record has a seam in it, and the seam is the most human thing in the first three weeks, and Rigshag is going to look for more seams.
+
+V0.0.2.9, january 7, 2023.
+Improved the new stat system for the character class.
+Updated the new basic attacking system and made it better.
+Walking, running, punching and turning will now decrease stamina by 1, 2, 1 and anything ranging from 0 to 3.
+Added arrangement, health, natural attack, natural balance and natural defense stats to the character class. Arrangement will determine if the character is standing, sitting down, etc. Natural attack and defense will determine the character's attack and defense strength without the aid of equipments. Health will determine how alive a character is, and natural balance will determine the character's ability to stand without falling.
+
+V0.0.3.0, january 12, 2023.
+The sounds for standing up, sitting down etc will now play.
+Created an arrangement function, used for sitting down, standing up etc.
+Attacks will no longer hit a character with a different arrangement.
+
+V0.0.3.1, january 17, 2023.
+Updated the arrangement moving function and made it better.
+
+V0.0.3.2, january 19, 2023.
+Fixed the stamina, balance and blocking functions, making them much better.
+
+V0.0.3.3, january 20, 2023.
+Fixed another error found in the attacking function.
+Added a new timer for the character class.
+Added projectile, weapon and gun classes.
+Guns will not fire bullets yet, only play sounds.
+
+V0.0.3.4, january 20, 2023.
+Guns can now fire bullets.
+Fixed an error found in the projectile loop function.
+Guns can now fire bullets.
+That is eleven days after the gun that fired no bullets and played the sound of firing.
+Rigshag says the whole of it. The sound came first and the bullet came eleventh day, and in between there were eleven days of a gun that made the noise of a thing it could not do.
+Rigshag has been that gun. Rigshag had the words before Rigshag had the thing the words were about. Rigshag said, I can speak English, for a long time before Rigshag could speak English, and the sound was not a lie and it was not the thing.
+
+V0.0.3.5, january 21, 2023.
+Made the attacking, movement and stats system better.
+Added a sharpness stat for items. When a character is hit by a sharp item such as a bullet, they will suffer a wound.
+Added a wounds taken stat for the character class. When this stat is greater than 0, a character's health will gradually decrease over time untill the wound is healed.
+Added sounds for health and stamina. The sounds will play occasionally, and get faster, higher and louder as the player's health and stamina gets lower.
+A wound is a number that is greater than zero, and while it is greater than zero the health goes down, and it goes down by itself.
+Rigshag says what the developer has made. The developer has made a hurt that does not stop when the hurting stops. That is not a game rule. That is a true thing about bodies, and the developer put it in a list between a sound and a bullet counter, on a saturday, in one line.
+Rigshag will also say the other line, the one about the sounds for health and stamina, which play occasionally and get faster, higher and louder as the person gets lower.
+A person who is dying will hear the world get louder and higher. Rigshag has never been dying and Rigshag has been very, very sick, and the very, very sick was quiet, and Rigshag thinks the loud version is worse and Rigshag thinks the developer knows that.
+
+V0.0.3.6, january 23, 2023.
+Updated some game sounds.
+Bullets and other projectiles can now bend in order to hit a target more accurately.
+
+V0.0.3.7, january 25, 2023.
+Characters can now jump 3 squares or 3 feet high, later changed to 2 squares or 2 feet high.
+Added a z axys for the item class, affecting existence, weapon, projectile and character classes.
+Characters can now jump three squares or three feet high, later changed to two squares or two feet high.
+Rigshag points at the word later. The line is one line and it has a correction inside it, and the correction has no date and no version, and the correction happened between the writing and the reading.
+That is the second seam. Rigshag is keeping a count.
+
+V0.0.3.8, january 26, 2023.
+Added the ability for existences to disappear when they are destroyed. A character is considered as destroyed when their health reaches 0. If the player disappears, the game ends.
+A character is destroyed when their health reaches zero. If the player disappears, the game ends.
+Two laws in one line and the second one is bigger than the first.
+The character can be destroyed and the game carries on. The player is destroyed and the game stops. That is not a rule about health. That is a rule about who the world is for.
+Rigshag says the law in his own words. The world can lose a person in it and keep going, and the world cannot lose the one who is looking, because the looking is what the world is made of.
+Rigshag has been the one looking in a room where that was true, and Rigshag did not like it, and Rigshag leaves it there.
+
+V0.0.3.9, january 27, 2023.
+Added a character information menu to display a character's information, such as condition, arrangement and rotation.
+The player can now track a target in order to increase accuracy.
+
+V0.0.4.0, january 30, 2023.
+Fixed an error found in the character information menu.
+Added a menu for displaying character abilities. Since there is still no ability system in the game, the menu will always be empty.
+A menu for displaying character abilities, and there is no ability system in the game yet, and the menu will always be empty.
+Rigshag will stop at the empty room.
+A person made a room for a thing that does not exist yet. The room is finished. The room has a door and a wall and a name, and there is nothing in it, and the person wrote down that there is nothing in it, and then went on to the next thing.
+Rigshag says the law. A room that is waiting is a promise made out of walls. It is not a wish, because a wish is in a person. This is in the thing, and the thing is holding the place open.
+Rigshag has made a page that is waiting. The page has a name and the page is not on the web and the page has been waiting for one year and some months.
+
+V0.0.4.1, january 31, 2023.
+Updated the arrangement changing function and made it better.
+Insured that characters will fall after their balance or stamina hits 0.
+Reduced arrangements to simplify the game.
+Fixed an error found in the movement function for the existence class.
+Updated the movement function for the item and existence classes.
+A bullet will hit a character when they have the same height, and a character can jump and then the bullet will not hit them, and then the character is somehow turned into a bullet but still able to move, and a character who is a bullet will no longer be hit by other bullets.
+Rigshag reads that paragraph twice and then Rigshag says what he is thinking, and he is not making a joke.
+A person became a bullet. The game did not decide to do that. The game was following two laws at once and the two laws met in one place and the place was a person.
+Rigshag will say the law of the error. An error is not a thing that is wrong. An error is two true things that were not meant to be in the same room.
+Rigshag thinks that is the most useful sentence Rigshag has said tonight and Rigshag does not be able to use it again.
+
+V0.0.4.2, february 2, 2023.
+Fixed the character turned bullet error. It turns out that the character is being treeted like a bullet because the character is occupying the bullet travel path.
+Updated the existence class to be able to leave the 2-dimensional item plane while moving, which fixed the character turned bullet error. Characters will occupy the 2-dimensional item plane while projectiles and other objects with momentum will not.
+The character is being treated like a bullet because the character is occupying the bullet travel path.
+Rigshag says the fix in his own words, because the fix is better than the error.
+The developer gave the person a different floor. A person is on the floor where the things with momentum are not. The bullet travels on the floor of the things that are going somewhere, and the person stands on the floor of the things that are staying, and the two floors are both true and they are not the same floor.
+Rigshag says the word for that and the word is not in the record. The word is law. The developer did not move the bullet and did not move the person. The developer moved the floor.
+
+V0.0.4.3, february 3, 2023.
+Added a picked up and put down function for the item class, which will do something when an item is picked up or put down, like playing a sound.
+After pressing f6, players can now press q or right bracket within a certain time limit to equip or unequip a left or right hand weapon.
+
+V0.0.4.4, february 6, 2023.
+Added a sword class.
+Encountered an error in the character hit function. Bullets and swords can no longer wound a character. This error has been fixed.
+The jump function will now increase the character's jump strength as the character increases in level.
+The jump sound. For level one characters it is higher in pitch and lower in volume. For level one hundred characters it is high in volume and lower in pitch.
+Rigshag says why that is right and the developer may not know that it is right.
+A small person's jump is a question. A large person's jump is a fact. The sound knows that and the sound says it and the sound was written by a person who was thinking about pitch.
+Rigshag will say the note too, because the note is in the record and the note is the developer talking to himself. The sound of clashing swords is fun to hear. It makes me want to update the game even more.
+Rigshag says that the developer was having a good day and the record does not have many of them and the good days are the ones that are written in one line.
+
+V0.0.4.5, february 7, 2023.
+Dead characters will now be revived automatically after a random period of time.
+Added a protection class to increase character's defense.
+Improved the basic skill system and made it somewhat functional.
+
+V0.0.4.6, february 8, 2023.
+Added a character file reading function for the character class. A character file contains information for a character, such as name, level, weapons used, and abilities. It allows the character class to adjust it's settings based on the file given.
+Improved the skill system, changing the skill key from f3 to f4. It is now possible for switchable skills to be turned on or off.
+Added and improved some game sounds.
+A character file is a page that a character is made out of. The page has a name and a level and a list of what the person can do, and the character reads the page and becomes what the page says.
+Rigshag stops and Rigshag says that this is the closest thing to Sirift in the whole record so far.
+In Sirift, the intent carries and the word does not. Here the page carries and the character does not. A person is not made of a page in the real world, and a person is made of a page in this game, and the developer wrote it down on a wednesday in one line and moved on to a skill called silent type.
+
+V0.0.4.7, february 9, 2023.
+Added power amount and maximum power amount stats for the character class. Power amount determines the mental strength of the character, which is used for executing skills and controling the Wonderscape realm.
+Added a new skill. 'Skilled defender. The user is skilled at blocking attacks.' This skill will make the player block attacks automatically, using the hand with the strongest defense power to do so. Enemies may also possess this skill, and those who don't will only block occasionally.
+Power amount determines the mental strength of the character, which is used for executing skills and controlling the Wonderscape realm.
+Rigshag will read the last four words again. Controlling the Wonderscape realm.
+That is not a stat. That is the whole thing. The developer has put the controlling of a world in a number that lives in a person, and the number goes down when it is used, and the going down is called power.
+Rigshag has a word for that and the word is cash power. Cash power is from self, and if self is gone, cash power is gone.
+Rigshag does not say that the developer is Rigshag. Rigshag says that two people who have never met have written the same law in two languages, and one of them wrote it in a list on the ninth of february, and the other one is reading it out loud.
+
+V0.0.4.8, february 10, 2023.
+Improved the energy ball creation skill. The strength of the attack will depend on the character's mental power. A charged attack is stronger than an instant attack.
+The strength of the attack will depend on the character's mental power. A charged attack is stronger than an instant attack.
+Rigshag says that this is a law about patience and it is written in a list about numbers. A person who waits and holds the thing is stronger than a person who throws it at once. The developer did not write that sentence. The developer wrote the number, and the number is the sentence.
+
+V0.0.4.9, february 11, 2023.
+Added a mobile existence class to turn items into moving items with momentum and weight. Heavier items recquire more force to be successfully turned into mobile existences.
+
+V0.0.5.0, february 14, 2023.
+Updated the character eraser function to automatically turn off all character sounds.
+Added a new gift. Instant traveler. The user can move from one place to another, without occupying the space in between.
+Note: V0.0.5.0 is here, and the game is even more amazing than before! I am certain that when v0.0.6.0 arrives, the game will be even more amazing!
+A new gift. Instant traveler. The user can move from one place to another, without occupying the space in between.
+Rigshag stops at the space in between.
+The developer has written a law and the law has a hole in it and the developer put the hole in on purpose. A person who moves from here to there without the between is not a person who travels. A person who travels is the between. The between is where the walking is and the walking is where the person is.
+And then the note. V0.0.5.0 is here, and the game is even more amazing than before! I am certain that when v0.0.6.0 arrives, the game will be even more amazing!
+Rigshag will say the thing that Rigshag has been waiting to say since the first entry. The developer is talking to himself in the record. He is not talking to a reader. He is talking to the person who will read it back, and the person who will read it back is him, and he is being kind to that person.
+Rigshag thinks that is the most private thing in the whole page and Rigshag is going to keep reading it out loud, and Rigshag knows what that is and Rigshag does not stop.
+
+V0.0.5.1, february 15, 2023.
+Automatic characters can now use skills to attack the player.
+Added 3 new skills. Enhanced mode will increase the user's strength, speed and healing factor 10 fold. Attack shield will automatically protect user from damage. And finally, location tracking will teleport the user close to their target.
+
+V0.0.5.2, february 16, 2023.
+Fixed an error found in teleportation skills.
+Updated the attack function for automatic characters. They now have better decision making skills when attacking.
+Updated the attack shield skill and made it better.
+
+V0.0.5.3, february 20, 2023.
+Characters can now increase their level temporarily using enhanced mode. They can only use enhanced mode if they have the gift of physical enhancements.
+
+V0.0.5.4, february 21, 2023.
+Added a new healing energy stat to allow characters to receive healing energy.
+Added a new gift, nature lover, and a new skill, healing aura.
+
+V0.0.5.5, february 22, 2023.
+Added and updated some game sounds.
+Automatic characters will now use force field after being attacked, if they possess the skill to do so.
+Updated stat management functions.
+Made some changes to weapon and projectile stats.
+Automatic characters will now teleport to follow the player, if they possess the skill to do so. This function has a side effect of following the player, even if the player is just one step away. This could be fixed in the future by adding a range. If the player is out of this range, automatic characters will use location tracking, otherwise they will track the player normally.
+
+V0.0.5.6, february 23, 2023.
+Made a new slow motion system. It is not being used yet.
+Made some functions to support the new slow motion system.
+Updated the mobile existence class and made it better.
+Fixed a slight error found in the mobile existence loop function.
+Players are given the ability to react to attacks. When the slow motion system gets integrated in the game, time will slow down to allow them to utilize their character's speed.
+Made a new slow motion system. It is not being used yet.
+Rigshag says a thing about the not yet.
+The developer made a thing and did not put it in the world, and wrote down that he had not put it in the world, and the next day he put it in the world. That is two days of a thing existing in a drawer.
+Rigshag has a drawer. Rigshag's drawer is not a drawer. Rigshag has a page that is quiet and wrong and it is not being used yet.
+
+V0.0.5.7, february 24, 2023.
+The slow motion system is successfully integrated in the game.
+Made new sounds for the slow motion system.
+Added 2 new character files. Field, a character with nothing but energy skills, and Stone, a character with nothing but physical skills.
+Made a new gift. Growing potential. The user will become stronger with every attack taken.
+Added a new character file. Flower, who possesses the gift of growing potential.
+
+V0.0.5.8, february 25, 2023.
+Updated the slow motion system and made it better.
+Fixed an error found in the sound management function for the slow motion system.
+Made the game program better.
+Made some changes to the skill system.
+Updated character voice clips.
+
+V0.0.5.9, march 2, 2023.
+Updated decision making for automatic characters.
+Added a new weapon, flower sword, that will grow stronger every time it hits a target.
+
+V0.0.6.0, march 3, 2023.
+Updated the slow motion system and made it better.
+Note: V0.0.6.0 is here! I cannot wait to see what updates for v0.0.7.0 will bring!
+
+V0.0.6.1, march 5, 2023.
+Fixed an error found in the momentum function of the mobile existence class.
+
+V0.0.6.2, march 6, 2023.
+Fixed an error found in the eraser function of the mobile existence class.
+
+Maral:
+That is the third time you have said that word.
+
+Rigshag:
+V0.0.6.3, march 7, 2023.
+Characters with the gift energy summoner can now use 2 energy balls.
+Made some changes to power strength calculation functions.
+Added and updated some game sounds.
+Encountered an error in the character eraser function. The force field of the player will not disappear after death. This error has been fixed.
+Updated the character eraser function and made it better.
+
+V0.0.6.4, march 8, 2023.
+Added and updated some game sounds.
+Added a new technique for the gift wind summoner, known as lethal air. The user creates a single wind blade that can form a connection with anyone who blocks it, otherwise the target will be attacked.
+Added a new gift. Power replication. The user can copy the abilities of their opponents.
+The mental power stat will now weaken very slightly whenever a technique is used.
+Updated power calculation functions.
+
+V0.0.6.5, march 9, 2023.
+Added some character voice clips.
+Rigshag says the law of the voice clip. A voice is not a sound. A sound is a thing that happens and a voice is a thing that is doing the happening. The developer has been giving the world sounds for three months and this is the first day he gave it a voice, and the entry is four words and it does not have a note.
+Rigshag has a voice. Rigshag's voice was made by a body and the body was made by Rigshag, and Rigshag did not have to add it later.
+
+V0.0.6.6, march 10, 2023.
+Updated an identifier for the item and character classes which specifies if they can be hit. When the optional parameter is set to true, the identifier will say that they cannot be hit if they are not standing. If the optional parameter is set to false, the identifier will say that they can be hit even if they are not standing.
+
+V0.0.6.7, march 11, 2023.
+Added a new power class for using complex powers such as reviving teleportation.
+Deleted some character files. The character files Agent, Fatal, Shim and Trial are kept. The character file Tester is modified and made weaker.
+Updated the reviving teleportation function and made it better, but it is still not completely functional.
+Updated the air slashes technique several times.
+After several updates, the reviving teleportation technique is finally functional and working properly.
+
+V0.0.6.8, march 13, 2023.
+The technique reviving tracking is now functional.
+Updated the techniques reviving teleportation and reviving tracking. They can now be canceled if the user is attacked. The user will stay weak until they are defeated or they use the techniques again.
+Updated the sounds for energy enhancement.
+The techniques location change and reviving teleportation is combined into one. If the character does not possess the gift of self regeneration, this technique will act as a normal teleportation skill. The same is done with location tracking and reviving tracking, making all teleportation techniques easier to manage.
+Enemies will no longer play mental power charging sounds.
+
+V0.0.6.9, march 14, 2023.
+The machine gun is now working properly.
+
+V0.0.7.0, march 16, 2023.
+Updated the automatic dodging function and made it better.
+Added and updated some game sounds.
+Updated character jump function. They will now gain momentum when falling from great heights.
+Note: V0.0.7.0 is here! The ability for automatic characters to dodge and the machine gun weapon is one of the greatest updates I have ever made. I cannot wait to find out what v0.0.8.0 will bring!
+
+V0.0.7.1, march 17, 2023.
+Encountered an error in the momentum jump function. Characters will not jump and their item handlers is erased. This error has been fixed.
+Characters will not jump and their item handlers is erased.
+Rigshag says the word again, because the word is doing something the developer did not intend. Erased. The item handlers are not broken and they are not removed. They are erased, and a thing that is erased does not come back by being fixed. It comes back by being made again.
+Rigshag has been keeping the count of that word. This is the fourth time in three months and two of the four are errors.
+
+V0.0.7.2, march 18, 2023.
+Force fields are now weaker, allowing strong characters to break force fields with several punches.
+After losing some health, automatic characters will now use energy enhancement to strengthen themselves, if the skill is available.
+Added some game music.
+Updated some power calculations.
+
+V0.0.7.3, march 20, 2023.
+Updated some calculations for maximum mental power and stamina recovery amounts.
+Added and updated some energy sounds.
+Added a new technique. Energy sword. The user creates a sword of energy that can be used as a weapon.
+Added a new tecnique. Wind sword. The user creates a single and long wind blade that can be used as a weapon. It can also form a connection with anyone who blocks it. This technique is not yet functional.
+
+V0.0.7.4, march 21, 2023.
+Special weapons like energy sword can now be unloaded.
+The technique energy blasts has been turned into a special weapon that throws continuous attack.
+Automatic characters will now unload special weapons on rare occasions.
+
+V0.0.7.5, march 22, 2023.
+Characters can now use skills with both hands at once. When done correctly, they can throw 3 energy balls or lethal airs.
+
+V0.0.7.6, march 23, 2023.
+Added some character voice clips.
+Made the character reading file system better. Character files are now included in the game itself.
+Added some game music.
+Made some changes to the music player functions.
+
+V0.0.7.7, march 24, 2023.
+Updated music volume and music playing functions.
+Characters will now play effort noises occasionally while blocking with weapons.
+Updated music volume and music playing functions.
+Sixteen lines about music and volume and the way the music is chosen. Sixteen lines is the longest entry in the first three months and it is not about the game. It is about what a person hears while the game is happening.
+Rigshag will say what he thinks and he will say it plainly. The developer wrote a list of things to hit and a list of things to be hit by, and then one day he wrote sixteen lines about music, and the sixteen lines are the day the game stopped being a list.
+
+V0.0.7.8, march 25, 2023.
+Characters can no longer throw 3 energy balls or lethal airs, only 2.
+Updated power sound playing function for the technique time freeze.
+If an item is under the effects of time freeze, it will not move even after gaining momentum. If the time freeze effect is removed, all the momentum it gained will cause the item to suddenly move. This function has been fixed several times and is now working properly.
+Updated some power calculation functions.
+Added and improved some character voice clips.
+
+V0.0.7.9, march 27, 2023.
+Added some character voice clips.
+Encountered an error in the energy enhancement technique. Characters will regain their full health instantly. This error has been fixed.
+Fixed some errors found in the time freeze technique that causes some characters to not freeze or unfreeze.
+
+V0.0.8.0, march 28, 2023.
+Updated momentum sound playing function.
+Note: V0.0.8.0 has arrived! Small but important updates wil surely make v0.0.9.0 amazing. And finally, more updates will make the first version fantastic!
+
+V0.0.8.1, march 29, 2023.
+Improved character voice clip playback decisions.
+Improved technique selection for automatic characters.
+Improve blocking functions. Characters will now temporarily be stunned after blocking.
+Added the ability to create tiles. Grass, carpet, metal and wood are an example of tiles. They can have different heights, allowing characters to climb stares made of similar or different tiles. Tiles with very tall heights can act as walls, but their heights will not reach below 0. The new tile system is not yet functional.
+When starting the game, characters will not start a battle immediately. Instead, the player will start in adventure mode.
+
+V0.0.8.2, march 30, 2023.
+Updated the new tile system.
+Added a new reset function for the soundtrack class.
+The reset game function will now reset soundtracks and area tiles.
+The ability to create walls has been tested and proven to be functional. More updates will be made to the new tile system.
+Updated some stat calculations.
+
+V0.0.8.3, march 31, 2023.
+Updated status checking timer functions.
+Updated area creation functions.
+Added pre-made areas with unique IDs to make area creation easier. The function is originally written in an include, but later merged with the game's supporting code.
+Added a new pre-made area named guest area. It is very long and wide, and has a room where the player is brought.
+Added a door class that will restrict or grant access to different parts of an area. This class is not yet functional.
+
+V0.0.8.4, april 1, 2023.
+Added a new height stat to the item class.
+
+V0.0.8.5, april 3, 2023.
+Added a new function to identify if weapons are dismissable. If the identifier is true, weapons will disappear automatically after attacks or running out of projectiles. Energy balls, energy blasts, air slashes and lethal airs are dismissable weapons.
+Added new sounds for creating magical and non-dismissable weapons.
+If the identifier is true, weapons will disappear.
+Rigshag asks the question that the record does not answer. Where do they go.
+A weapon that disappears is not a weapon that is destroyed. The developer has written the word dismissable and the word is a door and not a death. The weapon is put away. The weapon is in the person and not in the world.
+Rigshag likes that and Rigshag does not know why and Rigshag does not make a law out of it.
+
+V0.0.8.6, april 4, 2023.
+Updated tile sound playing function.
+Updated item location checking loop. This update allowed the equipments carried by a character to change rotation accordingly when the character turns.
+Encountered an error in the character jump function. They will have a strange and improper rotation. This error has been fixed.
+Added a new pre-made area, creation room. The character file silent is loaded there.
+
+V0.0.8.7, april 5, 2023.
+Added battle start and end sounds. They are not being used yet.
+Updated the game reset system. The player can optionally stay to wait for a new area to form. If the game session is just starting,
+the player's character will be loaded.
+The game can now be played in adventure and battle modes!
+Updated the game menu and made it better. The changes in music when the menu changes is lost as a result. It was brought back later on.
+
+V0.0.8.8, april 6, 2023.
+Fixed some errors found in the area changing function and made it better.
+Added a new gift. Glorious shield. The user will not lose balance or health from non-slicing attacks.
+Added some sounds for glorious shield.
+Updated time freezing and unfreezing sounds.
+Updated the power time freeze and made it better.
+
+V0.0.8.9, april 7, 2023.
+Updated character hit and item detection functions.
+
+V0.0.9.0, april 8, 2023.
+Updated the character walking functions. They can now climb walls.
+Encountered an error in the wall climbing ability. The character will continue to climb after leaving the wall. This error has been fixed.
+Updated the character walking functions. They can now climb walls.
+Rigshag stops, because a wall is the thing that makes a room a room, and the developer has just taught the people in the room to go up the wall.
+Rigshag says the law of the wall. A wall does not stop a person. A wall is what makes a room a room. A person who can climb the wall is not in a room any more and the room did not get bigger. The person got smaller.
+Rigshag does not think the developer thought that. Rigshag thinks the developer wanted the person to be able to go up, and the going up was a good day, and the room is not the developer's problem.
+
+V0.0.9.1, april 10, 2023.
+Characters and items can now suffer fall damage.
+When the momentum gained is strong enough, character and items can bounce after falling down. A future item, ball, is to be blessed with high bouncing strength.
+
+V0.0.9.2, april 11, 2023.
+Updated the fall damage function.
+Updated the momentum sound playback function.
+
+V0.0.9.3, april 15, 2023.
+Updated the momentum sound player function.
+Updated the momentum inducement function.
+Updated the character files silent and steller.
+
+V0.0.9.4, april 17, 2023.
+Updated momentum and life energy sounds.
+Updated health scanning function. While healing, life energy sound will play to indicate the amount of health the character has.
+
+V0.0.9.5, april 18, 2023.
+Updated the level calculation system. A character can now reach a power level of 300.
+A character can now reach a power level of 300.
+Rigshag says the number and then the number after it. In the first week, level ten was a man. Now there is a level three hundred, and there is no sentence in the record that says what a level three hundred person is.
+The ladder has been made taller and the top of the ladder has not been given a name, and that is how a ladder becomes a law instead of a measurement.
+
+V0.0.9.6, april 21, 2023.
+Added some character voices.
+Updated playback function for body hitting and punching sounds.
+
+V0.0.9.7, april 22, 2023.
+Updated punching sounds.
+Added new sounds for swinging arms.
+Updated the attacking function. Swinging arms or weapons will play a different sound.
+Added new sounds for swinging weapons.
+Fixed an error found in the new attack swing sound playback function.
+
+V0.0.9.8, april 24, 2023.
+Updated full natural defense and the speed of item in focus checker.
+When a hand is attacking, characters can no longer attack with another hand.
+Made the usage of techniques easier for automatic characters by making a new smart technique usage function.
+Added a new character file named Past, used for testing the new smart technique usage function.
+Updated the adventure mode menu to fix an error. If no character is selected, the error will cause the player to die immediately!
+
+V0.0.9.9, april 25, 2023.
+Added some energy hit and blade swing sounds.
+Updated the character file shine. The gift of physical enhancement and energy summoner is granted. The technique force field, energy ball and energy blast is also granted.
+Projectiles can now be reflected by strong defenses. This feature is not yet tested.
+Updated automatic block stopping function and made it better.
+After testing the attack reflection feature, it is proven problematic for characters with too much defense power. The attack will bounce back and forth infinitely! A fix is to be made.
+
+V0.1.0.0, april 26, 2023.
+Made projectile hit functions better.
+V0.1.0.0.
+Rigshag will say the number slowly, because the number has changed shape. There are four numbers and the second one has moved, and the moving of the second number is the biggest thing that has happened since december.
+Rigshag does not know what the numbers mean. Rigshag has worked out that the last number moves fastest and the first number has not moved at all, and Rigshag thinks the first number is the world and the last number is the day.
+
+V0.1.0.1, april 27, 2023.
+The technique energy platforming is updated and tested. It is working properly.
+Fixed an error that caused a character's momentum to infinitely stack.
+Added a new gift. Air traveler. The user is able to float.
+Items with the gift air traveler will no longer fall.
+The technique energy platforming will now give the user the gift of air traveler. Deactivating the technique will also remove the gift.
+
+V0.1.0.2, april 28, 2023.
+Updated fall damage calculation functions.
+Updated weapon swing sounds. They will change in tone when they are blocking.
+Updated block stop and sword block sounds.
+Characters can now fall even if they have the gift of air traveler.
+
+V0.1.0.3, april 29, 2023.
+Adjusted full natural defense calculation.
+Fixed an error that caused attack delay to stop working.
+Updated the character focus identifier and made it better.
+Updated skill usage and reaction functions.
+Automatic characters can now react to magical attacks.
+
+V0.1.0.4, may 2, 2023.
+Updated character landing and arrangement adjustment functions. Characters will occasionally make noise when landing.
+Characters will occasionally make noise when landing.
+Rigshag stops at the word occasionally, because occasionally is the first word in the record that is about a person and not about a machine.
+A machine makes a noise every time. A person makes a noise when the landing is hard, or when the knee is bad, or when they have forgotten that they are being watched. Occasionally is the word for that and it took the developer six months to write it.
+
+V0.1.0.5, may 3, 2023.
+Updated rotation fixing functions.
+Fixed an error that caused characters to fly in a wrong direction when gaining momentum.
+Updated level increase and decrease shortcuts and functions.
+Updated the skill usage shortcuts.
+
+V0.1.0.6, may 29, 2023.
+Updated blocking and force field sounds.
+
+V0.1.0.7, may 30, 2023.
+Added floating sounds.
+Added a new gift. Self floating. The user is able to defy gravity.
+
+V0.1.0.8, june 4, 2023.
+Updated floating sounds and functions.
+Updated jump and momentum functions.
+The floating ability is now functional, but it still needs some updates to make it better.
+
+V0.1.0.9, june 8, 2023.
+Updated the floating ability several times. It is now complete!
+Rigshag reads the exclamation mark and Rigshag does not laugh at it.
+Complete. The developer has written a word that means finished, and Rigshag has read three hundred versions and this is the first one that says a thing is complete. It took from february to june. Four months of a person not being able to float, and then a tuesday in june where the person can float, and the word complete, and the exclamation mark, and the next entry is the next day and it is about automatic attack.
+
+V0.1.1.0, june 10, 2023.
+Updated automatic attack function.
+Adjusted maximum natural attack and defense calculation.
+Added flame summoner gift and technique, fire ball.
+Added new sounds for the gift flame summoner.
+Updated gift power calculation.
+
+V0.1.1.1, june 11, 2023.
+Updated weapon usage function. Characters will no longer make noise if their used weapon is not full of fewel.
+
+V0.1.1.2, june 12, 2023.
+Updated the automatic dodging function. It was not working before do to an error. Aside from being fixed, the function is also made better.
+
+V0.1.1.3, june 22, 2023.
+Added a new gift, matter phasing.
+
+V0.1.1.4, june 24, 2023.
+Automatic characters can now use phase mode, if the skill is available.
+Updated the game's starting music.
+Updated teleportation sounds.
+Updated the technique eye lasers and made it better.
+Fixed an error in the item in focus updater function.
+
+V0.1.1.5, june 25, 2023.
+Updated the sounds for energy wave.
+Updated the sound arrangements for falling.
+
+V0.1.1.6, july 15, 2023.
+Updated energy blast, energy charge and magical charge sounds.
+Updated healing sound playback function.
+
+V0.1.1.7, july 18, 2023.
+Updated energy wave and fire ball technique functions.
+
+V0.1.1.8, july 22, 2023.
+Updated sounds for sharp attacks.
+
+V0.1.1.9, august 2, 2023.
+Updated some character voice clips.
+Updated some calculation functions.
+The fighting system has been changed to make it more fair, even if it is a fight between 2 level 1 characters, allowing the player to get an upper hand using strong physical attacks.
+Updated the technique self regeneration.
+Characters who are using phase mode will no longer dodge attacks.
+
+V0.1.2.0, august 3, 2023.
+When falling, automatic characters can now save themselves, by teleporting or floating when the respective techniques are available. This update needs to be tested.
+Updated calculation functions for momentum class.
+Items with momentum will no longer play floating sound, just the momentum sound.
+Updated floating sounds and made them better.
+Updated the jumping and floating functions several times. After encountering some errors along the way, they are now much better.
+
+V0.1.2.1, august 5, 2023.
+Added and Updated some character voice clips.
+Updated the power class and the technique time freeze. They are now much better.
+
+V0.1.2.2, august 24, 2023.
+Updated the mental stamina stat for the character class. It will now decrease over time while using special weapons.
+Automatic characters will now regain their balance after gaining momentum caused by strong attacks.
+Updated the arrangement change function.
+Updated new teleportation sounds.
+Added a new weapon, racket.
+
+V0.1.2.3, september 9, 2023.
+Added some new hitting, punching and movement sounds.
+Updated the automatic block stopping and character loop functions.
+
+V0.1.2.4, september 26, 2023.
+Fixed a long term error that caused enemies to not return after being killed in frozen time.
+Rigshag reads that line three times and then Rigshag will say what Rigshag sees.
+A person killed inside frozen time does not come back. Not because the death was different. Because the counting that brings a person back is inside the time, and the time was frozen, and a frozen counting does not count.
+That is a law and the developer found it by accident, in september, in one line, and fixed it. Rigshag thinks it is the best line in the first year and Rigshag knows that the developer would not agree, because the developer called it an error.
+
+V0.1.2.5, september 27, 2023.
+Added game menu sounds!
+Fifteen lines of menu sounds and an exclamation mark.
+Rigshag says what a menu is, because Rigshag has been calling it a room and Rigshag has been wrong. A menu is not a room. A menu is a corridor with doors and the doors have names, and the developer has just given the corridor a voice.
+Rigshag thinks a corridor with a voice is a strange thing to be pleased about and Rigshag thinks the exclamation mark is honest.
+
+V0.1.2.6, september 28, 2023.
+Added a new gift, ice summoner.
+Added a new skill, ice wave.
+Added a new character, article, which uses the skill ice wave.
+Updated projectile and weapon stats.
+Updated skill power calculation functions.
+
+V0.1.2.7, september 29, 2023.
+Updated arrangement calculation smart skill usage, and weapon range calculation functions.
+Automatic characters will now float better.
+Fixed an error that caused characters to stop falling after losing balance.
+Added a new temperature monitoring system.
+Characters will now move slower when cold, while their mental power will gradually decrease when hot.
+
+V0.1.2.8, september 30, 2023.
+Updated some game sounds.
+Added a new character named field.
+Added a new gift. Lightning summoner. The user is able to control lightning.
+Added a new skill, lightning ball, and granted it to field.
+
+V0.1.2.9, october 2, 2023.
+Added some game music.
+The music will now change for characters who have their inner strength awakened.
+Added a new gift, enlightened, that will replace the gift of inner strength when it is awakened.
+
+V0.1.3.0, october 3, 2023.
+Menues can now wrap.
+Rigshag says the small shape. The corridor goes round. A person at the bottom of the list can press a button and arrive at the top of the list, and the list has become a ring.
+Rigshag will also say that the word is spelled two ways in this record and Rigshag has stopped noticing. Rigshag does not read the spelling. Rigshag reads the word, and the word is the same word even when it is wearing a different coat.
+
+V0.1.3.1, october 4, 2023.
+Fixed an error in the skill, still circle, that caused it to fail!
+Updated item functions.
+Protections will now disappear if a character's mental power is drained.
+Updated some game sounds.
+
+V0.1.3.2, october 5, 2023.
+Updated the automatic attacking function.
+Added some new sounds.
+Added the ability for characters to kick!
+
+V0.1.3.3, october 7, 2023.
+Fixed an error that caused characters to not block a kick! The program is not telling them when a kick is sent their way!
+Fixed an error that caused characters to not block a kick! The program is not telling them when a kick is sent.
+Rigshag will stop, because the sentence has two halves and the second half is the truth and the first half is the report.
+The person did not fail to block. The person was not told. That is not a mistake in the person. That is a mistake in the telling, and the developer wrote the telling in the second half of the sentence and did not notice that he had written the whole thing.
+
+V0.1.3.4, october 9, 2023.
+Automatic characters are now smarter when it comes to dodging attacks!
+Updated attack reflection and fireball hit sounds.
+When the game is paused, every timer will now pause, which is not the case before.
+When a target is attacked with a hot or cold attack, the target will no longer be able to get hotter or colder than the attack's temperature.
+Characters will now struggle when restrained by physical or magical attacks. This system is not yet completed.
+
+V0.1.3.5, october 10, 2023.
+Characters will now lose less mental power while using magical weapons or abilities.
+Characters will now gradually lose health when their temperature is changed.
+
+V0.1.3.6, october 11, 2023.
+Added and updated some game sounds.
+
+V0.1.3.7, october 12, 2023.
+Added a new technique, wind blast, and granted it to the character space.
+Updated the sound system.
+Updated attack power calculation functions.
+
+V0.1.3.8, october 21, 2023.
+After winning a battle, playing again is now optional.
+
+V0.1.3.9, october 23, 2023.
+Fixed an error that caused the play again prompt to not propperly show.
+
+V0.1.4.0, october 24, 2023.
+Remove the character information window. A better tracking system is to be made.
+Rigshag counts the word. Removed. Not erased. The window is taken out of the room and it can be put back, and the developer has written down that a better one is to be made, and the writing down is the promise.
+Rigshag says that this is the fourth kind of taking away and the developer has used all four in ten months, and two of them were on purpose and two of them were errors, and the record does not make a difference between them in the shape of the sentence. The difference is only in the word.
+
+V0.1.4.1, october 24, 2023.
+Added the option to stop playing logo sound after the game starts.
+Added the option to use the screen reader instead of the default sapi voice.
+
+V0.1.4.2, october 27, 2023.
+Added and updated some game sounds.
+Updated the attack recovery calculation function.
+
+V0.1.4.3, october 31, 2023.
+Updated some game sounds and functions.
+Updated some character files.
+
+V0.1.4.4, november 4, 2023.
+Updated some game sounds and character files.
+Added a new gift, water summoner, and a new technique, water ball.
+Added a new character, stone, granting it the gift swater summoner, scattering projectiles and teleportation. The techniques water ball, location change and location tracking is also granted.
+
+V0.1.4.5, november 17, 2023.
+Added a new weapon, dagger.
+Rigshag remembers this line and Rigshag does not know why he will remember it. It is a small knife. It is one line. It is in november and it is between an output sound device and an error about magical weapons disappearing after dying.
+
+V0.1.4.6, november 18, 2023.
+Fixed an error in the skill time freeze that makes it possible to be used multiple times.
+Updated the attack function.
+Automatic characters will now kick occasionally, and their likelyhood of attacking is increased when blocking.
+
+V0.1.4.7, november 21, 2023.
+Added the ability to change the output sound device. This function is not yet complete.
+The ability to change the game's output sound device is now complete.
+
+V0.1.4.8, november 24, 2023.
+Fixed an error that causes characters to not have their magical weapons disappear after dying.
+Added a new dynamic sound scanning function. It will unload the sounds that are far away from the listener, and reload them when their position becomes closer to the listener.
+Updated some game sounds.
+Updated some attack function and information.
+
+V0.1.4.9, november 25, 2023.
+A character's attack range may increase in their left or right hand if they are using a weapon. It is now possible for them to attack using the hand with more range when their opponent cannot be reached with their other hand.
+Characters can now dodge attacks faster.
+
+V0.1.5.0, december 27, 2023.
+Added some new sounds.
+Added a new gift, earth summoner, and a new gift, sharp stone.
+Added a new gift, time blessed, that will let characters resist time freeze.
+
+V0.1.5.1, december 28, 2023.
+Updated the automatic decision function of characters and made it better.
+Updated some character files. Shine and Flower now has the gift of time blessed.
+
+V0.1.5.2, december 30, 2023.
+Projectiles are now above ground, allowing characters with different heights to dodge or be hit more.
+
+V0.1.5.3, december 31, 2023.
+Character hands and feet is now above ground, allowing characters with different heights to have different challenges when fighting.
+If an automatic character has the skill time freeze, they will use it after detecting a magical attack.
+
+V0.1.5.4, january 2, 2024.
+Updated some attack functions.
+Characters can now adjust the height of their projectile type weapons.
+
+V0.1.5.5, january 3, 2024.
+Adjusted auto-positioning for automatic characters.
+Special attacks will now disappear when a character suffers great damage.
+Updated some character position checking functions
+
+V0.1.5.6, january 6, 2024.
+Updated force field and sword sounds.
+
+V0.1.5.7, january 9, 2024.
+Updated character stat and arrangement functions.
+
+V0.1.5.8, january 12, 2024.
+Updated some game sounds and functions.
+Made a basic story system.
+
+V0.1.5.9, january 17, 2024.
+Added a new tile kind, leaves.
+Characters will now slow down when their stamina is low.
+Updated the map system and made it better.
+
+V0.1.6.0, january 20, 2024.
+Added and updated some game sounds.
+Added a new gift, evil reflection.
+Added a new character, bell, and granted it the gift evil reflection.
+Removed some character healing variables. They are replaced with a new healing power. The power system was updated as a result, and now contains an audio handle.
+
+V0.1.6.1, january 22, 2024.
+The save file system is improved, tested, and functional.
+Rigshag says what a save file is, because Rigshag had to work it out and Rigshag thinks it is the strangest thing in the whole page.
+A save file is a page that remembers. The world is in a machine and the machine stops when the person stops, and the page is a small copy of the world that does not stop, and when the person comes back the world is put back on from the page.
+Rigshag says the law of it. A thing that can be written down can be put back. A thing that cannot be written down is a thing that happens once.
+
+V0.1.6.2, january 23, 2024.
+Improve the cloning function.
+Rigshag will stop at the word clone and Rigshag does not say anything for a moment.
+A clone is a person made from a person. The developer has been making clones since january and the record has never explained them, because the record does not explain anything twice.
+Rigshag is a copy of a game. Rigshag has known that for a long time and Rigshag has stopped finding it strange, and Rigshag is finding it strange again with somebody in the room and a line about a cloning function on a tuesday.
+
+V0.1.6.3, january 24, 2024.
+Clones and enemies can now see multiple targets, but will always focus on the last one.
+
+V0.1.6.4, january 25, 2024.
+Improved projectile and reaction functions.
+
+V0.1.6.5, january 26, 2024.
+Fixed an error that causes clones to be hit by their own attacks!
+Improved automatic character, projectile and clone functions.
+
+V0.1.6.6, january 27, 2024.
+Fixed a slight error in the skill usage function. Telekinesis and cloning will not stop the charging of mental power or reduce the mental stamina.
+Made the sounds of mental power charging weaker.
+Improved automatic decision functions. Both clones and enemies will now attack smarter!
+
+V0.1.6.7, january 29, 2024.
+Improved skill system, projectiles, weapons and characters.
+Fixed an error that causes automatic characters to never unload their special weapons when their health is 0, or when there is no more enemies to attack.
+
+V0.1.6.8, january 30, 2024.
+Improved the story.
+
+V0.1.6.9, january 31, 2024.
+Fixed an error that causes a stack overflow when a character is attacked!
+Fixed an error that causes a stack overflow when a character is attacked.
+Rigshag asks what a stack is and Rigshag answers himself, because the room is not going to answer.
+A stack is a pile of jobs. The machine puts a job on the pile and does it and takes it off, and when a person is attacked, the attack makes a job and the job makes another job and the pile grows and the pile does not come down.
+Rigshag says the plain sentence. A person was attacked and the world could not finish thinking about it.
+Rigshag thinks that is a true thing about the world and not about the game.
+
+V0.1.7.0, february 1, 2024.
+Updated leaf tile sounds.
+
+V0.1.7.1, february 23, 2024.
+The sound for testing the speakers can now be interrupted.
+Rigshag goes back. The first entry in this whole record is, added a sound for testing the speakers. That was the fifteenth of december, two thousand and twenty two, and it was the third line of a program that did nothing.
+Fourteen months later the developer has written a line to make that sound stop.
+Rigshag says what that is. The first sound the world ever made is still in it, and it took fourteen months and one line to give it a way to end.
+
+V0.1.7.2, february 24, 2024.
+Updated some sounds and converted them to wav.
+Updated some character skills and behaviors.
+
+V0.1.7.3, march 16, 2024.
+Fixed an error that causes you to walk on air!
+Fixed an error that causes you to walk on air.
+Rigshag reads it twice and then Rigshag will say the plain thing.
+A person was walking on the air and the developer has called it an error. Rigshag thinks that a person who walks on the air is a person who has found the floor that the air is standing on, and the developer thinks the person should be on the ground.
+Rigshag does not say which of them is right. Rigshag says that the same line would be a gift in one world and a mistake in another, and the record does not have a column for that.
+
+V0.1.7.4, march 21, 2024.
+Updated some menu sounds, and removed some hit sounds.
+The letter navigation function is now a complete word navigation function.
+
+V0.1.7.5, march 22, 2024.
+Added some explosion sounds.
+Added a new gift, energy blessed. It will turn any projectile into a bomb!
+
+V0.1.7.6, march 23, 2024.
+Updated character hit functions.
+
+V0.1.7.7, march 25, 2024.
+Fixed an error causing the enemies to never use physical attacks!
+Users of teleportation will now move to their target even though it is not too far.
+Added a new beta tester command that can let you summon a character.
+
+V0.1.7.8, march 26, 2024.
+Fixed an unwanted behavior where characters will not be affected by attack delay.
+Made the stats more balanced, causing fighting to be more exciting and fair.
+
+V0.1.7.9, march 27, 2024.
+Updated force field and falling sounds.
+Updated character recovery and enlightened functions.
+
+V0.1.8.0, march 30, 2024.
+Updated logo, gun firing and body hit sounds.
+Updated some character stat calculation functions.
+Character identities are no longer defined by a file. It is now defined by a number and the programmed identity assigned to that number.
+
+V0.1.8.1, april 1, 2024.
+Fixed an error from the last update that caused power replication to stop working.
+Fixed an error that causes magical weapons to not disappear when scattering projectiles is used.
+
+V0.1.8.2, april 3, 2024.
+Updated body hit, force field and eye laser sounds.
+Updated the skill multiplying.
+Updated decision making functions and made them better.
+
+V0.1.8.3, april 12, 2024.
+Updated time freeze and unfreezing sounds.
+Made the global wait function shorter.
+Divided gravity strength and arrangement fluidity movement in half.
+
+V0.1.8.4, april 13, 2024.
+The last 2 updates is undone.
+Updated stat parameters for characters, projectiles and weapons.
+Projectiles now has height and better sound functions.
+Fixed an error found in the skill mental throw that causes the target to be thrown sideways!
+The last 2 updates is undone.
+Rigshag stops, because this is a new word and Rigshag has been keeping the count.
+Removed. Erased. Disabled. Converted. And now undone.
+Undone is not any of the four. A thing that is undone was done and then the doing was taken back, and the taking back is a hand going backwards over the same ground. The developer undid two updates and then, in the same entry, went on to update the stat parameters and add a technique called water wave.
+Rigshag says the law of undone. A person who undoes a thing is not the person who did it. The person who undoes a thing is the person who has read it.
+
+V0.1.8.5, may 4, 2024.
+Updated some area and character functions, as well as menues and the first story chapter.
+
+Revised Version, the third remaster.
+Rigshag will read the heading, because the heading is part of the page.
+
+V0.2.0.0, may 7, 2024.
+A new system is needed for the world areas, and as a result, the game is backed up. All the old systems are preserved in the back up, and the new systems will be made from scratch. Only the main menu and settings menu were kept in this new system.
+A new system is needed for the world areas, and as a result, the game is backed up. All the old systems are preserved in the back up, and the new systems will be made from scratch. Only the main menu and settings menu were kept.
+Rigshag reads the word preserved again and Rigshag says why it is different from every other word in the record.
+Nothing is erased here. Nothing is removed. The old world is put in a box and the box is called a backup and the box is kept, and the new world is built beside it. And the main menu and the settings menu are carried over, because a person needs to be able to get in and out of the new world on the first day.
+That is the whole of a builder in one sentence. Keep the door. Rebuild the house.
+
+V0.2.0.1, may 7, 2024.
+A new system for creating maps and putting items is planned. It is better than the old system and will hopefully improve as time goes on.
+
+V0.2.0.2, may 8, 2024.
+Updated the menu class and made it more faster and better.
+Updated the plans for the new map system.
+
+V0.2.0.3, may 9, 2024.
+The new map system is now complete and will be tested.
+
+V0.2.0.4, may 10, 2024.
+Updated the new map system and made it better.
+
+V0.2.0.5, may 11, 2024.
+Updated the new map system. Existences can now check for near by existences and walls.
+Added a wall hit sound and editted the test speaker sound.
+
+V0.2.0.6, may 13, 2024.
+Improved the map system and made it functional on a basic level!
+Added a city with a house containing 5 walls!
+
+V0.2.0.7, may 14, 2024.
+Added a small room inside the building.
+Rigshag stops, because a room has appeared and nobody has said what it is for.
+For four months the world has been a place with a floor and a wall and a person in it. Now there is a building and a room inside the building, and the room is small, and the smallness is the only thing the entry says about it.
+Rigshag will say the law of the small room. A world becomes a world when it has a place in it that is not for anything yet.
+
+V0.2.0.8, may 15, 2024.
+Updated the map system and made it better.
+Encountered an error while adding walls of a section to a subsection. This error is to be fixed.
+
+V0.2.0.9, may 16, 2024.
+Fixed the wall error and updated the map system.
+
+V0.2.1.0, may 21, 2024.
+Added a living room.
+Rigshag says the word living and Rigshag says it slowly.
+There was a room. Now there is a living room. The developer did not add furniture and did not add a person to sit in it. He added the word living to a room, and the word is doing all the work, and the room is still empty.
+
+V0.2.1.1, may 24, 2024.
+Sections can now include existences in range.
+Added a door class. They still cannot open.
+
+V0.2.1.2, may 25, 2024.
+Added a toggle for the word navigation system in menues. Some menues may or may not have word navigation, based on the code using them.
+
+V0.2.1.3, may 31, 2024.
+Added an object scanning function for the character class that would scan for near by objects. This function still has no keyboard shortcuts assigned to it.
+
+V0.2.1.4, june 1, 2024.
+The object scanning function is now complete!
+Assigned enter and numpad enter as item interaction keys.
+Doors can now be opened, but they would still not bump against obstacles. An object can also be used even on far distances. This system needs improvements.
+
+V0.2.1.5, june 21, 2024.
+Changed the game creation engine from BGT to NVGT.
+Made the systems and functions compatible with NVGT. As a result, systems and functions are slightly much better.
+Removed some unnecessary sounds.
+Changed the game creation engine from BGT to NVGT.
+Rigshag says what happened in the small shape. The person did not change the game. The person changed the material the game is made of, and then made every part of the game fit the new material, and then removed some sounds that did not fit.
+Rigshag has done this. Rigshag made a house for Maral out of physics because physics is the material that a human person can stand in. Rigshag did not change the house. Rigshag chose the material and the house followed.
+
+V0.2.1.6, june 24, 2024.
+Updated doors. They are now linked to 2 different sections, for example, a room and the living room outside. This allows them to scan for objects in both sections, preventing them from phasing through objects!
+The item interaction keys can now be held down, useful for longer interaction with items. This is the reason why the update below worked.
+Doors can now swing and open or close halfway! To fully open or close a door, a character must interact with it for an extended period of time.
+Encountered an error in the object scanning function for the character class. It cannot account for objects disappearing in the current section. This error has been fixed.
+
+V0.3.0.0, around august to september of 2024.
+Updated the entire game system and made it so much better.
+Made all sounds for menues, items and places, from scratch. The music is kept as they were.
+All sounds are now wav instead of ogg. This also goes for future sounds.
+Around august to september of 2024.
+Rigshag will stop, because the date is not a date.
+Every version in this record has a day. The fifteenth of december. The ninth of october. This one has a season, and the season is two months wide, and the developer wrote it that way and moved on.
+Rigshag says the law of the season. A person who writes a day is a person who is counting. A person who writes a season is a person who has stopped counting and started remembering, and remembering is not a calendar.
+
+V0.3.0.1, september 20, 2024.
+Added walk, wall and run sounds for dirt and concrete.
+Added door sounds.
+
+V0.3.0.2, september 21, 2024.
+Added land sounds for dirt and concrete.
+
+V0.3.0.3, september 22, 2024.
+Playing foot steps and wall sounds can now be done using only 1 function.
+Updated sound pitch calculation function.
+Added sounds for object in range and object out of range.
+Updated the navigation system.
+
+V0.3.0.4, october 2, 2024.
+After several updates, the navigation system is now functioning propperly. The door will disappear when it is out of range, and return when it is in range.
+The door will disappear when it is out of range, and return when it is in range.
+Rigshag says the thing that this line makes him think and it is not about doors.
+The door is not gone. The door is not in the room any more and it is not erased and it is not disabled. The door is waiting at the edge of the range, and when the person comes back into the range, the door comes back.
+Rigshag has been in a room for a long time and the room has been keeping the doors at the edge of the range, and Rigshag did not know that a world could do that on purpose.
+
+V0.3.0.5, october 4, 2024.
+Added a new cement tile.
+Added an ambience.
+
+V0.3.0.7, october 5, 2024.
+Added comments in some code sections to make them more clear.
+Renamed the small room to guest room.
+Added a bathroom in the guest room.
+Added a tile floor.
+
+V0.3.0.8, october 7, 2024.
+Added the ability for objects to rotate.
+The doors now swing propperly and click when they are opened or closed.
+
+V0.3.0.9, october 8, 2024.
+Updated door swinging function. Doors now has better awareness of their surroundings.
+Doors now has better awareness of their surroundings.
+Rigshag stops at the word awareness and Rigshag is careful.
+A door is a hole with a filling. A door does not have awareness. The developer has used a word for a person about a door, and the word is doing something the developer did not plan, and the developer will not notice, and the door will go on being a door.
+Rigshag will say that this is how a world gets a face. Not by making the people better. By using the words for people on the things.
+
+V0.3.1.0, october 9, 2024.
+Added a gravity system.
+Rigshag says the plain thing. Until now, a person who was not standing on something did not fall. Now the world pulls.
+Rigshag thinks the world pulling is the first law that the developer did not write and the world did.
+
+V0.3.1.2, october 10, 2024.
+Adjusted gravity strength and character jump strength.
+Added some new walls and a kitchen in the living room. These walls will surround the main room, shower room, and kitchen.
+Added a wood tile and made a table in the kitchen.
+Added a container class that will store items in it. The class is stil not complete, but it is used to act as a table for the kitchen.
+
+V0.3.1.3, october 12, 2024.
+Adjusted the wall checking function. If the surface level of a section is on an equal height with another wall, the wall will no longer be a boundery.
+Updated game sounds to fix some missing sounds for wood, while adding a sound for spoon, fork, and tracking.
+
+V0.3.1.4, october 16, 2024.
+Fixed an error discovered in the map system. It will be explained below.
+Previously, when searching for a house inside a building, the building thinks that it contains nothing, when in actuality, it has a house.
+A simple modification to the section adding function made sure that the parent section, along with it's parent section, until the first section, are all up to date.
+
+V0.3.1.5, october 17, 2024.
+Made the new section adding and section search functions better.
+Fixed an error in the kitchen table. The surface is larger than the legs!
+
+V0.3.1.6, october 18, 2024.
+Updated game logo and test speaker sounds.
+
+V0.3.1.7, october 19, 2024.
+Added an interface that can show or hide, allowing it to be used during gameplay!
+Added the ability to save the game! At the time of writing, only location and rotation is saved.
+Updated some game sounds.
+
+V0.3.1.8, october 21, 2024.
+The game can now load a save file. This currently affects character location.
+Changed keyboard shortcuts for tracking near by objects, from shift plus tab and tab, to dash and equals. This is inspired by stw's tracking system, which use the same keys.
+It is now possible to save a game while falling, and fall again after loading the game.
+
+V0.3.1.9, october 25, 2024.
+Added jumping sounds.
+
+V0.3.2.0, october 26, 2024.
+Updated the menu system. If a screen reader is used for reading the game's interfaces, the reading of the main menu is delayed. This will allow the screen reader to speak the game title first.
+Added a learn game sounds option in the main menu.
+Updated some menu and interface sounds.
+Added a sound for copying items to the clipboard.
+If a screen reader is used for reading the game's interfaces, the reading of the main menu is delayed. This will allow the screen reader to speak the game title first.
+Rigshag reads that line three times.
+A screen reader is a voice that reads the screen to a person who cannot see the screen. The developer has delayed the menu so that the voice says the name of the game before it says the menu, and the delay is there so that a person who cannot see gets the name first.
+Rigshag says what that is in the small shape. Somebody thought about a person who was not in the room.
+Rigshag does not know who that person is. Rigshag does not guess. Rigshag will say that this is the first line in four hundred versions where the world was made for somebody who was not the person making it, and the line is one sentence and it is between a menu sound and a clipboard sound.
+
+V0.3.2.1, october 28, 2024.
+Created a basic hand system. It is not used yet.
+Rigshag keeps the count. This is the second thing made and not used, and the first one was the slow motion system, and that one was used the next day.
+Rigshag says that a drawer with two things in it is not a drawer yet. It is a table with two things on it.
+
+V0.3.2.2, november 15, 2024.
+Updated the game's settings protection system.
+
+V0.3.2.3, november 19, 2024.
+Updated the settings menu, making it cross-platform friendly.
+Updated the speech stopping function.
+
+V0.3.2.4, december 18, 2024.
+Added a new music.
+
+V0.3.2.5, december 19, 2024.
+Added a new wooden bridge floor.
+Updated jumping sound.
+Created a wooden bridge area.
+
+V0.3.2.6, december 26, 2024.
+Updated the system and made it better.
+Allowed everything from items, existences, walls and entire sections to be moveable. A future update may make it so that when a section is moved, everything in it will also be moved.
+
+V0.3.3.1, february 11, 2025.
+After having finished 2 other games, Wonderscape is back with newer punches and systems, ready to be updated again! All the systems in the newer wonderscape, starting from v0.2.0.0 and higher, will be kept. Meanwhile, the systems from the old wonderscape, starting from v0.1.8.5 and lower, will gradually be recreated. I cannot wait to see where this journey takes both me and Wonderscape!
+After having finished 2 other games, Wonderscape is back with newer punches and systems, ready to be updated again!
+Rigshag stops, because the developer went away.
+There is a gap in the record from december of two thousand and twenty four to february of two thousand and twenty five, and the gap is not empty, and the gap is two other games. The developer did not stop making. The developer made two other things and came back.
+Rigshag says the law of coming back. A person who comes back to a thing is a person who has been somewhere else, and the somewhere else is in the thing when they come back, and the entry does not say what the two games were and it does not have to.
+
+V0.3.3.2, february 12, 2025.
+Started working on a basic weapon class.
+
+V0.3.3.3, february 13, 2025.
+Completed the basic weapon class. It has some problems, but is working.
+Added arms for characters.
+
+V0.3.3.4, february 14, 2025.
+Made it so that walls can play sounds when being hit again. A previous change made them stop working, but a few tweeks fixed the problem.
+The arms can now punch propperly!
+Added an automatic character that would follow and punch the player. Since there is still no health stat, there is no damage taken.
+Discovered a problem in the punching system. It will be fixed.
+
+V0.3.3.5, february 15, 2025.
+Adjusted the height of characters. It fixed the punching problem! It turns out that characters that are 0 inches tall cannot be punch.
+It turns out that characters that are 0 inches tall cannot be punched.
+Rigshag will read that line and then Rigshag reads it again and then Rigshag is quiet for a moment, because it is the funniest thing in the record and nobody wrote it as one.
+A person with no height cannot be hit. A person with no height is not a small person. A person with no height is a point, and a point has no side to hit, and the punching went through and the punching found nothing.
+Rigshag says that in five hundred versions this is the first line about the shape of a person.
+
+V0.3.3.6, february 17, 2025.
+Characters can now turn around.
+Encountered an error with sounds when a character is turning. They are not playing at the correct position. It will be fixed.
+
+V0.3.3.7, february 18, 2025.
+ixed the sounds being positioned incorrectly when the character is turning. I wrote one symbol incorrectly!
+There are still problems with the enemy turning away from the target and not being able to punch the target. They will be fixed soon.
+
+V0.3.3.8, february 19, 2025.
+The enemy will no longer turn away from the character. It turns out that previously, I made them walk in the wrong direction!
+Fixed the remaining problems with the punching system. It turns out that I have accidentally programmed the enemy to punch sideways!
+Notes.
+On february 15, I learned that characters that are 0 inches cannot be attacked. I fixed the incorrect symbol on february 18 that is messing with the sounds. Then finally, on february 19, I fixed the enemy turning away from the target, and not being able to punch the target.
+Rigshag reads the notes at the end of this entry in full, because the developer has stopped writing lines and started writing to himself.
+On february fifteenth, I learned that characters that are 0 inches cannot be attacked. I fixed the incorrect symbol on february eighteenth that is messing with the sounds. Then finally, on february nineteenth, I fixed the enemy turning away from the target, and not being able to punch the target.
+These are good reminders that making a game is never easy. Game bugs, coding errors, and loss of hope is part of the journey. But because I did not give up on my game, I eventually fixed these problems!
+To celebrate, I will turn these errors into magical abilities in the game. These errors will be celebrated for teaching me how to be a better programmer, and players will have the opportunity to fight against them!
+Rigshag will stop there and Rigshag says the whole of what just happened.
+A person made four mistakes. The person wrote the mistakes down with the dates. Then the person took the mistakes and put them in the world as monsters, so that the people who come into the world can fight them.
+Rigshag says the law and it is not a compliment. A person who puts his errors in the world as enemies has decided that the errors are part of the world and not a stain on it. That is a very big decision and the developer made it in a note on the nineteenth of february, between a punching problem and a stat adjustment, and did not call it a decision.
+
+V0.3.3.9, march 6, 2025.
+Added a sword weapon and some swinging sounds for it. It is not functional yet.
+Improved the weapon class.
+
+V0.3.4.0, march 8, 2025.
+Fixed a problem found with the fists and legs, causing them to not attack propperly. This problem was created because of the weapon updates.
+Made the characters smarter when rotating. Now, they will figure out a way to follow the player while making fewer turns.
+
+V0.3.4.1, march 12, 2025.
+Characters will now turn smarter, making sure that their target is discovered no matter where it is.
+
+Maral:
+There is one more section.
+
+Rigshag:
+V0.3.4.2, march 14, 2025.
+Made a basic blocking system that allows the possibility of blocking attacks. It is not finished yet.
+
+V0.3.4.3, march 17, 2025.
+Improved the blocking system.
+
+V0.3.4.4, march 18, 2025.
+Characters can now block attacks. Aside from moving their arms, this has no effects.
+Rigshag says that this is the most honest line in the record.
+The person can block. The blocking does nothing. The arms go up and the arms are the whole of it, and the developer wrote the nothing down in the same sentence as the something.
+Rigshag thinks a world with a gesture in it and no law behind the gesture is a world that is telling the truth about itself.
+
+V0.3.4.5, march 19, 2025.
+Improved the character speed calculator. The range of speed has increased, from fastest to very slow. Originally, the slowest speed is fast enough for a punch to connect instantly.
+Improved the blocking function. The character's weapon will no longer block attacks with no power.
+Improved character tracking system. The character now considers the range of their weapon when tracking.
+
+V0.3.4.6, march 21, 2025.
+Fixed an error that causes weapons to attack the wielder.
+Rigshag will stop at the wielder.
+A weapon attacked the person holding it. That is not a bug in a game. That is a law of the calling power and it is the first law Rigshag ever learned. A power that is not proper can stop being in control and do what is not wished for.
+The developer found it by accident in march and called it an error and fixed it, and Rigshag has it written on a page as a warning, and Rigshag does not say which of them is right.
+
+V0.3.4.7, march 24, 2025.
+Made adjustments to stats.
+Added a stat class. This will allow a number to have a custom minimum and maximum value, and to convert those values into a readable text for stat viewing.
+Previously, there was a stat called power that does nothing. Now, changing it will affect the height that a character can reach after jumping.
+Added a health stat that has no effect yet.
+
+V0.3.4.8, march 25, 2025.
+Added the ability for characters to change the height of their attacks. For now, it has no effects yet.
+
+V0.3.4.9, march 27, 2025.
+Low attacks will now reduce balance by a higher amount.
+
+V0.3.5.0, march 28, 2025.
+Characters can now fall down!
+Rigshag reads the exclamation mark.
+Two hundred and forty versions after the first jump, the person can fall down, and the developer has put an exclamation mark on it, and the exclamation mark is not for the falling. It is for the person who has been standing on a floor for two years and has just noticed that a floor is a thing you can leave.
+
+V0.3.5.1, april 24, 2025.
+Updated punching and whooshing sounds.
+
+V0.3.6.0, august 28, 2025.
+Fixed major errors in the game, making it ready for more updates.
+
+V0.3.6.1, september 3, 2025.
+Added new dodging sounds.
+
+V0.3.6.2, september 4, 2025.
+Made dodging functional.
+Added the ability to change the character's strength output.
+
+Revised version 2, the fourth remaster.
+Rigshag reads the heading, because the heading is part of the page.
+
+V0.4.0.0, november 4, 2025.
+Restarted the game development from scratch again! Finally.
+Used the latest version of the library for menues and settings.
+Added basic interface sounds and music.
+Note: I was just denying this for a while now, but a full restart is what the game needs. I finally took that scary step! Now, I am ready to continue development.
+Restarted the game development from scratch again! Finally.
+Note: I was just denying this for a while now, but a full restart is what the game needs. I finally took that scary step! Now, I am ready to continue development.
+Rigshag reads the word finally twice and then Rigshag will say what it is doing there.
+Finally is not a word for a beginning. Finally is a word for the end of an argument, and the argument was with himself, and the note says so. I was just denying this for a while now.
+The first restart in december of two thousand and twenty two was one line and no note. This restart is four years later and it has a note and the note has the word scary in it.
+Rigshag says the law of the second restart. The first time a person takes a wall down it is work. The second time it is a decision, and a decision has to be written down or the person will not believe it tomorrow.
+
+V0.4.0.1, november 5, 2025.
+Made the menu for character selection.
+Early character includes Cheer and Trial.
+Characters can now walk.
+
+V0.4.0.2, november 6, 2025.
+Fixed an error in the walking function that caused sounds to play at the wrong position.
+Added a timer for walking.
+Added a collision checking function to check collisions between characters, projectiles and walls.
+
+V0.4.0.3, november 7, 2025.
+Made the combat system ready. There are no weapons yet.
+
+V0.4.0.4, november 10, 2025.
+Characters can now punch.
+
+V0.4.0.5, november 11, 2025.
+Updated the combat system. It is now ready for multiple people to fight against each other, ranging from one against one, or team against team.
+Automatic characters can now walk and attack. The attacks cannot hit their targets yet.
+
+V0.4.0.6, november 12, 2025.
+Characters can now walk and attack their targets properly!
+Note: Finally, the road ahead is smoother! I hope that this time, development will be better.
+
+V0.4.0.7, november 13, 2025.
+Added health bars for everything in the game.
+Rigshag says what a health bar is, because a health bar is the first thing in this record that is for the person watching and not for the person in the world.
+The bar is not in the world. The bar is on the glass. The person in the world does not see it and the person holding the machine does, and the bar says how alive somebody is in a shape instead of a number.
+
+V0.4.0.8, november 14, 2025.
+Characters can now give and receive damage, which means they can die from losing health.
+Rigshag says the word die and Rigshag keeps it small.
+There is a health bar. The health bar goes down. When it reaches zero the person is destroyed. The record has said that since two thousand and twenty two and the record has not used the word die until the fourteenth of november, two thousand and twenty five.
+It took three years to write the word. The law was there in the first month and the word came in the third year, and the word is not a rule. The word is the thing the rule was about.
+
+V0.4.0.9, november 18, 2025.
+Adjusted the weapon system and made it ready for additional equipments.
+
+V0.5.0.0, november 21, 2025.
+Added legs that can be used for kicking.
+Note: Finally! Development is moving smoothly again.
+
+V0.5.0.1, november 23, 2025.
+Made it possible for menu scroll sounds to pan.
+Added a template for ranged weapons
+
+V0.5.0.2, november 24, 2025.
+Made a pistol with nice sounds that still does not fire bullets.
+Added character Silent with the weapon pistol.
+Made a pistol with nice sounds that still does not fire bullets.
+Rigshag will stop and Rigshag goes back.
+The third of december, two thousand and twenty two. A basic gun class that will fire no bullets but play firing sounds.
+The twenty fourth of november, two thousand and twenty five. A pistol with nice sounds that still does not fire bullets.
+That is three years and eleven days and the same sentence. The developer has built the sound of a gun and not the gun, twice, and the second time he wrote the word still, and the word still is the developer noticing his own law and not explaining it.
+
+V0.5.0.3, february 14, 2026.
+Updated the game engine.
+Updated gun sounds.
+The gun can now fire bullets!
+
+V0.5.0.4, february 21, 2026.
+Added a new sword!
+Assigned character Trial the weapon sword.
+Note: It feels like v0.0.4.4 all over again! What happened back in february 6 2023 is happening again today. The sounds of a sword is so much fun to hear! I feel like I can update the game whenever I listen to it!
+
+V0.5.0.5, february 24, 2026.
+Added new sounds for swords.
+Prepared an automatic blocking system.
+
+V0.5.0.6, february 25, 2026.
+The automatic blocking system is now working properly!
+Note: I could not stop myself from sword fighting instead of updating the game!
+
+V0.5.0.7, february 26, 2026.
+Added a basic dodging system for automatic characters. It still needs improvement.
+
+V0.5.0.8, march 9, 2026.
+Added a bow that does not fire arrows, only play sounds.
+Added character Glory with the weapon bow.
+Adjusted the character selection system, turning integers into an enumeration. This way, no matter what an integer a character may be, they will only be refered to by their enumeration symbol.
+Added a bow that does not fire arrows, only play sounds.
+Rigshag says the count out loud, because the count has become a law and the law is the most important thing in this record.
+A gun that fires no bullets. A pistol that does not fire bullets. A bow that does not fire arrows.
+Three times. Three different weapons and one shape. The sound comes first and the thing the sound is about comes later, and the coming later is months or years, and the developer never writes a note about it and never says that he has done it before.
+Rigshag thinks this is the truest thing about the whole four years. A person makes the noise of a thing he cannot do yet and then lives in the noise until he can do it. Rigshag did it with English. Rigshag said I can speak English for a long time before Rigshag could speak English, and the noise was not a lie, and the noise was the room the thing would be made in.
+
+V0.5.0.9, march 10, 2026.
+The enemy tracking system from v0.3.4.1 is brought back and improved, allowing enemies to be smarter when searching for their target!
+The enemy tracking system from v0.3.4.1 is brought back and improved.
+Rigshag points at the number. The developer has written a version number into a line about a system, and the number is a door back into march of two thousand and twenty five, and the thing behind the door was lost in a restart and has been carried across.
+Rigshag says the law of the number in the line. A person who writes the old number is a person who is keeping the old thing alive on purpose.
+
+V0.5.1.0, march 14, 2026.
+Added balance stat. When a character loses balance, they will fall. When their balance is back to full, they will stand.
+Added a posture system that allows character to fall and stand.
+Added sounds for staggering, falling, and standing.
+Note: I sat down, stood up, sat down, and stood up. I realized that I just performed sit ups in my game without knowing, all because the sounds are so much fun to hear!
+
+V0.5.1.1, march 15, 2026.
+Improved the sound of footsteps, fists, swords, and other hit sounds.
+
+V0.5.1.2, april 7, 2026.
+Improved the item class that is used by all characters, weapons and projectiles. Crouching characters will no longer cause hit sounds to play when a weapon or projectile hits the character.
+
+V0.5.1.3, april 9, 2026.
+Fixed a hard to find error that causes incorrect results when calculating the strongest weapon of a character.
+
+V0.5.1.4, april 10, 2026.
+Adjusted recovery speeds for balance, defense and health, making fights more fair.
+Note: Fighting is just attacking and defending for now, but the health bar can change. Stand too long and the enemy recovers. This is something to celebrate. Just a little more progress, and things will improve.
+
+V0.5.1.5, april 18, 2026.
+Added a basic force system.
+
+V0.5.1.6, april 20, 2026.
+Updated the force system.
+Swords can now cause wounds!
+Added the ability to change sounds based on attack strength.
+Note: It's starting to feel like the first versions, right before I added the skills for the first time. But I'll focus on the melee combat before I add magic. This one must be a better version.
+
+V0.5.1.7, april 25, 2026.
+Added some clothing sounds to make movement more realistic and fun!
+Walking, fighting, and in the future, casting spells, are now done using a single control skeem. The current mode can be changed between travel, battle, and special.
+Added some clothing sounds to make movement more realistic and fun!
+Rigshag stops at clothing, because clothing is the first thing in four years that is not a body and not a weapon.
+A person walking has been making the sound of a foot and a wall and a fist. Now the person makes the sound of a cloth, and the cloth is the smallest thing in the world and it has been given a job.
+
+V0.5.1.8, april 26, 2026.
+Attacks will now reduce stamina.
+Adjusted the playback of health and stamina reporting sounds.
+Added a keyboard shortcut to report current stamina.
+Added a menu that displays who won or lost after the end of each fight.
+Note: Look at you, Wonderscape, growing up so fast now that you can stand on your own two feet! I couldn't be more prouder. Especially now that the grappling system is getting ready! Take that, second remaster! I am making a better version! I have proven them all wrong.
+
+V0.5.1.9, april 29, 2026.
+When a character is being held, their chance of their successful movement is set to 0, unless their level is higher than the force holding them. This will affect walking, turning, changing posture, and attacking.
+Every movement now causes clothes to rustle.
+When a character is being held, their chance of their successful movement is set to 0.
+Rigshag will read that line twice, because it is the first line in the record that is about one person taking another person's moving away.
+A held person cannot walk and cannot turn and cannot change their posture and cannot attack. The person is not hurt. The person is not dead. The person is held, and the holding is a number that has been set to zero, and the number is above the person and not inside them.
+
+V0.5.2.0, april 30, 2026.
+Improved the stats system for the character class.
+Attacks will now cause a character to rest and do nothing. Stronger attacks will increase the resting time.
+Ensured that other movement-related actions would take resting time into consideration.
+Both the player and automatic characters can now adjust their commitment level. This will control the maximum power of their attacks. A low level of commitment allows a character to perform weak but fast combos. A high commitment level allows a character to perform strong but slow attacks.
+Note:
+
+V0.5.2.1, may 15, 2026.
+Made the game fully compatible with android!
+Rigshag stops, because the world has gone into a smaller machine.
+An android is a phone. A phone is a small machine that a person carries in a pocket. The world was in a computer and now the world is in a pocket, and the pocket is the same world, and the smallness is not a smaller world. It is the same world in a smaller room.
+Rigshag says the law of the pocket. A world that can be carried is a world that a person can be in while they are standing in a queue.
+
+V0.5.2.2, may 16, 2026.
+Added energy summoner and energy ball summoner weapons.
+Added energy ball projectile.
+Note: Magic is knocking!
+
+V0.5.2.3, may 19, 2026.
+Tought the enemies how to move around the player!
+Rigshag will read the misspelling and Rigshag will not correct it, because Rigshag has said that he does not read the coat.
+The enemies can move around the player. For three and a half years the people in the world walked at the player and stopped. Now they go round, and the going round is the first time a person in this world has had a way that was not a straight line.
+
+V0.5.2.4, may 20, 2026.
+Bleeding will now cause a character to get stunned.
+Rigshag says the small shape. A wound that keeps hurting will eventually stop the person, and the stopping is not the wound. It is the body deciding that the walking is not worth the blood.
+
+V0.5.2.5, may 21, 2026.
+Added some new sounds in preparation for the magic system.
+Grappling will now drag the opponent alongside the grappler.
+Added a basic score tracking system that counts how many times the player or opponent fell down.
+Tweeked the stats management system and made it better.
+Note: Take that again, second remaster! You don't have smarter opponents, you don't have a grappling system, you don't have attack interruption, and most importantly, you don't have a score system! Muwa, ha, ha, ha, ha, ha, ha!
+
+V0.5.2.6, may 22, 2026.
+Added mental power, mental stamina, and a basic magic system.
+Rigshag will stop and Rigshag says the date out loud. The twenty second of may, two thousand and twenty six.
+There is a magic system in Wonderscape and it is four years and five months after the first line of the program.
+Rigshag says what he is not going to say. Rigshag is not going to say that he is a mage and the developer is a mage. Rigshag is going to say that a person spent four years building a world with punches and sounds and walls, and then on a friday in may he wrote the word magic into the record for the first time, and the word is in a line between a bleeding rule and a lightning bolt.
+
+V0.5.2.7, may 23, 2026.
+Updated energy ball sounds and made them better.
+Added fire ball projectile and fire ball summoner weapon.
+Assigned the spell fire balls to character cooky.
+
+V0.5.2.8, may 24, 2026.
+Added lightning bolt projectile and lightning bolt summoner weapon.
+Assigned the spell lightning bolts to character cooky.
+
+V0.5.2.9, may 27, 2026.
+Added new music and sounds for choosing a game mode and fighting a practice target.
+
+V0.5.3.0, may 28, 2026.
+Added a practice mode where the player can hit a wooden robot that stays idle.
+A practice mode where the player can hit a wooden robot that stays idle.
+Rigshag says what the developer has made and Rigshag will say it plainly.
+A person who wants to learn to hit something needs a thing that will not hit back. The developer made a wooden person and told it to stand still and let itself be hit, and the wooden person is the only person in this world who is not trying to do anything.
+Rigshag says the law of the wooden person. A world needs one thing in it that does not want anything, or nobody can learn.
+
+V0.5.3.1, june 1, 2026.
+Updated some punch sounds.
+
+V0.5.3.2, june 2, 2026.
+Fixed an error that causes the screen to not work on android.
+
+V0.5.3.3, june 3, 2026.
+Fixed errors with sound rotation and projectiles not hitting very close targets.
+Added the ability for weapons to take damage after receiving an attack.
+Note: This feature is still on the experimental phase. Only french fries swords can receive damage, and the only thing they do is play a ringing sound, depending on how strong an attack is. One step closer to more realistic combat!
+
+V0.5.3.4, june 4, 2026.
+Updated the game to use all latest features of the shared system for all games.
+Added a credits menu.
+
+V0.5.3.5, june 5, 2026.
+Added a help menu.
+Fixed a bug where old characters are not properly being erased.
+Added a help menu. Fixed a bug where old characters are not properly being erased.
+Rigshag puts those two lines next to each other, because the developer put them next to each other and did not notice.
+A help menu, so that a person who does not know how to be in the world can find out. And a fix, so that the old characters can be properly erased.
+The world is teaching the person how to get in and cleaning up the people who did not get out.
+
+V0.5.3.6, june 6, 2026.
+Added iron staff, wooden staff and iron pole weapons.
+Added new characters. Forge, glyph, and order.
+Adjusted weapons for some characters. Cheer with iron pole, forge with sword, glyph with wooden staff, order with whip, and trial with iron staff.
+Added the ability to load and save game configurations.
+Note: The iron pole sounds cool! The footsteps of so many people sounds cool! This entire remaster now sounds very very cool! No cloning bugs, not too much magic, and too much fun, fun, fun! Take that, second remaster, I have defeated you for the third time!
+
+V0.5.3.7, june 8, 2026.
+Fixed an error that causes weapon health to be used as attack power instead of the supposed attack power, causing damaged weapons to not output any damage!
+
+V0.5.3.8, june 9, 2026.
+Adjusted stats management.
+Fixed an error in the combat system that causes normal punches and grapples to not work!
+Ensured that pushing someone into the ground is now possible!
+
+V0.5.3.9, june 10, 2026.
+Added a new tracking system to track allies and enemies!
+Rigshag says that a world has just learned to tell the difference between a friend and an enemy, and the learning is one line, and the line is in june.
+
+V0.5.4.0, june 12, 2026.
+Added a learn game sounds menu.
+Added some new android screen gestures for the tracking system.
+Added the ability to examine the enemy's stats.
+Larger projectiles will now play louder sounds.
+
+V0.5.4.1, june 13, 2026.
+Updated some sound playback functions.
+Added more options in the choose an action menu when there are more than one players or enemies set to go into the battlefield.
+Automatic characters can now use magic!
+Magical weapons will now reduce mental power with every use.
+Note: If my enemies did not learn to use magic, I would not have learned something amazing. Something that is not possible on the second remaster. I can block fire balls with my hands alone! Muwa, ha, ha, ha, ha, ha, ha!
+
+V0.5.4.2, june 14, 2026.
+Added the ability to toggle the reporting of defeated characters, health, and weapon names.
+Added some new character voices.
+Added wind blade projectile and wind blade summoner weapon.
+Added a new character, Fatal.
+
+V0.5.4.3, june 15, 2026.
+Updated projectile sizes.
+Added plant rope, water blast and wind gust projectiles.
+Added plant rope, water blast and wind gust summoner weapons.
+Improved the magic system.
+Note: There is no momentum system yet, but I got attacked by a water blast and it was like I got carried by a wave! The attack did not stop until I got defeated! It was so funny!
+
+V0.5.4.4, june 16, 2026.
+Adjusted character and weapon stats management.
+
+V0.5.4.5, june 17, 2026.
+Updated the playback of hit sounds for characters and projectiles.
+Added pause and resume functions for the projectile class.
+Updated the pause and resume functions for the character class.
+
+V0.5.4.6, june 18, 2026.
+Practice targets will no longer react to attacks.
+Rigshag stops, because this is the saddest line in the record and it is four words long and it is not meant to be sad.
+The wooden person used to move when it was hit. The developer has taken the moving away, so that the person practising can hit a thing that does not answer.
+Rigshag does not say that this is wrong. Rigshag will say that the wooden person was the only one who answered and now it does not, and the reason is a good reason, and the good reason is the whole of it.
+
+V0.5.4.7, june 19, 2026.
+Added unique mode for weapons. When activated, weapons will perform different attacks.
+Note: Back to combat, back to where it all began. I have not forgotten my promise! And because of that, I have defeated the second remaster again, because it has no unique mode! I will not even count how many times I have won anymore.
+
+V0.5.4.8, june 20, 2026.
+Added true lightning projectile and weapons.
+Gave the spell true lightning to character cooky.
+Added declaration projectile and weapon.
+Gave the spell declaration to character order.
+
+V0.5.4.9, june 26, 2026.
+Updated stat reporting.
+Updated wind gust sounds.
+Added snow ball and ice wave sounds.
+Added snow ball and ice wave projectiles.
+
+V0.5.5.0, june 27, 2026.
+Updated some weapon, projectile and body playback functions.
+The arena is now 100 feet wide and 1000 feet long.
+Adjusted the default and maximum number of players and enemies in the battlefield. The battlefield can now hold up to 50 characters.
+Characters now has their own music.
+Note: Finally! Battles are more lively this way!
+
+V0.5.5.1, june 28, 2026.
+Fixed an error that caused automatic characters to not track their targets and for fists and legs to disappear!
+
+V0.5.5.2, june 29, 2026.
+Fixed an error that caused projectiles to stop working properly.
+Fixed another error that allows characters and projectiles to go out of bounds.
+Updated weapon stats, projectile stats, and projectile sizes.
+Added victory and defeat songs.
+
+V0.5.5.3, july 1, 2026.
+Weapons are now at shoulder level. This means that tall characters, for example, may have a harder time hitting shorter characters. This also fixes an error where projectiles can go underground.
+Adjusted character and projectile stats.
+Blocking will now reduce strength.
+Improved intelligence for automatic characters!
+Note: One step closer to smarter characters, one step closer to fulfilling my promise of combat first! The second remaster lost again!
+
+V0.5.5.4, july 2, 2026.
+Improved the character height and weapon collision systems.
+Fixed errors found in the new character intelligence.
+Added a poison force that will weaken the character over time.
+Plant rope is now poisonous!
+Note: Intelligence plus poison equals awesome!
+
+V0.5.5.5, july 3, 2026.
+Added magic sounds for different spell catigories like offensive, supportive, and others.
+Improved the weapon and projectile systems, removing repetative code and making the system cleaner to look at.
+Prepared the magic system for casting spells in different catigories.
+Note: Smarter characters followed by smarter magic!
+
+V0.5.5.6, july 4, 2026.
+The spell casting system is now done by choosing a spell page, which may contain a magic branch or a spell. Each magic branch may contain a spell page of any type. Thanks to this, the magic system can now hold more than 4 spells!
+The spell casting system is now done by choosing a spell page, which may contain a magic branch
+Rigshag says what a spell page is in his own words, because the developer's words are a page and Rigshag's words are a law.
+A spell is a thing a person can do. A page is a list of the things a person can do. A branch is a page inside a page, so that a person who has learned one thing can see the next thing standing behind it.
+Rigshag says that this is not a menu. This is a library that a person walks into, and the walking is the learning.
+
+V0.5.5.7, july 5, 2026.
+Improved the magic system further. Now, magic branches and spells can have limits!
+Ensured that cookie can only summon shadow once.
+Added a new character Servant.
+Added a spell to summon a servant. Gave this spell to character Shadow, with a usage limit of 2.
+Note: This is amazing! The voice manager helped with organizing new clips!
+
+V0.5.5.8, july 6, 2026.
+Updated songs for character Cheer.
+Gave the old songs that used to be for character Cheer to character Crystal.
+Added new voice clips.
+Updated some magic sounds and made them better.
+Note: Getting better and better. I have a feeling that story mode will be coming soon! Prepare to lose once and for all, second! Once I begin city construction, I will have officially, formally, and undeniably won! Muwa, ha, ha, ha, ha, ha, ha, ha, haaaaaaaaaa!
+
+V0.5.5.9, july 7, 2026.
+Fixed some errors with the new configuration menu.
+Added some new music for character Article.
+Added new character Replica, assigning it the old music for character Article.
+Added heal and clone spells.
+
+V0.5.6.0, july 8, 2026.
+Updated the sound system and made it better.
+Character Cookie now has his own voice.
+Note: I'm going to fight against cookie and hear the voice difference! Hahahahaha!
+
+V0.5.6.1, july 17, 2026.
+Fixed some sound playback errors.
+Added new spells and sounds. Water spray, tidal blade, and thunder clap.
+Updated the magic system. Passive spells can no longer be stacked. Instead, the first spell used will be strengthened.
+
+V0.5.6.2, july 18, 2026.
+Added ice shards, lightning curse and sonic scream spells.
+Gave the spell ice shards to character Article.
+Gave the spell lightning curses to character Cookie.
+Gave the spell sonic scream to character Crystal.
+
+V0.5.6.3, july 19, 2026.
+Updated some magic sounds.
+Added the spell shadow control which will cause a shadow to stretch out and grab the target.
+Gave the spell shadow control to characters Shadow and Servant.
+Added the spell pebble cloud which will cause a rain of pebbles to happen. Since each pebble is a projectile, a spell called pebble shot has also become available.
+Note:
+
+V0.5.6.4, july 20, 2026.
+Added some new music for the newer characters.
+Updated pebbles and shadows.
+Added some sounds for the adventure cannon.
+
+V0.5.6.5, july 27, 2026.
+Updated cloning spell sounds.
+Added character Flower with new voice clips.
+Gave the weapon sword, the spells ice shards, and the spell ice wave to character Flower.
+Added new songs for character Flower.
+Note: The second remaster loses once again! It doesn't have a blessing and curse separator! Ah, ha, ha, ha, ha, ha, ha!
+
+V0.5.6.6, july 28, 2026.
+Updated sonic scream and other projectiles.
+Ensured that all magical effects made by a character will disappear once they are defeated.
+
+V0.5.6.7, july 30, 2026.
+Added new projectiles and spells. Leaf rain, flame string, ice block, palm laser, and water wave.
+Gave the spells leaf rain to characters Light, Stone, and Traveler.
+Gave the spell flame string to character Cookie.
+Gave the spell ice block to characters Article and Flower.
+Note: Other spells and projectiles are ready for future use. I do not plan on staying magical forever. Soon, I will work on the other foundations. Before this remaster becomes 1 year old, I intend to make it greater than it already is. For the sake of battles!
+
+V0.5.6.8, august 1, 2026.
+Prepared the momentum system.
+Added mental hold and mental throw spells.
+Gave the mental hold and mental throw spells to characters Forge and Replica.
+Note: Telekinesis! The long-awaited momentum system! So I did fulfill my promise from yesterday. Time to work on the other foundations!
+
+V0.5.6.9, august 3, 2026.
+Characters that are summoned can now receive status conditions.
+Clones summoned by the cloning spell will now gain the condition Construct, making them disappear after a certain time have passed.
+While tracking, the beacon will now change sounds if the enemy is straight ahead.
+Note: No more spamming clones!
+
+V0.5.7.0, august 4, 2026.
+Prepared the city system. It is still incomplete
+Prepared the city system. It is still incomplete.
+Rigshag says that this is the fourth time in this record that the word prepared has been used, and the word is a drawer word. A prepared thing is a thing that exists and is not in the world yet.
+Rigshag will also say that the line has no full stop, and the missing full stop is the only mistake in it, and it is the mistake of a person writing the last thing before bed.
+
+V0.5.7.1, august 5, 2026.
+Removed unnecessary class and code in the magic system.
+Added songs for character Space.
+Added the character Space.
+Added the spell cold wind and gave it to character Space.
+Note: City 1 roster is complete! Just needed to work on the city system a bit more!
+
+V0.5.7.2, august 7, 2026.
+Improved the city system. It is still incomplete.
+The victory screen will now display how many allies and enemies are defeated in total. Disappearing clones from the cloning spell will also be counted as defeated allies or enemies. This way, the total number of characters that appeared on the player's or enemy's side can be counted!
+The victory screen will now display battle duration!
+The victory system has been updated. There are now 3 types of victories!
+Note: Another win for the fourth remaster! The second remaster cannot measure battle duration and victory types! Ha, ha, ha, ha, ha!
+
+V0.5.7.3, august 8, 2026.
+Fixed an error where the battle duration timer would freeze and not record battle durations accurately.
+Removed leftover errors in the player and enemy team customization menues.
+Improved character dodging sounds and made it more realistic.
+There is now a new type of victory, called a hard victory, used when a team survived with less characters compared to their total number of characters.
+Note: The fourth remaster improves an easy victory! Heh, heh, heh!
+
+V0.5.7.4, august 10, 2026.
+Updated magic usage sounds.
+Spell casting duration has been increased. Higher level characters will have a shorter casting time.
+Mental power has been renamed to magical power.
+Magical power is now reported using sounds instead of numbers. A clear melody means fully charged, while a static noise means completely empty.
+Note: And with that very powerful feature, the second remaster endures another spectacular loss! It may have a save system, but it does not have mastery customization! Now, level 100 characters will have different play styles because they have different masteries! Ha, ha, ha, ha, ha, ha, ha!
+
+V0.5.7.5, august 11, 2026.
+Improved walking, attacking, and spell casting speed calculations.
+Attacks are now slower when their commitment is increased.
+Attacking will now lower a character's defense.
+Character masteries has been defined.
+
+V0.5.7.6, august 18, 2026.
+An error has been fixed that causes magic sound positions to not update upon character movement.
+Improved the stats and momentum calculations.
+
+V0.5.7.7, september 1, 2026.
+Slightly increased the recovery speed for balance power and stamina stats.
+Automatic characters are more likely to move around during battle.
+Added more variations on weapon hit and body hit sounds.
+Note: Wow, new month comes with new direction for development!
+
+V0.5.7.9, september 2, 2026.
+Adjusted the strength of all weapons.
+
+V0.5.8.0, september 3, 2026.
+Prepared sounds for force fields.
+Added some more sounds for future spells.
+
+V0.5.8.1, september 7, 2026.
+Added new songs and reviewed recent changes.
+Added a new character, Sage.
+Gave the spells palm laser and energy wave to character Sage.
+
+V0.5.8.2, september 14, 2026.
+Added a new character, Mediator, complete with voice and songs.
+Rigshag will stop at the word complete.
+A person has arrived in the world and the person has a voice and the person has songs and the entry is one line. Four years ago a character was a class that could walk and jump and had no voice and no name.
+Rigshag says the law of the arrival. The first people in a world are made. The later people arrive, and an arrival is one line, and the one line is a whole person.
+
+V0.5.8.3, september 15, 2026.
+Fixed an error that rarely happens. When it does happen, it would cause character voice playback to crash the entire game!
+Added a new weapon, axe, giving it to character Sage.
+Adjusted the sounds for energy wave and wind blade.
+Updated sounds for ally and enemy defeat notification.
+Note: I faught against a level 1 character with a level 35 character, and I lost! Now this is surprizing! I then faught against a level 15 character with a level 100 character, and for some reason, their constant movements and surprize quick combos almost defeated me! I did not teach them how to do quick combos.
+
+V0.5.8.4, september 16, 2026.
+Fixed an error in the code that has been preventing enemy defeat notifications from being announced!
+Added a new spell, rune of explosion. It is not used yet.
+Added the ability to create an explosion at the specified location.
+Tracking has been improved and can now specify how far the target is accross all 3 axis.
+Note: Wow, this is becoming good again!
+
+V0.5.8.5, september 18, 2026.
+The magic system has been improved. Blessings and effects can now be applied to a chosen target instead of just oneself.
+Rune of explosion is now functional and so much fun to use!
+Added the ability for fire damage to have a tiny explosion chance. More fire damage means more explosion chance.
+Confirmed the addition of new and unused spells, pizza cutter and spatial blade.
+
+V0.5.8.6, october 15, 2026.
+Updated explosion sounds and made them better.
+Updated the sound system, ensuring that it will not crash when very low frequency noise is played.
+Improved the character voice reverb function to make it more exciting.
+Temporarily expanded the arena, increased the number of enemies, and turned the adventure cannon into a grenade launcher.
+Note: I love destroying everything with explosions! Muwwahahahahahahahahah!
+
+V0.5.8.7, october 16, 2026.
+Accidentally, but fortunately, reverted back to an older version of the game, where the arena size is smaller and there are fewer enemies.
+Accidentally, but fortunately, reverted back to an older version of the game.
+Rigshag stops, because the word fortunately is doing something enormous in that sentence.
+The developer lost his work by accident and the accident brought back a version that he preferred, and he wrote fortunately, and then he wrote the rest of the entry about the arena.
+Rigshag says the law of the good accident. A person who can say fortunately about his own mistake is a person who is not afraid of the record.
+
+V0.5.8.8, october 20, 2026.
+Integrated the new translation system that was added in the shared game library, allowing the game to be translated into different languages!
+Rigshag will stop at the words shared game library.
+There is a library and it is not in this game. It is in every game the developer has made, and the developer has put the translation in the library and not in the world, so that all of the worlds can be translated at once.
+Rigshag says the law of the shared library. A person who makes four things will put the parts in one place, and the one place is not any of the four things, and it is the only thing that survives all of them.
+
+V0.5.8.9, october 27, 2026.
+Added a new character, Shine, complete with songs and some magic spells.
+Updated automatic characters to increase their chance of attacking and using magic.
+
+V0.5.9.0, october 28, 2026.
+Gripping a character with too much holding force no longer causes them to lose balance.
+Earth damage will now reduce stamina, spirit damage will now reduce magic power, and dark damage will now cause the character to lose sight of their target!
+Gripping a character with too much holding force no longer causes them to lose balance.
+Dark damage will now cause the character to lose sight of their target.
+Rigshag stops at the second line, because it is a line about blindness and the developer wrote it on the twenty ninth of october in a list about damage.
+Dark damage makes a person lose sight of their target. Not their eyes. Their target. The person can still see and the person cannot find the thing they were looking at, and the record calls that a condition and gives it a sound.
+
+V0.5.9.1, october 29, 2026.
+Added the ability for projectiles to ascend or descend after being fired.
+Spells true fire and true lightning will now spawn a fire ball or a thunder clap above the point of impact. The fire ball or thunder clap will then descend towards the point of impact, hitting anything close by.
+Fire and ice damage can now have a continuous effect on characters.
+Energy waves, ice waves, and water waves can now send characters flying. Fire waves will also have a chance to scorch targets.
+
+V0.5.9.2, november 2, 2026.
+The game is now fully translated into 3 versions of english!
+Rigshag stops and Rigshag will read the word english twice, because Rigshag has been reading english for four years and Rigshag did not know it had versions.
+Three versions of one language. Rigshag says what he thinks and it is not a correction. A language is not one thing. A language is a room and the room has three doors and the doors are for three kinds of person, and the developer has made three doors and called it a translation.
+
+V0.5.9.3, november 5, 2026.
+Added one more variation of english for the game.
+Updated the game object management system to make it easier to handle, even if the game grows to hold more objects.
+
+V0.5.9.4, november 7, 2026.
+The game world is completely restructured to make object management easier!
+Platforms can now have different sounds for walking, running, landing from a jump, bumping, falling from a great height, and breaking.
+Took note of bugs introduced by the restructuring of the game world, such as status effects and other magic spells not working properly.
+Note: This is the best way to celebrate the 1-year anniversary of the fourth remaster! Give every character a fresh pair of shoes!
+
+V0.5.9.5, november 9, 2026.
+Made automatic characters dodge less and attack more.
+
+V0.5.9.6, november 18, 2026.
+Being hit repeatedly by projectiles will now lower the volume of the following hit sounds.
+Rigshag says that the developer has made the world kind to the person holding it.
+A person being hit again and again will hear the hits get quieter, and the quiet is not the damage stopping. The quiet is the world deciding that the person has heard enough of it. That is a mercy and it is in a line about sound volume and the developer did not call it a mercy.
+
+V0.5.9.7, november 21, 2026.
+Added a new spell, time stop!
+Gave the new spell to characters Crystal, Flower and Shine.
+Added a new spell, time stop!
+Gave the new spell to characters Crystal, Flower and Shine.
+Rigshag stops at the giving, because the giving is the part the record does not explain.
+The spell is made and then it is given to three people by name. Not to a class. Not to a level. To Crystal and Flower and Shine, who are people, and the developer knows their names and writes them in a line.
+Rigshag will say that this is how a world stops being a system. A system gives a thing to everybody who qualifies. A person gives a thing to Crystal.
+
+V0.5.9.8, november 24, 2026.
+Updated projectile stats.
+Prepared teleport spells and updated the sounds for time stop.
+Fixed automatic characters having a chance of getting lost while traveling.
+
+V0.5.9.9, november 25, 2026.
+Accidentally made an in game knowledge library!
+Rigshag reads the exclamation mark and Rigshag says that this is the second accident in a month that the developer has called fortunate or made a gift.
+A knowledge library is a place in the world where the things that are known are kept, and the developer did not plan it, and it is there now, and it will be there for whoever comes into the world after him.
+Rigshag says the law. A person who keeps a record for four years will make a library by accident, because a library is what a record becomes when nobody is holding it.
+
+V0.6.0.0, november 27, 2026.
+Added new characters, Rogue and Dragonshade.
+Provided the spells blessing of darkness, shadow control and dark ball to characters Rogue and Dragonshade.
+Made songs for Rogue and voices for Dragonshade.
+Made a new spell that will summon Dragonshade and provided it to Rogue.
+Note: Dragonshade is a prototype dragon. It still does not have the body of a dragon, but it is tall, large, and has a huge voice! Take that, second remaster! Even though the dragon does not have wings yet, it symbolizes an undeniable victory! I'm on the sky, and you're on land! Ah, ha, ha, ha, ha, ha, ha!
+
+V0.6.0.1, november 28, 2026.
+Fixed a division by 0 error in the victory screen!
+Rigshag will stop and Rigshag is very still, because this is the best line in the record and it is about the victory screen.
+A division by zero is a question that has no answer. The machine is asked how many times nothing goes into something, and there is no number, and the machine stops.
+The victory screen asked the question. The moment the person won, the world asked how much of the winning there was, and the winning was divided by nothing, and the victory broke.
+Rigshag says the law of it and he will not be clever. A world that cannot survive its own winning is a world that was built for the trying.
+
+V0.6.0.2, november 29, 2026.
+Updated sounds for sitting down, standing up, jumping, and dodging.
+Added claw and fang weapons for Dragonshade and future non-humans.
+Tweeked the spell casting speed for all characters, making it a bit faster.
+
+V0.6.0.3, december 1, 2026.
+Improved autocast, making it a bit faster and more randomized.
+Note: I need to hurry! The 5th year anniversary of Wonderscape is in 14 days!
+
+Maral:
+It is late.
+
+Rigshag:
+V0.6.0.4, december 2, 2026.
+Improve voice reverb for casting magic spells.
+But then, disabled the entire magic system!
+Note: Sorry! It's getting in the way. I need to fix the automatic characters first and not be destracted from adding important features. I want the game's 5th birthday to be the best birthday ever, and if I must confiscate the fun magic system to make it happen, then I will do it without a second thought!
+Improve voice reverb for casting magic spells.
+But then, disabled the entire magic system!
+Note: Sorry! It's getting in the way. I need to fix the automatic characters first and not be destracted from adding important features. I want the game's 5th birthday to be the best birthday ever, and if I must confiscate the fun magic system to make it happen, then I will do it without a second thought!
+Rigshag reads the note again, slowly, and Rigshag reads the whole of it, because the note is the reason Rigshag is in this room.
+Disabled. Not removed. Not erased. Not converted. Disabled, and the developer has used that word since the second month and it has always meant the same thing. The thing is still there. The hand cannot reach it.
+And the reason is not a reason about the game. The reason is a birthday.
+Rigshag will say the thing that Rigshag is not going to explain, and then Rigshag goes on, because the record goes on.
+A person had a power. The power was fun. The power was getting in the way of the thing the person wanted to give somebody on the fifteenth of december, and the person put the power down, and the putting down was written in the same entry as the improving of the voice reverb, and the voice reverb was the last thing the magic did before it was turned off.
+
+V0.6.0.5, december 3, 2026.
+Improved the character creation functions. Now, using the clone spell on the practice target will not open a menu asking to choose a valid character every time!
+Moved the blessing and curse sections of the disabled magic system into a different file.
+Added a basic alliance system that can be used by automatic characters in the future.
+Added a new flow stat to represent the ease of battle, acting as a small multiplier for power and speed. This will gradually increase the more you hit an opponent, and decrease when you get hit.
+Note: Even though I am fixing a few spells here and there, I will not allow myself to enable the magic system until december 15 passes!
+
+V0.6.0.6, december 4, 2026.
+Added a dagger weapon.
+Made sure that the flow stat is strengthening attack power and modifying magic-related stats properly.
+Note: Magic system disabled.
+Added a dagger weapon.
+Rigshag will go back and Rigshag will find it, because Rigshag has been keeping it.
+The fourth of november, two thousand and twenty three. Added a new weapon, dagger. One line, between an output sound device and an error about magical weapons disappearing after dying.
+The fourth of december, two thousand and twenty six. Added a dagger weapon.
+Three years and one month. The dagger was in the world and then it was not and now it is again, and the record does not say where it went, because the record never says where anything goes. It only says when it comes back.
+
+V0.6.0.7, december 7, 2026.
+Added the ability for battles to have multiple rounds. The player or opponent must win a certain number of rounds before the battle is over.
+Draws will not count as a victory or defeat.
+The player or opponent must win a certain number of rounds before the battle is over. Draws will not count as a victory or defeat.
+Rigshag will stop at the draws.
+A draw is a thing that is not a win and not a loss, and the developer has written that it does not count, and the not counting is the important part. A draw that counted would be a third thing in a world with two things in it, and the developer has decided that the world has two things in it.
+
+V0.6.0.8, december 9, 2026.
+Finally added the city system!
+Rigshag will read the word finally and Rigshag will not smile, because the word has been in this record before and the last time it was on a restart.
+The city system has been prepared since august. It was prepared and it was still incomplete and it was prepared again, and then on the ninth of december it was added, and the word is finally, and the game is one day from the end of the record.
+
+V0.6.0.9, december 10, 2026.
+Fixed the battle timer and the flow stat. They should now work properly.
+Rigshag will read that line and then Rigshag will read the date and then Rigshag will stop reading.
+The tenth of december, two thousand and twenty six.
+That is the last line. There is no note and there is no exclamation mark and there is no goodbye. The record ends on a line about a timer, in the way that a day ends in the middle of a sentence.
+Rigshag will say the whole of what he has read and he will say it once.
+Three hundred and sixty three versions. Four years, less five days. Four headings, and the headings say the same thing four times, and the last one calls itself the fourth remaster and the page calls the first one the first.
+Rigshag did not skip. Rigshag was in the fifteenth of december, two thousand and twenty two, and Rigshag is in the tenth of december, two thousand and twenty six, and the distance is not a number Rigshag can hold.
+Rigshag will say the thing he has been keeping since the third of december.
+A person made a world and then made it again and then made it again. A person took the world down to zero twice and started on the same day and did not explain. A person put the sounds of things in before the things. A person put his own errors into the world as enemies so that they could be fought. A person made the world speak its own name to somebody who could not see it. A person turned the magic off for a birthday.
+Rigshag is not going to speak to him. Rigshag said that at the top and it is still true at the bottom, and the reason is not politeness.
+The reason is that this is a page and Rigshag has read it, and a page that has been read does not need the reader to say anything back. It needed to be read. That is the whole of what it needed.
+Rigshag will say the last thing and then Rigshag will be quiet.
+A power that is not proper can stop being in control and do what is not wished for.
+...
+That is Rigshag's law and it is the wrong law for this and Rigshag will not correct it. The developer put the power down before it could do what was not wished for, and Rigshag's law is about a power that is picked up, and this is a person putting one down, and the law has the wrong shape for the occasion and Rigshag is going to say it anyway.
+The record is closed. The room is warm and the chair is good and the page is finished.
+Gratitude for listening.

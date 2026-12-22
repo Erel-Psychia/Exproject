@@ -1,0 +1,353 @@
+The rules of magic
+
+What magic is
+
+Magic is the art of influencing the world by projecting the will through mana. The definition is exact, and every word in it carries weight.
+
+It is an art and not a science, because it is done rather than discovered, and because the doing can be learned badly. It is influence and not command, because the world is not an obedient thing and the mage who treats it as one is already making a mistake. It is the will that is projected and not the body, the voice, or the hand, and this is the distinction that separates a mage from a person holding a charged object. And it is done through mana, which means that a will with no mana behind it is only a wish.
+
+The changes that magic makes cannot be explained by natural means. This is not a claim about size. A spell that moves a cup and a spell that moves a mountain are the same in kind, because neither of them can be accounted for by the ordinary working of the world. A rock falls because of what a rock is. A rock that rises is being told to, and the telling is the magic.
+
+Everything else in this account follows from that first sentence. The mage gathers mana, which has no action of its own, and imposes a nature on it, and the nature is what the spell will do. What can be imposed, how hard it is to hold, what it costs, and what happens when it fails are the subject of the rest of this article.
+
+Mana
+
+Mana is the energy that exists throughout the world and can be channeled to perform magic. It has no action. Left to itself it does nothing, and this is the most important fact about it, because a mage who forgets it will assume that the power is doing the work.
+
+Pure mana, with no spell in it, is for the most part harmless. A mage may hold it, carry it, and set it down without injury. It becomes dangerous only when a nature is imposed on it, and then it becomes as dangerous as the nature. A spell that freezes the air around a man will freeze the air around the mage if it is not held. A spell that makes fire will make fire wherever it is released.
+
+There is one qualification to the harmlessness of pure mana, and it is a serious one. Pure mana that is deformed is not good for the mage who deformed it. The harm is not a wound in the body. It is a dulling of the faculty that holds magic, and it shows itself afterwards, when the next spell is attempted and does not answer. Casting after a deformation is risky in the way that using a tired muscle is risky, and for the same reason: the organ of the work has been used past what it can carry and has not rested.
+
+The accounts of where mana came from do not agree, and the disagreement is not a small one.
+
+One account holds that mana was not always present, and that it was brought into existence by mages who believed magic should be accessible to all. On this account they gave their lives to open passages between the natural world and the world of magic, and they practiced the opening daily until it held, and what they made was a resource rather than a door. On this account the modern age of magic is the consequence of a sacrifice that the sacrificers did not live to see succeed.
+
+The other account treats mana as a thing that exists throughout the world and always has, and speaks of the mage as one who learns to notice what was already there. On this account there was no opening and no sacrifice, only a long ignorance that has now ended.
+
+The two accounts cannot both be right about the origin, and they do not need to be. They agree on everything that matters to a working mage: that mana is now everywhere, that it does nothing on its own, and that it will take whatever nature is imposed on it. What divides them is whether magic is a gift that was paid for or a fact that was overlooked, and a mage who has not decided that question for himself will still cast correctly. He will simply not know what he is doing when he casts, which is a different kind of ignorance and a worse one.
+
+Power, and the three things a mage must believe
+
+A spell succeeds only when the mage possesses power, and power is not one thing. It has three components, and a mage who has two of them will fail in a way that looks like bad luck.
+
+The first is faith. The mage must believe that the magic is possible. This is not optimism and it is not confidence in himself; it is the plain expectation that the world will answer. The mage who expects nothing gets nothing, and the failure is not a refusal by the world. It is that a will that does not expect is not fully projected, and mana takes the shape of what is actually projected.
+
+The second is confidence. The mage must believe that he is worthy of the magic. Magic listens to those who know their own worth and accept it. Confidence is not arrogance, and the distinction matters, because arrogance is a claim about other people and confidence is a claim about oneself. Nor is humility the same as doubt. A humble mage may be entirely confident that the spell will work, and a boastful one may be secretly certain that it will not.
+
+The third is vision. The mage must know what he wants out of the magic. A lack of clarity produces an outcome that is not the one intended, and the failure is not the world's. A detailed ritual does not guarantee a clear vision, and an unspoken ritual does not mean there was no vision. What matters is that the mage knows what he is asking for at the moment of asking.
+
+These three are the whole of power in the sense that matters here, and none of them is a quantity that can be measured. A mage may have great faith and no vision and produce a large effect in the wrong direction. A mage may have perfect vision and no confidence and produce nothing at all.
+
+The aura
+
+Every living person, every magical object, and every object that has been in contact with a working carries an aura. The aura is a field, and it can be read, and what it shows is the nature of the thing it surrounds.
+
+Reading an aura is the first skill a mage learns and the last one he trusts. It tells him what a thing is made of and what has been done to it. It does not tell him what the thing intends, because a field is not a mind, and the mage who confuses the two will be deceived by anything that has been handled by a person with a purpose.
+
+Permission, possibility, outcome, and names
+
+Four things govern whether a spell may happen, and the branches of magic differ by which of the four they act on.
+
+Permission is what the local order of a place allows. A zone has permissions the way a room has walls, and an action that is not permitted in a zone is not merely difficult. It is converted into law damage, which is treated at length below. Order magic acts on permission: it declares a rule, and the rule changes what the zone allows, and everything that was allowed before is weighed against the declaration.
+
+Possibility is what could happen at all. It is not the same as permission, and the difference is the whole of chaos magic. A thing may be permitted and still be impossible, and a thing may be possible and still be forbidden by the zone.
+
+Outcome is which of the possible things actually occurs. Result magic acts on outcome: it does not make a thing possible and it does not ask permission, it chooses from among the possibilities and the choosing is the spell.
+
+Names are the fourth. A name is not a label attached to a thing. It is a handle on the thing, and it can be held, granted, transferred, forbidden, and discarded. Referal magic acts on names, and it is the strangest of the branches because it is the only one that acts on the identity of a thing rather than on what the thing may do.
+
+Anyone who understands these four will understand why the branches cannot simply be combined. They are not four tools for the same job. They are four different answers to the question of what a spell is for.
+
+The elemental branches
+
+The elemental branches are the oldest and the easiest to learn, and they are limited in a way that has nothing to do with strength.
+
+An elemental mage works with an element or a force: earth, fire, water, air, and the others that follow the same pattern. He learns the forms of power, which are the grammar of his craft and are the same ten for every element, and they are set out in the section that follows. A mage who has learned all ten for one element is called a master of that element, and the word is not a courtesy.
+
+What he cannot do is adjust his own concept power. This is the limitation that separates an elemental mage from a conceptual one, and it is not a matter of training. An element follows physics. Fire burns because of what fire is, and water flows because of what water is, and a mage who imposes fire on his mana has imposed a nature that already has laws of its own. The spell is powerful and the power is not his to change.
+
+There is a way around the limitation that is not really a way around it. An elemental mage may learn a second version of his element that carries more concept than the ordinary one. Spirit fire is fire with more of the mage's imposition in it, and it can do things that ordinary fire cannot. But the mage is choosing between two natures that already exist. He is not adjusting the strength of his own imposition, and the distinction is the difference between choosing a heavier stone and being able to make a stone heavier.
+
+The forms of power
+
+Every branch has a vocabulary, and the vocabulary is the same in shape from one branch to the next. What a mage learns first is not a spell but a form, and a form is a way of asking the world for something.
+
+There are ten of them. A mage may sense his element, which is the form that tells him where it is and what it is doing. He may summon it, which is the form that brings it to him. He may handle it, which is the form that moves it without changing it. He may enchant with it, which is the form that leaves a nature in an object after the mage has gone. He may transform into it, which is the form that changes what he is made of. He may resist it, which is the form that refuses it. He may transfer it, which is the form that gives it to another. He may absorb it, which is the form that takes it into himself. He may animate it, which is the form that gives it motion without giving it a will. And he may negate it, which is the form that ends it.
+
+Each form asks something different of the mage. Sensing teaches him what his element is, and a mage who has spent years sensing fire knows more about fire than one who has only ever made it. Summoning creates the element where there was none, and a mage known for it is called a summoner of what he summons. Handling shapes and controls what has been summoned, and a summoner is usually a handler as well, because the thing he called has to be told what to do. Enchanting leaves the element in a target, so that a pile of wood holds fire longer than wood should or a cloth burns faster than cloth would. Transforming turns a body into the element. Resisting makes the element's effect on the mage smaller, and it is the one form that does nothing to anybody else. Transferring gives the element to another. Absorbing takes it away from another or out of the air. Animating puts the mage's will into the element and gives it life. And negation erases the element from a target, which is the largest of the ten and the hardest to hold, because a mage who negates fire has told the fire that it is not fire.
+
+Knowing one form of a branch is knowing a fragment of that branch. Ten forms of one element make a master, and the mastery is a matter of grammar rather than power: he can say anything the element can be asked, and what he cannot say is anything the element has no word for.
+
+The five applications are a second axis, and they cut across the forms. An attack is an element used to do harm, and it is nearly always summoning and handling together. A defense is an element used to refuse harm, and it is built the same way. A healing is an element used to repair, and it is transferring and handling together: an earth master sets a broken bone by rearranging bone that is already there and growing back the part that is fractured. A transportation is a mage who has become his element and moved himself through it, which is transforming and transferring together. A shapeshifting is the same act carried further, so that a fire master may become a dragon by turning his body to fire and then telling the fire what shape to take.
+
+The applications are combinations rather than separate skills, and this matters, because a mage who thinks of an attack as a thing in itself will practice attacks and never learn why his attacks are weak. What is weak is one of the two forms he is combining. The five are not the only combinations that exist. They are the five that have names.
+
+The conceptual branches
+
+Conceptual magic is the art of imposing a concept directly, without the mediation of an element. It is harder, it is more dangerous to the mage, and it is the only road to the powers that elemental magic cannot reach.
+
+Concept power is the measure of how much a spell can impose itself. When two spells meet, the one with the greater concept power prevails, and the other is not merely weaker but is overruled. A result spell that says a thing has happened will not be undone by a chaos spell that says the outcome was not settled, unless the chaos spell carries more concept power than the result spell.
+
+This is the reason a conceptual mage cannot simply decide to be stronger. Concept power is not adjustable at will, and it is not raised by practice in the way that a muscle is raised. What it is spent by, and whether it can be spent at all, is a question the art has not closed, and the accounts of it are set out further on. On the account most widely held, it is spent by use and returns with rest, and sleep is the deepest rest available to it. A conceptual mage who casts past his store will begin to be damaged by his own spells, and the damage will make his next attempts fail more often, and the failing will tempt him to cast harder. That road has only one end.
+
+On the account that treats concept power as a store, a conceptual mage is a mage who chooses. He cannot use the great spell and the small spell in the same hour without paying for both, and the choice of when to spend is a larger part of his craft than any gesture he makes with his hand. On the other account he chooses nothing of the kind, and what he must guard is not the spending but the loss.
+
+Sleep is not the only road back, but the others are indirect. A sleep spell cast on the mage himself will restore him, which means that sleep can be treated as a concept and imposed like any other. Any force without a physical manifestation can be classified as a concept, and this is why a conceptual mage must be careful about what he calls a concept: a thing bound tightly to its own definition is difficult to give concept power to, because the definition resists the imposition.
+
+The four conceptual branches
+
+Order magic invokes a rule and changes the permissions of the local zone. What the zone does not allow becomes law damage, and the law damage falls on the action and not on the mage who attempted it. An order is declared, and the declaration is heard as a thing that has been said and cannot be unsaid.
+
+Chaos magic acts on the relationship between the possible and the outcome. It does not choose an outcome and it does not grant permission. It makes the distance between what could happen and what does happen into a thing that can be stretched, and the stretching is the spell.
+
+Result magic chooses the outcome. It is the quietest of the three and the most direct: the mage names what will be and the naming is not a request. It is also the branch most easily mistaken for omnipotence by those who have not seen it fail, because a result with insufficient concept power against a settled outcome is not a command at all. It is an opinion.
+
+Referal magic acts on names. Its name is misleading, since it is not about referring to a thing but about holding the thing by what it is called. A referal spell can forbid a name, and when the name is used afterwards the speaker or the thing that bears it suffers law damage. A name that was spoken before the spell was cast is not touched, and only the uses that come after it are punished, which makes the timing of the spell as important as the name.
+
+Names can also be granted power, transferred, and discarded. A name with power attached is an object in its own right, and it can be given away. A being with no name is resistant to the powers that work through identity, such as calling a thing by name to summon it or to command its mind, and is at the same time vulnerable to the powers that work by naming, because there is nothing in it to resist the imposition.
+
+The mage who works under a codename rather than his own name stands in an odd place. The codename refers to him and does not contain the whole of him, and so a spell that commands the name commands only the part of him that the name covers. He may choose to obey or to resist, and the choice is real, which is more than a mage working under his true name can say.
+
+The nether branch
+
+The nether branch is the magic of the dead and of the matter that the dead are made of. It is not available to the living in the ordinary way. Someone who has not encountered spirit matter cannot be taught spells that are built on it, because there is nothing in him for the spell to be built on. Only those who have died and returned, and those who have handled spirit matter directly, may work it.
+
+Spirit matter is what the dead are made of in the place the dead go. It is flexible, it has no momentum, and its only rule is that it follows the intent of the one shaping it. A structure built of spirit matter must be entered and held, because the walls will let a body through unless the builder intends otherwise. It can be compressed out of the surrounding substance, and the compressing is expensive, and the expense creates an economy among the dead whether or not anybody intended one.
+
+Resurrection belongs to this branch, and it is not a single spell but a procedure with stages. There is a barrier that a soul cannot pass, and it must be passed by contract, by force, or by the slow wearing of the barrier itself. There must be a body healthy enough to receive the returning soul, and there must be healing if it is not. There must be a place prepared, with nobody in it but the trusted and nothing in it but what is trusted, because a soul coming back arrives into a welcome and the welcome is part of the spell.
+
+How the branches differ
+
+The branches are not four roads to the same place. Each of them answers a different question, and a mage who has learned one will find the others strange in a way that is not about difficulty.
+
+An elemental mage answers the question of what the world is made of. His spells are made of the world's own materials, and his power is the world's power borrowed and shaped. He is limited because the materials have laws, and his art is the art of working within them well.
+
+An order mage answers the question of what is allowed. His spells change the permissions of a place, and his power is the power to declare. He is limited because a declaration must be heard, and because law damage is the price of an action that the declaration did not cover.
+
+A chaos mage answers the question of what could happen. His spells act on the distance between the possible and the actual, and his power is the power to stretch. He is limited because stretching is not choosing, and because a stretched possibility that nobody resolves will settle somewhere the mage did not intend.
+
+A result mage answers the question of what will happen. His spells choose, and his power is the power to decide. He is limited because a decision without concept power behind it is only a preference, and because a decided thing is decided for everybody in the zone.
+
+A referal mage answers the question of what a thing is called, and therefore what it is. His spells act on names, and his power is the power to bind by identity. He is limited because a name that has been spoken cannot be unsaid, and because a thing without a name cannot be held at all.
+
+A nether mage answers the question of what happens after. His spells act on spirit matter and on the barrier between the worlds, and his power is the power to reach into a place where he has already been. He is limited because the reaching requires that he has died, or that he has handled the matter of the dead, and there is no other way in.
+
+The branches can be combined, and the combination is not a fifth branch. An elemental mage who learns the principle of chaos can make an art of it, but he cannot make chaos. A fire mage who understands that fire is a symbol of chaos may learn a fire that holds still, and what he has done is not chaos magic. It is fire, made by a mage who understood something.
+
+The same is true of every combination. A mage may learn the principles of another branch and apply them to his own, and the result is a spell of his own branch with an unusual shape. This is how the great spells are made, and it is also how mages deceive themselves, because a spell that looks like chaos and behaves like fire will be treated as chaos by everyone who has not held it.
+
+Building a spell
+
+A spell is built in four movements, and the order of the movements is not negotiable.
+
+The first is gathering. The mage gathers the mana he needs for the kind of spell he intends. This is a judgment and not a measurement: too little and the spell will not carry the nature, too much and the holding becomes the whole of the work. The gathering is done before anything is imposed, because mana with no nature is the only stage at which the amount can be chosen freely.
+
+The second is imposition. The mage imposes the nature on the mana. The nature is the concept, the element, or the rule that the spell will be. From the moment of imposition the mana is no longer actionless, and everything that follows is a matter of keeping it from doing what it now wants to do.
+
+The third is holding. The mage holds the mana steady while the spell forms. This is the part that separates a mage from a person with a talent, and it is the part that cannot be done in a hurry. The holding continues until the spell is complete, and a spell is complete when its shape has settled and its nature has stopped trying to become something else.
+
+The fourth is release. The mage lets the spell go. The manner of the release decides the character of the effect: a spell released smooth is more accurate, and a spell released rough is more destructive, and a mage who has not chosen between the two has let the choice be made by his hands.
+
+The four movements are the same for every branch. What differs is what is imposed, and how hard it is to hold.
+
+Deformation
+
+A spell deforms when it is allowed to become too free. The mage holds the mana too loosely, the nature expands into shapes that were not imposed, and the spell begins to become something the mage did not ask for. At that point the mage has one choice: cancel the spell before it becomes the other thing. That cancellation is what deformation is. The word describes the state the mage is forced into rather than the spell's own condition, and the distinction is worth keeping, because a mage who thinks of deformation as a property of the spell will wait too long for the spell to recover.
+
+The cause of deformation is a failure of restraint. The mage has let the spell exist too comfortably, and a spell that exists comfortably grows.
+
+Explosion
+
+A spell explodes when it is crushed. The mage presses too hard on one part of the mana to keep it in shape, the pressure builds where it is pressed, and the spell lets go all at once. The result is not a stronger spell. It is the spell's whole store arriving in an instant and in a place the mage did not choose.
+
+The cause of explosion is a failure of distribution. The mage has held the spell too tightly in one place, and the tightness is the pressure, and the pressure is the thing that bursts.
+
+Deformation and explosion are opposite failures and not two degrees of the same one. A deformed spell was too free. An exploded spell was too held. A failing mage will usually fail in one direction and not the other, and knowing which direction is his is the beginning of knowing what to correct. The mage who deforms must hold firmer. The mage who explodes must hold more evenly, which is not the same as holding less.
+
+Pure mana can be deformed and can be exploded, and both are mostly harmless, which is why a mage should learn on pure mana before he learns on a spell. The habit is formed on the harmless version and it survives into the dangerous one.
+
+Balancing, and why speed is the enemy
+
+What a mage balances is not the amount of mana. The amount was chosen at the gathering and is not the thing that moves. What he balances is the oscillation of the spell: the rate at which its nature varies around the shape he imposed.
+
+A gentle oscillation is a spell that is balanced. It varies a little and returns, and the returning is what makes it stable. A violent oscillation, in which the spell goes quiet and then loud and then quiet again, is a spell that is not being held and is instead being caught, over and over, and a mage who is catching his spell has already lost it in principle.
+
+The speed of the build determines the difficulty of the hold. A spell that is built quickly oscillates quickly, and a quickly oscillating spell is harder to bring back to the shape it was given. The comparison is exact: a fast vehicle is harder to steer than a slow one, and for the same reason. The faster the variation, the less time there is to correct it, and the correction must be made before the variation has carried the spell past the point where correction is possible.
+
+This is why the discipline of magic is taught from the bottom. Balance learned early, while the oscillation is still slow, makes the release easy, because the balance established at the beginning is the balance that carries through the build. Waiting until the spell is nearly complete before beginning to balance is steering at speed, and the failure made at that point will be either a deformation or an explosion, with no time left to decide which.
+
+An advanced mage can hold a spell and keep it balanced for a long time, and what he is spending to do it is attention. The spell is not free while it is held. It is being kept, and the keeping is the work.
+
+The forged state
+
+A spell that is cast is a spell the mage is holding. A spell that has been forged is a spell that holds itself.
+
+The forged state is reached when the mage allows the spell to be free and puts a wall around it. The spell wants to expand, the wall prevents it from expanding past a certain point, and the desire and the wall settle into an even spread. The result is a spell that is free enough to do its work and regulated enough not to become something else, and it needs no further attention from the mage while it lasts.
+
+The difference between casting and forging is the difference between telling clay to hold a shape and telling hardened clay to keep itself in shape. Only the second is possible, and only after the clay has hardened. Forging a spell that has not settled will not produce a wall. It will produce a deformation with a wall around it.
+
+There are two accounts of how the forged state is reached, and they disagree about whether it is a skill or a goal.
+
+One account holds that forging is a skill, learned by a mage who has done enough balancing to know how to build the wall, and that a mage either has it or does not. The other holds that forging is what happens to a spell that has been balanced well at the beginning, and that the mage's part is finished once the beginning is right, and that the state arrives on its own as the reward for balancing well rather than as a technique of the caster.
+
+The difference matters, because on the first account a mage should practice forging, and on the second he should practice balancing and then leave the spell alone. An unsettled mage will do both badly, practicing a technique that is not a technique while neglecting the only thing that was ever in his hands.
+
+Casting without the hand
+
+A spell is ordinarily held in a hand. The hand must be empty for the spell to be wielded with it, and the spell is spent from that hand by the casting, once.
+
+A mage whose hands are full is therefore a mage who cannot cast, and this is a limitation of the body rather than of the art. The art has an answer. The mage may use his mind as the hand. A spell cast this way is not thrown; it is intended, and the intention does the work the fingers would have done.
+
+The advantages are plain. It can be used when both hands are occupied, and it can be used more than once, where a hand-cast spell is spent by the casting.
+
+The disadvantages are just as plain, and they are the reason the practice has not replaced the hand. A spell cast by the mind costs more power for the same effect, and the effect is weaker than it would have been from a hand. The reason is not mysterious. A hand is a shape, and a shape is an imposition, and a spell that is loosed from a hand is already being told something about where it is and what it is for. The mind has no shape of its own, so the mage must supply one out of his will, and the supplying is charged for. The more power he puts behind the intention, the stronger the spell and the more times it will repeat, which means that a mage who works this way is choosing to spend more for less and to spend it again.
+
+A mage who has learned to do it well is dangerous in a way that is easy to miss. He is not the mage with the empty hands. He is the mage with a weapon in each of them, who is doing something else as well.
+
+What a spell is held in
+
+The same spell may be built to arrive in different ways, and the difference is not decoration.
+
+A spell may be held in the hand and loosed from it. It may be built as a projectile, in which case it leaves the mage from in front of him and travels to what it is aimed at. It may be built as a field, which appears where the mage puts it and charges, and when the charge is complete a being arrives in it, and which being arrives is a property of the spell and not a choice made at the moment. And it may be built as a condition laid on a target, which is the quietest of the four and the one that lasts longest.
+
+Conditions fall into three kinds. A blessing helps the one who bears it. A curse harms him. An effect does neither and simply is, and the third kind is where the strangest workings live, because a thing that only is can be mistaken for one of the other two by anyone who has not examined it. A condition may be built into the shape of a blessing and behave as a curse, and a mage who reads the name of a condition rather than its shape will be deceived by it.
+
+A condition is also how a created being is kept from becoming a problem. A thing made by a spell and left without instruction will not know what it is, and a copy that does not know it is a copy will not agree to disappear. The remedy is to give it a condition that tells it: that it is temporary, and that it must end, and roughly when. The amount of power put into the making decides how long it may stay. A maker who is generous with the power is buying time for his creation and taking on the risk of a thing that has had longer to decide about itself.
+
+Barriers
+
+A barrier is a spell whose nature is to refuse. It is built like any other spell and it is harder to hold than most, because a barrier must remain while other things happen.
+
+The stages are the same four. The mage gathers the mana suited to the kind of barrier he needs, he imposes the concept of the barrier, and he holds it steady until the whole of it has formed. The holding is the difficult part, and it does not end when the barrier appears. For as long as the barrier stands, the mage must keep its mana under control, and a mage who lets go of the control will find that his barrier has become a deformation in the shape of a wall.
+
+There is a phrase that describes the mages who do not have this problem: cast once, dispel later. A mage of that order puts the barrier up and does not regulate it afterwards, and the phrase does not include the regulating because there is none to do. How this is possible is the subject of two explanations that do not agree.
+
+One explanation is that the mage has found a way to make the spell work outside himself, so that the barrier's holding is done by the barrier and not by the caster. The other is that the mage keeps a place in his attention for the spell, and that the place is regulated automatically for as long as he lives and is not being attacked in his mind. The second explanation is convenient, and convenience is not an argument. The first is harder to accept, because it requires that a spell be given a thing that only a mage is supposed to have.
+
+What is not in dispute is the difficulty of fighting behind a barrier. Holding a barrier and trading blows at the same time is two works with one attention, and the barrier is the one that fails first, because a barrier fails quietly and a blow does not. Fighting behind a barrier means building it before the fight, or forging it, or not building it.
+
+A barrier that protects against everything will also protect against the mage's allies, and this is not a flaw. It is what a refusal is. A barrier that refuses enemies and admits friends must impose the concept of allies as well, and the imposing is another thing to hold, and the holding is another thing that can fail.
+
+Zones, and how a rule is made
+
+A zone is a region in which a particular order holds. The order is not a mood and not an agreement. It is a set of permissions, and the permissions are as real as a wall.
+
+An order mage changes a zone by declaring a rule. The declaration must be heard. This is not a formality: a rule that nobody has heard has not entered the zone, and a mage who declares into an empty place has changed nothing. What counts as hearing is the subject of disagreement. One account holds that the rule must be heard by a mind, and that a place with no minds in it cannot be ordered at all. Another holds that the zone itself is the hearer, and that the declaration is heard by the law of the place in the way that a bell is heard by a room.
+
+Where the accounts agree is on the consequence of a declaration that is heard. Everything in the zone is weighed against the new rule, and everything that the rule does not allow becomes law damage. The law damage does not choose. It falls on the action, and where the action cannot be separated from the person, it falls on the person.
+
+A rule may also be unmade, and the unmaking is harder than the making. A declaration that has been heard has been said, and a thing that has been said cannot be unsaid. It can be superseded by a later declaration, and the later declaration must carry more concept power than the earlier one or it will be overruled, and the overruling is silent. A declaration against a stronger rule will seem to have changed the zone, and the mage will find out otherwise when the first spell fails.
+
+Law damage
+
+Law damage is what happens when an action is taken that the local law does not allow. It is not a wound and it is not a punishment. It is the shape a forbidden action takes when it is attempted anyway.
+
+Magic is the bending of law. That is what it is for, and a mage who does not accept it will never cast. But the bending is done by a spell, inside the permissions that the spell has established, and an action that falls outside those permissions is not bent. It is refused, and the refusal arrives as law damage.
+
+The effects of law damage are specific. It temporarily disables magic in the thing it falls on. This follows from the definition: if magic is the bending of law, then a thing that has been struck by law damage has been reminded of the law, and the reminder holds it in place for a time. A mage struck by law damage does not lose his knowledge and does not lose his store. He loses the ability to bend, for as long as the damage lasts, and a mage who does not understand this will keep trying to cast and will conclude that his power has abandoned him.
+
+Law damage falls on the action rather than on the person whenever the law can reach the action. An order that forbids a thing will damage the thing that tries to do it. When the action is inseparable from the person, the person is damaged with it, and the damage is not a judgment. It is a consequence, and it falls where the action was.
+
+There is a second and slower kind of law damage, which a mage does to himself. A conceptual mage who spends more concept power than he holds begins to suffer damage from his own spells, and it accumulates quietly, and its only symptom is that his spells begin to fail. This is the most dangerous form of the injury because it is the one that arrives while the mage is doing exactly what he has always done, and because the natural response to a spell failing is to cast it harder.
+
+Where the accounts divide on what magic costs
+
+Every account of magic agrees that it costs something. No two accounts agree on what.
+
+One account holds that the cost is mental power, a store that is spent by casting and restored by rest, and that the size of a spell is paid for in that store before it is paid for in anything else. On this account a mage is a person with a purse, and the art is in knowing what to buy.
+
+A second account holds that the cost is sacrifice. Blood, an important possession, a part of the body, a portion of the life, or the soul itself may be spent to make a spell possible. On this account the purse is not a purse at all, and the mage who thinks of it as one will one day reach for a coin that is not in it.
+
+A third account holds that the cost is fatigue of the organ that holds magic, in the way that a muscle is tired by lifting. On this account there is no purse and no sacrifice, only a capacity that is worn down by use and restored by rest, and the danger is not bankruptcy but injury.
+
+A fourth account holds that the cost is a person, that a large working is paid for with a life, and that the payment is not always made by the mage who casts. On this account the small spell is nearly free and the large spell is a debt that is collected somewhere the mage cannot see.
+
+These are not four descriptions of one thing. They disagree about what is being spent, about who spends it, and about whether the spending can be refused. A mage may hold one of them and cast well for years. He may hold two of them and cast badly for a week and then understand something. What he cannot do is hold none of them, because a mage who does not know what he is paying will not notice when the price changes.
+
+Simple magic and sacrificial magic
+
+There are two roads through the art, and they differ in what they will not do.
+
+Simple magic is magic done with what the mage has: his mana, his hold, his concept power. It is repeatable, it is teachable, and it is limited by the mage. A simple spell costs what it costs and returns what it returns, and a mage who works only in this way will never make a thing that is larger than himself.
+
+Sacrificial magic is magic done with something given up. The giving may be blood, a possession the mage cannot replace, a limb or a sense, a stretch of his years, or the soul. What is given is not fuel in the way that wood is fuel. It is a price, and the price is what makes the spell possible rather than what makes it strong. A sacrificial spell does not run out of mana in the middle, because the mana was never the constraint.
+
+The two roads are not two ranks of the same skill. A mage may be a great simple mage and never touch sacrifice, and a mage may be a poor simple mage who reaches for sacrifice early because it does not require the hold that simple magic requires. This is the reason sacrifice is forbidden in most places where magic is taught. The forbidding is not squeamishness. It is the observation that the road is easier and that the ease is the trap.
+
+The measure of concept power
+
+Concept power decides which of two spells prevails when they meet, and there is a disagreement about what sort of quantity it is that has never been settled.
+
+On one account concept power is a store. A mage has a certain amount, he spends it, and he gets it back by rest, and sleep is the deepest rest. On this account a mage keeps an account that can be drawn down, and the skill of the craft is in knowing what to buy with what remains, and the failure mode is running out.
+
+On the other account concept power is a standing measure. A mage has a certain amount and that amount does not move. It is not spent by casting and it is not restored by sleeping, and what changes is not the amount but the mage's access to it, which is impaired by injury and by law damage and by nothing else. On this account a mage is not a purse but a weight, and the art of the craft is in not being diminished, and the failure mode is not bankruptcy but loss.
+
+The two accounts produce different mages. The first sort of mage husbands his strength and casts small spells on days when he expects to need a large one, and measures himself by how much he has left. The second casts as he pleases and measures himself by how much of himself he can still reach, and he will be careless about the small spells and terrified of the injuries that do not heal.
+
+Both accounts explain the same observations, which is why neither has been abandoned. A mage who has cast heavily is weaker afterwards, and both accounts say so. A mage who has slept is stronger, and both accounts say so. The difference appears in the mage who has cast nothing for a month and finds that he is no stronger than he was, and in the mage who has cast lightly for a year and finds that his great spell is no larger than it was. On the first account both of these are expected. On the second they are expected too, and the second account has the smaller number of surprises.
+
+A third position exists and is held mostly by those who have not had to bet anything on it. It holds that the store is real and that its size is fixed, so that a mage is born with a quantity that he spends and recovers and can never increase. This position is convenient because it explains the observed facts of both other accounts and requires no decision between them. It is also the position that makes a mage stop looking, and a mage who has stopped looking is a mage who will be surprised by the first thing his account did not cover.
+
+The mage's body
+
+Magic is done through an organ, and the organ is not a metaphor.
+
+The faculty that holds a spell is a part of the mage in the way that a hand is a part of him. It can be tired, it can be injured, and it can be used past what it can carry. Overcasting is felt as a heaviness behind the eyes and a slowness in the next attempt, and if the mage rests the heaviness goes and if he does not rest it does not.
+
+Sleep is the deepest rest available to the faculty, which is why a mage's day has a shape that other people's days do not have. A mage who has spent himself will sleep whether or not he intended to, and a mage who has spent himself badly will sleep and wake and find that the heaviness is still there.
+
+The body is also the thing that pays for the forms that use it. Transformation changes what the mage is made of, and the changing is done to a body that has to come back afterwards. Fire leaves a cough that lasts a season, and water leaves a coldness in the joints that does not leave. These are not punishments. They are the ordinary wear of a craft that uses the body as a material.
+
+What the body does not do is store mana in any useful way. A mage is not a vessel. He gathers what he needs for the spell he is building, and what he has gathered is in the spell and not in him, and a mage who tries to keep a reserve for later will find that the reserve has gone wherever unattended mana goes, which is everywhere.
+
+What a mage may do
+
+Magic is permitted, and what it is permitted to do is bounded by four things: what the world allows, what the mage can hold, what the mage can pay, and what the mage has been granted.
+
+The first bound is the law of the place. No spell may act against the permissions of a zone without first changing them, and the changing is itself a spell that must be held and paid for. Casting into a zone whose permissions have not been changed is casting into law damage.
+
+The second bound is the hold. A spell that cannot be balanced cannot be released, and a mage who attempts it will produce either a deformation or an explosion. This bound is not a rule imposed on magic. It is the shape of the act.
+
+The third bound is the cost, and the accounts of what the cost is do not agree, which means that a mage's sense of what he can afford is only as good as his account.
+
+The fourth bound is permission in the other sense: what has been granted to him by others. A barrier that admits allies requires the concept of allies, which is a thing the mage must know. A name that is forbidden cannot be used without law damage, whether or not the mage agrees with the forbidding. A contract with a necromancer binds a soul at the barrier between the worlds, and the binding holds whether the soul is willing or not, because it was made.
+
+What a mage may not do is a shorter list, and it is shorter because magic is not a moral system. Magic does not care whether the mage is kind. It cares whether the spell is held and whether the price is paid.
+
+The prohibitions that exist are therefore made by people and not by the art. Sacrifice is forbidden in most places where magic is taught, not because the art refuses it but because the cost is a life and the life is usually somebody else's. Necromancy is forbidden in most places for the same reason, and the necromancers who are permitted to work are permitted because they are trusted with the cost rather than because they have found a way around it.
+
+The one prohibition that comes from the art itself is against the spell that has not been paid for. A mage who casts past his store is not breaking a rule. He is borrowing, and the borrowing is taken out of the organ that does the work, and the organ does not send a bill until it is too late to refuse.
+
+What cannot be done
+
+The limits of the art are not the limits of a mage's strength. They are the places where there is no spell at all, and they are worth stating plainly because a great deal of harm has come from mages who assumed that a hard thing was merely a large one.
+
+No spell can be cast without mana. A will with nothing behind it is a wish, and a wish is not a spell, and no amount of faith or vision changes that.
+
+No spell can act on a thing whose nature it does not have. Fire cannot be imposed on a thing by a mage who has not imposed fire, and a mage who tries to reach a result without passing through a nature will produce a deformation that resembles the result and does not do it.
+
+No name can be unspoken. A name that has been used in the world has been used, and a referal mage may forbid it, transfer it, and discard it, and cannot make it as though it had never been said. This is why referal magic is feared by people who do not fear fire: the injury it does is not to the body and it is not undone by healing.
+
+No one may work the nether branch who has not been to the place where it is worked. The matter of the dead is not taught and cannot be borrowed, and a mage who attempts a nether spell without having handled spirit matter will find that the spell has no material and will fail at the gathering, and the failure is not dangerous. What is dangerous is the mage who decides that a substitute will do.
+
+And no spell may be released that has not been held. The four movements of a spell are not four stages that a hurried mage may compress. A spell that is gathered and imposed and released without the holding is a spell that was never balanced, and what leaves the mage's hands is not the spell he intended. It is the mana he gathered, carrying the nature he imposed, going wherever it likes.
+
+The last rule
+
+There is one rule that holds across every branch and every account, and it is the only one that a mage cannot argue with.
+
+A power that is not proper can stop being in control and do what is not wished for. Whoever gains the power to change the law must first hold it in his hand, and must not throw it without a plan, and must not use it without confidence. The power is not the danger. The danger is a mage who has the power and has not decided what it is for, because the spell will decide for him, and the spell has no plan and no confidence and no care.
+
+This is why the first lesson is small spells and the second lesson is the same small spells held longer, and why the mage who skips both will one day do something enormous by accident and will not be able to say afterwards what he meant.
+
+Magic is not a force that rewards ambition. It is a force that takes the shape of what is imposed on it, and a mage who has not shaped himself will impose himself, and the world will be changed in the shape of a man who did not know what he wanted.
+
+What the rules come to
+
+These rules are not a code and they are not a courtesy. They are the shape of the act, set down as plainly as the art allows, and a mage who keeps them casts. A mage who does not is doing something that resembles casting, and will go on resembling it until the moment it does not.
+
+They hold together because they are consequences of one fact. Mana has no action, and what it does is what has been imposed on it. From that come the four movements of a spell, the two ways a spell fails, the necessity of the hold, the difference between a spell that is carried and a spell that has been forged, and the reason law damage falls on the action rather than on the man. Understanding the first sentence of this article is understanding all of it in the way that a man who has understood a seed has understood a tree, which is to say he has the whole of it and none of it.
+
+What the art has not settled is the price. The accounts of what magic costs disagree, and the accounts of what concept power is do not agree either, and neither disagreement has been closed by argument or by observation. This is not licence to believe what suits. It is an instruction to find out which account a mage's own casting confirms, and to hold the question open for as long as the evidence is open, and to notice that a mage who has settled it too early has stopped measuring anything.
+
+What holds all of it together is a single expectation that the art places on the mage. He must know what he is asking for. A mage who knows what he is asking for may be wrong about the world, about the cost, and about the branch, and he will still be doing magic. A mage who does not know is doing something else, and the world will take the shape of whatever he was actually projecting, and he will not be able to say afterwards that he meant otherwise.

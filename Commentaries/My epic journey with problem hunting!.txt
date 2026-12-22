@@ -11,13 +11,13 @@ I even disabled the magic system yesterday! That was a hard choice to make, espe
 The magic system is getting in the way of development. I can't focus on fixing the enemy intelligence, improving the sound design, and strengthening the foundation of the system, not while constantly being distracted by the thought of adding new spells! I need to hunt down the problems of the game, one by one, so the grand spells will have to wait until december 15!
 Yes, I may not succeed, but I must try, so that I will regret nothing! With that, I woke up early, took a shower, and prepared. My hunting starts today!
 
-I quickly made a test script. I intended it to have less menues in the way, so I can get straight to the fights. But then, I realized that testing multi-character battles will become impossible without the ability to choose the number of players and opponents, as well as choosing a specific character to fight for each slot.
-So, I opened the main game instead to start a battle. It was surprisingly easy! The battle arena is just 3 menues away, starting from the main menu, to the actions menu, and finally, to the characters menu.
+I quickly made a test script. I intended it to have less menus in the way, so I can get straight to the fights. But then, I realized that testing multi-character battles will become impossible without the ability to choose the number of players and opponents, as well as choosing a specific character to fight for each slot.
+So, I opened the main game instead to start a battle. It was surprisingly easy! The battle arena is just 3 menus away, starting from the main menu, to the actions menu, and finally, to the characters menu.
 There was music, there was punching, and there was the victory screen. Going through all that should not slow down development speed. I realized that I did not need the script at all, so I deleted it and waved goodbye.
 
 The magic system is my first problem. So, what's problem 2? Enemy constantly falls!
 What's wrong with you? Do you not have enough balance? Do I need to experiment with balance stats just to see what your problem is?
-Fortunately for me, I can simply add a new character and call it A! That way, it will be the first character to appear, perfect for testing purposes. Since the menues in the game uses a constant for maximum characters, and that constant is an enum, I do not have to worry about destroying the interface at all!
+Fortunately for me, I can simply add a new character and call it A! That way, it will be the first character to appear, perfect for testing purposes. Since the menus in the game uses a constant for maximum characters, and that constant is an enum, I do not have to worry about destroying the interface at all!
 Welcome to the roster, A. May your time here serve us all by helping us better ourselves! Who knows, maybe you will manage to make me like you and add you as an official roster, but that would need me to come up with a name better than A.
 That does not matter right now! On your feet, on your legs, and show me the stats responsible for your poor balance. Be ready for sudden surges of power, as well as sudden losses of it!
 
@@ -32,7 +32,7 @@ Even if I add A before the Unknown Character point, the translation system would
 So, A is simply not going to help me at this point. Speaking of character signiture issues, even though the magic system is disabled, I was confident that I know the game enough to solve another problem. A magic related one!
 That is why, I improved the character creation functions. Yesterday, back when the magic system was still enabled, I accidentally cloned the practice target. I thought I was cloning myself!
 I am glad that accident happened, because it was informative. Instead of cloning the target practice normally, I discovered a problem! It is related to how the game handles a character signiture of 0.
-Since practice target has an ID of 0, passing 0 to the character creation function would let me choose a character. It is used for making allies and opponents appear in the arena. Unfortunately, I must now close 10 menues just to make 10 clones, which is also unfortunate!
+Since practice target has an ID of 0, passing 0 to the character creation function would let me choose a character. It is used for making allies and opponents appear in the arena. Unfortunately, I must now close 10 menus just to make 10 clones, which is also unfortunate!
 The reason why a practice target can appear instead of it being a random character to practice against is a special condition in the character selection menu. That special condition was not used by the cloning spell! Additionally, I knew that I would summon more characters later on, so it is better to separate menu-based character selection from event-based character selection.
 Thankfully, the new character creation functions should prevent this from happening again. But since there is no magic system right now, there is no way to find out! That is perfectly fine for me.
 I have also scrolled past my disabled magic system and relocated a section of it responsible for providing blessings and curses to a different file. I also added functions for complex alliance checking. In the future, I want items and objects used or summoned by characters to point back to them, and the alliance system should be able to detect that the items or objects are part of the alliance!
@@ -41,7 +41,7 @@ Additionally, since both the training and battle modes are designed to end once 
 How unfortunate. I must have made a mistake while updating my character creation functions. Looks like it is time to continue my hunting!
 
 9:54 am.
-So, I finally fixed the character creation functions. I faught with the first character, Article, against a mirror copy of himself, Article. They are both level 1.
+So, I finally fixed the character creation functions. I fought with the first character, Article, against a mirror copy of himself, Article. They are both level 1.
 I got punched. I counter-attacked. The enemy fell.
 Why does it feel so satisfying? Nothing is particularly special about what I did. I just changed the level to 1 and removed all masteries.
 I restored the character to level 10 and braught back the magic mastery, which is useless right now. It was still satisfying. I realized that the reason why is because I cannot press the charge mana button, and I can only rely on physical attacks.
@@ -55,7 +55,7 @@ In any case, there is another problem, of course. I just noticed it while writin
 The enemy has not fallen to the ground because of tiredness. Additionally, the enemy had not tried to defeat me yet, just patiently attacking me with light punches. Another problem!
 Looks like my problem hunting is working! The more I sit down with the problem, the more I understand its nature. And here I thought I will need to ask for help or argue with AI.
 A while ago, I realized that AI will not be able to help me, however fast it may be. People will not be able to do the same, since they do not know everything about the game like I do. I knew that no matter what, the only person who can make a difference is myself!
-Not to mention that the responses of AI is starting to become repetative to me. Compliment my decisions, question my decisions, write some pseudocode, pretend that the problem exists in another form, and finally, ask a question that will either help me understand the problem or distract me with another idea. Ugh!
+Not to mention that the responses of AI are starting to become repetative to me. Compliment my decisions, question my decisions, write some pseudocode, pretend that the problem exists in another form, and finally, ask a question that will either help me understand the problem or distract me with another idea. Ugh!
 Having that kind of response for some time now is starting to feel annoying. I need solutions, not instructions! And it turns out that I needed to be a solution hunter to finally find what I was looking for.
 But seriously, who was dodging? If Article thinks he is attacking himself, then he must have drunken some alcohol, which is strange. Last time I checked, there is no inventory system, drunk force, or even an alcohol item.
 No matter! I will fix this. Time to continue hunting!
@@ -126,7 +126,7 @@ That's it! Sitting down with the problem revealed the solution once again! And s
 I don't think I can keep working for much longer. I did manage to make extra sounds for the dagger. That is it for now.
 Before I go, I would like to write some reminders for myself tomorrow. Yesterday, my friend played Wonderscape. He opened the library menu and came back to it a couple of times.
 He was looking for an actual book. The library was supposed to be there, just to help me list every object that are included in the game. Useful for when I just want to read them in different languages.
-But he has a point there. Not only does the game need a good library, but also a translation for the help section in all the languages. So, one of the tasks I must work hard on is the completion of the library and help menues.
+But he has a point there. Not only does the game need a good library, but also a translation for the help section in all the languages. So, one of the tasks I must work hard on is the completion of the library and help menus.
 I have decided. Soon, the library will not be empty, the help menu will be the same, and all weapons will have the ability to be drawn! That is a quest.
 
 December 7.

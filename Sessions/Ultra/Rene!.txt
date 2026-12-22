@@ -1,0 +1,2625 @@
+Erel:
+Good afternoon, everyone, and welcome back. Today is not an interview.
+I know. I said that once before and then it turned into one anyway. This time I mean something smaller and more honest. A man wrote me a letter. He did not ask to be on the program. He asked for help.
+I read the letter twice and I said yes, and then I sat in this chair and wondered what exactly I had agreed to.
+He is not here to be looked at. That was the first thing he wrote, and he wrote it in a letter, which means he wanted it on paper before he met me. He has a story for you and a problem for me, and those are two different things, and he is going to keep them apart for as long as he can.
+I am going to read you one part of the letter, because it is short and because it is better than anything I could say about him.
+I do not wish to be interviewed. I have a story for your audience and they may have the one about linear algebra and the atoms. The rest is mine.
+That is the whole of what he gave me in advance. Everyone, this is Rene!
+
+Rene:
+Hello. Hello! Is that too loud? I have been told that I am too loud in small rooms.
+It is a very nice room. I am sorry, I am starting with the room. I do that. When I am nervous I describe the room and then I am less nervous, because the room is not the thing that is frightening me.
+
+Erel:
+Then what is?
+
+Rene:
+A dream.
+
+Erel:
+Oh!
+That is the first answer of the afternoon and it is already better than the last hundred I have had in this chair.
+So what is frightening you?
+
+Rene:
+That is a good question and I am going to answer it in eleven minutes. First, the room.
+
+Erel:
+The room! Ok! The room it is! Everyone, he has decided that the room comes first, and I am a host, so I follow.
+What do you hear?
+
+Rene:
+I hear the air conditioner on the left, and it is not a machine that is working hard, it is a machine that is being patient. I hear the floor under me, which is a rug on wood, because the sound of my chair changes at the edge.
+I hear you breathing before you ask a question, which is a habit you have and you do not know you have it.
+
+Erel:
+I do not know I have it?
+
+Rene:
+You take a small breath and then you start. Every time. It is the sound of a man deciding to be brave.
+
+Erel:
+Everyone, I have been in this studio for years and nobody has ever described it to me before! Nobody has ever told me that I breathe before I ask a question, and I have asked ten thousand questions in this chair!
+What else?
+
+Rene:
+I hear a microphone in front of me, and it is closer than I expected, and I am going to tap it, and you are going to tell me not to.
+
+Erel:
+Do not tap it!
+
+Rene:
+Too late.
+It is a good microphone. It has a nice weight. I am not going to do it again.
+
+Erel:
+Everyone! He tapped it! On the radio! I have been telling guests not to tap that microphone for twenty years and this is the first man who has done it while telling me that I was going to tell him not to!
+Does it sound different from the ones you use at home?
+
+Rene:
+It is heavier.
+
+Erel:
+It is heavier! That is the whole review! Everyone, we have a sound engineer in the building and he has just been replaced by a man who has been in this room for four minutes!
+I did not know the floor was wood under the rug.
+
+Rene:
+It is wood. Old wood. It gives a little in the middle of the room and it does not give near the wall.
+
+Erel:
+The floor gives?
+
+Rene:
+You can hear it when somebody walks. Near the wall the sound is flat. In the middle it is rounder. The floor is telling you where the beams are.
+
+Erel:
+Everyone, I have been standing on that floor every week of my life and I did not know what it was made of, and he has been in this room for four minutes and he knows where the beams are!
+Ok! I have to ask this now, and then I will leave it alone.
+How do you do that?
+
+Rene:
+Do what?
+
+Erel:
+Notice things. You have been in this room for four minutes and you know the floor and the chair and the way I breathe before I ask a question.
+
+Rene:
+I have always done it. When I was small I noticed that the sound of a room changes when somebody stands up, and I liked knowing it, so I kept doing it.
+It is the most useful thing I have. Most people look at a room and see the furniture. I listen to it and I know where everybody is standing.
+
+Erel:
+Oh! Everyone, I want you to notice that!
+He has just walked into my studio and told me that he can hear where everybody is standing, and he said it the way a man says he can drive.
+I have had guests in that chair who could do impossible things, and every one of them made sure I knew it. He has just told me the most remarkable thing about himself and he told it like a man telling me the time.
+
+Rene:
+It is not remarkable. It is attention. Anybody can do it. Nobody bothers.
+
+Erel:
+Is it not the sad part of the letter?
+
+Rene:
+No. The sad part of the letter is that almost everybody I know can only understand basic mathematics.
+
+Erel:
+Everyone, I have had a great many guests in that chair and not one of them has ever said a sentence like that to me. I had a teacher once who told me I was not a mathematics person. She said it kindly. She said it like a doctor saying a thing that could not be helped.
+
+Rene:
+She was wrong.
+
+Erel:
+I believed her for thirty years.
+I am not angry about it, and I am a little angry about it. Those are both true and I have decided to say both on the radio.
+
+Rene:
+That is the correct number of things to be.
+
+Erel:
+Hah! Everyone, I have been comforted by a man who has known me for four minutes!
+Ok. You wrote that you do not wish to be interviewed. So let us be exact. What are you doing here?
+
+Rene:
+I am here because I have a problem and I do not know who helps with this kind of problem.
+And I am here because your program has magic on it every week, and the people on your program have not died, which is a very low bar, but it is the only bar I have.
+
+Erel:
+A very low bar!
+
+Rene:
+I am not insulting you. I am telling you my method. When I do not know a thing, I look for the person who is closest to the thing and who is still standing. You are closest and you are still standing. So I wrote to you.
+
+Erel:
+And you expected an answer?
+
+Rene:
+No.
+
+Erel:
+And you brought a folder.
+
+Rene:
+I brought a folder. It is fat. The corners are soft because I have carried it around the house for a month and opened it too many times.
+The letter is in it, and the pages I did not send, and a page I am not going to show anyone.
+
+Erel:
+Why not?
+
+Rene:
+Because it is mine. I have very few things that are mine and I am not going to give them away on a program.
+That is not a rule I made up for today. That is a rule I made up when I was young and I have kept it, and it has kept me.
+
+Erel:
+What did it keep you from?
+
+Rene:
+Being read.
+
+Erel:
+Everyone, I am going to say what I see, because that is my job and I have been very good so far!
+You are sitting so far forward that you are almost not in the chair.
+
+Rene:
+Go on.
+
+Erel:
+Your hands are on your knees and one of them is doing a small thing, four fingers and then the thumb, over and over, like you are counting something you have already counted.
+
+Rene:
+I am counting something I have already counted.
+
+Erel:
+What are you counting?
+
+Rene:
+The number of things I have said that I cannot take back.
+
+Erel:
+And how many is that?
+
+Rene:
+Four.
+
+Erel:
+And you are smiling.
+
+Rene:
+I am smiling.
+
+Erel:
+You have been smiling since you sat down. Not a polite smile. A smile like a man who has decided to have a good time no matter what happens in the next hour.
+
+Rene:
+That is exactly what it is. I decided in the car.
+I am frightened and I am having a good time. Those are not opposites. I have never understood why people think they are opposites.
+
+Erel:
+Do you understand it now?
+
+Rene:
+No.
+
+Erel:
+Hah! Neither do I!
+You are frightened.
+
+Rene:
+Yes. That is the problem I mentioned. I am going to say it plainly now, because you have been patient and because I can feel that you are about to start guessing, and a host who is guessing is worse than a host who is asking.
+
+Erel:
+Am I guessing?
+
+Rene:
+You were about to.
+
+Erel:
+That is fair and also rude and I am going to allow it. Am I going to allow it? I am going to allow it.
+Go on.
+
+Rene:
+I kicked someone out of my dream.
+
+Erel:
+Everyone, that is not where I thought this was going. I want to say that on the record before we go any further. I thought we were going to talk about mathematics for an hour and I was looking forward to it.
+
+Rene:
+We are going to talk about mathematics for an hour. That is the deal. But you asked what is frightening me and I have decided to answer you in the order the answer comes in.
+
+Erel:
+Then tell me.
+
+Rene:
+I did it with my whole will, in a way that I did not know I could do, and I have not been able to do it again since, which is the strangest part, because you would think that a thing you can do once you can do twice.
+
+Erel:
+And you cannot?
+
+Rene:
+No.
+
+Erel:
+He was in your dream. Who was he?
+
+Rene:
+He said he was someone I knew. I did not believe him and I was frightened and I told him to get out of my mind, and he did.
+He left, and he did not argue, and he has not come back.
+
+Erel:
+He did not argue?
+
+Rene:
+He said one thing and then he was gone.
+
+Erel:
+What did he say?
+
+Rene:
+He said his name.
+
+Erel:
+And you did not believe him.
+
+Rene:
+I did not believe him. That is the whole of it. He said a name and I looked at him and I decided that the name did not fit the man, and I put him out of my head like a man putting out a cat.
+
+Erel:
+Then, months later?
+
+Rene:
+Then, months later, I learned that mana is spreading, and that things like him are coming out of it, and that they are not all the same, and that some of them are just people who arrived in a strange way and are trying to live.
+
+Erel:
+And that changed the four seconds.
+
+Rene:
+That changed the four seconds. Yes.
+And now I do not know whether I kicked out a monster or a person.
+
+Erel:
+Which one are you afraid it is?
+
+Rene:
+A person.
+
+Erel:
+Why?
+
+Rene:
+Because a monster would deserve it. That is the easy version. I have been hoping for the easy version and I am ashamed of how much I have been hoping for it.
+
+Erel:
+Ashamed?
+
+Rene:
+Yes. I have been sitting in a chair for a month hoping that the thing I threw out of my head was evil. I would like to be a man who does not hope for that. I am not that man yet.
+
+Erel:
+Everyone, I want you to hear what he just said, because it is the opposite of what a person usually says on this program. Usually somebody sits in that chair and tells me about a thing that happened to them. He has sat down and told me about a thing he did.
+
+Rene:
+I did do it. That is the whole point. If I did not do it, I would not be here.
+
+Erel:
+So what do you want from me?
+
+Rene:
+Not yet. I will tell you what I want to do, and I will tell you at the right time, and the right time is not now, because you have a story to collect first and I promised you the story.
+Also, I have not finished deciding.
+
+Erel:
+You have not finished deciding?
+
+Rene:
+I know what I want. I have not finished deciding whether I am allowed to want it. Those are different. A want is a direction. Permission is a thing you give yourself and then argue with.
+
+Erel:
+Everyone, this man has been here six minutes and he has already given me three sentences that I am going to be thinking about in the bath!
+Alright. The bargain, then. You said the audience can have linear algebra and the atoms.
+
+Rene:
+Yes.
+
+Erel:
+Why those two?
+
+Rene:
+Because they are the two things I can give away without giving myself away. Linear algebra is what I am learning. The atoms are how I learned how to learn.
+Neither of them is about the dream, and neither of them is about the man in the dream, and neither of them is about my life before this year, which I am not going to talk about.
+
+Erel:
+And if they take the rest?
+
+Rene:
+Then they have taken something. I have noticed that people do not always know the difference between a gift and a theft.
+
+Erel:
+What is the difference?
+
+Rene:
+A gift is a thing you put down. A theft is a thing somebody picks up while you are still holding it.
+
+Erel:
+That is a hard sentence.
+
+Rene:
+It is a true sentence. I would rather be true than hard. Usually they are the same and people are surprised.
+
+Erel:
+Ok! Then we do it your way. Mathematics first. I want to know how a man learns, and I have never once asked anybody that on this program, which is a failure I am going to fix in the next hour.
+Where do we start?
+
+Rene:
+At the beginning, but not the beginning you are thinking of. Not numbers. Before numbers.
+
+Erel:
+Before numbers? What is before numbers?
+
+Rene:
+The question of what a number is. Most people never ask it. They are taught to count before they are taught what counting is, and then they spend their whole life counting things they do not understand.
+
+Erel:
+And you asked it.
+
+Rene:
+I asked it in a document at two in the morning, and then I answered it, and then I read the answer back to myself and I was pleased, which is the most embarrassing thing I have said so far.
+
+Erel:
+It is not embarrassing! It is delightful! Everyone, he is embarrassed about being pleased with himself! That is the most human thing that has happened in this studio all year!
+Before numbers. All right. I am ready. What is a number?
+
+Rene:
+A number is the measure of a countable thing.
+
+Erel:
+That is a definition.
+
+Rene:
+That is a name. It is the same sentence. I do not know why people are frightened of one and not the other.
+
+Erel:
+Say that again!
+
+Rene:
+A number is the measure of a countable thing. Not the thing. The measure of it. The thing is a chair. The number is how many chairs.
+If you confuse the two you will spend your life counting chairs and wondering why the numbers do not feel like chairs.
+
+Erel:
+Have you met people like that?
+
+Rene:
+I am people like that.
+
+Erel:
+Hah! Everyone, I want to point out that he said that in the voice of a man reading a weather report. He is not showing off. He is telling me the time.
+
+Rene:
+I am telling you the time. Yes. That is exactly it.
+
+Erel:
+And a symbol?
+
+Rene:
+A symbol is a picture with a meaning.
+
+Erel:
+A picture!
+
+Rene:
+A picture. A plus sign is a picture of a thing you do with your hands. You take two things and you put them together and now there are more of them. Somebody drew that once and everybody agreed and now it is a picture that means a thing you do with your hands.
+
+Erel:
+So mathematics is a picture book.
+
+Rene:
+Mathematics is a picture book for things you cannot see. That is why I like it. I have spent my whole life looking at things, and the things I could not see were always the interesting ones.
+
+Erel:
+Oh! Everyone, did you hear that? He just turned the whole thing around and I did not see it coming!
+Say that again, slowly, because I want it on the recording twice.
+
+Rene:
+Mathematics is a picture book for things you cannot see. A picture is for a thing you can see. A symbol is for a thing you cannot.
+That is the whole invention. That is the thing that people did once and then forgot they had done.
+
+Erel:
+What did they forget?
+
+Rene:
+That they made it.
+
+Erel:
+Everyone, I am going to be honest with you. I have never thought about a plus sign in my life. I have used it ten thousand times. I have never once thought about the man who drew it.
+And counting?
+
+Rene:
+Counting is a skill that lets us keep track of the measurement of a thing. When the thing becomes greater, the count increases. When the thing becomes lesser, the count decreases.
+We are taught it when we are small and then it becomes effortless, and because it becomes effortless we stop noticing that it is a skill.
+
+Erel:
+You sound angry about counting.
+
+Rene:
+I am not angry. I am admiring. It is the only skill I know that everybody has and nobody remembers learning.
+
+Erel:
+Do you remember learning it?
+
+Rene:
+No. That is the point.
+
+Erel:
+That is a very good sentence and I am going to steal it!
+Ok! Here is what I want to do, everyone. He wrote a document.
+
+Rene:
+Yes.
+
+Erel:
+I read it. And in the document he did something that I have never seen anybody do, and I want him to do it here, live, because I do not believe it until I hear it.
+You named the numbers!
+
+Rene:
+I named the numbers.
+
+Erel:
+You named the numbers! Not the digits. The numbers! You gave them personalities!
+
+Rene:
+I gave them descriptions. A personality is a thing that argues with you. A description is a thing you can check.
+
+Erel:
+Which one are these?
+
+Rene:
+Descriptions. They argue anyway.
+
+Erel:
+Hah! Everyone, he is already defending himself and I have not accused him of anything! Why is he defending himself?
+Ok. Give me one!
+
+Rene:
+Zero. When it is alone, it means no count. When it is at the end of a higher number, it means that the number is multiplied by the total number of fingers on two regular hands.
+
+Erel:
+The total number of fingers on two regular hands! Why not just say ten?
+
+Rene:
+I could have said ten. I said the other thing because when I was small nobody told me what a zero at the end did, and I worked it out by looking at my hands, and the sentence I worked it out with is the sentence I kept.
+
+Erel:
+That is the most Rene sentence I have heard so far and I have known him for twelve minutes. How am I supposed to follow that?
+Next!
+
+Rene:
+One. A powerful number. It cannot be multiplied or divided into anything else.
+
+Erel:
+Wait! One can be multiplied by anything and it stays one. So what does powerful mean?
+
+Rene:
+Yes. That is what powerful means. It does not change. You can put it with anything and it comes out the same. That is not weakness. That is the only thing in the room that cannot be argued with.
+
+Erel:
+Do you argue with it?
+
+Rene:
+Every day.
+
+Erel:
+Huh! Ok! That is a very good answer and I hate it a little.
+Next!
+
+Rene:
+Two, four and eight. Strong numbers. Numbers multiplied or divided by these can always be multiplied or divided without fear.
+
+Erel:
+Without fear!
+
+Rene:
+Without fear. You can halve them and halve them again and you will land on a whole thing every time. They do not leave you with a piece. They are generous.
+
+Erel:
+And the others do?
+
+Rene:
+The others leave a piece.
+
+Erel:
+Three.
+
+Rene:
+Three. A complex number. When divided, it can run forever.
+
+Erel:
+Run forever?
+
+Rene:
+One divided by three does not stop. It goes on and on and it never lands. It is a door that does not close. You can write it down and you can use it and it will still be running when you are dead.
+I do not mean that as a threat. I mean it as a fact about a door.
+
+Erel:
+Does that frighten you?
+
+Rene:
+It did.
+
+Erel:
+And now?
+
+Rene:
+Now it is the best thing about it.
+
+Erel:
+Five.
+
+Rene:
+Five. Eternal. Multiply it or divide it and there will always be a five at the end.
+
+Erel:
+Always?
+
+Rene:
+Always. Five times three is fifteen. Five times seven is thirty five. Five times nine is forty five. The five does not leave. You can put anything next to it and the five will still be there at the end, like a man who refuses to move out of a house.
+
+Erel:
+Do you know a man like that?
+
+Rene:
+I know three.
+
+Erel:
+Everyone, he has just described a number as a stubborn tenant and I am going to remember that for the rest of my life! Am I right to?
+Seven!
+
+Rene:
+Seven. Swinging. The end of it can jump by two.
+
+Erel:
+Show me!
+
+Rene:
+Seven, fourteen, twenty one, twenty eight, thirty five, forty two. The last number goes seven, four, one, eight, five, two. It jumps by two each time and it comes back around.
+
+Erel:
+Do it again. Slower.
+
+Rene:
+Seven. Fourteen. Twenty one. Twenty eight. Thirty five. Forty two. Forty nine.
+Seven, four, one, eight, five, two, nine.
+
+Erel:
+That is not mathematics! That is a dance!
+
+Rene:
+It is both. That is the point. I have been trying to tell you that for fifteen minutes and you keep agreeing with me in the wrong way.
+
+Erel:
+What is the right way?
+
+Rene:
+Do not agree. Check.
+
+Erel:
+Everyone, I have been told off! On my own program!
+Nine!
+
+Rene:
+Nine. Flowing. The end of it always jumps by one.
+
+Erel:
+Nine, eighteen, twenty seven.
+
+Rene:
+Nine, eight, seven. And then thirty six, forty five, fifty four. Six, five, four. It flows down and it never breaks.
+
+Erel:
+Everyone! I want you to know that I have a calculator in my pocket and I have checked two of those and he is right, and I am annoyed about it!
+Why did you do this? Not the names. The work. Why did you sit down and name the numbers?
+
+Rene:
+Because I could not remember them.
+
+Erel:
+You could not remember the numbers?
+
+Rene:
+I could not remember what they did. I could remember the digits. The digits are easy, there are only ten of them. But when I was learning, a number was a shape on a page that did not mean anything to me yet, and I had to hold the behaviour of it somewhere, and the behaviour would not stay in my head as a rule.
+
+Erel:
+So what did you do?
+
+Rene:
+I gave each one a description that was also a picture, and then the behaviour stayed. I did not do it to be charming. I did it because I was failing.
+
+Erel:
+You were failing!
+
+Rene:
+I was failing at arithmetic in a school where everybody else could do it, with a book in front of me that explained nothing, and I did not have the word for what was wrong.
+So I made the numbers into people. People I could remember. A stubborn five. A generous four. A three that runs.
+
+Erel:
+And it worked?
+
+Rene:
+It worked. That is the part that still surprises me. It worked and nobody told me it was allowed.
+
+Erel:
+Who would have told you?
+
+Rene:
+A teacher. Any teacher.
+
+Erel:
+Everyone, I want to sit with that for a second. I have been in this chair for years and I have never once had a guest tell me that the trick that saved them was not in the book.
+Fractions.
+
+Rene:
+Fractions! I love fractions. I want to say that before I say anything about them, because people say fractions are where they gave up, and I want it on the record that fractions are where I started to be happy.
+
+Erel:
+Why do you love them?
+
+Rene:
+Because a fraction is a number that is not complete.
+
+Erel:
+A number that is not complete!
+
+Rene:
+Yes. One half. One third. One fourth. Those are numbers that have not finished. And then there is another kind, a complete number and an incomplete number standing next to each other. One and a half. One and a third. One and a fourth.
+
+Erel:
+What does a number that has not finished look like?
+
+Rene:
+I have a picture for it. A small butterfly. Tiny, beautiful and hard to catch.
+
+Erel:
+A butterfly!
+
+Rene:
+A butterfly. That is what a fraction is to me. It is not a piece of a cake. Everybody teaches it as a piece of a cake and then everybody is hungry and nobody is learning.
+A cake is a thing you can see. A fraction is a thing you cannot see. If you teach it with a cake, the student remembers the cake.
+
+Erel:
+What do you want them to remember?
+
+Rene:
+The butterfly.
+
+Erel:
+Everyone, that is the first time anybody has explained fractions to me in a way that made me want to argue, and I mean that as a compliment! I have been taught fractions. I have never once argued with them.
+Ok! Test. Give me a hard one!
+
+Rene:
+There is one large cookie and three people, and they do not want the same amount. How is that written?
+
+Erel:
+One large cookie, three people, different amounts. I would cut it in three and be done. Would that be wrong?
+
+Rene:
+Then you have made three people equal, which is not the same as making them happy. Cut it into six. Person one gets one of the six. Person two gets two. Person three gets three.
+
+Erel:
+And that is one sixth, two sixths, three sixths. Is that right?
+
+Rene:
+Yes. And they add up to six sixths, which is one cookie, which is the whole thing, and that is the first time in the story that anybody checks their work.
+
+Erel:
+You check your work!
+
+Rene:
+I check my work. I check it twice. I check it because I have been wrong in front of people and I did not enjoy it, so I have to know whether it is right, and knowing is slower and it is the only thing I have.
+
+Erel:
+Is it always slower?
+
+Rene:
+Always.
+
+Erel:
+That is going in the report. Is that all right?
+Ok! Harder! Two different sizes. Six tenths and three ninths.
+
+Rene:
+Ah! Now you are being cruel and I am delighted.
+Six tenths and three ninths. You cannot add them. They are measuring different things with different rulers. You have to find a ruler that both of them can be measured with.
+
+Erel:
+And how do I find it?
+
+Rene:
+You count up. Ten, twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety. Nine, eighteen, twenty seven, thirty six, forty five, fifty four, sixty three, seventy two, eighty one, ninety.
+
+Erel:
+Hold on! Hold on! I am writing this down! Where was I?
+
+Rene:
+Ninety is in both lists. That is your ruler. That is the least common denominator, which is a terrible name for a very good idea.
+
+Erel:
+Why ninety?
+
+Rene:
+Because it is the first place the two lists meet. Ten gets there in nine steps. Nine gets there in ten steps. It is the smallest place they agree.
+
+Erel:
+A terrible name?
+
+Rene:
+Least common denominator. Four words. Three of them are doing nothing. It should be called a shared ruler. Then a child would understand it and a teacher would have to explain less.
+
+Erel:
+Are you going to rename it?
+
+Rene:
+I have. Nobody uses it.
+
+Erel:
+Everyone, he has just improved mathematics and he did it in a chair! Who does that?
+Show me the multiplication!
+
+Rene:
+Ten went up nine times to reach ninety. Nine went up ten times. Whatever you did to the bottom you must do to the top, because a fraction is a thing and you are not allowed to change the thing, you are only allowed to change how you write it.
+So six tenths becomes fifty four ninetieths. Three ninths becomes thirty ninetieths.
+
+Erel:
+Fifty four over ninety. Thirty over ninety. And then I add them and I get eighty four over ninety.
+I got it right!
+
+Rene:
+You got it right.
+
+Erel:
+I got it right! Everyone, I did a fraction on the radio and I got it right and I am fifty years old!
+That is a good feeling! That is a really good feeling! Is that what it is like?
+
+Rene:
+Yes. That is exactly what it is like. That is what I have been trying to tell people and they look at me like I have told them I enjoy the dentist.
+
+Erel:
+Hah!
+
+Rene:
+I know.
+
+Erel:
+Everyone, I have just been told that learning feels like the dentist for most people and I cannot argue with it!
+I have one more and then I am going to let you rest, because I can hear that your voice is doing the thing where it gets quieter.
+You said in the letter that you had a question that lines could not answer.
+
+Rene:
+I did say that.
+
+Erel:
+What was the question?
+
+Rene:
+How do you close a thing without a corner?
+
+Erel:
+Say that again!
+
+Rene:
+A line does not close. You can make it as long as you like and it is still a line and it has two ends and neither of them meets the other. Put two lines together and you have a corner. Put four together and you have a box, and a box is closed, and a box is made of corners.
+So. How do you close a thing without a corner? A line cannot do it. Lines are the wrong tool. You need something that is not a line and I did not have one.
+
+Erel:
+And did you find it?
+
+Rene:
+I found it.
+
+Erel:
+How?
+
+Rene:
+I am not going to tell you.
+
+Erel:
+You are not going to tell me!
+
+Rene:
+I am not going to tell you. It is one page in a document and it is the only page in that document that is mine alone. I wrote it in a way that nobody else would write it and I would like it to stay that way for one more hour.
+
+Erel:
+That is the most infuriating thing anyone has ever said to me in this chair! And I have interviewed a man who would not say his own name!
+
+Rene:
+Go on.
+
+Erel:
+Fine! Fine! We will come back to it. Everyone, mark the time. He has a page and he is not showing it.
+All right. The atoms. You said the atoms are how you learned how to learn, and I have been thinking about that sentence for two days and I still do not know what it means.
+
+Rene:
+It means that the atoms were the first thing I tried to understand that nobody was going to test me on.
+
+Erel:
+Oh, that is a very good place to start! Go on.
+
+Rene:
+In school, everything has a test at the end. So you learn it to the test, and the test tells you when to stop, and stopping is the thing you are actually being taught.
+Nobody says that. But that is what a test is. It is a bell that tells you that you are allowed to stop thinking about a thing.
+
+Erel:
+And the atoms had no bell.
+
+Rene:
+The atoms had no bell. Nobody was going to ask me. I was never going to be graded. So I had to decide for myself when I understood it, and I discovered that I did not know how to do that.
+
+Erel:
+You did not know how to decide when you understood something. How do you decide?
+
+Rene:
+I did not. I could decide when I had memorised something. That is easy. You say it back and it comes out the same and you feel a small warm thing and you call it understanding.
+But I could not decide when I had actually got it, because nobody had ever asked me to. So I sat down with the atoms and I found out that I had been faking it for years.
+
+Erel:
+How did that feel?
+
+Rene:
+Like being caught.
+
+Erel:
+Everyone, I want to sit with that for a second, because I think half the people listening just got caught as well. I know I did.
+
+Rene:
+Yes.
+
+Erel:
+I have been faking a great many things for a very long time and I have been calling the warm feeling understanding.
+Why the atoms? Of all the things with no bell, why that one?
+
+Rene:
+Because of lightning.
+
+Erel:
+Lightning!
+
+Rene:
+I wanted to know how lightning works. Not the weather. The lightning. How a thing in the sky decides to go from the sky to the ground, and why it goes where it goes, and what it is made of while it is doing it.
+
+Erel:
+Is that not a beautiful thing to want to know?
+
+Rene:
+It is a beautiful thing to want to know and it is a terrible thing to ask a machine about.
+
+Erel:
+Why terrible?
+
+Rene:
+Because the machine knows all the words.
+
+Erel:
+Ah.
+
+Rene:
+It knows every word. It has read everything. And when you ask it a question, it gives you the words in the order that the words usually come in, and the order is correct, and you read it, and you feel the small warm thing, and you have learned nothing.
+
+Erel:
+Give me an example! I want to hear the actual argument!
+
+Rene:
+I asked it what a charge is.
+
+Erel:
+And it said?
+
+Rene:
+It said a property of matter.
+
+Erel:
+Which is true.
+
+Rene:
+Which is true and useless. So I asked what a property is. It said an attribute. I asked what an attribute is. It said a quality. I asked what a quality is and it said a characteristic.
+And I said, you have given me four words and no thing. You have walked me around a circle and you have called it an answer.
+
+Erel:
+What did it say to that?
+
+Rene:
+It apologised.
+
+Erel:
+Hah! Everyone, I have had that exact conversation with a person and I did not have the words to complain about it! He had the words. He was eleven years old in his head and he had the words!
+
+Rene:
+I was not eleven. I was older. That is worse.
+
+Erel:
+Why is it worse?
+
+Rene:
+Because by then I had been doing it for years and I had a lot of confidence in a thing that was not there.
+
+Erel:
+Everyone, that is the most useful thing anybody has said in this studio, and it was said by a man who failed a quiz.
+
+Rene:
+Say it.
+
+Erel:
+I want to say something about failing. I have failed a great many things and I have never once become curious about them. I became ashamed, and then I became busy, and then I forgot.
+
+Rene:
+Go on.
+
+Erel:
+He became curious.
+I do not know how a person does that and I am going to be thinking about it.
+So what did you do?
+
+Rene:
+I stopped asking it what things are and started asking it what things do.
+
+Erel:
+Ah! There it is! Everyone, that is the sentence! That is the whole man in one sentence!
+
+Rene:
+If you ask what a thing is, you get a word. If you ask what a thing does, you get a picture. And a picture is something I can hold.
+
+Erel:
+So the machine became useful.
+
+Rene:
+The machine became useful. And then it became something else, which is the part I have never told anybody.
+
+Erel:
+Everyone, he has just said the thing that hosts dream about! Nobody move!
+
+Rene:
+I was asking it about how lightning moves through air, and it gave me a picture, and the picture was wrong.
+
+Erel:
+The picture was wrong?
+
+Rene:
+Not wrong in the way that a lie is wrong. Wrong in the way that a drawing of a house is wrong when you wanted a drawing of the person inside it. It was the right shape and the wrong thing.
+
+Erel:
+How did you know?
+
+Rene:
+Because I had been building the picture in my head while it talked, and my picture did not match, and I could feel the place where it did not match. It was like a floor with one board that gives when you step on it.
+
+Erel:
+You felt the bad board!
+
+Rene:
+I felt the bad board. And I did not have anybody to tell, so I told myself, and the way I told myself was to make a voice that would explain it the way I needed it explained.
+
+Erel:
+The internal teacher!
+
+Rene:
+The internal teacher.
+
+Erel:
+Everyone, I need to say something and then I need him to keep going. I have met a man on this program who talks the way he is describing.
+
+Rene:
+Yes.
+
+Erel:
+Not a teacher. A guest. He could not get a technical word out of his mouth if you paid him, and he could explain anything, and he explained it with pictures and consequences and nothing else.
+
+Rene:
+What was his name?
+
+Erel:
+I am not going to tell you, because you would look him up and then you would have his voice in your head instead of yours.
+
+Rene:
+That is a good reason. That is a better reason than most people give me.
+
+Erel:
+Was it him? I do not know. It cannot be him. It is a way of talking.
+
+Rene:
+It is a way of talking, and that is better. A man is one man. A way of talking can be learned by anybody.
+
+Erel:
+Oh! Everyone, that is very good and I am annoyed that he thought of it before I did!
+Is the teacher still there?
+
+Rene:
+Yes.
+
+Erel:
+Can you call it up now?
+
+Rene:
+I do not call it up. It is not a thing I call. It is a way I talk to myself when I am stuck, and I have used it so many times that it has a voice and the voice has opinions.
+I can do it if you want. But it will be strange for you, because it will not sound like me.
+
+Erel:
+I want it! Everyone, we are going to hear a man talk to himself in the voice he built, on the radio, and I have never been more excited about anything in my professional life!
+Go on! Ask yourself something!
+
+Rene:
+All right.
+Rene, what is a matrix?
+A matrix is a table of numbers that moves a thing from one place to another.
+No. That is a definition and definitions are the thing you are bad at.
+A matrix is a table of numbers, and each row is a hand, and each column is a direction, and when you put a thing in front of it the table takes hold of the thing and moves it. The numbers are not the thing. The numbers are how hard each hand pulls.
+Good. Now say it again without the hands.
+A matrix is a table of numbers that takes a point and puts it somewhere else, and the numbers are the instructions for how far to move it in each direction.
+
+Erel:
+Stop! Stop, stop, stop!
+Everyone, I want you to notice what just happened. He asked himself a question, he gave himself a bad answer, he told himself off, and then he gave himself a good one. In about fifteen seconds. On the radio. In front of a host who is now questioning his entire education.
+
+Rene:
+It is not fast. It took years to get that fast.
+
+Erel:
+It looked fast.
+
+Rene:
+It looks fast because you did not hear the years.
+
+Erel:
+That is going on my wall as well! Everyone, my wall is getting very full! Do you have a bigger wall?
+All right! Matrices! This is the part of the letter that I did not understand, and I read it three times, and the third time I understood one sentence and I want to check it.
+You failed a quiz.
+
+Rene:
+I failed a quiz.
+
+Erel:
+In linear algebra.
+
+Rene:
+In linear algebra, which is my favourite subject, which is the subject I love, which is the subject I had been telling everybody about in a way that made them stop talking to me.
+
+Erel:
+And you failed!
+
+Rene:
+I failed the quiz and I did not wish to fail the exam too. So I wrote to my professor and I said, this is my favourite subject and I want to show it by doing my very best, and I am struggling with equations and with calculating determinants quickly and with some other formulas, and I do not wish to let that happen again.
+
+Erel:
+You wrote that to a professor!
+
+Rene:
+I wrote that to a professor. I have never been able to write anything to anybody without saying the true thing in it. It is a defect. It has cost me friends.
+
+Erel:
+It is not a defect, it is a whole personality, and I am going to come back to it.
+What happened next?
+
+Rene:
+He gave me a lecture. Not a telling off. A lesson. He sat with me and he taught me the thing again, in a different order, and I recorded it, and I listened to it at home.
+
+Erel:
+And?
+
+Rene:
+And I listened to the recording at home and I could not follow it, and I sat there with my hand on the desk and I thought, this is the subject I love and I cannot hear it.
+
+Erel:
+Oh no!
+
+Rene:
+And then I did the thing I do, which is that I got curious about why I could not hear it, instead of being sad about it. I am not a saint. I was sad first. I was sad for an evening. And then I got curious, because being sad is boring and being curious is not.
+
+Erel:
+How long were you sad?
+
+Rene:
+An evening.
+
+Erel:
+One evening!
+
+Rene:
+One evening. And then the evening was over.
+
+Erel:
+Everyone, I have been sad for a week about a thing a man said to me in a car park. He was sad for one evening and then he got curious.
+What did you find out?
+
+Rene:
+That I was hearing the whole matrix as one sentence.
+
+Erel:
+One sentence!
+
+Rene:
+One sentence. Every number in the table, in a line, with no shape. And a table is a shape. A table is not a sentence. If you read a table as a sentence you have thrown away the only thing that made it a table.
+
+Erel:
+So what did you do?
+
+Rene:
+I slowed it down. I had been speeding recordings up for years because I wanted to get through them fast, and now I slowed it down, and I listened to it say the word column, and I waited, and I listened to it say the next column, and I made a room in my head for each one.
+
+Erel:
+Why did you speed it up in the first place?
+
+Rene:
+Because everybody else could get through a lecture faster than me and I wanted to be in the same room as them.
+
+Erel:
+Everyone, that is the saddest reason I have ever heard for anything.
+And then what happened?
+
+Rene:
+And after a while, every time I heard the word column, my mind made the room before I asked it to.
+
+Erel:
+You built rooms in a sentence!
+
+Rene:
+I build rooms in everything. That is why I am good at this and bad at parties.
+
+Erel:
+Hah! Everyone, he has a joke! He has been holding out on me for forty minutes and he had a joke the whole time! Where was that for forty minutes?
+So you learned to hear tables.
+
+Rene:
+I learned to hear tables. And then I learned matrices. And then I got to the part of the letter that I have been wanting to tell you about since I sat down.
+
+Erel:
+Which is?
+
+Rene:
+I want to build a game that compliments me when I solve a matrix.
+
+Erel:
+I am going to need a second. Everyone, I am going to drink some water and take a second, and then I am going to ask a question about that.
+
+Rene:
+Are you all right?
+
+Erel:
+I am fine. I am absolutely fine. I have just had a very strange thought and it has gone now, and I am going to ask you about the game.
+Why a game?
+
+Rene:
+Because a game is a teacher that is glad you are there.
+
+Erel:
+Say that again!
+
+Rene:
+A game is a teacher that is glad you are there. A teacher in a school is glad you are there in the way that a man is glad the bus came. A game is glad in a different way. It wants you to keep going. It puts a thing in front of you that is too hard and then it waits, and when you do it, it tells you that you did it, and the telling is part of the teaching.
+
+Erel:
+And you want a game that tells you that you did it. Why?
+
+Rene:
+I want a game that tells me that I did it in the voice of a thing that is happy for me. Not a machine voice. A voice that is happy. I want to sit down at a table and solve a matrix and hear something say, yes, that is right, and then give me a harder one.
+
+Erel:
+And you would rather have that than a person telling you?
+
+Rene:
+I would rather have both. But a person gets tired and a game does not, and I am a lot of work.
+
+Erel:
+You are a lot of work!
+
+Rene:
+I am a lot of work. I ask a question and then I ask what the question meant and then I ask what the words in the question meant, and by the third question most people have found something else to do.
+
+Erel:
+I have not found something else to do! Am I?
+
+Rene:
+You are being paid.
+
+Erel:
+I am being paid and I would do it for free! Everyone, I would do it for free!
+Ok! The exam!
+
+Rene:
+I passed.
+
+Erel:
+You passed!
+
+Rene:
+I passed and I enjoyed it.
+
+Erel:
+You enjoyed an exam!
+
+Rene:
+I enjoyed it because I knew most of the questions and because I finished, and because for two hours there was nothing in the world except a table of numbers and a thing I had to do with it. Nobody was sad. Nobody had left. Nobody was waiting for me to be normal. There was just the table.
+
+Erel:
+Everyone, I have never in my life heard anybody describe an exam as a safe place! And I am going to think about that for a long time.
+
+Rene:
+I know.
+
+Erel:
+I have described an exam as a war. Everybody I know has described an exam as a war. He has described one as a room with a table in it and nobody in it who wanted anything from him.
+
+Rene:
+Yes.
+
+Erel:
+And that is the mathematics. That is what you came here to give away, and you have given it, and I want to say something before we leave it.
+I have been a host for twenty years and I have never had a guest make me feel stupid in a way I enjoyed.
+
+Rene:
+That is a compliment.
+
+Erel:
+It is the highest compliment I have. Do you know how rare it is to be taught by somebody who is not showing off?
+
+Rene:
+No.
+
+Erel:
+It is very rare. I have been taught by experts my whole life and most of them were showing off.
+There is one more thing I want to ask about the mathematics, and then we are going to the thing you came here for.
+
+Rene:
+Go on.
+
+Erel:
+You said in the letter that you want to make a world inside a computer. Is that still true?
+
+Rene:
+Yes. Every time I learn a piece of it, something in the world becomes possible. A matrix is a way to move a thing. A vector is a coordinate. A circle is a thing that closes. I am not building anything yet. I am collecting the pieces.
+
+Erel:
+Collecting them for what?
+
+Rene:
+For a world. I want to make a world inside a computer one day, and a world inside a computer is made of rules, and the rules are made of things I understand, and I understand about four of them.
+
+Erel:
+Four out of how many?
+
+Rene:
+I do not know. That is the problem with a world. You cannot count the pages you have not written.
+
+Erel:
+Everyone, that is the most frightening sentence I have heard all afternoon! And I have interviewed a living weapon! Am I wrong?
+All right. Everyone, I have been dreading this for about twenty minutes, and I am going to say why before I ask it.
+
+Rene:
+Go on.
+
+Erel:
+A host asks a guest what they want at the end of the hour. It is the easiest question in the job and it is the one that gets the biggest answer, and I have done it a hundred times, and I know exactly what to do with my face while the answer is happening.
+
+Rene:
+Do you want me to wait?
+
+Erel:
+I do not know what to do with my face right now. So I am going to ask it and then I am going to be quiet, which is not something I am known for.
+Rene. What do you wish to do?
+
+Rene:
+I wish to meet this man in my dreams, in front of someone who can help me.
+
+Erel:
+In your dreams.
+
+Rene:
+In my dreams. That is where he was. That is the only room I have ever seen him in and it is the only room where I know the shape of the floor.
+And in front of someone who can help me, because I do not trust myself in there. I have already made one decision in that room and it was the worst decision I have ever made, and I made it in four seconds, and I have been living in the four seconds ever since.
+
+Erel:
+You want a witness.
+
+Rene:
+I want a witness. Yes. I did not have the word for it until you said it. A witness is a person who is there so that the thing that happens is a thing that happened, and not a thing that I remember in a way that suits me.
+
+Erel:
+Everyone! I want you to notice that he did not ask me for magic. He asked me for a witness. He has been on a program about magic for an hour and what he wants is somebody in the room.
+
+Rene:
+Magic is not the thing I need. Magic is the thing that made the problem. I need a person.
+
+Erel:
+And why me?
+
+Rene:
+Because you have had them on your program. The magical ones. You have sat across from them and asked them questions and they did not kill you, and more than that, you talked about them afterwards like they were people with habits. I listened to three of your programs and I thought, that man is not frightened of them in the way that I am frightened of them.
+
+Erel:
+I am frightened of them constantly.
+
+Rene:
+But not in the way that I am. Your fright has a shape. You are frightened of what they will do. I was frightened of what he was, and those are not the same, and one of them can be argued with.
+
+Erel:
+Ok. Here is the thing. And I am going to say all of it before you answer, because if I say half of it and then stop, you will answer the half, and the half is not fair.
+There is a person in this building.
+
+Rene:
+...
+
+Erel:
+I am not going to tell you his name. I am not going to tell you what he is. I am going to tell you what I know and what I do not know, and then you are going to tell me yes or no, and both answers are allowed and neither one gets argued with.
+
+Rene:
+Say it.
+
+Erel:
+I know a man. He came to this program. He sat where you are sitting and he told me a story that had a name in it, and the name was Rene.
+Then your letter arrived, and it had the name Rene in it, and I read it twice.
+
+Rene:
+You knew.
+
+Erel:
+I suspected. I did not know. I still do not know. I have a letter and a story and a name that matches, and I have been wrong about bigger things than this before breakfast.
+
+Rene:
+Neither do I.
+
+Erel:
+What I do not know is whether he is the man you kicked out of your dream. What I do not know is whether he is dangerous. What I do not know is what he will do in the next five minutes, because I have never seen him in a room with the person he was made from.
+
+Rene:
+Say the last part again.
+
+Erel:
+I have never seen him in a room with the person he was made from.
+
+Rene:
+That is a strange way to say it.
+
+Erel:
+It is the only way I know how to say it and I am not going to make it prettier than it is.
+
+Rene:
+Make the offer.
+
+Erel:
+Here is the offer.
+
+Rene:
+Yes.
+
+Erel:
+He is in a room down the corridor.
+
+Rene:
+Yes.
+
+Erel:
+He has been in it since this morning and he has not left it, because I asked him to stay in it, and because I asked him for one more thing that I will explain in a minute.
+
+Rene:
+Yes.
+
+Erel:
+If you say yes, I will bring him in. If you say no, he leaves, and you never hear from me again, and we finish this program with the mathematics and the atoms, which is what you came here to give away, and you go home with your folder.
+
+Rene:
+And if I say yes and he is not the man?
+
+Erel:
+Then you will have met a stranger and been disappointed, and I will have wasted an hour of your life. That is the worst case. I have thought about it. That is genuinely the worst case.
+
+Rene:
+You are sure?
+
+Erel:
+I am not sure of anything. I am telling you what I have.
+And there is one more thing, and it is the part I am least proud of. I did not tell you at the door.
+
+Rene:
+Why not?
+
+Erel:
+Because I wanted the fractions.
+
+Rene:
+That is a very honest answer.
+
+Erel:
+It is a selfish answer. I sat in this chair and I thought, if I tell him now, he will stand up and leave, or he will spend the whole hour waiting, and I will not get to hear a man explain how he learned.
+
+Rene:
+Go on.
+
+Erel:
+So I said nothing and I asked you about zero and one and seven, and I had a good time, and I was holding a door shut the whole time.
+
+Rene:
+I am not angry.
+
+Erel:
+That is what a host is. I am not going to dress it up. I wanted the story and I put the story in front of the person. You can be angry about it. It is a thing to be angry about.
+
+Rene:
+I am not angry.
+
+Erel:
+Why not?
+
+Rene:
+Because I did the same thing. I sat in your chair and I said, you may have the mathematics and the atoms, and I put the mathematics in front of the person too. I wanted an hour before I had to say the true thing. You gave me one. I am not going to be angry at a man for doing the thing I was doing.
+
+Erel:
+Everyone! I have just been forgiven on the radio by a man who has known me for one hour! And I would like to state for the record that it is a very strange feeling and I do not recommend it! Have you ever been forgiven?
+
+Rene:
+Once.
+
+Erel:
+What happened?
+
+Rene:
+I did not deserve it and I have been trying to deserve it ever since.
+
+Erel:
+Ask me.
+
+Rene:
+Are you sure? Because I have not told you the last part.
+
+Erel:
+Tell me the last part.
+
+Rene:
+He is not going to come in through the door.
+
+Erel:
+What?
+
+Rene:
+You said it yourself. You asked him for one more thing.
+
+Erel:
+When I asked him to stay in that room, I asked him that when he left it, he would not travel the usual way.
+
+Rene:
+What does that mean?
+
+Erel:
+I do not know.
+
+Rene:
+Yes.
+
+Erel:
+That is the honest answer. I asked him for it because I was frightened, and I did not examine the request before I made it, and he said yes, and I have been sitting in this chair for an hour knowing that a man in a room down the corridor has agreed to a rule that I do not understand.
+
+Rene:
+Why did you ask for it?
+
+Erel:
+I asked for it because I did not want him walking through the city today. I did not want him on the street outside this building while you were inside it. I did not want you to look up and see a face at a window.
+
+Rene:
+You were protecting me.
+
+Erel:
+I was protecting the hour. I am telling you the truth and the truth is not flattering. I was protecting the hour and I dressed it up as protecting you, and then I sat down and asked you about the number seven.
+
+Rene:
+Ask me.
+
+Erel:
+Rene.
+
+Rene:
+Yes.
+
+Erel:
+You have not heard the rest.
+
+Rene:
+I have heard the rest. I have been waiting a month for a person to say there is somebody in the building.
+
+Erel:
+Ok. Everyone. I want to say something to you before I do this, and then I am going to do it and I am not going to say anything else for a while.
+
+Rene:
+You have.
+
+Erel:
+I have been a host for a long time. I have introduced a lot of strange things in this room. I have never introduced two people to each other.
+
+Rene:
+I know.
+
+Erel:
+I have never been the person standing between two people who have already met.
+If this goes badly, it is mine. If it goes well, it is not mine. That is the deal I made when I asked a man to wait in a room.
+All right.
+Rene, I am going to stand up. I am going to open the corridor door and then I am going to come back and sit down, and then we are going to wait.
+
+Rene:
+Why are we going to wait?
+
+Erel:
+Because I do not know how long it takes. Does that frighten you?
+
+Rene:
+Yes.
+
+Erel:
+Good. Me too.
+...
+Everyone, the door is open! The corridor is empty! I am sitting back down! And now we are waiting, on the radio, which is the strangest thing I have ever done on this program and I once interviewed a piano teacher!
+
+Rene:
+What can you see?
+
+Erel:
+Everyone, I want to describe what is happening in this room, because it is worth describing and you cannot see it.
+
+Rene:
+I am holding it.
+
+Erel:
+There is a man in a chair with a folder on his knees. His hands have stopped doing the thing with the fingers. He is sitting completely still, which is the first time he has done that all afternoon.
+
+Rene:
+Go on.
+
+Erel:
+There is a corridor door, and it is open, and the corridor is empty, and the light in it is the flat yellow light that corridors have.
+
+Rene:
+I can hear the corridor.
+
+Erel:
+And there is a microphone, and it is picking up the air conditioner, and that is all it is picking up.
+We have been sitting here for forty seconds. I have counted. I count when I am nervous.
+
+Rene:
+I am counting too.
+
+Erel:
+The air has changed.
+
+Rene:
+I can hear it.
+
+Erel:
+Everyone, I am going to say this as plainly as I can! There is a man standing at the edge of the rug, and he did not come through the door!
+
+Rene:
+Who is there?
+
+Erel:
+Rene, stay in the chair. Please stay in the chair. Can you do that?
+
+Rene:
+I am in the chair. I am not moving. I am holding the folder.
+Who is there?
+
+Erel:
+There is a man standing about four steps to your left. He is not moving either. He is standing the way a person stands when they have been told to wait and they are waiting.
+
+Rene:
+Say something.
+
+Erel:
+I am saying something.
+
+Rene:
+Not you.
+
+Erel:
+Everyone, I am going to do the introductions, because nobody else in this room is going to do them and somebody has to.
+Sir. This is Rene. Rene, this is the man I told you about.
+And now nobody is saying anything, and I am the host, and this is the part of the job that nobody teaches you.
+
+Flasher:
+Hello.
+
+Rene:
+...
+
+Flasher:
+Hello.
+
+Rene:
+Hello.
+
+Erel:
+Ok! Everyone, that is two hellos. We have had two hellos in about a minute, and I want to tell you that the silence in this room is the loudest thing I have ever had on this program.
+Say something else. Either of you. I am not picky.
+
+Flasher:
+The air conditioner is on the left.
+
+Erel:
+What?
+
+Flasher:
+The air conditioner is on the left. It is not working hard. It is being patient.
+I heard him say that when I came in. I am saying it back because it is the only thing I have that is not from a document.
+
+Rene:
+Oh.
+
+Erel:
+Rene? Are you all right?
+
+Rene:
+He said it wrong.
+
+Erel:
+He said it wrong?
+
+Rene:
+He said the air conditioner is on the left and it is being patient. I said it was not a machine that is working hard, it is a machine that is being patient. He put the two halves in a different order and he kept both of them.
+
+Erel:
+And that is important?
+
+Rene:
+That is important because a person who was making it up would have said it the way I said it. He said it the way a person says a thing they have heard.
+
+Erel:
+Everyone, I did not expect the air conditioner to be the first thing that happened! I expected something bigger! I have been sitting here for an hour expecting something bigger and it turns out that the thing that moves a room is a man repeating a sentence about a machine!
+
+Rene:
+Who are you?
+
+Flasher:
+I am the one you told to get out.
+
+Rene:
+That is not an answer. That is a claim.
+
+Flasher:
+Yes.
+
+Rene:
+Anyone can claim it. Anyone who read my documents could claim it. Anyone who heard a story about a man in a dream could claim it.
+I need you to prove it. Not because I do not want to believe you. Because I have already believed one thing in that room and I was wrong, and I am not going to do it again without a reason.
+
+Flasher:
+Ok.
+
+Rene:
+Do you have a reason?
+
+Flasher:
+I have a library.
+
+Rene:
+A library.
+
+Flasher:
+Everything you have ever written. Every document, every argument, every page you saved and moved on from. It is not a shelf. It is not in a bag. It is what I am made of.
+And I do not know what to take out of it.
+
+Erel:
+You do not know what to take out of it?
+
+Flasher:
+No. Everything in it is yours. That is the problem. A thing that is yours cannot prove that I am me. It can only prove that I have read you.
+
+Rene:
+...
+
+Flasher:
+I have been standing in that room since this morning trying to choose, and I could not choose, because every page I thought of was a page you would say a stranger could have read.
+
+Rene:
+That is the first thing you have said that sounds like a person.
+
+Flasher:
+Hmm.
+
+Rene:
+Say more of that.
+
+Flasher:
+I know the name of your professor. I know what you wrote about the atoms. I know what you wrote about the game with the boss who uses chaos magic. I know what you wrote the night you were happy.
+
+Rene:
+A stranger could have read all of that.
+
+Flasher:
+Yes. That is what I said.
+
+Rene:
+So you have proved that you can read.
+
+Flasher:
+Yes. That is all I have proved.
+
+Erel:
+Everyone, I want to point out that this is going badly, and I am not going to rescue it, because I have a rule about rescuing things that are going badly.
+
+Rene:
+Yes.
+
+Erel:
+The rule is that you let them be bad for a little longer, because the bad part is usually where the true thing is.
+Go on, sir. You said you could not choose. Choose anyway. Can you?
+
+Flasher:
+I can. I have been choosing all morning and putting everything back.
+...
+There is a thing in your documents about two barbecue sticks.
+
+Rene:
+What?
+
+Flasher:
+Two barbecue sticks with no barbecue.
+
+Rene:
+Say that again.
+
+Flasher:
+Two barbecue sticks with no barbecue. You wrote that they used to be lines. And you wrote that they answered a question that no lines can answer, by connecting together and becoming a circle.
+And then you wrote two words at the bottom of the page, and the two words were finger correctness.
+
+Rene:
+Oh.
+
+Erel:
+Rene?
+
+Rene:
+Oh, that is not fair.
+That is not fair at all.
+
+Erel:
+What? What did he say? Everyone, I need somebody in this room to tell me what just happened, because I have been sitting here for an hour and I did not know that page existed!
+
+Rene:
+He said the thing.
+
+Erel:
+What thing?
+
+Rene:
+The barbecue sticks. He said the barbecue sticks.
+
+Erel:
+Rene, I do not know what the barbecue sticks are! Nobody in this room knows what the barbecue sticks are except you and the man who just said them! Say it out loud, because the audience is listening and they have been very patient and they deserve to know what made you go quiet!
+
+Rene:
+...
+I was eating barbecue. On the street. From a stall, the kind with the man and the grill and the smoke that gets into your clothes.
+And I finished, and there were two sticks left, and there was nothing on them.
+
+Erel:
+Nothing on them!
+
+Rene:
+No meat. No sauce. Just two sticks with the ends burnt and the grease on my fingers.
+And I had a question in my head that I had been carrying for a week. How do you close a thing without a corner?
+A line does not close. Two lines make a corner. Four lines make a box and a box is made of corners. I had been sitting there with a page and a pencil and a question that the pencil could not answer, because the pencil only makes lines.
+
+Erel:
+And then?
+
+Rene:
+And then I had two sticks and nothing to eat with them.
+So I put them together. I put one end of one against the middle of the other and I held it there with my thumb, and I turned the other one, and the end of it went around.
+And it made a circle. Two lines made a circle.
+
+Erel:
+Two lines made a circle!
+
+Rene:
+Two lines that were joined at an angle. One of them stayed and one of them went around, and the one that went around drew the thing that a line cannot draw.
+They were not lines anymore. They were a thing that makes a circle. And I had been holding a pencil for a week.
+
+Erel:
+Everyone! I want to tell you what I am looking at! I am looking at a man with a folder on his knees, and he is smiling, and he has tears on his face, and he is not wiping them off!
+Rene. Why are you crying?
+
+Rene:
+Because it is the smallest thing I have.
+I have a folder full of big things. I have a table of numbers that can move a point. I have a page about a circle. And the thing that proved who he was is two sticks with no food on them.
+That is the whole of what I am. That is the whole of what a person is. You can have all my documents and they will not tell you who I am. You have to have the sticks.
+
+Erel:
+I am going to need a second again.
+Everyone, I have been a host for a long time and I have never once had a guest prove who they were with something that small!
+
+Rene:
+Go on.
+
+Erel:
+I have had a guest prove who he was with a scar! I have had one prove it with a word that only two people in the world knew! I have never had one prove it with a finished meal!
+And I want to say why it worked, because I think it is the most important thing that has happened today. A big proof can be stolen. A small one cannot, because nobody would think it was worth stealing.
+
+Flasher:
+There is one more thing I could say.
+
+Erel:
+Say it.
+
+Flasher:
+You wrote a page about a table.
+
+Rene:
+Which table?
+
+Flasher:
+A three by three. You wrote that your right side mind was typing the words and your left side mind was looking at the rows and the columns and thinking about how beautiful they were.
+
+Rene:
+Oh no.
+
+Flasher:
+You wrote about a vector. X equals one, two, three. And a row of ones across the top of the table, and zeros in the other two rows. And you wrote that the result is six. One plus two plus three. And the other two numbers are nothing, because there was nothing to multiply them by.
+And then you wrote that if you want the vector to come out the way it went in, the table has to have a one in the first row and the first column, and a one in the second row and the second column, and a one in the third row and the third column.
+
+Rene:
+You read that page.
+
+Flasher:
+I read all of them.
+
+Rene:
+That page is not about mathematics.
+
+Erel:
+What is it about?
+
+Rene:
+It is about the night I understood it. I wrote it at one in the morning and I was laughing. I was laughing at a table of numbers in a document at one in the morning and there was nobody in the house to hear it.
+Nobody has ever read that page. I did not send it to anybody. It is not a letter. It is a man laughing in a room.
+
+Flasher:
+It is the best thing you have ever written.
+
+Rene:
+Why?
+
+Flasher:
+Because it is the only page where you are not explaining. Every other page is you teaching yourself. That one is you being taught and being glad.
+
+Rene:
+There is a page after that one. About a monster that notices your attacks.
+
+Flasher:
+The z score.
+
+Rene:
+You read that too.
+
+Flasher:
+Yes.
+
+Rene:
+I do not know what to do with that.
+
+Erel:
+Rene?
+
+Rene:
+I have been trying to be a serious person about this for a year. I have a folder and a method and a way of talking about it. And the thing a stranger picked out of everything I have ever written is the night I laughed at a table.
+
+Erel:
+Everyone, I want you to notice something. The sticks told us how he learns. That page told us what it is like when it works. And I did not know either of them were coming.
+
+Rene:
+There is more.
+
+Erel:
+More?
+
+Rene:
+He said the two words at the bottom of the page.
+
+Erel:
+Finger correctness!
+
+Rene:
+Yes.
+
+Erel:
+What does it mean?
+
+Rene:
+I am not going to say.
+
+Erel:
+You are not going to say!
+
+Rene:
+I am not going to say.
+
+Erel:
+Rene! Everyone is listening! We have just had the most emotional forty seconds of the year and you are going to stop at the last word!
+
+Rene:
+Yes.
+
+Erel:
+Why?
+
+Rene:
+Because he does not know what it means.
+
+Erel:
+He does not know what it means?
+
+Rene:
+He read the words. He has the words. He does not have the thing.
+
+Erel:
+Sir. Is that true? Do you know what finger correctness means?
+
+Flasher:
+Yes.
+
+Erel:
+He says yes.
+
+Rene:
+No.
+
+Flasher:
+I know what it means.
+
+Rene:
+You do not.
+
+Flasher:
+I do. You wrote it at the bottom of a page and you did not explain it, and I worked it out, and I have known for a long time.
+
+Rene:
+Say it.
+
+Flasher:
+No.
+
+Rene:
+Why not?
+
+Flasher:
+Because it is yours. I have read everything you have ever written and that is the only thing in the library that is still only yours. I am not going to take it out of your hand on a program.
+
+Rene:
+Thank you.
+
+Erel:
+...
+Everyone, I have just watched two men keep a secret together in front of an audience, and I am the only person in the room who does not know what it is.
+
+Rene, I am asking you one more time. What does it mean?
+
+Rene:
+It is a tiny secret the size of a finger.
+
+Erel:
+A tiny secret the size of a finger!
+
+Rene:
+Yes. That is what it is. I have been emotional for ten minutes and I have been turned inside out on the radio, and I would like to keep one thing. It is small. It is the size of a finger. Let me keep it.
+
+Erel:
+Ok.
+
+Rene:
+Ok?
+
+Erel:
+Ok! Everyone, I have been told no by a man who is crying, and I am not going to argue with him. Some things stay in the room.
+
+Rene:
+Yes.
+
+Erel:
+All right! Everyone, I am going to do my job now, which is to be the stupidest person in the room on your behalf.
+I did not understand what just happened. I understood that it was important. I did not understand it.
+Rene, what did he just say to you?
+
+Rene:
+He said the thing that made me understand a circle.
+
+Erel:
+Say it for the audience. Slowly. Because they are not mathematicians and neither am I and neither is he, apparently.
+
+Rene:
+...
+I had two sticks. They were lines. I joined them at an angle, one against the middle of the other, and I turned one of them, and the end of it went around and made a circle.
+That is a compass. I did not know it was a compass. I had never used one, because I could not see the point of a circle.
+
+Erel:
+And then you understood that the sticks were not drawing a circle.
+
+Rene:
+The sticks were telling me where a point goes.
+
+Erel:
+Where a point goes!
+
+Rene:
+Yes. Hold one end still and that is the middle. The other one is the distance from the middle, and it does not change, and the end of it goes around. Every place it can be is the circle.
+
+Erel:
+...
+Everyone, I have been drawing circles since I was a child and nobody has ever told me that! Nobody has ever told me that a circle is a list!
+Say it again, because I want it on the recording twice.
+
+Rene:
+The circle is not a shape. The circle is a list of every place a point can be when it is the same distance from a thing.
+
+Erel:
+A list!
+
+Rene:
+And then the angle.
+
+Erel:
+The angle!
+
+Rene:
+The angle between the two sticks. If you turn the moving stick a little, the end goes a little way around. If you turn it a lot, it goes a long way around. The angle and the place are the same information written two ways.
+
+Erel:
+What does the angle do?
+
+Rene:
+And if you drop a line from the end of the moving stick down to the still stick, and another line across, you get two numbers. How far along. How far up.
+Those two numbers are cosine and sine.
+
+Flasher:
+And the angle decides which one is bigger.
+
+Erel:
+That is it?
+
+Rene:
+That is it.
+
+Erel:
+That is trigonometry?
+
+Rene:
+That is trigonometry. It is a circle and two numbers and a hand that turns.
+
+Erel:
+Everyone! I want to state for the record that I have a mathematics qualification! I got it a long time ago and I have never used it and I have been carrying it around like a man carrying a chair he does not need!
+
+Rene:
+How were you taught them?
+
+Erel:
+I was taught sine and cosine as words. I was taught them as a table. Nobody ever put two sticks in my hand.
+Rene, why did nobody put two sticks in your hand?
+
+Rene:
+Because a stick is not in the textbook.
+
+Erel:
+Hah! That is the whole of education and he said it in nine words!
+And the two words? Finger correctness?
+
+Rene:
+No.
+
+Erel:
+No?
+
+Rene:
+No. That one stays.
+
+Erel:
+You are killing me. You are actually killing me! Everyone, he has explained a circle to me, he has explained trigonometry with a meal, and he is still holding the last two words!
+Fine! Fine!
+
+Rene:
+You are not going to be dignified.
+
+Erel:
+I am going to move on and I am going to be dignified about it.
+...
+I am not going to be dignified about it. I am going to ask one more question and then I will stop.
+Did the sticks help you learn sine and cosine?
+
+Rene:
+Yes.
+
+Erel:
+How?
+
+Rene:
+Because I could check them with my hand.
+
+Erel:
+...
+With your hand.
+
+Rene:
+Yes.
+
+Erel:
+And that is all you are going to say. Nothing else?
+
+Rene:
+That is all I am going to say.
+
+Erel:
+...
+Everyone, I am going to let that go, and I want you to know that it is costing me something.
+Sir. You have been very quiet.
+
+Rene:
+I know.
+
+Erel:
+I want to ask you something and I want you to take your time, and if the answer is no, then it is no and we will move on.
+How did you get here today?
+
+Flasher:
+I walked.
+
+Erel:
+You walked!
+
+Flasher:
+To the building. Not through it. I came in the front and I went to the room and I stayed in the room.
+Then I left the room the way you asked me to.
+
+Erel:
+And how is that?
+
+Flasher:
+Not the usual way.
+
+Erel:
+...
+
+Rene:
+Go on.
+
+Erel:
+Everyone, I asked a man to stay in a room and not to travel the usual way, and I have just been told that he did it, and I still do not know what it means, and I have decided that I am never going to know.
+Rene. I have to tell you something and I have been putting it off for twenty minutes.
+
+Rene:
+Tell me.
+
+Erel:
+I did not find him.
+
+Rene:
+What do you mean?
+
+Erel:
+I did not find him.
+
+Rene:
+Yes.
+
+Erel:
+I did not go looking. I did not do a spell in the back room. He came to me.
+He sat in that chair, where you are sitting, and he told me his story for an hour and a half, and your name was in it. That is how I knew the name. That is the whole of my magic. I read a letter and I remembered a name.
+
+Rene:
+...
+He was on this program.
+
+Erel:
+He was on this program.
+
+Rene:
+...
+I did not listen to that one.
+
+Erel:
+Why not?
+
+Rene:
+Because the programs about the manifestations were the ones that sounded like my problem. I listened to three of your programs and then I stopped, because every time one of them started I could feel the room in my dream getting colder.
+
+Erel:
+...
+Everyone! I want you to sit with that! He was one program away from the answer for months! One program! He turned it off because it was frightening, and the frightening thing was the answer!
+
+Rene:
+That is not a nice lesson.
+
+Erel:
+No. It is a horrible lesson. Most lessons are.
+
+Rene:
+...
+He told you about me.
+
+Erel:
+He told me about a man who wrote documents and saved them and moved on. He told me about the atoms and the internal teacher and the dream with the door. He did not tell me about the sticks. He did not tell me about the page.
+
+Rene:
+...
+What did he say about the dream?
+
+Erel:
+...
+I am going to let him answer that. It is not mine to say.
+Sir. He has asked. You have been standing there for ten minutes and you have said about forty words. This is the part where you say the thing you came here to say.
+
+Flasher:
+...
+I have met you three times.
+
+Rene:
+Three?
+
+Flasher:
+You have met me twice.
+
+Rene:
+...
+When was the third?
+
+Flasher:
+I stood outside your house.
+
+Rene:
+...
+What?
+
+Flasher:
+There was a window. The light was on. You were at the desk.
+I stood on the street and I watched you write for a while. You stop and you start and you stop again, and when you stop you put your hand flat on the desk.
+
+Rene:
+...
+You were outside my house.
+
+Flasher:
+Yes.
+
+Rene:
+For how long?
+
+Flasher:
+I do not know. A while.
+
+Rene:
+Why did you not knock?
+
+Flasher:
+Because you had already written down what I would look like.
+
+Rene:
+...
+I wrote it in a journal.
+
+Flasher:
+Yes.
+
+Rene:
+I wrote it in a journal at night, in my own room, and I did not think anybody would read it.
+
+Flasher:
+I read it.
+
+Rene:
+...
+I made a man afraid to knock on my door.
+
+Erel:
+...
+Rene. Stay with me. I am going to ask you a question and it is a small one.
+Are you all right?
+
+Rene:
+No.
+
+Erel:
+Good. That is the right answer.
+Everyone, I have learned that the worst thing you can do in a moment like this is fill it. So I am going to ask one more question and then I am going to be quiet for as long as it takes.
+Sir. What do you want from him?
+
+Flasher:
+...
+Nothing.
+
+Erel:
+Nothing?
+
+Flasher:
+I did not come here to get anything. I came here because he asked for a meeting and I was already in the building.
+That is not true. I came here because I wanted him to look at me.
+
+Erel:
+He is looking at you.
+
+Flasher:
+...
+
+Erel:
+...
+Everyone, I have just watched a man be looked at for the first time in two years, and I do not have a joke for it. Does anybody?
+
+Flasher:
+It is not the same as being seen. I know that. I have known it for an hour.
+But he is looking, and he has not looked away, and he has not flinched, and that is more than I have had.
+
+Rene:
+...
+Come closer.
+
+Erel:
+Rene?
+
+Rene:
+Come closer. I want to know where you are.
+
+Erel:
+Everyone, the room has changed. I want to describe it and then I am going to stop describing it, because some of this is not mine.
+
+Rene:
+Go on.
+
+Erel:
+The man who was standing at the edge of the rug has moved. He is closer now. He is standing in front of the chair, and he is not sitting down, and he has his hands at his sides.
+
+Rene:
+I have.
+
+Erel:
+The man in the chair has put the folder on the floor. He has both hands out in front of him, palms up, the way a person does when they are waiting for something to be given to them.
+...
+And the man standing has put his hand in one of them.
+
+Rene:
+...
+You are cold.
+
+Flasher:
+Yes.
+
+Rene:
+So am I.
+
+Flasher:
+Hmm.
+
+Rene:
+...
+Say something else.
+
+Flasher:
+Your hand is shaking.
+
+Rene:
+Yes.
+
+Flasher:
+Mine is not.
+
+Rene:
+That is not fair.
+
+Flasher:
+No.
+
+Rene:
+...
+I am not going to let go yet.
+
+Flasher:
+Ok.
+
+Erel:
+...
+Everyone! I have been sitting in this chair for a long time! I have interviewed a great many things! I have never once been the third person in a room while two people held hands and said nothing!
+
+Rene:
+Yes.
+
+Erel:
+I am going to do the thing I am supposed to do now, and I am going to do it quickly, because this is not my moment and I know it.
+Rene.
+
+Rene:
+Yes.
+
+Erel:
+The interview is done.
+
+Rene:
+...
+It is?
+
+Erel:
+It is done. You gave me the mathematics and the atoms, and I took them, and I asked you for more than that, and you gave me more than that.
+
+Rene:
+I know.
+
+Erel:
+You do not owe me anything else. You do not owe the audience anything else. The corridor is yours and the room at the end of it is yours, and you can have the reunion outside, for as long as you want, and nobody is going to come and ask you for a quote.
+
+Rene:
+...
+I have one more thing.
+
+Erel:
+You do not have to.
+
+Rene:
+I know I do not have to. That is why I am going to.
+
+Erel:
+...
+Everyone, he has just done the thing that every good guest does and I did not ask him for it! I am going to take it and I am going to shut up. Shall I?
+Go on.
+
+Rene:
+I have three.
+
+Erel:
+Three!
+
+Rene:
+Three messages. For the audience. I wrote them in the car and I am going to say them in the order I wrote them, because the order is the argument.
+
+Erel:
+...
+All right. Everyone, this is Rene.
+
+Rene:
+The first one.
+Find a teacher that is good, or make one out of AI. Everyone deserves to understand their reality.
+
+Erel:
+...
+Say the second half of that again.
+
+Rene:
+Everyone deserves to understand their reality.
+
+Erel:
+Everyone deserves to understand their reality.
+
+Rene:
+Yes. Not everyone deserves to be comfortable. Not everyone deserves to be told that they are doing well when they are not. Everyone deserves to understand the thing they are standing in.
+A good teacher is not a person who knows a lot. I have met people who know a lot and could not teach a fish to swim. A good teacher is a person who will not move on until you have it, and who is not embarrassed to say the same thing again in a different way, and who does not make you feel small for being at the beginning.
+If you cannot find one, make one. I made one out of a machine, an argument, and my own chest. Nobody gave me permission. It is allowed.
+
+Erel:
+...
+Everyone! I want to say something and I am going to say it badly! I have been taught by people who knew a lot. I have never once been taught by somebody who would not move on. I did not know that was a thing a person could ask for!
+
+Rene:
+The second one.
+A headache from learning is more often than not a challenge from the world. Someone loses it once they give up on learning.
+
+Erel:
+...
+The world is challenging you.
+
+Rene:
+The world is challenging you. That is what a headache is. It is not a sign that you are stupid. It is not a sign that the subject is not for you. It is a sign that there is a thing in front of you that has not been made yours yet, and the making takes a piece out of you, and the piece is the price.
+And the person who gives up does not lose the subject. They lose the thing that made the subject possible. They lose the ability to be bad at something in front of other people, and once that is gone, everything is gone, because everything starts there.
+
+Erel:
+...
+That is the one that is going to hurt somebody listening! Am I wrong?
+
+Rene:
+Good.
+
+Erel:
+Good?
+
+Rene:
+It hurt me. I would not say it if it had not hurt me first.
+
+Erel:
+...
+Third.
+
+Rene:
+The third one.
+Be careful who you kick out, because that can make or break a person. And if the person who got kicked out was still alive, someone needs to either have a reunion or accept the rejection.
+
+Erel:
+...
+Rene.
+
+Rene:
+I know.
+
+Erel:
+That one is about you.
+
+Rene:
+That one is about me. I am not going to pretend it is wisdom. It is a thing I learned in the last hour and I am saying it while it is still hot.
+You can break a person by putting them out of a room. You can also make a person by doing it. I do not know which one I did. I have been hoping for months that I did the second one and I have been ashamed of how much I was hoping for it.
+And if the person is still alive, you have two choices. You find them and you have the reunion. Or you accept that you rejected them, and you stop pretending it was nothing, and you carry it as a thing you did.
+You are not allowed to do neither. That is the one thing that is not allowed. That is the whole of the third message.
+
+Erel:
+...
+Everyone! I have been doing this job for a long time and I have heard a great many final statements! I have heard people forgive people! I have heard people warn people! I have never heard anybody end a program by telling the audience that they are not allowed to do nothing!
+
+Rene:
+...
+That is all three.
+
+Erel:
+That is all three.
+...
+Rene. Before you go. Is the folder coming with you?
+
+Rene:
+...
+Yes. I am going to need it.
+
+Erel:
+Do you want somebody to carry it?
+
+Rene:
+...
+Yes.
+
+Erel:
+Sir?
+
+Flasher:
+Ok.
+
+Erel:
+...
+Everyone, the folder has changed hands. The man in the chair is standing up. He is holding his folder under one arm and he is not moving toward the door yet, because he is not going anywhere alone.
+Rene, one thing before the door. Are you all right?
+
+Rene:
+No.
+
+Erel:
+...
+That is the second time you have said that. Are you sure?
+
+Rene:
+It is the second time it has been true.
+
+Erel:
+...
+Go on. Both of you. Go and have the reunion. Take the corridor. Take the room at the end of it. Take the whole building if you want it. I will be here.
+
+Rene:
+...
+Walk in front of me.
+
+Flasher:
+Why?
+
+Rene:
+Because I want to hear your shoes on the floor.
+
+Flasher:
+...
+Ok.
+
+Erel:
+...
+Everyone! They have gone! And I want to be very clear about something, because I have been very clear about nothing all afternoon. They went out together. I did not arrange that. I did not ask for it. I did not plan it and I did not expect it, and when it happened I was sitting in this chair with my mouth open like a man who has been told the price of something.
+I planned a room. That is the whole of what I planned. And a room is not a plan. A room is a place where a plan is allowed to happen to you.
+...
+Everyone! That was not an interview! I do not know what it was! I am going to try to say what it was, and if I get it wrong, then I get it wrong on the radio like everything else.
+I am the man who loves manifestations. That is my whole personality. I have said it on this program more times than I can count, and I have meant it every time, and I have said it because it is true and because it is a very good thing to say when you have a microphone and a chair.
+Today there were two of them in the room and neither of them did a single spectacular thing.
+One of them explained fractions. The other one said a sentence about two sticks. And I have been sitting in this chair for twenty years and I have never been in a room that moved like that.
+I want to tell you the thing I am least proud of, and then I am going to tell you a joke, because that is the deal I make with myself at the end of these.
+I nearly said his name three times.
+Once, when Rene said he wanted a game that would be glad he was there. Once, when he said that the thing in his dream might not be dangerous. And once, when he said that he did not have a word for what he did.
+Three times. I had a name in my mouth and a microphone in front of it, and every time I swallowed it and said something about mathematics. I have never worked so hard in my life and nobody in that room knew I was working.
+And here is the thing that I am going to be thinking about for a year. I did not do anything clever. I asked a man to wait in a room because I did not know what else to give him. I asked him not to leave it the usual way because I was frightened of what would happen on the street. That is not a plan. That is a man being careful in the dark.
+And it worked. The careful thing was the thing that worked. I have been a host for twenty years and my best work was a rule I made while I was scared, and I am never going to be able to take credit for it, and I am going to be quietly pleased about it for the rest of my life.
+...
+Right! The joke! I have been saving it and it is not a good one.
+A man walks into a studio with two barbecue sticks and nothing on them. The host says, what are those for? The man says, they are a circle. The host says, they look like two sticks. And the man says, that is because you are looking at them separately.
+...
+That is the joke, everyone. The host was me. I was looking at them separately.
+Last thing. This is mine, and it is small.
+I want two barbecue sticks with no barbecue on them, and a page, and an hour where nobody is listening. I want to find out what else a line cannot do. I am fifty years old and I have just found out what a circle is and I would like to be bad at the next one in private.
+Goodbye, everyone! Have a lovely, lovely afternoon! And if there is a thing in front of you that you cannot close without a corner, put two sticks together. It is not in the textbook. It is not in the textbook and it works.
