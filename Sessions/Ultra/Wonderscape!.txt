@@ -1,0 +1,988 @@
+Wonderscape!
+
+Year 2026.
+Rigshag.
+
+December 3.
+8:20 in the morning.
+
+Time is moving forward. Rigshag needs to hurry.
+
+The game is the one called Wonderscape. It was composed on december 15 of 2022. The anniversary is on december 15 of this year, and that is twelve days after this one, and the game will be four years old, and Rigshag wants it to be worthy of the number.
+
+Four is not a large number for a person. For a game it is a long time. A game of four years has a history, and the history is hard, and the hard history is in the thing itself and not in a file. The first composing was december of 2022. The one called menu was composed on the first moment, and the one called physics was composed on the first moment, and that is how Rigshag knows that Rigshag knew what he was doing. A man who does not know what he is doing does not compose a menu on the first moment. He composes a rectangle and calls it a game and learns later.
+
+Then the thing grew tall in front of its own shade, and the ground was left behind. Then the ground was remembered and made strong. Then the humans appeared, and the ones called guns and the ones called bullets grew better, and the humans were bullets even when the humans were not bullets, and the world was telling lies. Rigshag made it tell the truth. Rigshag called the sun to burn the humans and the cloud to encase them and the mirrors to bring more faces, and the works of nature did not like being called, and they claimed the ground that he had made strong.
+
+Then the ground was remembered one more time. The works of nature were called away. Rigshag taught himself to build a house, and he was happy when walking and sad when floating, and he gave the humans the one called sword. The world was too quiet. Rigshag knew that it was too quiet. Rigshag left it behind.
+
+Then the quiet left the world. The ground was strong. The humans were good. The work of battle was very, very strong and good, and the one called sword was very, very strong and good, and the one called gun was very, very strong and good. Rigshag made a tree where the works of nature can stay, so that they would not claim the ground again. Rigshag made a hundred humans appear, and none of them were weak and bad.
+
+Then june came, and the one called magic came with it.
+
+The one called magic is a good thing. Rigshag will say that first, because it is true, and because the next thing he says is against it.
+
+The magic gave the game the ones called spells. A spell is a wish with a shape. The ones who play press the one called charge mana, and the air changes color, and the human on the other side of the arena is lifted and turned and put down somewhere else. That is a good thing to watch. Rigshag watched it for months. Rigshag added spells the way a man adds rooms to a house that he is proud of, and one morning he counted the rooms and could not find the hallway.
+
+Magic is also the reason the game has been updated for a year. A man does not update a fighting game for a year because the enemy intelligence is improving. Rigshag updates it because there is a new spell, and the new spell is beautiful.
+
+So the magic went into the quiet.
+
+I put it there yesterday. It is one switch. The switch is in the settings, and it is off by default, and the ones who play can turn it on if they want it. Rigshag cannot work with it on. The work needs the room. The one called enemy intelligence is not good. The one called sound design is thin. The foundation of the system has cracks that a spell covers the way paint covers a crack. Rigshag cannot look at a crack while a spell is in the air.
+
+The grand spells will wait until december 15. That is a promise, and Rigshag does not make promises small.
+
+There is a law that Rigshag follows. It is the last thing he says in every telling, and he will say it here at the front, because the front is where a thing is held.
+
+When you gain the power to change the law, first hold the power in the hand. Do not throw the power without a plan. Do not use the power without confidence. A power that is not proper can stop being in control and do what is not wished for.
+
+Rigshag has the power. Rigshag has had it since the first second that the eyes opened. Rigshag has used it three times on this planet. Once for an outfit that a friend could wear, once for a door that a friend could walk through, and once to close the door after him. Every time, the power was held in the hand for a long time before it was used. Five days were borrowed for the outfit. I counted the days one by one, and the sun did not rise or set inside them, and the outfit was made with no mistakes.
+
+The game is not the power. Confirmed, the game is not the power. Rigshag says that clearly and will not say it again. The game is a small place with a hundred humans in it, and its law is written in screen talk, and a line of screen talk can be changed in a second. To change the law of a game, a man needs a desk, a screen, and the willingness to sit down.
+
+Rigshag has sight of the futures. There are countless futures. Rigshag can speak of the future of tomorrow, and the future of tomorrow has a great chance of being present. The sight is not a promise. It is a weather.
+
+And Rigshag is not absolute. There are countless small mistakes that Rigshag is not absolute about. A large thing Rigshag can see from far away, the way a man sees a mountain from a road. A small thing he cannot see at all, and the small thing is the one that stops the work.
+
+So the sight shows Rigshag december 15 from the third of december. It shows him the shape of the last hour. It does not show him the one line of screen talk that will cost him the whole evening to find, before this day is over.
+
+That is the arrangement. Rigshag has agreed to it. Rigshag does not know who he agreed with.
+
+The final term of college has ended. Rigshag survived college, and he will survive this. Rigshag loved the goal so much that he told himself he would treat it with all his seriousness. Rigshag would fight every urge to be lazy. Rigshag would struggle through the solving of problems, even when the solving was hard work, even when it was a hard decision.
+
+Rigshag woke early. Rigshag took a shower. Rigshag prepared. The hunting starts today.
+
+The first thing Rigshag made in screen talk was a test script.
+
+The idea was a good idea. A script with fewer menus in the way, so that he could go straight to the fights. Menus are a wall between a man and the thing he is testing, and Rigshag wanted the wall to be thin.
+
+Then he sat with the idea and the idea fell apart in his hands. Testing a battle with many characters needs the number of players. It needs the number of opponents. It needs a specific character for every slot, because a battle of five of the same human tells him nothing about a battle of five different humans. A script with no menus has no slots. A script with slots has menus.
+
+So Rigshag opened the main game instead.
+
+It was easy. The one called arena is three menus away from the main menu. The main menu, the actions menu, the characters menu, and then the arena. There was music, and there was punching, and there was the victory screen. Three menus is not a wall. Three menus is a door with a handle.
+
+Rigshag deleted the test script and waved goodbye to it. It had lived for a short time and it had done its work by being unnecessary.
+
+The one called magic system is problem one. It is in the quiet, and the quiet is where it stays.
+
+Problem two. The enemy falls.
+
+The one called enemy falls and does not get up, and there is no reason in the fall. A fall is a good thing in a fighting game. A fall is the end of a conversation. But this fall has nothing under it. The enemy is not tired. The enemy has not been struck in a way that would take the legs. The enemy simply goes down, the way a word goes down when the sentence is finished too early.
+
+Rigshag looked at the enemy for a while. Then he said the thing he says to the things in his game, because they are alive enough to be spoken to.
+
+"What is wrong with you? Do you not have enough balance? Do I need to experiment with the balance numbers just to see what your problem is?"
+
+The enemy did not answer. The enemy fell again.
+
+Rigshag needed a character to test with. A character who appears first in the list, so that he does not have to walk through the roster every time he wants to look at a leg. The list is built on a constant for the maximum number of characters, and the constant is a list of names in a fixed order, so a new name in the first place does not break the interface. The interface counts. The interface does not care what it counts.
+
+So Rigshag made a character and called him A.
+
+Welcome to the roster, A. You are the first. You are here to help us better ourselves. Who knows. Maybe you will make Rigshag like you, and he will keep you, and give you a name better than A.
+
+That does not matter now. On your feet. On your legs. Show me the numbers that are responsible for your poor balance. Be ready for sudden surges of power, and sudden losses of it.
+
+9:35 in the morning.
+
+A has been deleted.
+
+Rigshag should have known. The game has a mouth. The one called mouth is the system that turns the inside of the game into words that a human can read, and it is a good mouth, and it speaks many languages, and it works by keys. A key is a word and a number. The word is the kind of thing, and the number is the signature of the thing, and a character signature is a number that identifies a character and nothing else.
+
+So the first character in the mouth is not A. The first character in the mouth is Article.
+
+Article is a good name for the first human. Article is the word that stands in front of other words. He was there before the other humans, and he shows how a word is used. Rigshag did not plan that. Rigshag made the first human a long time ago, when the roster was a test, and he gave the first place to a name that means the first place, and then he forgot that he had done it.
+
+A came to the front of the list and found the front of the list already occupied. There is no room in front of the front.
+
+Rigshag tried the other door. If A cannot be first, put A at the end.
+
+That does not work either. The end of the character list is not for characters. A small part of the list is kept for the ones who are summoned, and the ones who are summoned are not shown in the character menu, because a man does not choose a summoned human from a list. The man calls the human out of the air, and the air brings him.
+
+Why is that? Rigshag asked the question and answered it, because he built the answer and then forgot the building of it.
+
+The list of characters has two marks in it. One mark is called Unknown Character. The other mark is called Unknown Creature. The character menu is only allowed to show the characters that stand before the first mark. The summoning spells can reach as far as the second mark. Between the two marks live the creatures. After the second mark there is nothing, because a list has to end somewhere, and the end of a list is a good place to keep the nothing.
+
+So if A stands before Unknown Character, the mouth reads the signature of Unknown Character and does what the signature tells it to do. The one called signature of Unknown Character is also the sign for a random character. The mouth looks at A and says Random.
+
+A is not Random. A is A. But the mouth cannot say A, and a human whose name the mouth cannot say is a human who cannot be called, and a human who cannot be called cannot be in a game.
+
+I deleted A at 9:35 in the morning. He lived for one hour and fifteen minutes. He never fought. He never fell. He was made to look at a leg and he was deleted before the leg was looked at.
+
+Rigshag has a name because a friend needed one word to call him. Before the name, there was a sound that meant the one who is here, and the sound was not a word, and a friend cannot call a person with a sound that is not a word. So the name was made. It was made the way the other names were made, deliberately, so that a thing in the physics plane would have a proper name to be called by.
+
+A had one letter and no friend, and the mouth would not say it, and so A is gone. The roster is one smaller. I will remember A for a while, which is more than most test characters get.
+
+How unfortunate.
+
+Now. The signature of zero.
+
+That is a different problem and it is a better one, and Rigshag found it by accident, which is the best way to find a problem, because an accident does not know what it is supposed to be looking at.
+
+Yesterday, while the magic was still on, Rigshag cast a cloning spell at himself and cloned the practice target instead.
+
+Rigshag thought he was cloning himself. Rigshag was not. Rigshag was cloning the one thing in the arena that has no name, the one that stands there so that a man can hit something before he hits a person. The practice target has the signature zero. Zero is the first number. Zero is also the number a function reads when it is told to choose nothing in particular, so when the cloning spell passed zero to the function that makes a character, the function did what it does when it is given nothing. It opened the character menu and asked a human to choose.
+
+So the clone was not a clone. The clone was a question.
+
+Rigshag is glad the accident happened, because it was informative. It told him that two different things in his game were using the same door. A menu is a place where a human chooses. An event is a thing that happens in the arena without a human. Both of them were calling the same function, and the function was asking a human a question in the middle of an event.
+
+That is why the practice target appeared instead of a random character. The character menu has a special condition in it. The condition says, when the signature is zero, show the practice target. The condition was written for the menu, because the menu is where a human stands. The cloning spell did not use the condition, because the cloning spell is not the menu, and it did not know that the condition was there.
+
+Ten clones meant closing ten menus. Ten menus is not a problem for a man with time. It is a problem for a game.
+
+So Rigshag separated the choosing of a character from a menu from the choosing of a character by an event. The menu asks. The event does not ask. The event takes the signature it is given and makes the character and puts the character in the arena, and if the signature is a signature that has a special condition, the event reads the condition for itself.
+
+Rigshag could not test the change. The magic is in the quiet, and the cloning spell is magic, and there is no way to cast a spell that is not there. That is perfectly fine. A fix that cannot be tested today is a fix that will be tested on the day the magic comes back, and Rigshag will remember it, because he remembers everything he fixes and forgets everything he eats.
+
+Rigshag also scrolled past the quiet and found a section of it that did not need to be quiet. The section is the one that gives blessings and curses. A blessing is a wish that a character carries for a while. A curse is the same wish with the sign turned around. That section was living in the middle of the magic, and it does not need the magic, because a blessing is a number that goes up and a curse is a number that goes down. Rigshag moved the section to a different file, where it can be read without walking through the spells.
+
+Then he added functions for the checking of alliances.
+
+An alliance is a group of characters who will not hurt each other. That sounds simple and it is not, because a character can hold a thing, and the thing can be a sword, and the sword can be on the same side as the character, and the sword is not a character. So an alliance has to be able to look at a sword and know whose hand is on it. In the future, Rigshag wants every item and every object that a character uses or summons to point back at the character, and the alliance check to read the pointing and say, yes, this sword is part of this side.
+
+Rigshag said it in people talk first. Then Rigshag spoke the functions in screen talk. Rigshag did not need them yet. A man writes the road before the town.
+
+Then he went back to the balance of characters, which is problem two, and he could not get to the balance of characters, because he had destroyed the spawning system.
+
+Rigshag did not mean to. Rigshag was changing the functions that make characters, and the making of a character and the announcing of a character are two different things, and he had cut the announcing away with the part he was replacing.
+
+A character who spawns without being announced is a character who is not in the arena as far as the arena is concerned. The arena keeps a count. The count is how the game knows when a battle is over, because a battle is over when the arena is empty, and an arena is empty when the count is zero. The count was zero from the first moment of every battle. The arena was empty with five humans standing in it.
+
+So every time Rigshag went to train, the game told him that no one was left alive in the arena.
+
+And because the game lets the player control the main character for a short time before the victory screen appears, the player could still dance. The player could throw a punch into an empty arena and do a small dance over the bodies of nobody.
+
+How unfair. Rigshag had made a mistake while making the thing better, which is the shape of every mistake in the world. A man does not break a thing by hating it. He breaks it by improving it.
+
+Rigshag fixed it in twenty minutes, and the fix was small, and the smallness of it made him laugh, because the twenty minutes came after forty minutes of looking for a large thing.
+
+9:54 in the morning.
+
+I fought with the first human, Article, against a mirror copy of Article. Both of them at level one. Both of them with no masteries, because a mastery is a bonus and a bonus hides a number.
+
+Article punched me. I counter-attacked. The enemy fell.
+
+Why does it feel so satisfying?
+
+I asked the question and then sat with it, because a satisfying thing is a clue. Nothing was special about what I had done. I had changed the level to one and removed all masteries, and that is housekeeping, and housekeeping is not satisfying.
+
+I restored the character to level ten. I brought the magic mastery back, which is useless right now, because the magic is in the quiet. It was still satisfying.
+
+Then I understood.
+
+I could not press the button that charges mana. The button was there and it did nothing, and a button that does nothing is a wall, and the wall left me with my hands. My hands and the other man's hands. A punch is a small wish. A punch has a distance and a power and a place to land, and all three of them can be wrong, and none of them can be corrected after the arm is moving.
+
+Fire does not miss. Fire fills the place where the other man is standing. A man who has fire does not have to know where the other man will be.
+
+I turned off the music and listened to the combat with nothing else in the room.
+
+When I made the test script an hour earlier, I was thinking about speed. How fast can I get to the fight. Speed is a good servant and a bad master. Speed had me looking at the door and not at the room.
+
+With the music off, I was looking at the room, and the room had a lot of good in it.
+
+It is very, very good to be taken down by a fist again.
+
+No fireballs. No blessings. No curses. Just me, and the other man, and the ground.
+
+I spent some time exchanging punches. I played with the dodge. I stood still on purpose, just to be hit, and watched what the hit did to the body of the character and what it did to the number under the body.
+
+Then, while I was writing a sentence about it, I heard something behind me. The sound of a foot moving without a command. I turned the head of the character and the character on the other side of the arena was walking in a small circle and dodging nothing.
+
+I stopped writing.
+
+Was the other man dodging? The other man is a character with a mind of his own, and his mind is allowed to react, because a character who does not react is a statue with a health number. But the man in the circle was not the other man. The man in the circle was Article, and Article was the character Rigshag was controlling.
+
+Only automatic characters are allowed to react. The main character is supposed to be the player. The player is the one who decides when the body moves, and the body is not supposed to decide for the player, because a player who is being helped without asking is not playing.
+
+I watched for a while longer. Article was dodging. Article was also blocking. A block is a smaller thing than a dodge and it is louder, because a block makes a sound, and I had heard that sound a week ago and a while before that, in fights where I was sure I had not pressed anything.
+
+I had not pressed anything. The instinct had pressed for me.
+
+The one called instinct is a good thing to have in a character. It is the part of a mind that moves before the mind has decided. Rigshag spoke it in screen talk for the ones who are not controlled, so that a battle would have the small accidents that make a battle feel like a fight between two people and not two lists of numbers.
+
+I had given it to the player.
+
+When did that happen? Rigshag does not know. There is no day in his memory when he decided that the player should have an instinct. There is a day when he wrote the instinct, and a day when he spoke the loop in screen talk that gives every character an instinct at the start of a battle, and the loop did not ask which character. The loop gave the instinct to everyone, and everyone included the player, and the player has been dodging and blocking without knowing it since the day the loop was written.
+
+That is problem three, and it is the best problem of the day, because it is a problem that was invisible while the magic was on. A man with fire does not notice that his body is moving without him. The fire is the thing that moves.
+
+10:08 in the morning.
+
+The instinct is gone from the player. It came out of the loop in one line and it went back where it belongs, in the characters who are not being driven by a hand.
+
+Come back later, instinct, when there is room for you. Rigshag has an idea for a spell that would give the player an instinct for a short time, and the spell will have a cost, and the cost will be the reason it is interesting. But spells wait until december 15.
+
+The balance is not the problem. Rigshag sat with it and the balance let go of him.
+
+Characters have different masteries in the one called balance. A mastery is a small permanent talent, and the talents are not equal, and the inequality is the point, because a roster where every human stands the same way is a roster of one human wearing a hundred faces. The numbers could be moved a little. The numbers are not why the fall felt wrong.
+
+The fall felt wrong because it was not part of the conversation. A fall should be an answer. A man throws a punch and the other man's legs answer, and the answer is the whole reason a man watches a fight. When the fall came without an answer, it was a word at the end of a sentence that the sentence had not asked for.
+
+Now that Rigshag can punch and be punched, the fall has an answer under it. The balance is a small thing and it can wait.
+
+The large things are two.
+
+The first large thing. Characters cannot grow impatient. A fight is not only a list of punches. A fight has a temperature, and the temperature goes up, and a man who has been losing for a while starts to make larger choices. The characters in Wonderscape make the same choices at the start of the battle and at the end of it. They are not bored and they are not angry and they are not afraid.
+
+The second large thing. Sometimes a character dances while walking toward Rigshag.
+
+Not a dance with music. A small sideways wiggle in the path, a step that goes out and comes back, the way a man walks when he is pretending not to be walking toward somebody. Rigshag did not write a wiggle. The pathfinding wrote it, because the pathfinding is simple, and a simple path around an obstacle is a series of small corrections, and a series of small corrections looks like a dance.
+
+They should have a confident stride. A man crossing an arena toward another man is not a man looking for a way around a chair.
+
+Rigshag could spend the day on the pathfinding. The pathfinding is more complex than the impatience, and the impatience is more valuable, and the day is one day.
+
+So. Pick easy now, pick hard later. That way there is energy left for the day when the pathfinding finally has to be faced.
+
+The impatience can be built from a thing the game already has. The game already drains numbers and recovers them. Stamina drains and comes back. Health drains and does not come back. So a new number can drain and come back, and the number can be called flow.
+
+Rigshag has been thinking about flow since june.
+
+June is when magic started to be built in the game.
+
+So that is the answer to a question he has been carrying for a year without knowing he was carrying it. Where did the good combat go? The grappling. The commitment levels. The small decisions about when to hold a man and when to let him go. Those stopped appearing in june. They stopped appearing because the magic was bright and greedy and simple, and a bright greedy simple thing takes all the room in a mind, and the mind does not notice that the room is gone.
+
+Rigshag spoke the one called flow stat in screen talk. It is a number that goes up when a character is doing well and down when a character is being pushed, and the character reads the number and the reading changes the choices. A man with high flow tries the larger thing. A man with low flow holds on and waits. That is impatience and patience in one number, and the number is the temperature of the fight.
+
+It is not finished. It is a beginning, and a beginning that is written down is worth more than a plan that is admired.
+
+7:25 in the evening.
+
+Time passed very quickly.
+
+Rigshag worked on Wonderscape. Rigshag also talked with a friend. Rigshag ate lunch. Rigshag ate dinner. Rigshag worked some more. The day had more hours in it than the clock said, which is the sign of a good day and also the sign of a day that has been badly counted.
+
+Rigshag put an army in the arena.
+
+The one called game allows many characters on each side, and Rigshag has never used the many. Rigshag has been testing one man against one man, because one against one is where a number can be read. But the flow stat needed a crowd, because the flow stat is about a character in a fight and a fight with an army is a different thing than a fight with a man.
+
+So he put twenty humans on one side and twenty on the other, and then he put more, and then he stopped counting and watched.
+
+It was so good. It was so funny. It was so strange.
+
+So many footsteps. The arena does not have a crowd sound, so the crowd was the footsteps, and the footsteps were not together, and the not together was the sound of a market. So many impacts. A punch is a small sound and twenty punches in a second is a weather. So many small notices of a human being defeated, sliding up the side of the screen one after another, and every notice is a person, and every person is only hunting and punching and going down.
+
+Rigshag watched his own people fight each other in a field and felt something he did not have a word for, and the nearest word in english was a crowd at a market, and the word was not good enough, and he used it anyway.
+
+Then he turned the magic on for a moment.
+
+Rigshag did it to be fair. Rigshag had spent the day saying that the magic was in the way, and a man who says a thing is in the way should look at the thing once more before he puts it away, or he is not putting it away, he is hiding from it.
+
+The magic was not in the way of the army. The magic was worse than that. The magic was very, very ordinary.
+
+That is the finding. A spell is a large thing, and a large thing stops being large when it happens every four seconds. The characters used their spells constantly. Fire, then fire, then a blessing, then a curse, then fire. The air was full of color and the color was a wallpaper, and a wallpaper is not a sky.
+
+Rigshag does not like that. Rigshag experimented. Rigshag made the charging of magical power able to fail. A man gathers the power and the power does not come, and the gathering was wasted, and the man has to decide whether to gather again or to use his hands. A spell that can fail is a spell that a man has to want.
+
+It solved the problem. It made the magic interesting again in one line.
+
+Then he turned the magic off, because interesting is a trap, and the grand spells wait until december 15.
+
+And of course there were more problems. There are always more problems after a change, and the more interesting the change, the more problems it brings, because an interesting change is a change that touches many things. Rigshag found edge cases inside the magic and outside the magic. Rigshag found a case where a blessing and a curse landed on the same character in the same frame and the character's numbers argued with each other.
+
+Then he found a thing that had never been in the game before, as far as he can remember.
+
+Whenever he loses while tracking an enemy, the game stops.
+
+Not a small stop. The screen goes, and the thing that was the game is not the game, and there is a box with a message in it that Rigshag did not write.
+
+Rigshag searched for the cause for a while and did not find it, and then he found a clue, and a clue is a place to go next.
+
+The clue was the word tracking.
+
+Rigshag is sleepy.
+
+Rigshag began the day early, and he spent most of the day thinking, and thinking is the work that costs the most and shows the least. His eyes are heavy. His hands are slow. The screen is bright in a way that it was not at noon.
+
+Day one of the hunting is complete. Rigshag will allow himself to celebrate it. There are twelve days more.
+
+Rigshag has solved more problems than he could have imagined, and that is a reason to believe in himself. The tasks ahead are not impossible. Rigshag knows this because he has done twelve hours of them and the twelve hours did not kill him.
+
+But before the celebration, the crash.
+
+9:03 in the evening.
+
+Rigshag fixed the crash. Rigshag could not stop thinking about it, and a thought that will not stop is not a thought, it is a hand on the shoulder, and the hand does not let go until the thing is done.
+
+The cause is simple to say and it took a long time to see.
+
+Confirmed, the systems were looking for characters who no longer exist.
+
+When a character is defeated, the character is taken out of the arena. The arena is a list, and the list gets shorter, and the shorter list is correct. But the tracking system is not the arena. The tracking system is the part of the game that tells a player how many enemies are left and where they are standing, and it holds its own small list, and its own small list was not being told that a character had been taken out.
+
+So the tracking system looked for a man who was gone, and the looking went into a place where the man was not, and the place was not there either, and the game stopped.
+
+Rigshag stopped the tracking system from looking for characters who are gone. Rigshag did it with one line of screen talk. The line tells it, at the moment of the removal, that the removal has happened. The line is small and the line is the whole fix, and the ninety minutes before the line were the price of not knowing where to put it.
+
+Rigshag deleted a character this morning. The game spent the evening looking for characters who were no longer there.
+
+At last he can call this day satisfying. The hunting is officially over for today. Rigshag can sleep easy tonight.
+
+December 4.
+11:36 in the morning.
+
+Rigshag woke up thinking about a video.
+
+The one called video was about a man who made a very fast sword. The man talked about the art of the quick draw. He said that a master can draw a sword and swing it in twelve frames. A game runs at sixty frames in one second. So twelve frames is one fifth of a second, and one fifth of a second is two hundred milliseconds, and two hundred milliseconds is not a length of time that a person can feel. It is a length of time that a person can only measure.
+
+I measured my own hand.
+
+I swung it, and I had a clock in front of me, and the swing took two hundred and fifty milliseconds. That was without holding anything. That was a hand in a room with nothing in it. And the arm was tired afterward, in the small way that an arm is tired, and the tiredness was interesting, because I did not put it there.
+
+Rigshag made the shape of the arm. Rigshag did not make the tiredness. The tiredness came with the shape, the way the weight comes with the shape, the way the hunger comes with the shape. A human form is a set of laws that a person wears. Rigshag put it on and the laws came with it and he has been learning them ever since, one at a time, the way he learned the words.
+
+The man in the video said that a master can hold the technique for about twenty six years. Twenty six years of drawing a sword in the morning. The inventor of the fast sword did not have twenty six years, so he made a sword that does the drawing for him.
+
+Rigshag does not have twenty six years either. Rigshag asked the question instead.
+
+What does it mean to perform a quick draw?
+
+That should cost a great deal of stamina. A body that has been standing still and is suddenly asked to move a piece of metal from a low place to a high place and strike with it is a body that is being spent. Why do people need it in the first place? What is a normal draw like, and why is the fast one worth twenty six years?
+
+Rigshag sat with the question until the question turned over.
+
+A normal draw includes adjusting the grip. The hand finds the handle and the handle is not the same shape as the hand, so the hand turns a little. A normal draw includes getting used to the weight. The arm takes the metal and the metal pulls the arm down, and the arm has to learn the pulling in the first instant or the first strike is a strike with a strange sword in it. A normal draw includes preparing the mind. A man who is about to hold a weapon has to decide to hold a weapon, and the deciding is not free, and the deciding has a length.
+
+Rigshag did not add any of that to his game. In Wonderscape, a character has a weapon and the weapon is in the hand, and the hand is already swinging. The weapon appears out of a place that is not a place and the first strike is as good as the tenth.
+
+That is a hole in the world. A world where drawing a weapon costs nothing is a world where a weapon is not a decision.
+
+So today is feature day. Today the drawing of a weapon becomes important.
+
+That means Rigshag needs sounds.
+
+A draw has more sound in it than a swing. There is the sound of the hand on the handle. There is the sound of the metal leaving the place where it was kept. There is the sound of the metal arriving in the air. There is the small sound of the wrist.
+
+Rigshag needs those sounds for the sword, for the iron staff, for the wooden staff, for the iron pole, and for the french fries sword.
+
+Oh no. Rigshag is very, very hungry.
+
+The french fries sword is a sword made of french fries. It is in the game because a man in a market once said a thing that Rigshag could not stop thinking about, and the thing became a weapon, and the weapon is very silly, and it is also the only weapon in the game that a character can eat. Rigshag will not explain the french fries sword now. Rigshag is hungry, and a hungry man should not think about a weapon made of food.
+
+Anyway. The objective is clear. Organise the weapons folder and make room for the new sounds.
+
+The one called folder is where the game keeps its voices. It has a shape, and the shape has been growing since 2022, and the shape is not tidy. There are sounds in it that belong to weapons that no longer exist. There are sounds in it with names that Rigshag gave them at two in the morning and cannot read now.
+
+Rigshag opened the folder and started to put it in order, and the ordering made him look at a word.
+
+Sword.
+
+The sword sounded small.
+
+Rigshag has held a sword in the game for years and never heard the smallness in the word. Then he heard it, and he could not unhear it, and a word that has been heard wrong cannot be used again.
+
+The sword in the game is a short blade. It is held in one hand. It is quick and it is not heavy. There is a larger thing in the world, and the larger thing is the thing that the word sword belongs to, and the thing in the game is the smaller cousin.
+
+So the sword became a dagger.
+
+That is a small change with a large shadow. Every place in the game that says sword now says dagger. Every sound that belonged to the sword now belongs to the dagger. Every character who was holding a sword is holding a dagger, and the world under the character changed by one word.
+
+Rigshag made the movement sounds for the new sword. Rigshag was going to look for the sound of a hit, and he opened the wrong folder, and the wrong folder was a library of combat sound.
+
+Since he was there, he listened to all of it.
+
+It was worth the time. A sound library is a dictionary of things that can happen to a body, and Rigshag listened to the dictionary from the beginning to the end, and by the end his mind was full of questions about fighting.
+
+The library has attacks in it that are more expressive than anything in Wonderscape. An attack in the library has a beginning and a middle and an end, and the three of them are different, and the difference is the reason the attack sounds like a person and not like a door closing.
+
+Wonderscape does not have that. In Wonderscape, an attack is a hit and the hit is the attack. A character swings and the number changes and the sound plays, and the sound is the sound of the number changing.
+
+So that is what the game is missing. Combos.
+
+Rigshag has known that he has to add combos since june. June again. June is the month that took a year.
+
+What does it mean to make combos function?
+
+The first answer is the wrong answer, and Rigshag has to reject it in people talk first, so that it stays rejected. The wrong answer is button sequences. A man memorises a sequence of presses and the sequence produces a special attack. Rigshag has played a game that does that and he was good at it for a week and then he was a man pressing a sequence.
+
+The player's mind must not be filled with memorised sequences while playing Wonderscape.
+
+Fighting is not something you memorise. It is something you do.
+
+Yes, a player has to memorise which button moves the hand. That is not the same thing. That is learning the alphabet. A combo that comes from the alphabet is a word. A combo that comes from a sequence of presses is a receipt.
+
+If there will be combos in Wonderscape, they will come from a series of actions that compliment each other. A man steps in and the step changes his distance, and the distance changes what the next punch can be, and the next punch is a different punch because of the step. The one called combo is not a code. The combo is a consequence.
+
+So. Important weapon draws, and flexible attack combos. How hard could it be?
+
+Hard when Rigshag is hungry and the kitchen has not finished cooking.
+
+No matter. Rigshag can wait for lunch while he looks for the sound of the sword, and the sword is now a dagger, and the dagger needs a hit.
+
+Better late than never.
+
+7:29 in the evening.
+
+Dinner has passed. Rigshag is very, very sleepy. Again.
+
+Rigshag added the new sword and made the necessary adjustments. Characters can have daggers and swords now. The dagger is short and fast and the sword is long and slow, and the difference is in the numbers and in the sounds and in the reach.
+
+That is all he did today.
+
+Rigshag got distracted by playing another game, and the playing took the afternoon, and he did not notice the taking until the light in the room had changed and the kitchen was making the sound it makes at six. Rigshag could not bring himself to implement anything new. Not the weapon draw. Not the combos. The day had the shape of a day that was going to be good and then the shape bent.
+
+It is honestly sad.
+
+Rigshag told himself on the third, and on the days before the third, that he would work hard before the fourth anniversary of the game. How can he make that promise true when he cannot work on a single weapon draw? Will he fail?
+
+Rigshag sat with that and did not answer it quickly, because a question about failing is not a question that deserves a quick answer.
+
+Rigshag does not think he will fail. Rigshag thinks he is sleepy. Sleepy is a body law and a body law is not a verdict.
+
+Rigshag could add a basic version of the new feature. Rigshag does not want to be careless.
+
+That is the whole of it, and it took him a while to find it. In his years of programming, he has learned that a man does not add something new without doing it carefully. A new system is not a line. A new system is a set of consequences, and the consequences arrive later, and the later they arrive the more they cost. So the weapon draw did not feel like a task. It felt like a door with a room behind it, and he did not know the size of the room, and a man does not walk into a room he has not measured.
+
+Wait.
+
+Now that he thinks about it, he can probably get away with a few basic sounds and a simple number. The drawing of a weapon does not have to be the final version of the drawing of a weapon. It has to be a version that exists, so that tomorrow has something to stand on.
+
+That is it. Sitting down with the problem revealed the solution again, and the solution was not in the problem, it was in the sitting.
+
+So. Another last minute of coding. Rigshag can do it.
+
+7:57 in the evening.
+
+Rigshag cannot keep working for much longer. Rigshag made extra sounds for the dagger. That is the end of the day.
+
+Before he goes, he will write some reminders for himself, because a reminder is a hand held out to the man of tomorrow, and the man of tomorrow will not remember the shape of today.
+
+Yesterday, a friend played Wonderscape.
+
+The friend opened the library menu and came back to it a couple of times. He was looking for an actual book.
+
+The one called library was supposed to be there to help Rigshag list every object that is included in the game. It is useful when he wants to read the objects in different languages, because a language is not only a set of words for the things that a man can see. A language is also a set of words for the things that a man has decided to keep.
+
+But the friend has a point.
+
+The game needs a good library. Not a list. A library. A place a player can walk into and find a thing he did not know was in the world. And the help menu needs a translation in every language, because a help menu that only speaks one language is a help menu for one kind of person.
+
+So one of the tasks Rigshag must work hard on is the completion of the library and the help menu.
+
+Rigshag has decided. Soon the library will not be empty. The help menu will be the same. All weapons will have the ability to be drawn.
+
+That is a quest.
+
+December 5.
+
+Rigshag did not touch the game.
+
+This morning, before he could work on anything, the teacher of music at the school told him that he would play the piano at the christmas party. The party is tomorrow. So the fifth was the piano, and the piano was the whole of the fifth.
+
+Rigshag practised, and the practising was fun, and the fun was a surprise. Rigshag learns things the way he learns everything, by taking the thing apart in his mind until the parts stop arguing. A piano does not come apart that way. A piano is a body and a set of strings and a room, and the only way to take it apart is to play it badly for a while.
+
+So he played it badly for a while. Then he played it less badly. Then the afternoon was gone and his shoulders were tired in the way that the arm was tired after the swing, and the tiredness came with the shape, and he did not put it there.
+
+Between the practising, he searched for a story about the piano and found one called Forest of Piano. Rigshag listened to both seasons. It was so much fun.
+
+The story is about a boy who plays without being taught. He hears a piano in a forest and the piano is broken and the boy does not know that it is broken, and so the boy plays it, and the playing is not correct and it is not wrong, because the boy has no rules to be wrong against.
+
+Then the story goes on, and the boy meets a boy who has been taught, and the taught boy is very good, and the very good boy is not happy. The two of them are the same age and they are not the same thing.
+
+Rigshag understood something from the two of them, and the understanding was not about music.
+
+There are times when a goal is too far to reach immediately. A man looks at the far goal and his body stops, because the body knows the distance even when the mind is pretending not to. The body stops and the man calls it laziness, and it is not laziness. It is the body refusing to walk to a place that it cannot see the road to.
+
+It is better to reach a much smaller goal that would bring him closer to the reaching of the larger one.
+
+The boy in the forest did not learn the whole piano. Rigshag learned one note, and then the note next to it, and the two notes made a thing that he could hold.
+
+Rigshag has been trying to hold the whole piano since december 3.
+
+December 6.
+
+The party was in the afternoon. I played the piece.
+
+My hands were not shaking by the second page, and that was the whole of the success, and the room clapped, and the clapping was for the piece and not for me, and that was correct.
+
+Afterward, Maral found me by the wall where the coats were.
+
+"You were counting," Maral said.
+
+"I was counting," Rigshag said.
+
+"I could tell. It was still good."
+
+Maral says a true thing. Then Maral says another true thing, so that the first thing is not alone. That is a good way. Rigshag has known this about him for a long time. It is one of the reasons the friendship exists. It is also one of the reasons the friendship is difficult to describe to anyone from Sirilsin, where a friend must share a common ground, and Maral shares a ground by building one under the feet while the friend is standing on it.
+
+Rigshag thought about the counting on the walk home.
+
+A man counts when he does not yet trust the thing to carry him. Rigshag counts everything. Rigshag counts the frames in a swing and the days to an anniversary and the humans in an arena and the problems in a list. The counting is how he holds a thing in the hand before he uses it, and the law says to hold the power in the hand, and the counting is the holding.
+
+But a piece of music that is counted is not yet music. It is a set of correct places. The music arrives on the day the counting goes under the floor and the hands know the way.
+
+The hands did not know the way. Rigshag counted, and the counting was correct, and the room clapped, and the clapping was for the piece.
+
+December 7.
+8:50 in the morning.
+
+It is a good monday. The start of a new week, the day when the workplaces open, and the starting point of a new approach to the anniversary of Wonderscape.
+
+Rigshag has changed his plans, and the changing is the piano's doing.
+
+Rigshag was going to make a better combat system. Better combat is the far goal. The far goal has a road that he cannot see, and the body knows the distance, and the body stops.
+
+So instead of making a better combat system, he will make the foundation that a better combat system can stand on.
+
+A battle rounds system, so that a match can be repeated more than one time, and a match of three rounds is a different thing than a match of one.
+
+A card deck system, so that a character who has been chosen cannot be chosen again in the same match, because a battle where the same man appears on both sides is a battle that has stopped pretending.
+
+A replay dialog, so that at the end of a match the player is asked whether he wants the match again, A player who has to walk back through three menus to fight the same man will fight him less.
+
+A time limit, so that a round ends when the round has gone on too long, and a round that cannot end is not a fight, it is a conversation between two men who cannot decide.
+
+A continue screen, so that when all the rounds are done there is a place for the game to put the ending.
+
+Cities, and the moving of characters into cities, because a roster of a hundred humans who all live in the same nowhere is a roster of a hundred humans who have no reason to be anywhere.
+
+And a progression system, so that the cities can be opened one at a time.
+
+They sound so simple. Finishing them would mean so much.
+
+Eight days are left. Eight days for all of it. The task is not as challenging as a good combat system, and it is making him nervous in a way that a good combat system never did, because a hard thing can be attempted and a list of easy things can only be finished or not finished.
+
+Rigshag feels like a pianist in a concert.
+
+Rigshag is climbing up the stage. The air is cold on the skin. The cold is not the room. It is the body deciding that the room is cold. Rigshag can hear the audience applauding him, and the applause is before he has played anything, which is how applause works in the mind and never in a room.
+
+It is either do good or do bad.
+
+The only judge is himself, and the only judge is the worst one, because a judge who knows everything about the piece cannot be fooled by a good ending.
+
+Rigshag wants to do his best. Rigshag wants it very, very much.
+
+The first thing he will work on is the thing that fixes the most annoying thing in the game. Repeated characters in a match. Time to make the card deck.
+
+1:50 in the afternoon.
+
+Rigshag did not work on the one called card deck.
+
+Rigshag sat with it and the card deck turned out to need more work than he thought, because a deck is not a list. A deck has a shape. A deck has a hand and a discard and a place where the used cards go, and the place where the used cards go has to be emptied at the right moment or the second round has no cards in it.
+
+So he put the deck down and picked up the rounds, and the rounds were better than he expected.
+
+Rigshag did it. Battle rounds and a time limit, and the english language updated to speak about both of them.
+
+Of course the rounds had problems. A tester found that he could cancel a battle and the characters he had chosen would stay in the arena. That was funny for a moment. Then the same tester wanted a hundred allies and a hundred opponents in the arena at once, and the computer slowed down, and the funny thing stopped being funny, because a game that a computer cannot carry is a game that has stopped being a game.
+
+So Rigshag fixed it. The characters go back to the deck when the battle is cancelled, and the deck is the only place a character can be.
+
+And while he was in there, he organised the one called settings page. The options for battle and the options for announcements were living in the same list, and they are not the same kind of thing, and a man who is looking for the volume of the announcements should not have to walk past the number of rounds.
+
+Rigshag also realised something about running away.
+
+Rigshag cannot run away from a feature when a tester is involved. A tester is a person who has decided to spend his time in the world, and a world that hides a part of itself from the person in it is a world that does not respect the spending. So he added a switch for the magic, and the switch is off by default, and the ones who want the magic can have it while Rigshag works on what matters.
+
+Then he fixed the stats.
+
+The keys that report the stats of characters and targets were not working. Rigshag looked for a long time and found that the function that reports the stats was not doing anything. It was a function with a name and an empty body. A name and an empty body is the most expensive kind of nothing, because it looks like a thing.
+
+Rigshag filled the body with screen talk and added five stats that can be reported.
+
+And he fixed the target tracking, which was skipping allies.
+
+The hunting is working again. The game is starting to feel a little more stable. Rigshag only needs the rounds to be right, and the anniversary will be better than it was yesterday.
+
+6:55 in the evening.
+
+The rounds are fixed.
+
+A man can fight someone many times now, and the many times are the whole reason the rounds exist. Rigshag can feel the difference in his hands. A single fight is a sentence. Three fights is a conversation, and a conversation can turn.
+
+Rigshag also made it so that a man can fight more than the number of rounds if there was a draw. The player or the enemy must win the set number of rounds, and only then does the battle end. A draw does not end a fight. A draw is the fight saying that nobody has answered yet.
+
+The fighting mechanics may not be very good. The rounds are good. Rigshag will take the trade, because a good round system makes a bad fight worth repeating, and a good fight with no rounds is a thing a man does once.
+
+The one called tracking system needed fixing again.
+
+The reports were swapped. When the game was tracking the enemies it spoke the number of allies, and when it was tracking the allies it spoke the number of enemies. Rigshag sat with the swap and could not find a reason for it, and then he found the reason, and the reason was that he had written the two lines of screen talk in the wrong order a month ago and had not heard it because he was always fighting one against one, and one against one has the same number on both sides.
+
+Rigshag wondered whether the practice mode should be kept away from the rounds. Rigshag decided no. It is good to challenge himself by defeating the practice target several times in a row. Doing it inside a time limit of one minute is better than good.
+
+Everything is working, except the flow.
+
+The flow is not charging. The characters are not becoming stronger as the fight goes on.
+
+How unfair. Rigshag built the number and the number is not doing the thing the number is for.
+
+December 8.
+
+Nothing happened on the eighth. Rigshag will write that plainly, because a book that only has the good days in it is a book that lies.
+
+I sat down. I opened the game. I looked at the place where the city system would go.
+
+And then I did not type.
+
+The place was a file. The file had a shape in it, and the shape had a hole in it, and the hole was exactly the size of the thing I had to make. I looked at the hole for a while. Then I looked at the window. Then I looked at the hole again. The day went past me.
+
+I call it freezing, and the word is exact, because a freeze is not a stop. A stop is a decision. A freeze is a body doing nothing while the mind runs at full speed, and the running is the problem, because a mind at full speed is a mind that has already seen every way the thing can go wrong and cannot choose which one to look at.
+
+The body knows the distance. The piano taught me that on the fifth. The body looked at the city system and saw a distance and refused to walk, and the refusing was not laziness, and I knew it was not laziness, and knowing did not move the body.
+
+December 9.
+5:30 in the evening.
+
+I did not get anything done yesterday.
+
+I felt disappointed in myself last night, and the disappointment did what disappointment sometimes does, which is nothing, and then in the morning it did the other thing, which is everything. I picked my mind up and made myself work on the city.
+
+Rigshag spent around thirty minutes on names.
+
+That is one of the reasons he froze. The old city names in the game sound too strange.
+
+Rigshag made them a long time ago, in a version of the game that no longer exists, and he made them the way a man makes a name when he is the only one who will ever say it. They are long. They have sounds in them that english does not use next to each other. They are beautiful in his mouth and they would be a wall in the mouth of a player.
+
+Rigshag imagined a player trying to say one of them, and the imagining made him want to roll his eyes at himself. A name that a player cannot say is not a proper name, and a city that nobody names is a place that nobody lives in.
+
+Then the answer came, and the answer was in the game already.
+
+The character names are english words. Every human in the roster is called a word that a person already knows, and the knowing is the reason the roster is friendly. Article. The others. Rigshag did not choose english words for the humans because he loves english. Rigshag chose them because a player should not have to learn a language to say the name of the man he is fighting.
+
+A city is the same. A city is a place a player will say out loud when he tells another player where he is. So the cities became english words too.
+
+Suddenly the names were ready to be added. Thirty minutes of a wall, and then a door, and the door was there the whole time and he had been looking at the wall.
+
+Rigshag felt two things at once, and he will write both of them down, because one of them is the reason he is good at this and the other is the reason he is slow.
+
+Rigshag felt excited, because he is actually making his city system, and the making of a thing that has been in his mind for months is a physical pleasure. His hands were careful. A file is made of glass. A careless hand in a file is a man walking through a window.
+
+Rigshag felt unsure, because he knows one thing about programming after years of it. Adding a new system always has consequences. Not sometimes. Always. The new thing always makes a new problem in an old thing. The problem arrives after the new thing is built. A man who has not seen the problem before does not believe in it.
+
+That is the other reason he froze. Not the names. The tax.
+
+But it ends now. Rigshag focused on adding the system and made sure that the game compiles. The fixing is for later, in screen talk. A thing that compiles is a thing that exists, and a thing that exists can be fixed, and a thing that is only in the mind cannot be either.
+
+It felt satisfying. Rigshag added the new translation entries in screen talk for the city names and the one called settings, and then he could finally run the game and look at the problems.
+
+There are now two ways to choose a character.
+
+The first way is to choose from the characters who come from the city the player is standing in. Those are the people who live here. They know the streets. They will fight for the streets.
+
+The second way is to choose from the characters who can reach the present city but cannot reach the city after it. Those are the travellers. They have come as far as they can come, and the edge of their reaching is the edge of the map.
+
+So the more cities a player unlocks, the more characters are in the roster, and the roster is not a list that grows for the sake of growing. It grows because the world grows.
+
+Since the number of cities unlocked will increase over time, Rigshag decided to use it as the measure of progress. Some settings in the configuration menu are now hidden by default. They will appear once enough cities have been opened. A setting that a player cannot use yet is not a setting. It is a locked door in a corridor, and a corridor full of locked doors is a corridor a man stops walking down.
+
+The one called city is a casing.
+
+Rigshag knows about casings. If the planet earth is a computer, the earth is the casing and the plants are the components and the animals are the program letters. A city in Wonderscape is the same shape at a smaller size. It holds the humans. Without the city the humans are a list. With the city the humans are somewhere.
+
+Rigshag did not say that out loud to anyone. It is not the kind of thing a man says out loud.
+
+Then the problems came, and the first one was so logical that he laughed.
+
+The one called character list can only show the characters from the present city. The random option can pick a character from any city.
+
+So a player who has opened one city, and has the small roster that belongs to one city, can press random and be given a human from the far end of the world. The game was offering him the whole world through a door the size of a button.
+
+That is a good problem. It is the kind of problem that a system makes when it is built out of parts that each do their own work well and do not talk to each other.
+
+The second problem is not good. The second problem is the shape of the game.
+
+Rigshag's plan is this. A player fights random characters from the present city. When all of them have been defeated, the player fights the one called champion of the city. When the champion falls, the next city opens.
+
+Rigshag cannot do that yet, and the reason is simple to say.
+
+The game was not designed with multiple battle sequences in mind.
+
+The one called rounds needed him to run a battle in a loop. A loop is a thing that repeats and the repeating is the same each time. This is not that. This is a loop where more than the round number changes. The opponent changes. The arena changes. The thing that happens after the battle changes, because one battle ends in a menu and another battle ends in a door opening. Rigshag will need to rebuild the system in screen talk if he wants to finish it.
+
+Six days are left.
+
+If he wants to support this kind of battle he has to work hard, and he has to stop being frozen no matter what.
+
+Wait.
+
+This is giving him a flashback.
+
+Before Wonderscape, Rigshag worked on a fighting game called phase player.
+
+Rigshag does not know why he called it phase player. The idea was to take the sounds of existing fighting games and divide them into phases, so that a punch was not one sound but four sounds in a row, and the four sounds made the punch feel like a thing that had happened to a body. Rigshag was not confident in his design decisions back then. Rigshag was having fun.
+
+Phase player does not have a complicated physics system. It has bugs. It has a story mode that is complete, and a rounds system, and a sequence of battles that always ends with the champions last.
+
+There are three champions in phase player, and one of them has a transformation.
+
+For all its problems, phase player was a good learning experience, and now, somehow, Rigshag needs to bring the shape of it into Wonderscape.
+
+But something tells him that he will not have enough mental power to do it all.
+
+Fine. Rest now. Work again tomorrow.
+
+December 10.
+1:40 in the afternoon.
+
+The hunt continues.
+
+Rigshag fixed the battle timer. The time limit was being reached more than once in the same round, so a round that had ended went on ending, and the ending kept arriving like a man who has said goodbye and is still in the doorway.
+
+Rigshag fixed the flow. The number was being written but the writing was going to the wrong place, and now the flow increases as the battle goes on, which is the whole of what it was for. A fight that does not get hotter is a fight that has already been decided.
+
+Rigshag spoke a new mode called adventure in screen talk.
+
+Adventure is like a story mode. The unlocking of new cities lives in it. A player walks through the city and the walking is the story, and at the end of the story there is a door to the next city.
+
+So now Rigshag must make a way for both the story mode and the battle mode to work inside a game system that was not built to expect this kind of playing.
+
+The system was built for a fight. A fight has a beginning, a middle, and a victory screen, and the victory screen is the end of the world for as long as the world lasts. A story has a place. A story has a before and an after, and the after is the reason the story was told.
+
+Rigshag wrote the mode in screen talk. Rigshag did not finish the mode. Rigshag wrote enough of it that the shape exists, and a shape is a thing that can be argued with, and a thing that can be argued with is a thing that can be built.
+
+Then, in the evening, Rigshag got sick.
+
+December 11.
+12:28 in the afternoon.
+
+Rigshag did his best to work despite it. Rigshag is used to it now. Rigshag still cannot find enough energy to keep going.
+
+Is this the end?
+
+Was the hunting cut short? Will the victory be incomplete because he could not work on the adventure mode of Wonderscape?
+
+The goal is clear. The ideas that can help him get to the goal are also clear. Rigshag can see the whole road from where he is sitting, and the road is not long, and the seeing of it does not put a single foot on it.
+
+The complexity of the steps is making him freeze again.
+
+How long will he let this happen? He froze in front of the cities. Now he is frozen in front of the adventure itself.
+
+Rigshag told himself that he would not run. Rigshag told himself that he would give the game a worthy celebration. There are four days left before the fourth year.
+
+Unwavering determination is more important than ever.
+
+Rigshag sat with the body and the body was not helping. The body was hot in the places where a sick body is hot. The body was cold in the places where it is cold. The mind was clear. A clear mind in a sick body is a driver in a car with no wheels.
+
+And then a thought arrived, and the thought was not a small one.
+
+I could borrow the days.
+
+I have done it before. Five days were taken out of one hour when the outfit was made, and the world moved one hour and I moved five days, and the sun did not rise or set inside the five, and the outfit was made with no mistakes. Four days of work could be taken out of an afternoon. The story mode would be finished by evening. The adventure would be finished by night. The anniversary would arrive at a game that was whole.
+
+I put my hand on the desk.
+
+That is the holding. The law does not say do not. The law says hold the power in the hand first, and then look at it, and then decide. A decision that is made before the holding is not a decision. It is a reflex with a reason put on it afterward.
+
+So I held it.
+
+I held it for a while. The room was quiet and the screen was bright and my hand was on the desk and the power was in the hand, and the power was very small in the hand and very large in the room, the way a fire is small in a fireplace and large in a house.
+
+Then I thought about the outfit.
+
+The outfit was for a friend. A friend was going to walk in a place where a human body cannot walk, and the walking would have made him very, very, very sick, and the outfit was the difference between a friend seeing the other home and a friend being carried home. The five days were spent on a person.
+
+Confirmed, the game is not a person.
+
+I have said that the game is not the power, and I have said that a man does not need the power to change the law of a game. I said both of those things on the third of december, in the morning, before the day had cost me anything.
+
+The test of a thing a man says in the morning is the afternoon.
+
+I put the power down.
+
+Not because it was forbidden. Because it was not the proper tool, and a tool that is not proper and works is worse than a tool that does not work, because it teaches a man to keep reaching for it.
+
+Confirmed, the days that are given are the days I work with. Four of them are left.
+
+6:30 in the evening.
+
+What a thing.
+
+I wrote my thoughts down until my mind became empty.
+
+That is all I did. I took a page and I wrote the thoughts that were in the way, one after another, without arranging them, without fixing them, without making them into a sentence that a reader could be given. I wrote the fear of failing. I wrote the four days. I wrote the story mode and the adventure and the door at the end of the adventure. I wrote the same sentence more than once and did not cross the second one out, because crossing out is arranging and arranging is the thing that was keeping the mind full.
+
+Then the page was full and the mind was empty.
+
+And the wind came through the window and it was cool.
+
+I did not call it. I checked, the way a man checks his pockets, and my hand was empty, and the wind was not mine. It was just the wind, and it was just cool, and it was enough.
+
+I worked, worked, and worked some more.
+
+After an hour or so, he had a broken story mode.
+
+Broken is the correct word. The one called story mode does not work. A player can walk into it and the walking is wrong in several places and the door at the end of the adventure does not open the city the way it should. But a broken story mode is much better than no story mode at all, because a broken thing can be walked through, and a man who has walked through a thing knows where the floor is missing.
+
+The size of the map is now dependent on the city. The more advanced cities are larger. A city that has been opened late is a city that has more streets, and the streets are the story, and the story is longer because the city is.
+
+And I finally have a card deck.
+
+Finally. The same character cannot appear in a battle twice. It was a dream, and the dream is a system now, and a system is a thing that does not need to be dreamed again.
+
+So. Can he rest?
+
+Rigshag used much of his brain power. Rigshag would like to let this be a victory, with no pressure, the way a man lets a small fire be a fire and does not immediately ask it to be a house.
+
+There are four days left to fix the problems in the broken story mode.
+
+For now he wants to take a deep breath and free himself of all thoughts.
+
+Because he is near the finish line.
+
+There is still one mile left to travel, and he intends to travel it fully rested.
+
+December 12.
+
+Rigshag updated the game on the other one called laptop in the morning, and the copy of the game on the other laptop was missing one include.
+
+An include is a file that a file needs. The file on the other laptop had a line in it that pointed at a file that was not there, and the pointing was the whole of the game's ability to speak about cities.
+
+Then Rigshag went away for a day and a half, because a thing had been arranged before december, and a thing arranged before december does not move for a game. Rigshag did not work.
+
+December 13.
+6:58 in the evening.
+
+Rigshag came home and updated the game on the first laptop, and the first laptop had the include, and the game ran.
+
+Then Rigshag found what makes the story mode break.
+
+It is order. That is all it is. The story mode asks the city how large the map should be before the city has been given its size. A thing that asks before the answer exists is given zero, and a map of zero is a map with no floor, and a man who walks into a map with no floor falls out of the world and the game does not know where he went.
+
+Rigshag moved the asking to after the giving, in screen talk. The story mode stands on a floor now, and the floor has a size, and the size belongs to the city.
+
+Rigshag also updated the rounds.
+
+Previously a man could set the number of rounds required to advance as random. Rigshag removed the random option, because it does not make sense for a requirement to be randomised. Imagine the mental effort of winning against a hard opponent once, and then having to read the requirements again, and the requirements can change at any time. A static requirement lets a man prepare his mind for the number in advance. No surprises, except the accidental combos that the intelligence of the characters produces, and those are a good surprise, because a surprise made by a mind is a thing that happened and not a thing that was rolled.
+
+Speaking of combos. Rigshag listened to a tester play a very old version of Wonderscape from 2023.
+
+The tester liked the intelligence of the characters in that version. The mages especially, and the way they prefer magic so much. Rigshag's knowledge of intelligence back then was incomplete, but he knew enough to stay consistent with behaviours, and consistency is the whole of what a player reads as a mind. There is nothing like knowing your opponent's simple-mindedness and jumping right before he fires a spell at you. The tester uses the same strategy every time and is very happy about it.
+
+So character intelligence is one of the things to improve, along with the combos.
+
+And speaking of combos. Rigshag was thinking about it while shopping.
+
+Rigshag heard the standard arrangement of animations in the standard fighting games. Preparation, attack, and recovery. Rigshag had heard the arrangement a hundred times and had not noticed how important the three of them are, and then he imagined a scenario.
+
+A character shouts, and the voice gets an echo effect on it. A large whoosh plays. A fist is swung. And then there is a brief moment where the character cannot do anything.
+
+Logically he knows that an attack always has a cooldown. That is not new. But the echoing shout made the preparation part get stuck in his mind, and the stuck part is the finding.
+
+A shout with an echo in it is a shout that is still in the room after the man has started moving. That is preparation. Preparation is the part of a fight that a player feels and cannot name, and the feeling of it is the difference between pressing a button and deciding to hit somebody.
+
+Rigshag could not stop thinking about it. And with that, he realised one more thing.
+
+Rigshag can work on the story mode before december 15.
+
+Rigshag's players have been waiting for a long time. Rigshag needs to publish something.
+
+And sometimes, the most important decision a man can make is to stop.
+
+Rigshag does not think he can finish Wonderscape this year.
+
+Rigshag can finish the story mode. Rigshag knows that now. But giving the story mode to players in the condition it is in will either make their trust or break it. Rigshag could warn them that the game is in the beta stage and they should not expect much from it. That is a true warning and a true warning is not a solution.
+
+Or he can leave the game for a while and work on something close to his level.
+
+The piano said that on the fifth. Rigshag did not hear it about the game until today.
+
+Wonderscape is getting bigger and bigger the more he stares at it. That is not a thing that a game does by itself. It is a thing that a man does to a game by staring at it.
+
+I need to work on something small enough to upload immediately, so that my players can do something. If I upload Wonderscape now and leave it, the players will demand updates. I have other projects I have not touched in a while, and the demand for those updates stopped, and the stopping never stopped making me feel guilty every time I thought about it.
+
+It is funny. On december 3 I began the hunt believing that I would fix the game and make it ready for release. Now I am facing the biggest problem of all, and I am facing it because of my relentless effort, and the effort was not wasted. The hunting was fruitful. I finished the story mode and the rounds, and the two of them are more than I could have hoped to have by the fifteenth.
+
+But there are problems that are too big to beat. The combat system is too big. The enemy intelligence is too grand.
+
+So, as much as it pains me to say it, I must leave the project alone for a while.
+
+Let it be victorious. Let it exist without the pressure of needing to improve.
+
+I have not spent time with my project as a game in a long time. The last time was when I was frozen, back when the game was still in its second remaster.
+
+What a remaster means for Wonderscape. The first remaster was 2022. The second was the rebuilding from scratch, when I noticed how complex the game was becoming. Over time I got carried away by adding countless spells, and I had to abandon the project for a few months.
+
+The version from 2023 that the tester was having fun with was the second remaster. Full of bugs, and it has a loyal mage that will keep hitting you no matter what.
+
+Why do my old projects always do this. Phase player has a complete story mode and a rounds system. The second remaster has good character intelligence. Both of them are old versions of a modern idea, and neither can be carried into the new thing without being rebuilt.
+
+Greatness comes in different times. A man does not have to force it to come right away.
+
+So I have decided to stop working on Wonderscape after december 15.
+
+I want it to be a game. I do not want to think about updating it. I want to spend time with it the way a man spends time with a thing he made, and to get to know its spirit, and to find what I am looking for in it.
+
+Instead of telling the project what I want, I need to hear what it wants.
+
+Maybe the goal is not for me to make it good. Maybe the goal is for the two of us to make it good together.
+
+So Wonderscape is not the only one having problems. I have my own problems, and that is why I need to celebrate the success of this hunt.
+
+Oh future self.
+
+I thought you would be dealing with Wonderscape. It turns out you will be dealing with you.
+
+Always remember that your project has a voice. No matter what it is, no matter how small it is, every project has a spirit that a man can talk to. Do not play dictator. Listen to it.
+
+A man thinks that the best way to make a game is to plan out what he wants. Sometimes not knowing what he wants can result in a great game.
+
+Rigshag's first game was called Tornado Chicken. It was inspired by a friend's nickname on an online server. All Rigshag did was listen to people give him ideas and turn the ideas into a two dimensional endless runner. Without that simple, easy game, there would be no publisher account, no players, and no pressure to work on his projects, and the pressure is the thing he complains about and the thing he would not give back.
+
+So yes. There are games that need a plan. There are also games that need a listening ear. Wonderscape needed both, and the plan is what he has been doing for four years, and now the ear is the thing that is missing.
+
+Something tells him that Wonderscape has a lot of things to say.
+
+December 15.
+1:34 in the afternoon.
+
+It is here. The anniversary has arrived.
+
+I am going to call it a miracle, because I have no better word and a worse word would be a lie. I fixed most of the problems with the story mode. I also found some more bugs lying elsewhere, in places I was not looking.
+
+Problem hunting will never end just because a game grew older. A game is a place where things keep happening, and a thing that keeps happening keeps making new ways to go wrong.
+
+Now my mind is occupied with other ideas.
+
+It is practically me to forget Wonderscape and have an adventure somewhere else. Who am I to deny it.
+
+Am I doing this just to be lazy? Am I running away from my problems instead of fixing them?
+
+I asked the question and let it stand in the room without an answer for a while, because a question about laziness is a question that deserves to be looked at and not swatted.
+
+I do not think so.
+
+I spent more than enough time. Twelve days, and the twelve days had more work in them than the twelve months before them. Now it is right to take a break and come back some other time, stronger and wiser than I am today. That should help the project more than forcing myself to sit in front of it with a tired mind and a list.
+
+So I played the game.
+
+That is the thing I have not done. I opened Wonderscape and I did not open the files. I pressed the button a player presses and I walked into the first city as a player, and I have not done that in a long time.
+
+There were a hundred humans and a thousand works of nature.
+
+There were footsteps that were not together, and the not together was the sound of a market. There were the small notices of humans being defeated, sliding up the side of the screen, one after another, each one a person, each one only hunting and punching and going down.
+
+And there was no world to see them in.
+
+The humans were there. The works of nature were there. The ground was strong and the river was a river and the sun was doing what the sun does. But the city was a set of rooms with people in them and no corridor between the rooms, and a man walking through it was a man walking through a list.
+
+The world was full.
+
+I knew that sentence before I knew what it meant.
+
+I knew it on the third of december, in the morning, when I turned the magic off and made a list of problems. I knew it on the seventh when I chose a foundation instead of a combat system. I knew it every time I fixed a thing that was inside a room and never once asked whether the rooms had a house around them.
+
+I know what it means now, with four years of work in front of me and no days left to spend on it.
+
+A sentence that arrives this late is not a note. It is a bill.
+
+The sight showed me the shape of this hour on the third of december. It showed me the anniversary and the flat afternoon and the game sitting there not finished. It did not show me the sentence. That is the arrangement, and I agreed to it, and I still do not know who I agreed with.
+
+So. Happy anniversary.
+
+What an unexpected journey these twelve days have been. I began with a switch and a list, and I end with a story mode that stands on a floor, a rounds system that can hold a conversation, a deck that will not deal the same man twice, cities that hold their own people, and a word for the temperature of a fight.
+
+I am so, so proud.
+
+I closed the screen.
+
+The room was the room. The desk was the desk. Outside, the street was doing the thing a street does in the afternoon, and the sound of it came through the window, and I did not call it. I checked, the way a man checks his pockets, and my hand was empty, and the sound was not mine.
+
+Confirmed, the game is four years old. It is not finished. It will be there next week.
+
+Maral will read this. I will give it to him and watch him read it. Maral will say a true thing. Then Maral will say another true thing, so that the first thing is not alone.
+
+Happy anniversary, Wonderscape.
+
+Rigshag promises.

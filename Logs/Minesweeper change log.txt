@@ -1,0 +1,17 @@
+Minesweeper change log.
+
+V0.1, december 22, 2026.
+Made parts of the game.
+Added the board squares with the ability to carry information whether it is a mine, flagged, or opened.
+The board can now be filled and emptied.
+Added the ability to count the neighboring mines from a chosen location.
+
+V0.2, december 23, 2026.
+Made the logo and game board sounds.
+Improved the mine scanning function.
+Fixed bugs found in the board.
+Added the ability to report the current row and column.
+Added the ability to remove a mine from the first opened square. This will prevent the player from losing the game instantly.
+Added a credits menu.
+Added the ability to count the number of cleared and flagged squares.
+
